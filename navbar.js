@@ -317,7 +317,7 @@ class SiteNav extends HTMLElement {
         }
 
         @media (prefers-color-scheme: dark) {
-          :host-context(:not([data-theme="light"])) {
+          :host-context([data-theme="dark"]) {
             --nav-bg: rgba(15, 23, 42, 0.85);
             --nav-text: #f8fafc;
             --nav-text-muted: #94a3b8;
