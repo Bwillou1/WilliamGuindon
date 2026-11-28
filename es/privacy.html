@@ -510,13 +510,60 @@
 
       <h2>3. Datos recopilados y métodos de procesamiento</h2>
 
-      <h3>3.1. Navegación general y política estricta de no cookies publicitarias (Política Zero-Cookie)</h3>
-      <p>El sitio no instala cookies publicitarias, rastreadores entre sitios, píxeles invisibles ni scripts de retargeting comercial.</p>
-      <ul>
-        <li><strong>Preferencias de visualización local:</strong> La elección del modo de visualización (tema oscuro o claro) se almacena exclusivamente en la memoria local de su propio navegador web (localStorage). Esta información puramente técnica se guarda en su dispositivo, no está asociada con ninguna identidad personal y nunca se transmite a nuestros servidores.</li>
-        <li><strong>Cookie de traducción funcional (Google Translate):</strong> El módulo de traducción de Google puede colocar una cookie funcional (googtrans) con el fin de memorizar el idioma elegido durante su sesión de navegación. Esta cookie no es publicitaria y no se utiliza con fines de elaboración de perfiles.</li>
-        <li><strong>Medición de audiencia respetuosa con la privacidad (Umami Analytics):</strong> el sitio utiliza la solución de análisis estadístico de código abierto Umami Analytics (alojada en cloud.umami.is). A diferencia de las herramientas de análisis invasivas, Umami funciona sin cookies de conexión (cookieless), no recopila ningún dato que permita la identificación de un individuo (PII), anonimiza completamente las direcciones IP mediante hash criptográfico diario con sal y no rastrea a ningún usuario de un sitio a otro. Este mecanismo cumple estrictamente con las directivas de la CNIL, el Loi 25 y el GDPR y no requiere ningún consentimiento intrusivo por banner. <a href="https://cloud.umami.is/analytics/eu/share/v8COSkKuZW8zjqiF?date=30day&amp;page=1" target="_blank" rel="noopener noreferrer" style="color:inherit;opacity:0.78;text-decoration:underline;text-decoration-style:dotted;">Consultar con total transparencia las estadísticas anonimizadas recopiladas ↗</a>.</li>
-      </ul>
+      <h3>3.1. Navegación general, inventario de cookies y estándar abierto CookieDatabase.org</h3>
+      <p>El sitio aplica una política estricta de ausencia de seguimiento comercial: <strong>no se instalan cookies publicitarias, rastreadores entre sitios, píxeles invisibles ni scripts de retargeting comercial</strong>. Con el fin de ofrecer una transparencia técnica y legal total a los ciudadanos y a las autoridades de control (Ley 25 de Quebec, ePrivacy, RGPD), todos los mecanismos de almacenamiento local y posibles cookies están clasificados según el estándar internacional abierto <a href="https://cookiedatabase.org/" target="_blank" rel="noopener noreferrer" class="legal-link-accent">CookieDatabase.org ↗</a>:</p>
+
+      <div style="overflow-x: auto; margin: 18px 0 24px;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; line-height: 1.5; text-align: left; background: var(--bg-card, #ffffff); border: 1px solid var(--line, #e2e8f0); border-radius: 8px;">
+          <thead>
+            <tr style="background: var(--surface, #f8fafc); border-bottom: 2px solid var(--line, #cbd5e1);">
+              <th style="padding: 10px 12px; font-weight: 700; color: var(--text);">Clave / Cookie</th>
+              <th style="padding: 10px 12px; font-weight: 700; color: var(--text);">Tecnología y Host</th>
+              <th style="padding: 10px 12px; font-weight: 700; color: var(--text);">Clasificación (CookieDatabase)</th>
+              <th style="padding: 10px 12px; font-weight: 700; color: var(--text);">Finalidad y Funcionamiento</th>
+              <th style="padding: 10px 12px; font-weight: 700; color: var(--text);">Duración</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line, #e2e8f0);">
+              <td style="padding: 9px 12px; font-family: monospace; font-weight: 700;">william-guindon-theme / wg_theme</td>
+              <td style="padding: 9px 12px;"><code>localStorage</code><br>(williamguindon.me)</td>
+              <td style="padding: 9px 12px;"><span style="display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.15); color: #047857; font-weight: 700; font-size: 0.75rem;">Funcional / Estrictamente necesaria</span></td>
+              <td style="padding: 9px 12px;">Almacenamiento local de la elección de tema (oscuro o claro). Cero perfiles, cero transmisión externa.</td>
+              <td style="padding: 9px 12px;">Persistente (hasta borrado voluntario)</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line, #e2e8f0);">
+              <td style="padding: 9px 12px; font-family: monospace; font-weight: 700;">wg_video_consent</td>
+              <td style="padding: 9px 12px;"><code>localStorage</code><br>(williamguindon.me)</td>
+              <td style="padding: 9px 12px;"><span style="display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.15); color: #047857; font-weight: 700; font-size: 0.75rem;">Funcional / Consentimiento</span></td>
+              <td style="padding: 9px 12px;">Almacenamiento del consentimiento voluntario previo para desbloquear reproductores de video (barrera de 2 clics Ley 25).</td>
+              <td style="padding: 9px 12px;">30 días</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line, #e2e8f0);">
+              <td style="padding: 9px 12px; font-family: monospace; font-weight: 700;">wg_navbar_html_v3</td>
+              <td style="padding: 9px 12px;"><code>sessionStorage</code><br>(williamguindon.me)</td>
+              <td style="padding: 9px 12px;"><span style="display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.15); color: #047857; font-weight: 700; font-size: 0.75rem;">Funcional / Rendimiento</span></td>
+              <td style="padding: 9px 12px;">Caché transitoria del código HTML de navegación para acelerar las transiciones de página.</td>
+              <td style="padding: 9px 12px;">Sesión del navegador</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line, #e2e8f0);">
+              <td style="padding: 9px 12px; font-family: monospace; font-weight: 700;">Umami Analytics</td>
+              <td style="padding: 9px 12px;"><strong>0 cookies</strong> (Cookieless)<br>(cloud.umami.is)</td>
+              <td style="padding: 9px 12px;"><span style="display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(59, 130, 246, 0.15); color: #1d4ed8; font-weight: 700; font-size: 0.75rem;">Estadísticas anonimizadas</span></td>
+              <td style="padding: 9px 12px;">Medición de audiencia sin cookies ni rastreadores entre sitios. Hash criptográfico diario con sal, cero PII. Conforme sin requerir banner intrusivo.</td>
+              <td style="padding: 9px 12px;">Efímero (0 días)</td>
+            </tr>
+            <tr>
+              <td style="padding: 9px 12px; font-family: monospace; font-weight: 700;">Cookies YouTube No-Cookie</td>
+              <td style="padding: 9px 12px;">Cookies condicionales<br>(youtube-nocookie.com)</td>
+              <td style="padding: 9px 12px;"><span style="display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(245, 158, 11, 0.15); color: #b45309; font-weight: 700; font-size: 0.75rem;">Terceros bajo consentimiento</span></td>
+              <td style="padding: 9px 12px;"><strong>Bloqueadas por defecto.</strong> Depositadas únicamente si el usuario hace clic voluntariamente para ver un video. Documentadas en <a href="https://cookiedatabase.org/service/youtube/" target="_blank" rel="noopener noreferrer">CookieDatabase / YouTube ↗</a>.</td>
+              <td style="padding: 9px 12px;">Según Google LLC</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px;"><em>Nota sobre los idiomas :</em> El sitio dispone de páginas estáticas específicas en inglés (<code>/en/</code>) y español (<code>/es/</code>), eliminando scripts o cookies de terceros procedentes de traductores automáticos (como <code>googtrans</code>).</p>
 
       <h3>3.2. Correspondencia voluntaria y formulario de contacto</h3>
       <p>Cuando usted se comunica voluntariamente con <strong>William Guindon</strong> (por correo electrónico o formulario seguro), se podrán tratar los siguientes datos:</p>

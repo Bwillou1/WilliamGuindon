@@ -510,13 +510,60 @@
 
       <h2>3. Data Collected and Processing Methods</h2>
 
-      <h3>3.1. General navigation and strict policy of no advertising cookies (Zero-Cookie Policy)</h3>
-      <p>The site does not install any advertising cookies, any cross-site trackers, any invisible pixels or any commercial retargeting scripts.</p>
-      <ul>
-        <li><strong>Local display preferences:</strong> The choice of display mode (dark or light theme) is stored exclusively in the local memory of your own web browser (localStorage). This purely technical information is kept on your device, is not associated with any personal identity and is never transmitted to our servers.</li>
-        <li><strong>Functional translation cookie (Google Translate):</strong> The Google translation module can place a functional cookie (googtrans) in order to memorize the language chosen during your browsing session. This cookie is not advertising and is not used for profiling purposes.</li>
-        <li><strong>Privacy-friendly audience measurement (Umami Analytics):</strong> The site uses the open-source statistical analysis solution Umami Analytics (hosted on cloud.umami.is). Unlike invasive analysis tools, Umami works without any connection cookies (cookieless), does not collect any data allowing the identification of an individual (PII), completely anonymizes IP addresses by daily cryptographic hashing with salt, and does not track any user from one site to another. This mechanism strictly complies with the directives of the CNIL, the Loi 25 and the GDPR and does not require any intrusive consent by banner. <a href="https://cloud.umami.is/analytics/eu/share/v8COSkKuZW8zjqiF?date=30day&amp;page=1" target="_blank" rel="noopener noreferrer" style="color:inherit;opacity:0.78;text-decoration:underline;text-decoration-style:dotted;">View the anonymized statistics collected in full transparency ↗</a>.</li>
-      </ul>
+      <h3>3.1. General navigation, cookie inventory and CookieDatabase.org open standard</h3>
+      <p>The site strictly enforces a non-commercial tracking policy: <strong>no advertising cookies, no cross-site trackers, no invisible pixels and no commercial retargeting scripts</strong> are installed on this site. To provide total legal and technical transparency to citizens and data protection authorities (Quebec's Law 25, ePrivacy, GDPR), all local storage keys and potential cookies are audited and categorized according to the open international standard <a href="https://cookiedatabase.org/" target="_blank" rel="noopener noreferrer" class="legal-link-accent">CookieDatabase.org ↗</a>:</p>
+
+      <div style="overflow-x: auto; margin: 18px 0 24px;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; line-height: 1.5; text-align: left; background: var(--bg-card, #ffffff); border: 1px solid var(--line, #e2e8f0); border-radius: 8px;">
+          <thead>
+            <tr style="background: var(--surface, #f8fafc); border-bottom: 2px solid var(--line, #cbd5e1);">
+              <th style="padding: 10px 12px; font-weight: 700; color: var(--text);">Key / Cookie</th>
+              <th style="padding: 10px 12px; font-weight: 700; color: var(--text);">Technology &amp; Host</th>
+              <th style="padding: 10px 12px; font-weight: 700; color: var(--text);">Classification (CookieDatabase)</th>
+              <th style="padding: 10px 12px; font-weight: 700; color: var(--text);">Purpose &amp; Operation</th>
+              <th style="padding: 10px 12px; font-weight: 700; color: var(--text);">Retention</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line, #e2e8f0);">
+              <td style="padding: 9px 12px; font-family: monospace; font-weight: 700;">william-guindon-theme / wg_theme</td>
+              <td style="padding: 9px 12px;"><code>localStorage</code><br>(williamguindon.me)</td>
+              <td style="padding: 9px 12px;"><span style="display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.15); color: #047857; font-weight: 700; font-size: 0.75rem;">Functional / Strictly Necessary</span></td>
+              <td style="padding: 9px 12px;">Local storage of visual theme choice (dark or light). Zero profiling, zero external transmission.</td>
+              <td style="padding: 9px 12px;">Persistent (until voluntary browser purge)</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line, #e2e8f0);">
+              <td style="padding: 9px 12px; font-family: monospace; font-weight: 700;">wg_video_consent</td>
+              <td style="padding: 9px 12px;"><code>localStorage</code><br>(williamguindon.me)</td>
+              <td style="padding: 9px 12px;"><span style="display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.15); color: #047857; font-weight: 700; font-size: 0.75rem;">Functional / Consent</span></td>
+              <td style="padding: 9px 12px;">Storage of prior voluntary consent to unlock video players (2-click privacy shield, Law 25).</td>
+              <td style="padding: 9px 12px;">30 days</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line, #e2e8f0);">
+              <td style="padding: 9px 12px; font-family: monospace; font-weight: 700;">wg_navbar_html_v3</td>
+              <td style="padding: 9px 12px;"><code>sessionStorage</code><br>(williamguindon.me)</td>
+              <td style="padding: 9px 12px;"><span style="display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.15); color: #047857; font-weight: 700; font-size: 0.75rem;">Functional / Performance</span></td>
+              <td style="padding: 9px 12px;">Transient caching of navigation HTML markup to accelerate page transitions.</td>
+              <td style="padding: 9px 12px;">Browser session</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line, #e2e8f0);">
+              <td style="padding: 9px 12px; font-family: monospace; font-weight: 700;">Umami Analytics</td>
+              <td style="padding: 9px 12px;"><strong>0 cookies</strong> (Cookieless)<br>(cloud.umami.is)</td>
+              <td style="padding: 9px 12px;"><span style="display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(59, 130, 246, 0.15); color: #1d4ed8; font-weight: 700; font-size: 0.75rem;">Anonymized Statistics</span></td>
+              <td style="padding: 9px 12px;">Audience measurement without cookies or cross-site trackers. Daily salted cryptographic hash, zero PII. Fully compliant without cookie banner.</td>
+              <td style="padding: 9px 12px;">Ephemeral (0 days)</td>
+            </tr>
+            <tr>
+              <td style="padding: 9px 12px; font-family: monospace; font-weight: 700;">YouTube No-Cookie Tracking</td>
+              <td style="padding: 9px 12px;">Conditional cookies<br>(youtube-nocookie.com)</td>
+              <td style="padding: 9px 12px;"><span style="display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(245, 158, 11, 0.15); color: #b45309; font-weight: 700; font-size: 0.75rem;">Third-party upon consent</span></td>
+              <td style="padding: 9px 12px;"><strong>Blocked by default.</strong> Only placed if user explicitly clicks to play an embedded video. Documented on <a href="https://cookiedatabase.org/service/youtube/" target="_blank" rel="noopener noreferrer">CookieDatabase / YouTube ↗</a>.</td>
+              <td style="padding: 9px 12px;">Per Google LLC policies</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px;"><em>Language note:</em> The site provides dedicated static pages in English (<code>/en/</code>) and Spanish (<code>/es/</code>), eliminating any third-party script or external cookie from automated translation tools (such as <code>googtrans</code>).</p>
 
       <h3>3.2. Voluntary correspondence and contact form</h3>
       <p>When you voluntarily communicate with <strong>William Guindon</strong> (by email or secure form), the following data may be processed:</p>
