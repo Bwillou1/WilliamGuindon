@@ -433,7 +433,6 @@ const PRIVATE_NOINDEX_PAGES = new Set([
   'commentaires.html',
   'embed-chronologie.html',
   'offline.html',
-  'alerte.html',
   'terms.html',
   'privacy.html',
   'en/terms.html',

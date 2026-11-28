@@ -374,6 +374,73 @@
       font-size: 12px;
       color: var(--text-muted);
     }
+
+    /* Mode Urgence / Verrouillage officiel */
+    .status-pill.is-emergency {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #f59e0b;
+    }
+    .status-pill.is-emergency .status-dot {
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+    }
+    .emergency-panel {
+      display: none;
+      width: 100%;
+      text-align: left;
+      margin-top: 14px;
+    }
+    .emergency-panel.is-active {
+      display: block;
+    }
+    .emergency-reasons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .emergency-reason-item {
+      background: rgba(0, 0, 0, 0.12);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    [data-theme="dark"] .emergency-reason-item {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .emergency-reason-title {
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+      font-size: 12px;
+    }
+    .emergency-guarantee {
+      background: rgba(16, 185, 129, 0.07);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .emergency-guarantee strong {
+      color: var(--accent-emerald);
+      display: block;
+      margin-bottom: 3px;
+    }
+    .emergency-guarantee a {
+      color: var(--accent-emerald);
+      font-weight: 600;
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
@@ -474,6 +541,29 @@
         </button>
       </div>
 
+      <!-- Panneau officiel du Mode Urgence & Verrouillage (Affiché dynamiquement) -->
+      <div class="emergency-panel" id="emergency-panel">
+        <div class="emergency-reasons">
+          <div class="emergency-reason-item">
+            <div class="emergency-reason-title"><span>⏳</span> Échéance légale imminente</div>
+            <div>Verrouillage conservatoire avant dépôt de pièces officielles, mémoire de réplique ou délibéré CCE.</div>
+          </div>
+          <div class="emergency-reason-item">
+            <div class="emergency-reason-title"><span>⚡</span> Déploiement critique &amp; refonte globale</div>
+            <div>Opération de maintenance d'infrastructure majeure pour prévenir les bogues ou désynchronisations de cache.</div>
+          </div>
+          <div class="emergency-reason-item">
+            <div class="emergency-reason-title"><span>⚖️</span> Réserve d'instruction &amp; embargo</div>
+            <div>Suspension temporaire sous protocole strict de conformité juridique et probatoire.</div>
+          </div>
+        </div>
+
+        <div class="emergency-guarantee">
+          <strong>Garantie probatoire internationale</strong>
+          L'intégralité du dossier <strong>SEM-26-003</strong> demeure consultable en tout temps sur les serveurs de la <a href="https://www.cec.org/fr/communications/registre-des-communications/enfouissement-de-matieres-dangereuses-a-blainville/" target="_blank" rel="noopener noreferrer">Commission de coopération environnementale (CCE) ↗</a>.
+        </div>
+      </div>
+
       <!-- Boîte d'information dynamique sur l'état des pièces enregistrées -->
       <div class="notice-box" id="notice-box">
         <div class="notice-icon" aria-hidden="true">
@@ -494,8 +584,44 @@
   </main>
 
   <script>
+    // Détection du Mode Urgence / Verrouillage (ex: via Cloudflare ?urgence=1 ou ?alerte=1)
+    var urlParams = new URLSearchParams(window.location.search);
+    var isEmergency = urlParams.has('urgence') || urlParams.has('alerte') || urlParams.has('crise') || urlParams.get('mode') === 'urgence';
+
+    if (isEmergency) {
+      try {
+        var h1El = document.querySelector('h1');
+        var subtitleEl = document.getElementById('subtitle-msg');
+        var statusPill = document.getElementById('status-pill');
+        var statusText = document.getElementById('status-text');
+        var noticeBox = document.getElementById('notice-box');
+        var emergencyPanel = document.getElementById('emergency-panel');
+        var btnOfflineDocs = document.getElementById('btn-offline-docs');
+        var btnReloadLabel = document.getElementById('reload-btn-label');
+
+        if (h1El) h1El.textContent = "Accès documentaire temporairement suspendu";
+        if (subtitleEl) {
+          subtitleEl.textContent = "Ce portail fait actuellement l'objet d'un verrouillage administratif ou d'un déploiement d'urgence immédiat.";
+        }
+        if (statusPill && statusText) {
+          statusPill.className = 'status-pill is-emergency';
+          statusText.textContent = "Mode Urgence & Verrouillage Temporaire";
+        }
+        // Masquer formellement l'accès documentaire hors-ligne et l'inventaire
+        if (btnOfflineDocs) btnOfflineDocs.style.display = 'none';
+        if (noticeBox) noticeBox.style.display = 'none';
+        if (emergencyPanel) emergencyPanel.classList.add('is-active');
+        if (btnReloadLabel) btnReloadLabel.textContent = "Vérifier le rétablissement";
+      } catch (_) {}
+    }
+
     // 1. Détection dynamique des pièces enregistrées en mémoire locale (CacheStorage + IndexedDB)
     async function checkOfflineInventory() {
+      if (isEmergency) {
+        var btnDocs = document.getElementById('btn-offline-docs');
+        if (btnDocs) btnDocs.style.display = 'none';
+        return;
+      }
       var count = 0;
 
       // Documents phares pré-cachés par le Service Worker dans le bundle
@@ -598,6 +724,10 @@
 
     // 2. Tentative active de reconnexion avec pastille dynamique (rouge -> orange -> vert)
     function tryReconnect() {
+      if (isEmergency) {
+        window.location.reload();
+        return;
+      }
       var statusPill = document.getElementById('status-pill');
       var statusText = document.getElementById('status-text');
       var btnReload = document.getElementById('btn-reload');
@@ -643,6 +773,7 @@
 
     // 3. Écouteur automatique de reconnexion du navigateur : redirection directe vers l'accueil
     function triggerOnlineRedirect() {
+      if (isEmergency) return;
       if (window.self !== window.top) {
         // En mode iFrame, ne pas rediriger la fenêtre parente vers l'accueil
         return;
@@ -678,6 +809,7 @@
 
     // 4. Détection immédiate au chargement et surveillance périodique
     function checkLiveConnectivity() {
+      if (isEmergency) return;
       if (!navigator.onLine) return;
       var ctrl = new AbortController();
       var t = setTimeout(function() { ctrl.abort(); }, 1800);
@@ -693,12 +825,15 @@
         });
     }
 
-    // Polling discret toutes les 3,5 secondes si la connexion revient en arrière-plan
-    var autoRecheckInterval = setInterval(function() {
-      if (navigator.onLine) {
-        checkLiveConnectivity();
-      }
-    }, 3500);
+    // Polling discret toutes les 3,5 secondes si la connexion revient en arrière-plan (désactivé en mode urgence)
+    var autoRecheckInterval = null;
+    if (!isEmergency) {
+      autoRecheckInterval = setInterval(function() {
+        if (navigator.onLine) {
+          checkLiveConnectivity();
+        }
+      }, 3500);
+    }
 
     // Lancement de l'inventaire et vérification de connexion au chargement
     function initOfflinePage() {
