@@ -7,6 +7,24 @@
 (function () {
   'use strict';
 
+  // 0. VERROUILLAGE D'URGENCE OPSEC (Sortie rapide) : Empêcher tout retour sur le site
+  try {
+    const p = new URLSearchParams(window.location.search);
+    if (p.get('unlock') === '1' || p.get('admin') === '1') {
+      try { localStorage.removeItem('wg_quick_exit_lockout'); } catch (_) {}
+      try { sessionStorage.removeItem('wg_quick_exit_lockout'); } catch (_) {}
+    } else {
+      const lockoutUntil = parseInt(localStorage.getItem('wg_quick_exit_lockout') || sessionStorage.getItem('wg_quick_exit_lockout') || '0', 10);
+      if (lockoutUntil && Date.now() < lockoutUntil) {
+        const path = window.location.pathname.toLowerCase();
+        if (!path.includes('console-admin.html') && !path.includes('admin.html')) {
+          window.location.replace('https://meteo.gc.ca/?zoom=7&center=46.23130720,-72.69489997');
+          return;
+        }
+      }
+    }
+  } catch (_) {}
+
   // 0. SÉCURITÉ EN PROFONDEUR : CONTRÔLE D'INTÉGRITÉ HÔTE & ANTI-FRAMING RADICAL (REDONDANCE NIVEAU 1)
   const ALLOWED_HOSTS = ['williamguindon.me', 'www.williamguindon.me', 'localhost', '127.0.0.1', 'bwillou1.github.io'];
   const isConsolePage = window.location.pathname.includes('console-admin.html') || window.location.pathname.includes('admin.html') || window.location.pathname.includes('editeur.html');

@@ -851,7 +851,20 @@
       // 1. Destruction et verrouillage immédiats de la télémétrie
       purgeAndLockBlackbox();
 
-      // 2. Remplacement de l'historique direct pour empêcher le bouton "Précédent"
+      // 2. Verrouillage du site : interdire tout retour sur williamguindon.me pendant 1 heure
+      try {
+        var lockoutTime = String(Date.now() + 60 * 60 * 1000);
+        localStorage.setItem('wg_quick_exit_lockout', lockoutTime);
+        sessionStorage.setItem('wg_quick_exit_lockout', lockoutTime);
+      } catch (_) {}
+
+      // 3. Empoisonnement de l'historique pour neutraliser le bouton "Précédent"
+      try {
+        window.history.pushState(null, '', EXIT_URL);
+        window.history.pushState(null, '', EXIT_URL);
+      } catch (_) {}
+
+      // 4. Remplacement de l'historique direct
       try {
         window.location.replace(EXIT_URL);
       } catch (_) {
