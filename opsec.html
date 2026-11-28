@@ -605,11 +605,11 @@
   <div class="quick-exit-banner-inner">
     <div class="quick-exit-banner-text">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-      <span><strong>Zone sensible (OpSec) :</strong> Besoin de fermer cet écran immédiatement ? Appuyez sur <kbd class="quick-exit-kbd">Échap</kbd> ou cliquez sur le bouton.</span>
+      <span><strong>Zone sensible (OpSec) :</strong> Besoin de fermer cet écran immédiatement ? Appuyez sur <kbd class="quick-exit-kbd">Échap</kbd> ou <kbd class="quick-exit-kbd">Espace</kbd> ou cliquez sur le bouton.</span>
     </div>
     <button type="button" class="quick-exit-btn-action js-quick-exit" aria-label="Quitter cette page immédiatement et basculer vers Météo Canada">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-      <span>Sortie Rapide (Météo Canada) <kbd class="quick-exit-kbd">Échap</kbd></span>
+      <span>Sortie Rapide (Météo Canada) <kbd class="quick-exit-kbd">Échap / Espace</kbd></span>
     </button>
   </div>
 </div>
@@ -807,22 +807,29 @@
 <!-- Bouton Flottant Fixe Sortie Rapide (Impossible à manquer) -->
 <button type="button" class="quick-exit-fab js-quick-exit" aria-label="Quitter cette page immédiatement (Sortie rapide)">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-  <span>Sortie Rapide <kbd class="quick-exit-kbd" style="background:#ffffff; color:#b91c1c;">Échap</kbd></span>
+  <span>Sortie Rapide <kbd class="quick-exit-kbd" style="background:#ffffff; color:#b91c1c;">Échap / Espace</kbd></span>
 </button>
 
 <script>
   (function() {
     'use strict';
     var EXIT_URL = 'https://meteo.gc.ca/?zoom=7&center=46.23130720,-72.69489997';
+    var ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
-    function triggerQuickExit() {
-      // 1. Destruction immédiate de la Blackbox (mémoire, localStorage, sessionStorage, IndexedDB et autres onglets)
+    // Neutralisation totale et purge de la boîte noire (Blackbox) pour 1 semaine
+    function purgeAndLockBlackbox() {
+      try {
+        var disabledUntil = String(Date.now() + ONE_WEEK_MS);
+        localStorage.setItem('wg_blackbox_disabled_until', disabledUntil);
+        sessionStorage.setItem('wg_blackbox_disabled_until', disabledUntil);
+      } catch (_) {}
       try {
         if (window.WGBlackbox && typeof window.WGBlackbox.destroy === 'function') {
           window.WGBlackbox.destroy();
         }
       } catch (_) {}
       try { localStorage.removeItem('wg_blackbox_ring_v1'); } catch (_) {}
+      try { localStorage.removeItem('wg_blackbox_compact_v1'); } catch (_) {}
       try { sessionStorage.removeItem('wg_blackbox_ring_v1'); } catch (_) {}
       try { sessionStorage.removeItem('wg_imported_blackbox_v1'); } catch (_) {}
       try {
@@ -835,6 +842,14 @@
           ch.close();
         }
       } catch (_) {}
+    }
+
+    // Exécution préventive immédiate dès l'ouverture d'opsec.html
+    purgeAndLockBlackbox();
+
+    function triggerQuickExit() {
+      // 1. Destruction et verrouillage immédiats de la télémétrie
+      purgeAndLockBlackbox();
 
       // 2. Remplacement de l'historique direct pour empêcher le bouton "Précédent"
       try {
@@ -852,9 +867,17 @@
       });
     });
 
-    // Raccourci clavier universel : Touche Échap (Escape)
+    // Raccourci clavier universel : Touche Échap (Escape) ou Barre d'espace (Space)
     window.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' || e.keyCode === 27) {
+      var isEscape = (e.key === 'Escape' || e.keyCode === 27);
+      var isSpace = (e.code === 'Space' || e.key === ' ' || e.keyCode === 32);
+
+      if (isEscape || isSpace) {
+        var target = e.target;
+        if (isSpace && target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+          return;
+        }
+        e.preventDefault();
         triggerQuickExit();
       }
     });

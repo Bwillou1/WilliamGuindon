@@ -11,6 +11,20 @@
   const ALLOWED_HOSTS = ['williamguindon.me', 'www.williamguindon.me', 'bwillou1.github.io', 'localhost', '127.0.0.1'];
   if (host && !ALLOWED_HOSTS.includes(host)) return;
 
+  // Ne jamais enregistrer sur opsec.html (zone sensible pour lanceurs d'alerte)
+  const pathname = String(location.pathname || '').toLowerCase();
+  if (pathname.includes('opsec.html') || pathname.endsWith('/opsec')) return;
+
+  // Vérification du verrou de neutralisation temporaire (ex. suite à une visite d'opsec.html ou sortie rapide)
+  const BLOCK_UNTIL_KEY = 'wg_blackbox_disabled_until';
+  try {
+    const disabledUntil = parseInt(localStorage.getItem(BLOCK_UNTIL_KEY) || sessionStorage.getItem(BLOCK_UNTIL_KEY) || '0', 10);
+    if (disabledUntil && Date.now() < disabledUntil) {
+      // Blackbox neutralisée pour la durée programmée (ex. 1 semaine)
+      return;
+    }
+  } catch (_) {}
+
   // Télémétrie 100 % locale (IndexedDB + localStorage + sessionStorage + multi-onglets, sans cookie) — exportée uniquement si l'utilisateur coche l'option
   const STORAGE_KEY = 'wg_blackbox_ring_v1';
   const IDB_NAME = 'wg_blackbox_db';
