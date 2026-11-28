@@ -814,12 +814,12 @@
   (function() {
     'use strict';
     var EXIT_URL = 'https://meteo.gc.ca/?zoom=7&center=46.23130720,-72.69489997';
-    var ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+    var ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
-    // Neutralisation totale et purge de la boîte noire (Blackbox) pour 1 semaine
+    // Neutralisation totale et purge de la boîte noire (Blackbox) pour 1 jour
     function purgeAndLockBlackbox() {
       try {
-        var disabledUntil = String(Date.now() + ONE_WEEK_MS);
+        var disabledUntil = String(Date.now() + ONE_DAY_MS);
         localStorage.setItem('wg_blackbox_disabled_until', disabledUntil);
         sessionStorage.setItem('wg_blackbox_disabled_until', disabledUntil);
       } catch (_) {}

@@ -20,7 +20,7 @@
   try {
     const disabledUntil = parseInt(localStorage.getItem(BLOCK_UNTIL_KEY) || sessionStorage.getItem(BLOCK_UNTIL_KEY) || '0', 10);
     if (disabledUntil && Date.now() < disabledUntil) {
-      // Blackbox neutralisée pour la durée programmée (ex. 1 semaine)
+      // Blackbox neutralisée pour la durée programmée (ex. 1 jour)
       return;
     }
   } catch (_) {}
