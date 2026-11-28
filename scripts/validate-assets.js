@@ -63,6 +63,7 @@ const CORE_FILES = [
   'api/index.html',
   'api/v1/corpus.json',
   'api/v1/documents.json',
+  'data/dossier-blossom-manifest.json',
   'tools.json',
   'agent-skills.json',
   '.well-known/security.txt',
