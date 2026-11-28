@@ -600,17 +600,18 @@
       </ul>
 
       <div id="confidentialite-cles-api"></div>
-      <h2>8. Confidentialité absolue et non-consultation des clés API personnelles (BYO-API)</h2>
+      <h2>8. Protection stricte et non-consultation des clés API personnelles (BYO-API)</h2>
       <div class="legal-callout" style="border-left-color: #10b981; background: rgba(16, 185, 129, 0.08);">
-        <h3 class="legal-callout-title" style="color: #10b981;">Engagement formel : Vos clés API restent 100 % locales et privées</h3>
+        <h3 class="legal-callout-title" style="color: #10b981;">Engagement d'intégrité : Zéro intermédiaire, zéro journalisation côté éditeur</h3>
         <p class="legal-callout-desc">
-          <strong>William Guindon n'a aucun accès, ne conserve sur aucun serveur et ne voit jamais vos clés API ou jetons d'accès personnels</strong> (Google Gemini, OpenAI, Anthropic Claude, Mistral AI, OpenRouter, Hugging Face, etc.).
+          <strong>William Guindon n'a aucun accès, ne conserve sur aucun serveur et ne consulte jamais vos clés API ou jetons d'accès personnels</strong> (Google Gemini, OpenAI, Anthropic Claude, Mistral AI, OpenRouter, Hugging Face, etc.).
         </p>
       </div>
 
       <ul>
-        <li><strong>Stockage exclusivement confiné au terminal de l'utilisateur :</strong> Vos clés API et adresses d'instances locales (Ollama, LM Studio) sont enregistrées exclusivement au sein du bac à sable local de votre propre navigateur (coffre multi-niveaux <code>localStorage</code>, <code>IndexedDB</code> et <code>CacheStorage</code> pour résister aux vidages de cookies de session sans jamais quitter votre machine).</li>
-        <li><strong>Connexion directe et chiffrée client-fournisseur :</strong> Les requêtes formulées transitent directement et sans intermédiaire de votre navigateur vers les passerelles officielles des fournisseurs d'IA (ex. <code>generativelanguage.googleapis.com</code>, <code>api.openai.com</code>, <code>api.anthropic.com</code>, <code>api.mistral.ai</code>, <code>openrouter.ai</code>). Aucun proxy, serveur miroir ou journal géré par William Guindon n'intercepte, ne voit ni ne consigne vos identifiants ou le contenu de vos échanges.</li>
+        <li><strong>Stockage confiné au terminal local :</strong> Vos clés API personnelles et adresses d'instances locales (Ollama, LM Studio) sont stockées exclusivement dans l'espace sécurisé de votre propre navigateur (<code>localStorage</code>, <code>IndexedDB</code> et <code>CacheStorage</code>). Elles ne sont jamais transmises à un serveur appartenant à William Guindon.</li>
+        <li><strong>Transit infonuagique direct vers les fournisseurs tiers (Cloud) :</strong> Conformément aux règles de protection des renseignements personnels (Loi 25 au Québec, RGPD), il est formellement précisé qu'une confidentialité ne saurait être qualifiée d'« absolue » dès lors que les requêtes et les clés d'accès transitent nécessairement par le réseau Internet vers les infrastructures infonuagiques (Cloud) des fournisseurs d'IA sélectionnés (ex. <code>generativelanguage.googleapis.com</code>, <code>api.openai.com</code>, <code>api.anthropic.com</code>, <code>api.mistral.ai</code>, <code>openrouter.ai</code>, <code>api.groq.com</code>). Ces échanges sont chiffrés en HTTPS/TLS direct sans intermédiaire éditeur, mais demeurent assujettis aux politiques de traitement des données de ces tiers hébergeurs Cloud.</li>
+        <li><strong>Option d'étanchéité 100 % locale (hors Cloud) :</strong> Pour une confidentialité totale sans contact avec des serveurs distants, l'assistant permet de se connecter à des modèles locaux auto-hébergés (Ollama, LM Studio sur <code>localhost</code> ou <code>127.0.0.1</code>), garantissant ainsi qu'aucun paquet de données ne transite sur le réseau externe.</li>
         <li><strong>Contrôle et droit à l'oubli immédiat :</strong> Vous pouvez à tout instant visualiser votre clé en clair grâce au bouton d'affichage (<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.12em;" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>), la modifier ou la purger irrévocablement de votre navigateur via le bouton <em>« Oublier »</em>.</li>
       </ul>
 
