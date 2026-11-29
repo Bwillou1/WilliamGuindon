@@ -1,8 +1,8 @@
-const CACHE_NAME = 'wg-pwa-v299';
+const CACHE_NAME = 'wg-pwa-v302';
 const MAX_CACHE_ENTRIES = 256;
 
-// Pré-cache ultra-léger (coque applicative et moteur PDF uniquement) pour une vitesse d'affichage éclair.
-// Les PDF et médias sont mis en cache à la demande (Cache-First) dès leur première ouverture.
+// Pré-cache ultra-léger (coque applicative trilingue et moteurs PDFium + PDF.js) pour une vitesse d'affichage éclair.
+// Les PDF et médias sont mis en cache à la demande dès l'activation explicite du Mode Local.
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -11,10 +11,17 @@ const ASSETS_TO_CACHE = [
   '/partager.html',
   '/offline.html',
   '/dossier-journalistes.html',
+  '/en/dossier-journalistes.html',
+  '/es/dossier-journalistes.html',
   '/viewer.html',
+  '/en/viewer.html',
+  '/es/viewer.html',
   '/lecteur.html',
+  '/en/lecteur.html',
+  '/es/lecteur.html',
   '/dependances-licences.html',
   '/style.css',
+  '/assets/css/pdf-viewer.css',
   '/theme.js',
   '/navbar.js',
   '/navbar.html',
@@ -22,13 +29,22 @@ const ASSETS_TO_CACHE = [
   '/assets/js/theme-core.js',
   '/assets/js/cce-live-watcher.js',
   '/assets/js/annotations-idb.js',
+  '/assets/js/wg-probatory-tools.js',
+  '/assets/js/wg-pdf-watermark.js',
+  '/assets/js/wg-blackbox.js',
   '/assets/js/viewer-embedpdf.js',
+  '/assets/js/pdf-viewer.js',
+  '/data/docs-sha256.txt',
+  '/data/dossier-blossom-manifest.json',
   '/assets/vendor/embedpdf/embedpdf.js',
   '/assets/vendor/embedpdf/embedpdf-cl9qiF45.js',
   '/assets/vendor/embedpdf/worker-engine-BCCrxWYm.js',
   '/assets/vendor/embedpdf/direct-engine-DVLMOJWp.js',
   '/assets/vendor/embedpdf/browser-BKLM0ThC-BCLQGPD6.js',
   '/assets/vendor/embedpdf/pdfium.wasm',
+  '/assets/vendor/pdfjs/pdf.min.js',
+  '/assets/vendor/pdfjs/pdf.worker.min.js',
+  '/assets/vendor/pdfjs/pdf_viewer.css',
   '/assets/vendor/videojs/videojs-player.min.js',
   '/assets/vendor/videojs/videojs-skin.css',
   '/assets/js/videojs-enhancements.js',
@@ -63,7 +79,7 @@ function isCacheable(request, response) {
 
   const url = new URL(request.url);
 
-  // 1. Uniquement Same-Origin (ne jamais intercepter ni cacher les domaines externes comme GTranslate, Google Translate, Umami, etc.)
+  // 1. Uniquement Same-Origin (ne jamais intercepter ni cacher les domaines externes comme GTranslate ou Google Translate)
   if (url.origin !== self.location.origin) {
     return false;
   }
@@ -83,8 +99,14 @@ function isCacheable(request, response) {
                                  url.pathname === '/liens.html' || url.pathname === '/liens' ||
                                  url.pathname === '/apercu.html' || url.pathname === '/apercu' ||
                                  url.pathname === '/dossier-journalistes.html' || url.pathname === '/dossier-journalistes' ||
+                                 url.pathname === '/en/dossier-journalistes.html' || url.pathname === '/en/dossier-journalistes' ||
+                                 url.pathname === '/es/dossier-journalistes.html' || url.pathname === '/es/dossier-journalistes' ||
                                  url.pathname === '/viewer.html' || url.pathname === '/viewer' ||
+                                 url.pathname === '/en/viewer.html' || url.pathname === '/en/viewer' ||
+                                 url.pathname === '/es/viewer.html' || url.pathname === '/es/viewer' ||
                                  url.pathname === '/lecteur.html' || url.pathname === '/lecteur' ||
+                                 url.pathname === '/en/lecteur.html' || url.pathname === '/en/lecteur' ||
+                                 url.pathname === '/es/lecteur.html' || url.pathname === '/es/lecteur' ||
                                  url.pathname === '/dependances-licences.html' || url.pathname === '/dependances-licences' ||
                                  url.pathname === '/offline.html' || url.pathname === '/offline';
     if (!isOfflineAllowedHtml) {
@@ -204,7 +226,10 @@ self.addEventListener('fetch', (event) => {
         return fetch(event.request).then((networkResponse) => {
           if (isCacheable(event.request, networkResponse)) {
             const responseClone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
+            caches.open(CACHE_NAME).then(async (cache) => {
+              await cache.put(event.request, responseClone);
+              await trimCache(CACHE_NAME, MAX_CACHE_ENTRIES);
+            });
           }
           return networkResponse;
         });
@@ -234,8 +259,12 @@ self.addEventListener('fetch', (event) => {
             fetch(event.request).then((networkResponse) => {
               if (isCacheable(event.request, networkResponse)) {
                 const responseClone = networkResponse.clone();
+                const canonicalClone = url.search ? networkResponse.clone() : null;
                 caches.open(CACHE_NAME).then(async (cache) => {
                   await cache.put(event.request, responseClone);
+                  if (canonicalClone) {
+                    await cache.put(url.pathname, canonicalClone);
+                  }
                   await trimCache(CACHE_NAME, MAX_CACHE_ENTRIES);
                 });
               }
@@ -247,12 +276,21 @@ self.addEventListener('fetch', (event) => {
         return fetch(event.request).then((networkResponse) => {
           if (isCacheable(event.request, networkResponse)) {
             const responseClone = networkResponse.clone();
+            const canonicalClone = url.search ? networkResponse.clone() : null;
             caches.open(CACHE_NAME).then(async (cache) => {
               await cache.put(event.request, responseClone);
+              if (canonicalClone) {
+                await cache.put(url.pathname, canonicalClone);
+              }
               await trimCache(CACHE_NAME, MAX_CACHE_ENTRIES);
             });
           }
           return networkResponse;
+        }).catch(async () => {
+          const fallbackCached = await caches.match(event.request, { ignoreSearch: true }) ||
+                                 await caches.match(url.pathname);
+          if (fallbackCached) return fallbackCached;
+          return new Response('', { status: 504, statusText: 'Offline' });
         });
       })
     );
@@ -302,9 +340,30 @@ self.addEventListener('fetch', (event) => {
             return offlineFallback;
           }
 
-          // 4. Filet de secours synthétique 200 OK : prévient tout rejet WebKit et élimine l'erreur "connexion non sécurisée" sur iOS
+          // 4. Filet de secours synthétique 200 OK localisé (FR / EN / ES) : prévient tout rejet WebKit sur iOS
+          const isEn = url.pathname === '/en' || url.pathname.startsWith('/en/');
+          const isEs = url.pathname === '/es' || url.pathname.startsWith('/es/');
+          const htmlLang = isEn ? 'en' : (isEs ? 'es' : 'fr');
+          const offlineTitle = isEn
+            ? 'Offline Evidentiary Mode · William Guindon'
+            : (isEs ? 'Modo Sin Conexión Probatorio · William Guindon' : 'Mode Hors-Ligne · William Guindon');
+          const offlineHeading = isEn
+            ? 'Offline Evidentiary Mode'
+            : (isEs ? 'Modo Sin Conexión Probatorio' : 'Mode Hors-Ligne Probatoire');
+          const offlineBody = isEn
+            ? 'The secure reader environment and locally cached evidentiary exhibits remain operational on this device.'
+            : (isEs
+              ? 'El entorno seguro de lectura y las pruebas documentales almacenadas localmente siguen operativos en este dispositivo.'
+              : 'L\'environnement sécurisé et les pièces probatoires enregistrées restent opérationnels sur cet appareil.');
+          const offlineHref = isEn
+            ? '/en/dossier-journalistes.html'
+            : (isEs ? '/es/dossier-journalistes.html' : '/dossier-journalistes.html');
+          const offlineCta = isEn
+            ? 'Open offline exhibits ↗'
+            : (isEs ? 'Consultar documentos sin conexión ↗' : 'Consulter les pièces hors ligne ↗');
+
           return new Response(
-            '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Mode Hors-Ligne · William Guindon</title><style>body{background:#0b1310;color:#f1f5f3;font-family:system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px;text-align:center;box-sizing:border-box;}div{max-width:540px;background:#101a15;border:1px solid #1f3329;border-radius:18px;padding:32px 24px;box-shadow:0 12px 30px rgba(0,0,0,0.5);}h1{font-size:1.35rem;margin:0 0 10px 0;color:#34d399;}p{font-size:0.95rem;color:#94a3b8;line-height:1.5;margin:0 0 20px 0;}a{display:inline-block;background:#10b981;color:#051a11;font-weight:700;text-decoration:none;padding:10px 20px;border-radius:8px;}</style></head><body><div><h1>Mode Hors-Ligne Probatoire</h1><p>L\'environnement sécurisé et les pièces probatoires enregistrées restent opérationnels sur cet appareil.</p><a href="/dossier-journalistes.html">Consulter les pièces hors ligne ↗</a></div></body></html>',
+            `<!DOCTYPE html><html lang="${htmlLang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>${offlineTitle}</title><style>body{background:#0b1310;color:#f1f5f3;font-family:system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px;text-align:center;box-sizing:border-box;}div{max-width:540px;background:#101a15;border:1px solid #1f3329;border-radius:18px;padding:32px 24px;box-shadow:0 12px 30px rgba(0,0,0,0.5);}h1{font-size:1.35rem;margin:0 0 10px 0;color:#34d399;}p{font-size:0.95rem;color:#94a3b8;line-height:1.5;margin:0 0 20px 0;}a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#10b981;color:#051a11;font-weight:700;text-decoration:none;padding:10px 20px;border-radius:8px;}</style></head><body><div><h1>${offlineHeading}</h1><p>${offlineBody}</p><a href="${offlineHref}">${offlineCta}</a></div></body></html>`,
             {
               status: 200,
               statusText: 'OK',
@@ -316,16 +375,14 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Pour les ressources lourdes et immuables (moteur PDF/WASM, pièces PDF, médias) : Cache-First ultra-rapide
+  // 3. Pour les ressources médias et images statiques (/assets/media/, /assets/img/) : Cache-First avec repli hors-ligne
   const isHeavyStaticAsset =
-    url.pathname.startsWith('/assets/vendor/') ||
-    url.pathname.startsWith('/assets/docs/') ||
     url.pathname.startsWith('/assets/media/') ||
     url.pathname.startsWith('/assets/img/');
 
   if (isHeavyStaticAsset && event.request.method === 'GET' && !event.request.headers.has('range')) {
     event.respondWith(
-      caches.match(event.request).then((cachedResponse) => {
+      caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
         if (cachedResponse) {
           return cachedResponse;
         }

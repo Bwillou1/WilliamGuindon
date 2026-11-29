@@ -1217,14 +1217,17 @@ body.is-translation-active .translation-layer {
 }
 
 .mobile-quick-btn {
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
-  min-height: 36px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 50%;
   border: none;
   background: transparent;
   color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .mobile-quick-btn:hover,
@@ -1677,9 +1680,20 @@ kbd {
 
 
 @media (max-width: 880px) {
+  :root {
+    --viewer-header-h: 52px;
+  }
   .viewer-header {
-    gap: 2px;
-    padding: 0 3px;
+    height: 52px;
+    min-height: 52px;
+    gap: 4px;
+    padding: 4px 8px;
+  }
+  .viewer-back-btn {
+    min-width: 44px;
+    min-height: 44px;
+    height: 44px;
+    padding: 0 10px;
   }
   .viewer-back-btn span {
     display: none;
@@ -1688,24 +1702,77 @@ kbd {
     display: none;
   }
   .tool-btn {
-    width: 26px;
-    height: 26px;
-    min-width: 26px;
-    min-height: 26px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 8px;
   }
   .tool-btn svg {
-    width: 13.5px;
-    height: 13.5px;
+    width: 17px;
+    height: 17px;
   }
   .viewer-doc-select {
-    max-width: 200px;
-    font-size: 10.5px;
+    max-width: 210px;
+    min-height: 44px;
+    height: 44px;
+    font-size: 16px !important;
+    padding: 0 8px;
   }
   .zoom-select, .reading-mode-select {
-    max-width: 58px;
-    font-size: 9.5px;
-    padding: 0 2px;
-    height: 26px;
+    max-width: 86px;
+    min-height: 44px;
+    height: 44px;
+    font-size: 16px !important;
+    padding: 0 6px;
+  }
+  .page-num-input,
+  .search-input,
+  .split-doc-select,
+  #findbar-input,
+  #select-translate-lang,
+  #header-select-lang,
+  #viewer-explorer-search,
+  .pdf-app input:not([type="checkbox"]):not([type="radio"]),
+  .pdf-app select,
+  .pdf-app textarea,
+  dialog input:not([type="checkbox"]):not([type="radio"]),
+  dialog select,
+  dialog textarea {
+    font-size: 16px !important;
+    min-height: 44px;
+  }
+  .sidebar-tab-btn,
+  .sidebar-close-btn,
+  .split-btn-close,
+  .btn-dialog-close,
+  .btn-copy-mini,
+  .btn-license-download,
+  .btn-license-share,
+  .btn-layout-toggle,
+  .btn-toggle-original-btn,
+  .btn-restore-translation-badge,
+  .viewer-selection-translate-btn,
+  .hl-action-btn,
+  .outline-link,
+  .search-result-item,
+  .btn-viewer-summary,
+  .btn-viewer-summary-page {
+    min-height: 44px;
+  }
+  .sidebar-close-btn,
+  .btn-dialog-close,
+  .hl-action-btn {
+    min-width: 44px;
+  }
+  .hl-color-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px;
+    background-clip: content-box;
+    box-sizing: border-box;
   }
   #btn-shortcuts {
     display: none;
@@ -1724,7 +1791,6 @@ kbd {
     pointer-events: auto;
   }
 
-  
   .viewer-sidebar {
     position: fixed;
     top: 0;
@@ -1744,16 +1810,16 @@ kbd {
     margin-left: 0;
   }
   .viewer-viewport {
-    padding: 12px 6px 70px 6px;
+    padding: 12px 6px 84px 6px;
   }
 }
 
 
 @media (max-width: 640px) {
   .viewer-header {
-    height: 42px;
-    min-height: 42px;
-    padding: 0 3px;
+    height: 52px;
+    min-height: 52px;
+    padding: 4px 6px;
   }
   #select-layout {
     display: none;
@@ -1765,23 +1831,14 @@ kbd {
     display: none;
   }
   .viewer-doc-select {
-    max-width: 160px;
-    font-size: 10px;
+    max-width: 170px;
+    font-size: 16px !important;
   }
   .zoom-select, .reading-mode-select {
-    max-width: 54px;
-    font-size: 9px;
-    height: 25px;
-  }
-  .tool-btn {
-    width: 25px;
-    height: 25px;
-    min-width: 25px;
-    min-height: 25px;
-  }
-  .tool-btn svg {
-    width: 12.5px;
-    height: 12.5px;
+    max-width: 78px;
+    font-size: 16px !important;
+    min-height: 44px;
+    height: 44px;
   }
   .shortcuts-grid {
     grid-template-columns: 1fr;
@@ -1791,30 +1848,63 @@ kbd {
 
 @media (max-width: 420px) {
   .viewer-header {
-    padding: 0 2px;
-    gap: 1px;
+    padding: 4px 4px;
+    gap: 3px;
   }
   .reading-mode-select {
     display: none;
   }
   .viewer-doc-select {
-    max-width: 130px;
-    font-size: 9.5px;
-    padding: 2px 2px;
+    max-width: 145px;
+    font-size: 16px !important;
+    padding: 0 6px;
   }
   .zoom-select {
-    max-width: 48px;
-    font-size: 8.5px;
+    max-width: 72px;
+    font-size: 16px !important;
   }
-  .tool-btn {
-    width: 24px;
-    height: 24px;
-    min-width: 24px;
-    min-height: 24px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .tool-btn,
+  .viewer-back-btn,
+  .mobile-quick-btn,
+  .sidebar-close-btn,
+  .btn-dialog-close,
+  .hl-action-btn {
+    min-width: 44px !important;
+    min-height: 44px !important;
   }
-  .tool-btn svg {
-    width: 12px;
-    height: 12px;
+  .sidebar-tab-btn,
+  .split-btn-close,
+  .btn-copy-mini,
+  .btn-license-download,
+  .btn-license-share,
+  .btn-layout-toggle,
+  .btn-toggle-original-btn,
+  .btn-restore-translation-badge,
+  .viewer-selection-translate-btn,
+  .outline-link,
+  .search-result-item {
+    min-height: 44px !important;
+  }
+  .hl-color-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 10px !important;
+    background-clip: content-box !important;
+    box-sizing: border-box !important;
+  }
+  .pdf-app input:not([type="checkbox"]):not([type="radio"]),
+  .pdf-app select,
+  .pdf-app textarea,
+  dialog input:not([type="checkbox"]):not([type="radio"]),
+  dialog select,
+  dialog textarea {
+    font-size: 16px !important;
+    min-height: 44px !important;
   }
 }
 
@@ -2395,9 +2485,20 @@ button.btn-native-view-toggle:hover {
   a.btn-native-view-toggle,
   button.btn-native-view-toggle {
     padding: 0 !important;
-    width: 28px !important;
-    min-width: 28px !important;
+    width: 30px !important;
+    min-width: 30px !important;
     justify-content: center !important;
+  }
+}
+
+@media (max-width: 880px), (hover: none) and (pointer: coarse) {
+  .btn-native-view-toggle,
+  a.btn-native-view-toggle,
+  button.btn-native-view-toggle {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
   }
 }
 
@@ -2611,10 +2712,10 @@ dialog.embedpdf-translate-dialog[open] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
-  min-height: 36px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 6px;
   border: 1px solid var(--line);
   background: transparent;
@@ -2709,4 +2810,80 @@ dialog.embedpdf-translate-dialog[open] {
     display: none;
   }
 }
+
+/* Vague 3 — Pinch-to-zoom 60 fps GPU (rAF + translate3d/scale sans reflow) */
+.pages-container.is-pinching {
+  will-change: transform;
+  transform-origin: 0 0;
+  transition: none !important;
+  pointer-events: none;
+}
+
+.viewer-viewport.is-pinch-gesture,
+.split-viewport.is-pinch-gesture {
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+/* Vague 3 — Bouton de défilement synchronisé FR / EN dans Split-View */
+.split-sync-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  min-height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.split-sync-btn.is-synced {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #059669;
+}
+
+[data-theme="dark"] .split-sync-btn.is-synced {
+  color: #34d399;
+}
+
+/* Vague 3 — Surlignage automatique de deep-link (?q=...) */
+.textLayer span.deep-link-citation-highlight {
+  background: rgba(245, 158, 11, 0.42) !important;
+  border-bottom: 2px solid #d97706;
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
+}
+
+.deep-link-citation-banner {
+  position: sticky;
+  top: 8px;
+  z-index: 35;
+  margin: 0 auto 10px;
+  max-width: min(760px, calc(100% - 24px));
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(6, 78, 59, 0.94);
+  color: #ffffff;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+@media (max-width: 880px), (pointer: coarse) {
+  .split-sync-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
 
