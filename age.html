@@ -1142,14 +1142,14 @@ body.dvopen .sheet{box-shadow:none;width:100%;min-height:0;margin:0;page-break-a
   <div id="age-video-stage" style="position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;background:#0b0f19 url('assets/media/tourbiere-hero-3d.webp') center/cover no-repeat;box-shadow:0 4px 20px rgba(0,0,0,0.25);cursor:pointer;" onclick="window.loadAgeVideo &amp;&amp; window.loadAgeVideo()" role="button" tabindex="0" aria-label="Lancer la vidéo de la séance du conseil">
     <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.85) 100%);pointer-events:none;"></div>
     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;">
-      <div style="width:68px;height:68px;border-radius:50%;background:#cc0000;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(204,0,0,0.7), 0 0 0 5px rgba(255,255,255,0.25);transition:transform 0.2s ease;">
+      <div style="width:68px;height:68px;border-radius:50%;background:#059669;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(5,150,105,0.7), 0 0 0 5px rgba(255,255,255,0.25);transition:transform 0.2s ease;">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff" style="margin-left:3px;" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
       </div>
-      <span style="background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);color:#ffffff;padding:8px 18px;border-radius:9999px;font-size:13px;font-weight:800;border:1px solid rgba(255,255,255,0.25);">
-        Visionner la vidéo du conseil (YouTube)
+      <span style="background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);color:#ffffff;padding:8px 18px;border-radius:9999px;font-size:13px;font-weight:800;border:1px solid rgba(255,255,255,0.25);">
+        Visionner l'intervention citoyenne (Vidéo native HD)
       </span>
-      <span style="font-size:11px;color:#cbd5e1;background:rgba(0,0,0,0.75);padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.15);">
-        1 clic pour lancer · Zéro traceur avant clic
+      <span style="font-size:11px;color:#a7f3d0;background:rgba(6,78,59,0.85);padding:4px 10px;border-radius:6px;border:1px solid rgba(16,185,129,0.3);font-weight:600;">
+        1 clic pour lancer · Zéro traceur · Aucune cookie tiers
       </span>
     </div>
   </div>
@@ -1157,13 +1157,12 @@ body.dvopen .sheet{box-shadow:none;width:100%;min-height:0;margin:0;page-break-a
     window.loadAgeVideo = function() {
       var s = document.getElementById('age-video-stage');
       if (!s) return;
-      try { sessionStorage.setItem('wg_yt_consent', 'granted'); } catch(e){}
       s.style.cursor = 'default';
       s.removeAttribute('role');
       s.removeAttribute('tabindex');
       s.removeAttribute('aria-label');
       s.removeAttribute('onclick');
-      s.innerHTML = '<iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" width="560" height="315" src="https://www.youtube-nocookie.com/embed/jegYlVFOW2Y?si=qL9QjKl1tg3omcZH&amp;controls=0&amp;autoplay=1" title="Séance publique du conseil municipal" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" credentialless="true" allowfullscreen loading="eager"></iframe>';
+      s.innerHTML = '<video controls autoplay playsinline preload="metadata" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:10px;background:#000;" poster="assets/media/tourbiere-hero-3d.webp"><source src="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Intervention_Blainville_lac_Fauvel.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la lecture vidéo HTML5 native.</video>';
     };
   </script>
   <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
@@ -1172,6 +1171,10 @@ body.dvopen .sheet{box-shadow:none;width:100%;min-height:0;margin:0;page-break-a
       <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.4">Interpellation par William Guindon concernant la mortalité des poissons au lac Fauvel, l'absence de documents justificatifs et l'obligation de preuve scientifique face au dossier SEM-26-003.</p>
     </div>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <a href="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Intervention_Blainville_lac_Fauvel.mp4" download target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:600;color:#059669;text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid rgba(16,185,129,0.3);border-radius:6px;background:rgba(16,185,129,0.08)">
+        <svg class="svg" viewBox="0 0 24 24" style="width:16px;height:16px" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Télécharger vidéo MP4 ⤓
+      </a>
       <a href="https://www.youtube.com/watch?v=jegYlVFOW2Y" target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:600;color:#c00;text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid #ffcdd2;border-radius:6px;background:#ffebee">
         <svg class="svg" viewBox="0 0 24 24" style="width:16px;height:16px"><path fill="#c00" d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 22c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 2c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg>
         Séance du 8 juillet ↗
