@@ -6,9 +6,69 @@
 (function() {
   'use strict';
 
-  // Configuration PDF.js locale
+  // Configuration PDF.js locale (chemin absolu requis pour /en/ et /es/)
+  const UI_LANG = (() => {
+    const htmlLang = ((document.documentElement && document.documentElement.lang) || '').toLowerCase();
+    const path = (window.location && window.location.pathname) || '';
+    if (htmlLang.startsWith('en') || path === '/en' || path.startsWith('/en/')) return 'en';
+    if (htmlLang.startsWith('es') || path === '/es' || path.startsWith('/es/')) return 'es';
+    return 'fr';
+  })();
+
+  const UI_STRINGS = {
+    fr: {
+      loadingAuth: "Vérification des autorisations documentaires...",
+      loadingDoc: "Chargement du document haute fidélité...",
+      docReady: (n) => `Document prêt (${n} page${n > 1 ? 's' : ''})`,
+      errTitle: "Document temporairement indisponible en prévisualisation",
+      errBody: "Le serveur distant d'archivage (Internet Archive) est actuellement instable ou en maintenance. Vous pouvez télécharger le fichier original ou retenter le chargement.",
+      errDownload: (f) => `Télécharger le PDF original (${f})`,
+      retry: "Réessayer",
+      errToast: "Serveur distant inaccessible — options de téléchargement direct disponibles",
+      splitOpened: "Mode comparatif 2 PDF activé",
+      splitClosed: "Mode comparatif fermé",
+      splitLoadErr: "Impossible de charger le document comparatif.",
+      printPrep: "Préparation de l'impression haute résolution...",
+      printErr: "Erreur lors de la préparation de l'impression",
+      copied: "Texte copié !"
+    },
+    en: {
+      loadingAuth: "Verifying evidentiary document permissions...",
+      loadingDoc: "Loading high-fidelity document...",
+      docReady: (n) => `Document ready (${n} page${n > 1 ? 's' : ''})`,
+      errTitle: "Document temporarily unavailable for preview",
+      errBody: "The remote archive server (Internet Archive) is currently unreachable or under maintenance. You can download the certified original PDF or retry loading.",
+      errDownload: (f) => `Download original PDF (${f})`,
+      retry: "Retry",
+      errToast: "Remote archive unreachable — direct download options available",
+      splitOpened: "Side-by-side 2-PDF comparison enabled",
+      splitClosed: "Comparison view closed",
+      splitLoadErr: "Unable to load comparison document.",
+      printPrep: "Preparing high-resolution print...",
+      printErr: "Error while preparing print layout",
+      copied: "Text copied!"
+    },
+    es: {
+      loadingAuth: "Verificando permisos documentales...",
+      loadingDoc: "Cargando documento de alta fidelidad...",
+      docReady: (n) => `Documento listo (${n} página${n > 1 ? 's' : ''})`,
+      errTitle: "Documento temporalmente no disponible en vista previa",
+      errBody: "El servidor remoto de archivo (Internet Archive) se encuentra inestable o en mantenimiento. Puede descargar el PDF original certificado o volver a intentarlo.",
+      errDownload: (f) => `Descargar PDF original (${f})`,
+      retry: "Reintentar",
+      errToast: "Servidor remoto inaccesible — opciones de descarga directa disponibles",
+      splitOpened: "Modo comparativo de 2 PDF activado",
+      splitClosed: "Modo comparativo cerrado",
+      splitLoadErr: "No se pudo cargar el documento comparativo.",
+      printPrep: "Preparando impresión de alta resolución...",
+      printErr: "Error al preparar la impresión",
+      copied: "¡Texto copiado!"
+    }
+  };
+  const L10N = UI_STRINGS[UI_LANG] || UI_STRINGS.fr;
+
   if (typeof pdfjsLib !== 'undefined') {
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/vendor/pdfjs/pdf.worker.min.js';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.js';
 
     // Exposition conforme de l'API pdfjsLib.TextLayer pour pdfjs-dist 3.11.174
     if (!pdfjsLib.TextLayer) {
@@ -526,10 +586,26 @@
   }
 
   let cachedDynamicSha256 = null;
+  let cachedDynamicSha256File = '';
 
   async function computeCurrentDocSha256() {
-    if (cachedDynamicSha256) return cachedDynamicSha256;
+    if (cachedDynamicSha256 && cachedDynamicSha256File === state.currentFile) {
+      return cachedDynamicSha256;
+    }
     try {
+      const catEntry = Object.values(DOCS_CATALOG).find(d => state.currentFile === d.file || (state.currentFile && state.currentFile.endsWith(d.file)));
+      if (window.WGProbatoryTools && typeof window.WGProbatoryTools.verifyLiveSha256 === 'function') {
+        const res = await window.WGProbatoryTools.verifyLiveSha256(state.currentFile, {
+          expectedSha256: catEntry ? (catEntry.sha256 || catEntry.expectedSha256) : null,
+          getRawBytes: () => (state.pdfDoc && typeof state.pdfDoc.getData === 'function') ? state.pdfDoc.getData() : null
+        });
+        if (res && res.computedHash) {
+          cachedDynamicSha256 = res.computedHash;
+          cachedDynamicSha256File = state.currentFile;
+          window.WGProbatoryTools.updateIntegrityBadges(res);
+          return res.computedHash;
+        }
+      }
       if (state.pdfDoc && typeof state.pdfDoc.getData === 'function') {
         const rawBytes = await state.pdfDoc.getData();
         const hashBuf = await crypto.subtle.digest('SHA-256', rawBytes);
@@ -537,12 +613,18 @@
           .map(b => b.toString(16).padStart(2, '0'))
           .join('');
         cachedDynamicSha256 = hashHex;
+        cachedDynamicSha256File = state.currentFile;
         return hashHex;
       }
     } catch (e) {
       console.warn("Calcul SHA-256 dynamique non disponible:", e);
     }
     return null;
+  }
+
+  function verifyActiveDocIntegrityLive() {
+    if (!state.currentFile) return;
+    computeCurrentDocSha256().catch(() => {});
   }
 
   /**
@@ -719,12 +801,19 @@
     userHighlights: [], // [{ id, page, text, color, timestamp }]
     // Comparateur double document côte à côte (Split-screen)
     splitMode: false,
+    splitSyncScroll: true,
+    splitCompareUrl: '',
     splitPdfDoc: null,
     splitDocKey: 'observations-reponse-canada-17-octobre-2026',
     splitCurrentPage: 1,
     splitTotalPages: 0,
     splitPageRenderingQueue: new Map(),
-    splitRenderedPages: new Set()
+    splitRenderedPages: new Set(),
+    // Deep-link & Citation sur sélection (Vague 3)
+    deepLinkQuote: '',
+    deepLinkApplied: false,
+    lastSelectedText: '',
+    lastSelectedPage: 1
   };
 
   // Éléments du DOM
@@ -743,12 +832,15 @@
     splitPagesContainer: document.getElementById('split-pages-container'),
     splitLoading: document.getElementById('split-loading'),
     splitPageCounter: document.getElementById('split-page-counter'),
+    btnSplitSync: document.getElementById('btn-split-sync'),
     btnSplitPrev: document.getElementById('btn-split-prev'),
     btnSplitNext: document.getElementById('btn-split-next'),
     btnSplitClose: document.getElementById('btn-split-close'),
     // Bulle de sélection de surlignage
     selectionTooltip: document.getElementById('pdf-selection-tooltip'),
     btnCopySelection: document.getElementById('btn-copy-selection'),
+    btnDeeplinkSelection: document.getElementById('btn-deeplink-selection'),
+    btnCiteSelection: document.getElementById('btn-cite-selection'),
     // Volet surlignages
     tabHighlights: document.getElementById('tab-highlights'),
     paneHighlights: document.getElementById('pane-highlights'),
@@ -854,6 +946,7 @@
     licenseCheckboxLabel: document.getElementById('license-checkbox-label'),
     licenseCheckboxText: document.getElementById('license-checkbox-text'),
     btnConfirmDownload: document.getElementById('btn-confirm-download'),
+    btnDownloadWatermarked: document.getElementById('btn-download-watermarked'),
     btnCopyShareLink: document.getElementById('btn-copy-share-link'),
     btnCopyHash: document.getElementById('btn-copy-hash'),
     btnCopyCitation: document.getElementById('btn-copy-citation'),
@@ -892,8 +985,9 @@
       if (dom.selectReadingMode) dom.selectReadingMode.value = 'normal';
     }
 
-    // Écouteur de synchronisation de thème depuis la page parente
+    // Écouteur de synchronisation de thème depuis la page parente (même origine uniquement)
     window.addEventListener('message', (e) => {
+      if (e.origin && e.origin !== window.location.origin) return;
       if (e.data && (e.data.type === 'wg_theme_change' || e.data.type === 'theme_change')) {
         const nextTheme = e.data.theme;
         document.documentElement.setAttribute('data-theme', nextTheme);
@@ -981,6 +1075,8 @@
     const forceCustom = urlParams.get('mode') === 'custom' ||
                         urlParams.get('force') === 'custom' ||
                         hashParams.get('mode') === 'custom' ||
+                        urlParams.get('split') === '1' ||
+                        Boolean(urlParams.get('q') || urlParams.get('cite') || hashParams.get('q') || hashParams.get('cite')) ||
                         urlParams.get('tab') === 'translation' ||
                         hashParams.get('tab') === 'translation' ||
                         Boolean(urlParams.get('lang') || urlParams.get('tl') || hashParams.get('lang') || hashParams.get('tl'));
@@ -992,14 +1088,55 @@
       return;
     }
 
+    state.deepLinkQuote = (urlParams.get('q') || urlParams.get('cite') || hashParams.get('q') || hashParams.get('cite') || '').trim();
+    state.deepLinkApplied = false;
+    if (urlParams.get('sync') === '0') {
+      state.splitSyncScroll = false;
+    }
+    if (urlParams.get('compare')) {
+      state.splitCompareUrl = getSafeDocUrl(urlParams.get('compare'));
+    }
+
     // Associer le sélecteur
     syncDocSelectWithFile(targetFile);
+
+    // Enregistrer le contexte lecteur auprès de WGProbatoryTools (Cmd+K, SHA-256, Citations)
+    if (window.WGProbatoryTools && typeof window.WGProbatoryTools.registerReaderContext === 'function') {
+      window.WGProbatoryTools.registerReaderContext(() => {
+        const docMeta = resolveDocInfo(state.currentFile);
+        return {
+          currentFile: state.currentFile || targetFile,
+          currentPage: state.currentPage || 1,
+          totalPages: state.totalPages || 1,
+          docTitle: docMeta ? docMeta.title : document.title,
+          docAuthor: docMeta ? docMeta.author : '',
+          expectedSha256: docMeta ? docMeta.sha256 : null,
+          jumpToPage: (p) => scrollToPage(Math.min(Math.max(1, p), state.totalPages || p)),
+          openFindbar: () => openFindbar(true),
+          toggleSplitSync: () => {
+            state.splitSyncScroll = true;
+            toggleSplitMode(true);
+            syncSplitSyncButtonUI();
+          },
+          getRawBytes: () => (state.pdfDoc && typeof state.pdfDoc.getData === 'function') ? state.pdfDoc.getData() : null,
+          getSelectedText: () => {
+            const live = window.getSelection ? window.getSelection().toString().trim() : '';
+            return live || state.lastSelectedText || '';
+          }
+        };
+      });
+    }
 
     // Initialiser les événements UI
     setupEventListeners();
 
     // Charger le document PDF
     await loadPDF(targetFile, targetPage);
+
+    // Ouverture automatique du Split-View synchronisé si demandé dans l'URL (?split=1)
+    if (urlParams.get('split') === '1') {
+      toggleSplitMode(true);
+    }
 
     const targetLangParam = urlParams.get('lang') || urlParams.get('tl') || hashParams.get('lang') || hashParams.get('tl');
     if (targetLangParam && ['en', 'es'].includes(targetLangParam)) {
@@ -1070,26 +1207,23 @@
    */
   async function loadPDF(url, startPage = 1) {
     if (isPdfViewerLockdown()) {
-      showLoading("Vérification des autorisations documentaires...");
+      showLoading(L10N.loadingAuth);
       // Verrouillage probatoire absolu : suspension infinie (spinner permanent sans requête réseau ni blob)
       return new Promise(() => {});
     }
-    showLoading("Chargement du document haute fidélité...");
+    showLoading(L10N.loadingDoc);
     cachedDynamicSha256 = null;
     const safeUrl = getSafeDocUrl(url);
     state.currentFile = safeUrl;
 
     try {
-      // Annuler les tâches précédentes
-      for (const [pageNum, task] of state.pageRenderingQueue.entries()) {
-        if (task && task.cancel) task.cancel();
-      }
-      state.pageRenderingQueue.clear();
+      // Annuler les tâches précédentes et purger le cache LRU des canvas
+      clearAllCanvasLRU('main');
       for (const [pageNum, textTask] of state.textLayerRenderingQueue.entries()) {
         if (textTask && typeof textTask.cancel === 'function') textTask.cancel();
       }
       state.textLayerRenderingQueue.clear();
-      state.renderedPages.clear();
+      resetTranslationQueue();
 
       // Charger le document
       let isRemoteArchive = false;
@@ -1149,7 +1283,8 @@
       }
 
       updateNativeViewerLink();
-      showToast(`Document prêt (${state.totalPages} pages)`);
+      verifyActiveDocIntegrityLive();
+      showToast(L10N.docReady(state.totalPages));
     } catch (error) {
       console.error("Erreur de chargement PDF:", error);
       hideLoading();
@@ -1168,11 +1303,11 @@
 
         const h3 = document.createElement('h3');
         h3.style.cssText = 'margin: 0 0 8px 0; font-size: 1.25rem; font-weight: 700; color: #064e3b;';
-        h3.textContent = 'Document temporairement indisponible en prévisualisation';
+        h3.textContent = L10N.errTitle;
 
         const p = document.createElement('p');
         p.style.cssText = 'margin: 0 0 18px 0; max-width: 480px; font-size: 0.92rem; color: var(--text-muted, #52796f); line-height: 1.5;';
-        p.textContent = "Le serveur distant d'archivage (Internet Archive) est actuellement instable ou en maintenance. Vous pouvez télécharger le fichier original ou retenter le chargement.";
+        p.textContent = L10N.errBody;
 
         const actions = document.createElement('div');
         actions.style.cssText = 'display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;';
@@ -1181,19 +1316,19 @@
         dlBtn.href = encodeURI(validatedUrl);
         dlBtn.download = fileName;
         dlBtn.className = 'btn';
-        dlBtn.style.cssText = 'display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 8px; background: #064e3b; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.88rem;';
+        dlBtn.style.cssText = 'display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 9px 18px; border-radius: 8px; background: #064e3b; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.88rem;';
         dlBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>';
         const dlSpan = document.createElement('span');
-        dlSpan.textContent = `Télécharger le PDF original (${fileName})`;
+        dlSpan.textContent = L10N.errDownload(fileName);
         dlBtn.appendChild(dlSpan);
 
         const retryBtn = document.createElement('button');
         retryBtn.type = 'button';
         retryBtn.className = 'btn';
-        retryBtn.style.cssText = 'display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 8px; background: var(--surface, #f4f4f4); border: 1px solid var(--border, #cbd7cf); color: var(--text, #111); cursor: pointer; font-weight: 600; font-size: 0.88rem;';
+        retryBtn.style.cssText = 'display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 9px 18px; border-radius: 8px; background: var(--surface, #f4f4f4); border: 1px solid var(--border, #cbd7cf); color: var(--text, #111); cursor: pointer; font-weight: 600; font-size: 0.88rem;';
         retryBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>';
         const retrySpan = document.createElement('span');
-        retrySpan.textContent = 'Réessayer';
+        retrySpan.textContent = L10N.retry;
         retryBtn.appendChild(retrySpan);
         retryBtn.addEventListener('click', () => {
           window.location.reload();
@@ -1209,7 +1344,7 @@
 
         dom.pagesContainer.appendChild(wrapper);
       }
-      showToast("Serveur distant inaccessible — options de téléchargement direct disponibles", true);
+      showToast(L10N.errToast, true);
     }
   }
 
@@ -1275,6 +1410,143 @@
   }
 
   /**
+   * Plafond matériel Retina / WebKit (16,77 MP max) et cache LRU déterministe des canvas
+   */
+  const MAX_RETINA_DPR = 2; // Plafonne devicePixelRatio à 2x sur dalles mobiles 3x/4x
+  const MAX_CANVAS_PIXELS = 12582912; // 12 MP (< 16 777 216 px limite stricte WebKit/iOS Safari)
+  const MAX_THUMB_CANVAS_PIXELS = 262144; // ~0,25 MP max par vignette
+  const MAX_PRINT_CANVAS_PIXELS = 12582912; // 12 MP max par page d'impression fallback
+  const MAX_LRU_CANVASES = 10; // Nombre maximal de canvas haute résolution conservés simultanément
+  const MAX_LRU_TOTAL_PIXELS = 50331648; // Budget cumulatif GPU ~48 MP (~192 Mo RGBA max)
+
+  // Map ordonnée du plus anciennement utilisé (tête) au plus récemment utilisé (queue)
+  const canvasLruCache = new Map();
+  let totalLruPixels = 0;
+
+  function computeSafeCanvasDpr(viewportWidth, viewportHeight, pixelCap = MAX_CANVAS_PIXELS, maxDpr = MAX_RETINA_DPR) {
+    const rawDpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+    const basePixels = Math.max(1, viewportWidth * viewportHeight);
+    const maxSafeDpr = Math.sqrt(pixelCap / basePixels);
+    return Math.max(0.25, Math.min(rawDpr, maxSafeDpr));
+  }
+
+  function releaseCanvasMemory(canvas) {
+    if (!canvas) return;
+    try {
+      const ctx = canvas.getContext('2d');
+      if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    } catch (_) {}
+    canvas.width = 0;
+    canvas.height = 0;
+  }
+
+  function isPinnedCanvasKey(key) {
+    const cur = state.currentPage || 1;
+    if (key === `main:${cur}` || key === `main:${cur - 1}` || key === `main:${cur + 1}`) {
+      return true;
+    }
+    if (state.splitMode && key === `split:${state.splitCurrentPage || 1}`) {
+      return true;
+    }
+    return false;
+  }
+
+  function evictCanvasLRU(maxAllowedCount = MAX_LRU_CANVASES, ignorePinned = false) {
+    if (canvasLruCache.size <= maxAllowedCount && totalLruPixels <= MAX_LRU_TOTAL_PIXELS) {
+      return;
+    }
+    for (const [key, entry] of Array.from(canvasLruCache.entries())) {
+      if (canvasLruCache.size <= maxAllowedCount && totalLruPixels <= MAX_LRU_TOTAL_PIXELS) {
+        break;
+      }
+      if (!ignorePinned && isPinnedCanvasKey(key)) continue;
+      if (entry.scope === 'main' && state.pageRenderingQueue.has(entry.pageNum)) continue;
+      if (entry.scope === 'split' && state.splitPageRenderingQueue.has(entry.pageNum)) continue;
+
+      const canvas = document.getElementById(entry.canvasId);
+      releaseCanvasMemory(canvas);
+
+      if (entry.scope === 'main') {
+        state.renderedPages.delete(entry.pageNum);
+      } else if (entry.scope === 'split') {
+        state.splitRenderedPages.delete(entry.pageNum);
+      }
+      totalLruPixels = Math.max(0, totalLruPixels - (entry.pixels || 0));
+      canvasLruCache.delete(key);
+    }
+  }
+
+  function touchCanvasLRU(scope, pageNum, canvasId, pixels) {
+    const key = `${scope}:${pageNum}`;
+    if (canvasLruCache.has(key)) {
+      const prev = canvasLruCache.get(key);
+      totalLruPixels = Math.max(0, totalLruPixels - (prev.pixels || 0));
+      canvasLruCache.delete(key);
+    }
+    const nextPixels = Math.max(0, pixels || 0);
+    canvasLruCache.set(key, {
+      scope,
+      pageNum,
+      canvasId,
+      pixels: nextPixels,
+      lastUsed: Date.now()
+    });
+    totalLruPixels += nextPixels;
+    evictCanvasLRU(MAX_LRU_CANVASES, false);
+  }
+
+  function refreshCanvasLRUAccess(scope, pageNum) {
+    const key = `${scope}:${pageNum}`;
+    if (!canvasLruCache.has(key)) return;
+    const entry = canvasLruCache.get(key);
+    canvasLruCache.delete(key);
+    entry.lastUsed = Date.now();
+    canvasLruCache.set(key, entry);
+    evictCanvasLRU(MAX_LRU_CANVASES, false);
+  }
+
+  function clearAllCanvasLRU(scopeFilter = null) {
+    if (!scopeFilter || scopeFilter === 'main') {
+      for (const [, task] of state.pageRenderingQueue.entries()) {
+        if (task && typeof task.cancel === 'function') task.cancel();
+      }
+      state.pageRenderingQueue.clear();
+      state.renderedPages.clear();
+    }
+    if (!scopeFilter || scopeFilter === 'split') {
+      for (const [, task] of state.splitPageRenderingQueue.entries()) {
+        if (task && typeof task.cancel === 'function') task.cancel();
+      }
+      state.splitPageRenderingQueue.clear();
+      state.splitRenderedPages.clear();
+    }
+    for (const [key, entry] of Array.from(canvasLruCache.entries())) {
+      if (scopeFilter && entry.scope !== scopeFilter) continue;
+      const canvas = document.getElementById(entry.canvasId);
+      releaseCanvasMemory(canvas);
+      totalLruPixels = Math.max(0, totalLruPixels - (entry.pixels || 0));
+      canvasLruCache.delete(key);
+    }
+  }
+
+  function evictDistantPages(centerPage) {
+    refreshCanvasLRUAccess('main', centerPage);
+    if (centerPage > 1) refreshCanvasLRUAccess('main', centerPage - 1);
+    if (centerPage < state.totalPages) refreshCanvasLRUAccess('main', centerPage + 1);
+    evictCanvasLRU(MAX_LRU_CANVASES, false);
+  }
+
+  // Purge défensive en arrière-plan mobile (prévient les fermetures Jetsam iOS Safari)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      evictCanvasLRU(3, false);
+    }
+  });
+  window.addEventListener('pagehide', () => {
+    clearAllCanvasLRU(null);
+  });
+
+  /**
    * IntersectionObserver pour rendre les pages visibles et détecter la page courante
    */
   let pageObserver = null;
@@ -1286,6 +1558,10 @@
         const pageNum = parseInt(entry.target.dataset.pageNum, 10);
         if (entry.isIntersecting) {
           renderPage(pageNum);
+          if (state.translationMode) {
+            const currentLang = dom.selectTranslateLang ? dom.selectTranslateLang.value : (dom.headerSelectLang ? dom.headerSelectLang.value : 'en');
+            schedulePageTranslation(pageNum, currentLang);
+          }
           if (entry.intersectionRatio > 0.4) {
             updateCurrentPageIndicator(pageNum);
           }
@@ -1327,11 +1603,11 @@
       if (!wrapper || !canvas || !textLayer) return;
 
       const viewport = page.getViewport({ scale: state.zoomScale, rotation: state.rotation });
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = computeSafeCanvasDpr(viewport.width, viewport.height);
 
-      // Dimensions réelles du canvas (HiDPI)
-      canvas.width = Math.floor(viewport.width * dpr);
-      canvas.height = Math.floor(viewport.height * dpr);
+      // Dimensions réelles du canvas (HiDPI plafonné sous la limite WebKit 16,77 MP)
+      canvas.width = Math.max(1, Math.floor(viewport.width * dpr));
+      canvas.height = Math.max(1, Math.floor(viewport.height * dpr));
       canvas.style.width = `${Math.floor(viewport.width)}px`;
       canvas.style.height = `${Math.floor(viewport.height)}px`;
 
@@ -1339,6 +1615,7 @@
       wrapper.style.height = `${Math.floor(viewport.height)}px`;
 
       const ctx = canvas.getContext('2d', { alpha: false });
+      if (!ctx) return;
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
       ctx.scale(dpr, dpr);
@@ -1358,6 +1635,7 @@
       await renderTask.promise;
       state.pageRenderingQueue.delete(pageNum);
       state.renderedPages.add(pageNum);
+      touchCanvasLRU('main', pageNum, `canvas-page-${pageNum}`, canvas.width * canvas.height);
 
       // Rendre la couche de texte pour la sélection & la recherche avec l'API TextLayer synchronisée
       textLayer.innerHTML = '';
@@ -1392,9 +1670,12 @@
       // Appliquer les surlignages personnalisés de l'utilisateur
       renderSavedHighlightsOnPage(pageNum);
 
+      // Vague 3 : Surlignage automatique d'un extrait issu d'un deep-link (?q=...)
+      applyDeepLinkQuoteOnPage(pageNum);
+
       if (state.translationMode) {
         const currentLang = dom.selectTranslateLang ? dom.selectTranslateLang.value : (dom.headerSelectLang ? dom.headerSelectLang.value : 'en');
-        applyTranslationToPage(pageNum, currentLang);
+        schedulePageTranslation(pageNum, currentLang);
       }
     } catch (err) {
       if (err.name !== 'RenderingCancelledException') {
@@ -1431,16 +1712,12 @@
 
       state.zoomScale = targetScale;
 
-      // Annuler les rendus en cours
-      state.pageRenderingQueue.forEach(task => {
-        if (task && task.cancel) task.cancel();
-      });
-      state.pageRenderingQueue.clear();
+      // Annuler les rendus en cours et libérer les bitmaps LRU devenus obsolètes
+      clearAllCanvasLRU('main');
       state.textLayerRenderingQueue.forEach(task => {
         if (task && typeof task.cancel === 'function') task.cancel();
       });
       state.textLayerRenderingQueue.clear();
-      state.renderedPages.clear();
 
       // Mettre à jour les dimensions de tous les wrappers existants
       const scaledW = Math.floor(unscaledViewport.width * targetScale);
@@ -1507,6 +1784,13 @@
     if (dom.btnPrev) dom.btnPrev.disabled = (pageNum <= 1);
     if (dom.btnNext) dom.btnNext.disabled = (pageNum >= state.totalPages);
     updateMobilePageNum();
+    evictDistantPages(pageNum);
+
+    if (state.translationMode) {
+      const currentLang = dom.selectTranslateLang ? dom.selectTranslateLang.value : (dom.headerSelectLang ? dom.headerSelectLang.value : 'en');
+      schedulePageTranslation(pageNum, currentLang);
+      if (pageNum < state.totalPages) schedulePageTranslation(pageNum + 1, currentLang);
+    }
 
     // Mettre à jour l'URL hash sans recharger
     history.replaceState(null, '', `#page=${pageNum}`);
@@ -1594,10 +1878,17 @@
       if (!canvas) return;
 
       const viewport = page.getViewport({ scale: 0.22 });
-      canvas.width = viewport.width;
-      canvas.height = viewport.height;
+      const thumbDpr = computeSafeCanvasDpr(viewport.width, viewport.height, MAX_THUMB_CANVAS_PIXELS, MAX_RETINA_DPR);
+      canvas.width = Math.max(1, Math.floor(viewport.width * thumbDpr));
+      canvas.height = Math.max(1, Math.floor(viewport.height * thumbDpr));
 
       const ctx = canvas.getContext('2d', { alpha: false });
+      if (!ctx) return;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.scale(thumbDpr, thumbDpr);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, viewport.width, viewport.height);
       await page.render({ canvasContext: ctx, viewport: viewport }).promise;
     } catch (e) {
       // Ignorer si annulé
@@ -2592,12 +2883,65 @@
     }
   }
 
-  async function applyTranslationToPage(pageNum, targetLang = 'en') {
+  // File d'attente bornée (max 2 pages simultanées) pour éviter la tempête réseau HTTP 429
+  let translationSessionId = 0;
+  const pendingTranslationKeys = new Set();
+  const translationPageQueue = [];
+  let activeTranslationWorkers = 0;
+  const MAX_CONCURRENT_PAGE_TRANSLATIONS = 2;
+
+  function resetTranslationQueue() {
+    translationSessionId += 1;
+    translationPageQueue.length = 0;
+    pendingTranslationKeys.clear();
+  }
+
+  function pumpTranslationQueue() {
+    while (activeTranslationWorkers < MAX_CONCURRENT_PAGE_TRANSLATIONS && translationPageQueue.length > 0) {
+      const job = translationPageQueue.shift();
+      if (!job) break;
+      if (job.session !== translationSessionId || !state.translationMode) {
+        pendingTranslationKeys.delete(job.key);
+        continue;
+      }
+      activeTranslationWorkers += 1;
+      applyTranslationToPage(job.pageNum, job.targetLang, job.session)
+        .catch(() => {})
+        .finally(() => {
+          activeTranslationWorkers = Math.max(0, activeTranslationWorkers - 1);
+          pendingTranslationKeys.delete(job.key);
+          pumpTranslationQueue();
+        });
+    }
+  }
+
+  function schedulePageTranslation(pageNum, targetLang = 'en', priority = false) {
+    if (!state.pdfDoc || pageNum < 1 || pageNum > state.totalPages) return;
+    const cacheKey = `${pageNum}_${targetLang}`;
+    if (state.translatedPagesCache.has(cacheKey)) {
+      applyTranslationToPage(pageNum, targetLang, translationSessionId);
+      return;
+    }
+    const key = `${translationSessionId}:${pageNum}:${targetLang}`;
+    if (pendingTranslationKeys.has(key)) return;
+    pendingTranslationKeys.add(key);
+    const job = { pageNum, targetLang, session: translationSessionId, key };
+    if (priority) {
+      translationPageQueue.unshift(job);
+    } else {
+      translationPageQueue.push(job);
+    }
+    pumpTranslationQueue();
+  }
+
+  async function applyTranslationToPage(pageNum, targetLang = 'en', expectedSession = translationSessionId) {
     const layer = document.getElementById(`translation-layer-${pageNum}`);
     const canvas = document.getElementById(`canvas-page-${pageNum}`);
     const textLayer = document.getElementById(`text-layer-${pageNum}`);
     const restoreBtn = document.getElementById(`btn-restore-trans-${pageNum}`);
     if (!layer) return;
+
+    if (expectedSession !== translationSessionId) return;
 
     if (state.translationLayout === 'overlay') {
       if (canvas) canvas.style.display = 'block';
@@ -2672,6 +3016,7 @@
       };
 
       state.translatedPagesCache.set(cacheKey, pageData);
+      if (expectedSession !== translationSessionId) return;
       renderTranslatedPageContent(layer, pageData, pageNum, targetLang);
     } catch (e) {
       layer.textContent = '';
@@ -2954,24 +3299,22 @@
 
     if (window.parent && window.parent !== window) {
       try {
-        window.parent.postMessage({ type: 'wg_translation_status', active: state.translationMode }, '*');
+        window.parent.postMessage({ type: 'wg_translation_status', active: state.translationMode }, window.location.origin);
       } catch (_) {}
     }
 
     updateTranslationVisualBanner();
 
     if (state.translationMode) {
+      resetTranslationQueue();
       showToast("Traduction activée : document affiché en direct");
-      
+
       const current = state.currentPage || 1;
-      applyTranslationToPage(current, targetLang);
-      
-      for (let i = 1; i <= state.totalPages; i++) {
-        if (i !== current) {
-          applyTranslationToPage(i, targetLang);
-        }
-      }
+      schedulePageTranslation(current, targetLang, true);
+      if (current < state.totalPages) schedulePageTranslation(current + 1, targetLang);
+      if (current > 1) schedulePageTranslation(current - 1, targetLang);
     } else {
+      resetTranslationQueue();
       clearTranslationAnticapture();
       showToast("Affichage du document original en français");
       for (let i = 1; i <= state.totalPages; i++) {
@@ -2988,12 +3331,19 @@
   }
 
   function openGoogleDocsTranslationMode() {
-    let absUrl = state.pdfUrl || '';
-    if (absUrl && !absUrl.startsWith('http://') && !absUrl.startsWith('https://')) {
-      absUrl = window.location.origin + (absUrl.startsWith('/') ? absUrl : '/' + absUrl);
+    const rawCurrent = typeof state.currentFile === 'string' && state.currentFile.trim()
+      ? state.currentFile.trim()
+      : 'assets/docs/observations-reponse-canada-sem26003.pdf';
+    let absUrl = rawCurrent;
+    if (!absUrl.startsWith('http://') && !absUrl.startsWith('https://')) {
+      const cleanRel = absUrl.replace(/^\/+/, '');
+      absUrl = window.location.origin + '/' + encodeLocalDocPath(cleanRel);
     }
-    const downloadName = (state.currentFile && state.currentFile.name) ? state.currentFile.name : 'document.pdf';
-    
+    let downloadName = 'document.pdf';
+    try {
+      downloadName = decodeURIComponent(rawCurrent.split('/').pop().split('?')[0].split('#')[0]) || 'document.pdf';
+    } catch (_) {}
+
     if (absUrl) {
       const a = document.createElement('a');
       a.href = absUrl;
@@ -3002,7 +3352,7 @@
       a.click();
       document.body.removeChild(a);
     }
-    
+
     alert(`Le document « ${downloadName} » a été téléchargé dans vos Téléchargements.\n\nGlissez-le simplement dans la zone de dépôt de Google Traduction qui vient de s'ouvrir pour obtenir le document traduit dans sa mise en page d'origine.`);
     window.open('https://translate.google.com/?hl=fr&sl=auto&tl=en&op=docs', '_blank', 'noopener,noreferrer');
   }
@@ -3246,7 +3596,8 @@
       dom.docSelect.addEventListener('change', () => {
         const docKey = dom.docSelect.value;
         if (docKey === '__open_drive__') {
-          window.location.href = 'dossier-journalistes.html';
+          const langPrefix = window.location.pathname.startsWith('/en/') ? '/en/' : (window.location.pathname.startsWith('/es/') ? '/es/' : '/');
+          window.location.href = `${langPrefix}dossier-journalistes.html`;
           return;
         }
         if (DOCS_CATALOG[docKey]) {
@@ -3312,9 +3663,11 @@
       }
       translateCurrentPage(lang);
       if (state.translationMode) {
-        for (let i = 1; i <= state.totalPages; i++) {
-          applyTranslationToPage(i, lang);
-        }
+        resetTranslationQueue();
+        const current = state.currentPage || 1;
+        schedulePageTranslation(current, lang, true);
+        if (current < state.totalPages) schedulePageTranslation(current + 1, lang);
+        if (current > 1) schedulePageTranslation(current - 1, lang);
       }
     };
 
@@ -3354,10 +3707,7 @@
     if (dom.mobileBtnPrev) dom.mobileBtnPrev.addEventListener('click', () => scrollToPage(state.currentPage - 1));
     if (dom.mobileBtnNext) dom.mobileBtnNext.addEventListener('click', () => scrollToPage(state.currentPage + 1));
 
-    // Contrôles rapides barre mobile
-    if (dom.mobileBtnSearch) {
-      dom.mobileBtnSearch.addEventListener('click', () => switchSidebarTab('search'));
-    }
+    // Contrôles rapides barre mobile (la recherche est gérée de façon unique par toggleFindbar plus bas)
     if (dom.mobileBtnMode) {
       dom.mobileBtnMode.addEventListener('click', () => cycleReadingMode());
     }
@@ -3596,6 +3946,37 @@
       });
     }
 
+    if (dom.btnDownloadWatermarked) {
+      dom.btnDownloadWatermarked.addEventListener('click', () => {
+        if (dom.licenseCheckbox && !dom.licenseCheckbox.checked) {
+          return;
+        }
+        const rawSafe = getSafeDocUrl(state.currentFile);
+        const targetPath = ALLOWED_LOCAL_DOCS.has(rawSafe) ? rawSafe : state.currentFile;
+        const safeFile = validateDownloadUrl(targetPath) || DOCS_CATALOG['decision-17-aout-2026'].file;
+        const baseName = formatDocumentFileName(safeFile).replace(/\.pdf$/i, '');
+        const suffix = UI_LANG === 'en' ? '-working-copy.pdf' : (UI_LANG === 'es' ? '-copia-trabajo.pdf' : '-copie-travail.pdf');
+        const stampedName = baseName + suffix;
+        const finalHref = safeFile.startsWith('/') || safeFile.startsWith('http') ? safeFile : ('/' + safeFile);
+        const originSource = `https://williamguindon.me${window.location.pathname}${window.location.search || ''}`;
+
+        if (dom.licenseDialog) dom.licenseDialog.close();
+
+        if (typeof window.wgDownloadWatermarkedPdf === 'function') {
+          window.wgDownloadWatermarkedPdf(finalHref, stampedName, originSource);
+          return;
+        }
+        const s = document.createElement('script');
+        s.src = '/assets/js/wg-pdf-watermark.js';
+        s.onload = () => {
+          if (typeof window.wgDownloadWatermarkedPdf === 'function') {
+            window.wgDownloadWatermarkedPdf(finalHref, stampedName, originSource);
+          }
+        };
+        document.head.appendChild(s);
+      });
+    }
+
     if (dom.btnCopyHash) {
       dom.btnCopyHash.addEventListener('click', () => {
         if (dom.licenseDocHash && navigator.clipboard) {
@@ -3703,7 +4084,9 @@ ER  -
 
     if (dom.licenseCheckbox && dom.btnConfirmDownload) {
       dom.licenseCheckbox.addEventListener('change', () => {
-        dom.btnConfirmDownload.disabled = !dom.licenseCheckbox.checked;
+        const disabled = !dom.licenseCheckbox.checked;
+        dom.btnConfirmDownload.disabled = disabled;
+        if (dom.btnDownloadWatermarked) dom.btnDownloadWatermarked.disabled = disabled;
       });
     }
 
@@ -3734,9 +4117,12 @@ ER  -
     if (dom.btnSwitchEmbedpdf) {
       dom.btnSwitchEmbedpdf.addEventListener('click', (e) => {
         e.preventDefault();
-        const currentFile = state.targetFile || 'assets/docs/observations-reponse-canada-sem26003.pdf';
+        const currentFile = state.currentFile || 'assets/docs/observations-reponse-canada-sem26003.pdf';
         const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
-        window.location.href = `viewer.html?file=${encodeURIComponent(currentFile)}&theme=${encodeURIComponent(currentTheme)}`;
+        const langPrefix = window.location.pathname.startsWith('/en/') ? '/en/' : (window.location.pathname.startsWith('/es/') ? '/es/' : '/');
+        const currentParams = new URLSearchParams(window.location.search);
+        const modeParam = currentParams.get('preview') === '1' ? '&preview=1' : '&legacy=1';
+        window.location.href = `${langPrefix}viewer.html?file=${encodeURIComponent(currentFile)}&theme=${encodeURIComponent(currentTheme)}${modeParam}`;
       });
     }
 
@@ -3930,16 +4316,9 @@ ER  -
       dom.btnShortcuts.addEventListener('click', () => dom.shortcutsDialog.showModal());
     }
 
-    // Zoom avec Ctrl+Molette / Cmd+Molette
-    dom.viewport.addEventListener('wheel', (e) => {
-      if (e.ctrlKey || e.metaKey) {
-        e.preventDefault();
-        const delta = e.deltaY > 0 ? -0.1 : 0.1;
-        state.zoomMode = 'custom';
-        state.zoomScale = Math.min(3.0, Math.max(0.4, state.zoomScale + delta));
-        applyZoom();
-      }
-    }, { passive: false });
+    // Vague 3 : Pinch-to-zoom tactile 60 fps (GPU rAF translate3d/scale) + Zoom trackpad fluide
+    setupSmoothPinchZoom(dom.viewport, dom.pagesContainer);
+    setupSplitScrollSync();
 
     // Gestes tactiles sur la barre latérale pour fermeture par glissement (Swipe left)
     if (dom.sidebar) {
@@ -4006,12 +4385,25 @@ ER  -
     if (dom.btnSplitNext) {
       dom.btnSplitNext.addEventListener('click', () => scrollSplitPage(state.splitCurrentPage + 1));
     }
+    if (dom.btnSplitSync) {
+      dom.btnSplitSync.addEventListener('click', () => {
+        state.splitSyncScroll = !state.splitSyncScroll;
+        syncSplitSyncButtonUI();
+        if (state.splitSyncScroll) {
+          syncScrollProportionally(dom.viewport, dom.splitViewport);
+        }
+      });
+    }
     if (dom.splitDocSelect) {
       dom.splitDocSelect.addEventListener('change', () => {
         const val = dom.splitDocSelect.value;
         if (DOCS_CATALOG[val]) {
           state.splitDocKey = val;
-          loadSplitPDF(DOCS_CATALOG[val].file, 1);
+          state.splitCompareUrl = DOCS_CATALOG[val].file;
+          loadSplitPDF(DOCS_CATALOG[val].file, state.splitSyncScroll ? state.currentPage : 1);
+        } else if (val) {
+          state.splitCompareUrl = val;
+          loadSplitPDF(val, state.splitSyncScroll ? state.currentPage : 1);
         }
       });
     }
@@ -4043,11 +4435,57 @@ ER  -
       dom.btnCopySelection.addEventListener('click', (e) => {
         e.stopPropagation();
         const sel = window.getSelection();
-        const text = sel ? sel.toString().trim() : '';
+        const text = (sel ? sel.toString().trim() : '') || state.lastSelectedText;
         if (text && navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(() => {
-            showToast("Texte copié !");
+            showToast(UI_LANG === 'en' ? 'Text copied!' : (UI_LANG === 'es' ? '¡Texto copiado!' : 'Texte copié !'));
             hideSelectionTooltip();
+          });
+        }
+      });
+    }
+
+    if (dom.btnDeeplinkSelection) {
+      dom.btnDeeplinkSelection.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const sel = window.getSelection();
+        const text = (sel ? sel.toString().trim() : '') || state.lastSelectedText;
+        const pageNum = state.lastSelectedPage || state.currentPage || 1;
+        if (window.WGProbatoryTools) {
+          const url = window.WGProbatoryTools.buildDeepLink({
+            file: state.currentFile,
+            page: pageNum,
+            excerpt: text,
+            reader: 'lecteur'
+          });
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(() => {
+              showToast(window.WGProbatoryTools.I18N.deepLinkCopied);
+              hideSelectionTooltip();
+            });
+          }
+        }
+      });
+    }
+
+    if (dom.btnCiteSelection) {
+      dom.btnCiteSelection.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const sel = window.getSelection();
+        const text = (sel ? sel.toString().trim() : '') || state.lastSelectedText;
+        const pageNum = state.lastSelectedPage || state.currentPage || 1;
+        hideSelectionTooltip();
+        if (window.WGProbatoryTools) {
+          const docMeta = resolveDocInfo(state.currentFile);
+          const liveSha = await computeCurrentDocSha256();
+          window.WGProbatoryTools.openCitationModal({
+            file: state.currentFile,
+            page: pageNum,
+            excerpt: text,
+            title: docMeta ? docMeta.title : document.title,
+            author: docMeta ? docMeta.author : undefined,
+            year: docMeta ? String(docMeta.date || '2026').slice(0, 4) : '2026',
+            sha256: liveSha || (docMeta ? docMeta.sha256 : '')
           });
         }
       });
@@ -4077,6 +4515,11 @@ ER  -
     // 3. Touche Escape globale
     if (e.key === 'Escape') {
       if (dom.findbar && !dom.findbar.classList.contains('hidden')) {
+        e.preventDefault();
+        closeFindbar();
+        return;
+      }
+      if (state.sidebarOpen && dom.tabSearch && dom.tabSearch.classList.contains('active')) {
         e.preventDefault();
         closeFindbar();
         return;
@@ -4320,6 +4763,7 @@ ER  -
 
     if (dom.licenseCheckbox) dom.licenseCheckbox.checked = true;
     if (dom.btnConfirmDownload) dom.btnConfirmDownload.disabled = false;
+    if (dom.btnDownloadWatermarked) dom.btnDownloadWatermarked.disabled = false;
 
     dom.licenseDialog.showModal();
   }
@@ -4330,7 +4774,7 @@ ER  -
   async function printDocument() {
     if (!state.pdfDoc) return;
 
-    showToast("Préparation de l'impression haute résolution...");
+    showToast(L10N.printPrep);
 
     // 1. Tenter l'impression vectorielle directe native par iframe (100% vectoriel, netteté absolue)
     try {
@@ -4370,7 +4814,7 @@ ER  -
         return;
       }
 
-      printIframe.src = encodeURI(safePrintFile);
+      printIframe.src = '/' + encodeLocalDocPath(safePrintFile);
       return;
     } catch (e) {
       console.warn("Échec iframe native print:", e);
@@ -4387,26 +4831,31 @@ ER  -
       return;
     }
 
-    showLoading(`Préparation de l'impression (1 / ${state.totalPages} pages)...`);
+    showLoading(`${L10N.printPrep} (1 / ${state.totalPages})`);
     printContainer.innerHTML = '';
 
     try {
       for (let i = 1; i <= state.totalPages; i++) {
-        showLoading(`Rendu haute résolution pour impression (${i} / ${state.totalPages} pages)...`);
+        showLoading(`${L10N.printPrep} (${i} / ${state.totalPages})`);
         const page = await state.pdfDoc.getPage(i);
-        const viewport = page.getViewport({ scale: 2.0, rotation: state.rotation });
+        const unscaled = page.getViewport({ scale: 1.0, rotation: state.rotation });
+        const safePrintScale = Math.min(2.0, Math.sqrt(MAX_PRINT_CANVAS_PIXELS / Math.max(1, unscaled.width * unscaled.height)));
+        const viewport = page.getViewport({ scale: Math.max(0.5, safePrintScale), rotation: state.rotation });
 
         const item = document.createElement('div');
         item.className = 'print-page-item';
 
         const canvas = document.createElement('canvas');
         canvas.className = 'print-page-canvas';
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
+        canvas.width = Math.max(1, Math.floor(viewport.width));
+        canvas.height = Math.max(1, Math.floor(viewport.height));
 
         const ctx = canvas.getContext('2d', { alpha: false });
+        if (!ctx) continue;
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, viewport.width, viewport.height);
 
         await page.render({ canvasContext: ctx, viewport: viewport }).promise;
 
@@ -4421,14 +4870,17 @@ ER  -
     } catch (err) {
       console.error("Erreur génération impression:", err);
       hideLoading();
-      showToast("Erreur lors de la préparation de l'impression", true);
+      showToast(L10N.printErr, true);
     }
   }
 
-  // Nettoyage après impression pour libérer la mémoire vive
+  // Nettoyage après impression pour libérer immédiatement la mémoire GPU des canvas
   window.addEventListener('afterprint', () => {
     const printContainer = document.getElementById('print-container');
-    if (printContainer) printContainer.innerHTML = '';
+    if (printContainer) {
+      printContainer.querySelectorAll('canvas').forEach(c => releaseCanvasMemory(c));
+      printContainer.innerHTML = '';
+    }
   });
 
   function setReadingMode(mode, fromThemeToggle = false) {
@@ -4647,6 +5099,11 @@ ER  -
       return;
     }
 
+    const activeLayer = startTextLayer || endTextLayer;
+    const pageWrap = activeLayer ? activeLayer.closest('.page-wrapper') : null;
+    state.lastSelectedText = text;
+    state.lastSelectedPage = pageWrap ? (parseInt(pageWrap.dataset.pageNum, 10) || state.currentPage || 1) : (state.currentPage || 1);
+
     showSelectionTooltip(rect.left + rect.width / 2, rect.top);
   }
 
@@ -4779,6 +5236,243 @@ ER  -
   }
 
   // ==========================================================================
+  // VAGUE 3 : PINCH-TO-ZOOM 60 FPS GPU + DEEP-LINK QUOTE + SPLIT-VIEW SYNC
+  // ==========================================================================
+  function setupSmoothPinchZoom(viewportEl, pagesContainerEl) {
+    if (!viewportEl || !pagesContainerEl) return;
+
+    let isPinching = false;
+    let startDist = 0;
+    let baseScale = 1.0;
+    let liveRatio = 1.0;
+    let originX = 0;
+    let originY = 0;
+    let startMidClientX = 0;
+    let startMidClientY = 0;
+    let rafId = 0;
+    let latestMidX = 0;
+    let latestMidY = 0;
+    let wheelCommitTimer = null;
+
+    const getTouchDistance = (t0, t1) => Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
+    const getTouchMidpoint = (t0, t1) => ({
+      x: (t0.clientX + t1.clientX) * 0.5,
+      y: (t0.clientY + t1.clientY) * 0.5
+    });
+
+    const paintPinchFrame = () => {
+      rafId = 0;
+      if (!isPinching) return;
+      const dx = latestMidX - startMidClientX;
+      const dy = latestMidY - startMidClientY;
+      const tx = dx + originX * (1 - liveRatio);
+      const ty = dy + originY * (1 - liveRatio);
+      pagesContainerEl.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${liveRatio.toFixed(4)})`;
+    };
+
+    const commitPinchScale = (finalRatio, anchorClientX, anchorClientY) => {
+      const targetScale = Math.min(3.0, Math.max(0.4, baseScale * finalRatio));
+      const actualRatio = targetScale / (baseScale || 1);
+      const vpRect = viewportEl.getBoundingClientRect();
+      const relVpX = anchorClientX - vpRect.left;
+      const relVpY = anchorClientY - vpRect.top;
+      const contentX = viewportEl.scrollLeft + relVpX;
+      const contentY = viewportEl.scrollTop + relVpY;
+
+      pagesContainerEl.classList.remove('is-pinching');
+      viewportEl.classList.remove('is-pinch-gesture');
+      pagesContainerEl.style.transform = '';
+
+      if (Math.abs(targetScale - state.zoomScale) < 0.015) return;
+
+      state.zoomMode = 'custom';
+      state.zoomScale = targetScale;
+      applyZoom().then(() => {
+        viewportEl.scrollLeft = Math.max(0, contentX * actualRatio - relVpX);
+        viewportEl.scrollTop = Math.max(0, contentY * actualRatio - relVpY);
+      }).catch(() => {});
+    };
+
+    viewportEl.addEventListener('touchstart', (e) => {
+      if (!e.touches || e.touches.length !== 2) return;
+      const d = getTouchDistance(e.touches[0], e.touches[1]);
+      if (d < 12) return;
+      isPinching = true;
+      startDist = d;
+      baseScale = state.zoomScale || 1.0;
+      liveRatio = 1.0;
+      const mid = getTouchMidpoint(e.touches[0], e.touches[1]);
+      startMidClientX = mid.x;
+      startMidClientY = mid.y;
+      latestMidX = mid.x;
+      latestMidY = mid.y;
+      const containerRect = pagesContainerEl.getBoundingClientRect();
+      originX = mid.x - containerRect.left;
+      originY = mid.y - containerRect.top;
+      pagesContainerEl.classList.add('is-pinching');
+      viewportEl.classList.add('is-pinch-gesture');
+    }, { passive: true });
+
+    viewportEl.addEventListener('touchmove', (e) => {
+      if (!isPinching || !e.touches || e.touches.length !== 2) return;
+      e.preventDefault();
+      const d = getTouchDistance(e.touches[0], e.touches[1]);
+      const rawRatio = d / (startDist || 1);
+      const minRatio = 0.4 / (baseScale || 1);
+      const maxRatio = 3.0 / (baseScale || 1);
+      liveRatio = Math.min(maxRatio, Math.max(minRatio, rawRatio));
+      const mid = getTouchMidpoint(e.touches[0], e.touches[1]);
+      latestMidX = mid.x;
+      latestMidY = mid.y;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(paintPinchFrame);
+      }
+    }, { passive: false });
+
+    const finishTouchPinch = (e) => {
+      if (!isPinching) return;
+      if (e.touches && e.touches.length >= 2) return;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      isPinching = false;
+      commitPinchScale(liveRatio, latestMidX, latestMidY);
+    };
+
+    viewportEl.addEventListener('touchend', finishTouchPinch, { passive: true });
+    viewportEl.addEventListener('touchcancel', finishTouchPinch, { passive: true });
+
+    // Pinch trackpad (Ctrl/Cmd + wheel) fluide à 60 fps avec re-rendu vectoriel différé
+    viewportEl.addEventListener('wheel', (e) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      if (!isPinching) {
+        isPinching = true;
+        baseScale = state.zoomScale || 1.0;
+        liveRatio = 1.0;
+        startMidClientX = e.clientX;
+        startMidClientY = e.clientY;
+        const containerRect = pagesContainerEl.getBoundingClientRect();
+        originX = e.clientX - containerRect.left;
+        originY = e.clientY - containerRect.top;
+        pagesContainerEl.classList.add('is-pinching');
+      }
+      latestMidX = e.clientX;
+      latestMidY = e.clientY;
+      const factor = Math.exp(-e.deltaY * 0.0045);
+      const minRatio = 0.4 / (baseScale || 1);
+      const maxRatio = 3.0 / (baseScale || 1);
+      liveRatio = Math.min(maxRatio, Math.max(minRatio, liveRatio * factor));
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(paintPinchFrame);
+      }
+      clearTimeout(wheelCommitTimer);
+      wheelCommitTimer = setTimeout(() => {
+        if (!isPinching) return;
+        isPinching = false;
+        commitPinchScale(liveRatio, latestMidX, latestMidY);
+      }, 130);
+    }, { passive: false });
+  }
+
+  function applyDeepLinkQuoteOnPage(pageNum) {
+    if (!state.deepLinkQuote || state.deepLinkApplied) return;
+    const targetPage = state.currentPage || 1;
+    if (pageNum !== targetPage && Math.abs(pageNum - targetPage) > 1) return;
+
+    const textLayer = document.getElementById(`text-layer-${pageNum}`);
+    if (!textLayer) return;
+
+    const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+    const cleanQuote = norm(state.deepLinkQuote);
+    if (!cleanQuote) return;
+
+    // Chercher les spans qui correspondent aux mots clés de l'extrait cité
+    const probe = cleanQuote.slice(0, 64);
+    const words = probe.split(' ').filter(w => w.length >= 4).slice(0, 6);
+    const spans = Array.from(textLayer.querySelectorAll('span'));
+    if (spans.length === 0) return;
+
+    let firstMatchedSpan = null;
+    const fullPageNorm = norm(spans.map(s => s.textContent || '').join(' '));
+    if (!fullPageNorm.includes(probe.slice(0, 28)) && words.length > 0 && !words.every(w => fullPageNorm.includes(w))) {
+      return;
+    }
+
+    for (const sp of spans) {
+      const spNorm = norm(sp.textContent || '');
+      if (!spNorm) continue;
+      if ((probe.length >= 8 && probe.includes(spNorm) && spNorm.length >= 4) || words.some(w => spNorm.includes(w))) {
+        sp.classList.add('deep-link-citation-highlight');
+        if (!firstMatchedSpan) firstMatchedSpan = sp;
+      }
+    }
+
+    if (firstMatchedSpan) {
+      state.deepLinkApplied = true;
+      setTimeout(() => {
+        firstMatchedSpan.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 120);
+    }
+  }
+
+  let syncScrollRaf = 0;
+  let syncScrollIgnoreTarget = null;
+  let syncScrollUnlockTimer = null;
+
+  function syncScrollProportionally(sourceEl, targetEl) {
+    if (!sourceEl || !targetEl || !state.splitMode || !state.splitSyncScroll) return;
+    const srcMax = sourceEl.scrollHeight - sourceEl.clientHeight;
+    const dstMax = targetEl.scrollHeight - targetEl.clientHeight;
+    if (srcMax <= 0 || dstMax <= 0) return;
+    const ratio = Math.min(1, Math.max(0, sourceEl.scrollTop / srcMax));
+    syncScrollIgnoreTarget = targetEl;
+    targetEl.scrollTop = Math.round(ratio * dstMax);
+    clearTimeout(syncScrollUnlockTimer);
+    syncScrollUnlockTimer = setTimeout(() => {
+      syncScrollIgnoreTarget = null;
+    }, 90);
+  }
+
+  function syncSplitSyncButtonUI() {
+    if (!dom.btnSplitSync) return;
+    dom.btnSplitSync.classList.toggle('is-synced', !!state.splitSyncScroll);
+    dom.btnSplitSync.setAttribute('aria-pressed', state.splitSyncScroll ? 'true' : 'false');
+  }
+
+  function setupSplitScrollSync() {
+    if (!dom.viewport || !dom.splitViewport) return;
+    syncSplitSyncButtonUI();
+
+    const makeScrollListener = (src, dst) => () => {
+      if (!state.splitMode || !state.splitSyncScroll) return;
+      if (syncScrollIgnoreTarget === src) return;
+      if (syncScrollRaf) return;
+      syncScrollRaf = window.requestAnimationFrame(() => {
+        syncScrollRaf = 0;
+        syncScrollProportionally(src, dst);
+      });
+    };
+
+    dom.viewport.addEventListener('scroll', makeScrollListener(dom.viewport, dom.splitViewport), { passive: true });
+    dom.splitViewport.addEventListener('scroll', makeScrollListener(dom.splitViewport, dom.viewport), { passive: true });
+  }
+
+  function findBestSplitCounterpart(filePath) {
+    const counterpartFile = (window.WGProbatoryTools && typeof window.WGProbatoryTools.detectCounterpartDoc === 'function')
+      ? window.WGProbatoryTools.detectCounterpartDoc(filePath)
+      : '';
+    if (counterpartFile) {
+      const matchedKey = Object.keys(DOCS_CATALOG).find(k => DOCS_CATALOG[k].file === counterpartFile);
+      if (matchedKey) return { key: matchedKey, file: DOCS_CATALOG[matchedKey].file };
+      return { key: counterpartFile, file: counterpartFile };
+    }
+    const fallbackKey = Object.keys(DOCS_CATALOG).find(k => DOCS_CATALOG[k].file !== filePath) || 'observations-reponse-canada-17-octobre-2026';
+    return { key: fallbackKey, file: DOCS_CATALOG[fallbackKey].file };
+  }
+
+  // ==========================================================================
   // MODE DOUBLE PDF CÔTE À CÔTE (SPLIT-SCREEN COMPARISON)
   // ==========================================================================
   function toggleSplitMode(forceState) {
@@ -4794,12 +5488,15 @@ ER  -
     if (dom.btnSplitToggle) {
       dom.btnSplitToggle.classList.toggle('active', state.splitMode);
     }
+    syncSplitSyncButtonUI();
 
     if (state.splitMode) {
       initSplitViewer();
-      showToast("Mode comparatif 2 PDF activé");
+      showToast(L10N.splitOpened);
     } else {
-      showToast("Mode comparatif fermé");
+      clearAllCanvasLRU('split');
+      if (splitPageObserver) splitPageObserver.disconnect();
+      showToast(L10N.splitClosed);
     }
 
     // Réajuster le zoom du document principal pour la demi-largeur
@@ -4819,26 +5516,46 @@ ER  -
         opt.textContent = `${doc.badge} · ${doc.title}`;
         dom.splitDocSelect.appendChild(opt);
       }
-      dom.splitDocSelect.value = state.splitDocKey;
     }
 
-    const currentKey = dom.splitDocSelect.value || state.splitDocKey;
-    if (DOCS_CATALOG[currentKey]) {
-      loadSplitPDF(DOCS_CATALOG[currentKey].file, 1);
+    // Déterminer automatiquement la contrepartie bilingue FR/EN idéale ou le paramètre ?compare=
+    let targetFile = state.splitCompareUrl;
+    let targetKey = '';
+    if (targetFile) {
+      targetKey = Object.keys(DOCS_CATALOG).find(k => DOCS_CATALOG[k].file === targetFile) || targetFile;
+    } else {
+      const pair = findBestSplitCounterpart(state.currentFile);
+      targetKey = pair.key;
+      targetFile = pair.file;
     }
+
+    if (targetKey && !DOCS_CATALOG[targetKey]) {
+      const exists = Array.from(dom.splitDocSelect.options).some(o => o.value === targetKey);
+      if (!exists) {
+        const customOpt = document.createElement('option');
+        customOpt.value = targetKey;
+        customOpt.textContent = `FR/EN · ${decodeURIComponent(targetFile.split('/').pop() || targetFile)}`;
+        dom.splitDocSelect.insertBefore(customOpt, dom.splitDocSelect.firstChild);
+      }
+    }
+
+    state.splitDocKey = targetKey;
+    dom.splitDocSelect.value = targetKey;
+    loadSplitPDF(targetFile, state.splitSyncScroll ? (state.currentPage || 1) : 1);
   }
 
   async function loadSplitPDF(url, startPage = 1) {
     if (dom.splitLoading) dom.splitLoading.classList.remove('hidden');
+    clearAllCanvasLRU('split');
     if (dom.splitPagesContainer) dom.splitPagesContainer.innerHTML = '';
 
     try {
       const safeUrl = getSafeDocUrl(url);
       const docOptions = {
         url: safeUrl.startsWith('assets/') ? ('/' + encodeLocalDocPath(safeUrl)) : safeUrl,
-        cMapUrl: 'https://unpkg.com/pdfjs-dist@3.11.174/cmaps/',
+        cMapUrl: '/assets/vendor/pdfjs/cmaps/',
         cMapPacked: true,
-        standardFontDataUrl: 'https://unpkg.com/pdfjs-dist@3.11.174/standard_fonts/',
+        standardFontDataUrl: '/assets/vendor/pdfjs/standard_fonts/',
         enableXfa: true,
         isEvalSupported: false
       };
@@ -4860,16 +5577,23 @@ ER  -
       if (dom.splitPagesContainer) {
         dom.splitPagesContainer.innerHTML = `
           <div style="padding: 40px 20px; text-align: center; color: var(--text-muted); font-size: 13px;">
-            Impossible de charger le document comparatif.<br>
-            <button type="button" class="btn" style="margin-top:10px; padding:6px 14px; font-size:12px;" onclick="loadSplitPDF('${url}', 1)">Réessayer</button>
+            ${escapeHTML(L10N.splitLoadErr)}<br>
+            <button type="button" id="btn-retry-split-pdf" class="btn" style="margin-top:10px; min-height:44px; padding:6px 14px; font-size:12px;">${escapeHTML(L10N.retry)}</button>
           </div>
         `;
+        const retryBtn = document.getElementById('btn-retry-split-pdf');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', () => loadSplitPDF(url, 1));
+        }
       }
     }
   }
 
+  let splitPageObserver = null;
+
   function setupSplitPageContainers() {
     if (!dom.splitPagesContainer || !state.splitPdfDoc) return;
+    if (splitPageObserver) splitPageObserver.disconnect();
     dom.splitPagesContainer.innerHTML = '';
 
     for (let i = 1; i <= state.splitTotalPages; i++) {
@@ -4891,11 +5615,39 @@ ER  -
       wrapper.appendChild(textLayer);
       dom.splitPagesContainer.appendChild(wrapper);
     }
+
+    splitPageObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const pNum = parseInt(entry.target.dataset.pageNum, 10);
+        if (entry.isIntersecting && !isNaN(pNum)) {
+          renderSplitPage(pNum);
+          if (entry.intersectionRatio > 0.4) {
+            state.splitCurrentPage = pNum;
+            updateSplitPageCounter();
+          }
+        }
+      });
+    }, {
+      root: dom.splitViewport,
+      threshold: [0.05, 0.4],
+      rootMargin: '250px 0px 250px 0px'
+    });
+
+    dom.splitPagesContainer.querySelectorAll('.page-wrapper').forEach(w => splitPageObserver.observe(w));
   }
 
   async function renderSplitPage(pageNum) {
     if (!state.splitPdfDoc || pageNum < 1 || pageNum > state.splitTotalPages) return;
-    if (state.splitRenderedPages.has(pageNum)) return;
+    if (state.splitRenderedPages.has(pageNum)) {
+      refreshCanvasLRUAccess('split', pageNum);
+      return;
+    }
+
+    if (state.splitPageRenderingQueue.has(pageNum)) {
+      const prevTask = state.splitPageRenderingQueue.get(pageNum);
+      if (prevTask && typeof prevTask.cancel === 'function') prevTask.cancel();
+      state.splitPageRenderingQueue.delete(pageNum);
+    }
 
     try {
       const page = await state.splitPdfDoc.getPage(pageNum);
@@ -4908,10 +5660,10 @@ ER  -
       const unscaledViewport = page.getViewport({ scale: 1.0 });
       const targetScale = Math.min(2.0, Math.max(0.4, viewportWidth / unscaledViewport.width));
       const viewport = page.getViewport({ scale: targetScale });
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = computeSafeCanvasDpr(viewport.width, viewport.height);
 
-      canvas.width = Math.floor(viewport.width * dpr);
-      canvas.height = Math.floor(viewport.height * dpr);
+      canvas.width = Math.max(1, Math.floor(viewport.width * dpr));
+      canvas.height = Math.max(1, Math.floor(viewport.height * dpr));
       canvas.style.width = `${Math.floor(viewport.width)}px`;
       canvas.style.height = `${Math.floor(viewport.height)}px`;
 
@@ -4919,12 +5671,19 @@ ER  -
       wrapper.style.height = `${Math.floor(viewport.height)}px`;
 
       const ctx = canvas.getContext('2d', { alpha: false });
+      if (!ctx) return;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
       ctx.scale(dpr, dpr);
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, viewport.width, viewport.height);
 
-      await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+      const renderTask = page.render({ canvasContext: ctx, viewport: viewport });
+      state.splitPageRenderingQueue.set(pageNum, renderTask);
+      await renderTask.promise;
+      state.splitPageRenderingQueue.delete(pageNum);
       state.splitRenderedPages.add(pageNum);
+      touchCanvasLRU('split', pageNum, `split-canvas-page-${pageNum}`, canvas.width * canvas.height);
 
       // TextLayer pour sélection dans le comparatif
       textLayer.innerHTML = '';

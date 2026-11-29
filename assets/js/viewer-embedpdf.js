@@ -7,6 +7,47 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
 (function () {
   'use strict';
 
+  const VIEWER_UI_LANG = (() => {
+    const htmlLang = ((document.documentElement && document.documentElement.lang) || '').toLowerCase();
+    const path = (window.location && window.location.pathname) || '';
+    if (htmlLang.startsWith('en') || path === '/en' || path.startsWith('/en/')) return 'en';
+    if (htmlLang.startsWith('es') || path === '/es' || path.startsWith('/es/')) return 'es';
+    return 'fr';
+  })();
+
+  const VIEWER_L10N = {
+    fr: {
+      trashTitle: 'Supprimer la sélection (Corbeille)',
+      eraserTitle: 'Gomme (cliquez sur une annotation pour la supprimer)',
+      copied: 'Copié !',
+      copyHash: 'Copier SHA-256',
+      copy: 'Copier',
+      linkCopied: 'Lien copié !',
+      copyShareLink: 'Copier le lien avec attribution',
+      copyTranslation: 'Copier la traduction'
+    },
+    en: {
+      trashTitle: 'Delete selected annotation (Trash)',
+      eraserTitle: 'Eraser (click an annotation to delete it)',
+      copied: 'Copied!',
+      copyHash: 'Copy SHA-256',
+      copy: 'Copy',
+      linkCopied: 'Link copied!',
+      copyShareLink: 'Copy link with attribution',
+      copyTranslation: 'Copy translation'
+    },
+    es: {
+      trashTitle: 'Eliminar selección (Papelera)',
+      eraserTitle: 'Borrador (haga clic en una anotación para eliminarla)',
+      copied: '¡Copiado!',
+      copyHash: 'Copiar SHA-256',
+      copy: 'Copiar',
+      linkCopied: '¡Enlace copiado!',
+      copyShareLink: 'Copiar enlace con atribución',
+      copyTranslation: 'Copiar traducción'
+    }
+  }[VIEWER_UI_LANG];
+
   // Catalogue officiel des pièces documentaires
   const DOCS_CATALOG = {
     'notification-cce-89pp-25-novembre-2026': {
@@ -20,6 +61,19 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
       author: "Secrétariat de la CCE (Paolo Solano, Directeur des affaires juridiques)",
       citation: "Secrétariat de la CCE. (2026). Notification à l'Auteur et au Conseil concernant des procédures notifiées par le Canada en vertu de l'article 24.27(4)(a) de l'Accord Canada–États-Unis–Mexique (A24.27(2)(3)/SEM/26-003/89/PP, 25 novembre 2026). Montréal : CCE.",
       license: "Document public officiel CCE (Distribution : Générale)",
+      isOriginalWork: false
+    },
+    'notification-cce-89pp-25-novembre-2026-en': {
+      title: "CEC Secretariat Notification dismissing Canada's pending-proceeding claim (25 November 2026)",
+      file: "assets/docs/89-pp_en.pdf",
+      badge: "SEM-26-003 · CEC Determination (89/PP · 12 pp.)",
+      date: "25 November 2026",
+      pages: 12,
+      type: "Official Notification (Art. 24.27(4)(a) CUSMA)",
+      sha256: "e79ebd5b680019e72c20f363cd1e48a2e3f41c580ad2df3723ab232d9e5e5456",
+      author: "CEC Secretariat (Paolo Solano, Director, Legal Affairs and SEM)",
+      citation: "CEC Secretariat. (2026). Notification to the Submitters and to Council regarding proceedings notified by Canada under Article 24.27(2) and (3) of the Canada–United States–Mexico Agreement (A24.27(2)(3)/SEM/26-003/89/PP, 25 November 2026). Montreal: CEC.",
+      license: "Official CEC Public Record Document (Distribution: General)",
       isOriginalWork: false
     },
     'observations-reponse-canada-17-octobre-2026': {
@@ -235,6 +289,7 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
   // Liste blanche stricte des documents consultables
   const ALLOWED_DOCS = [
     'assets/docs/89-pp_fr.pdf',
+    'assets/docs/89-pp_en.pdf',
     'assets/docs/observations-reponse-canada-sem26003.pdf',
     'assets/docs/72-rsp_fr.pdf',
     'assets/docs/72-rsp_en.pdf',
@@ -389,6 +444,10 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
     licenseDialog: document.getElementById('license-download-dialog'),
     btnLicenseClose: document.getElementById('btn-license-dialog-close'),
     btnConfirmDownload: document.getElementById('btn-confirm-download'),
+    btnDownloadWatermarked: document.getElementById('btn-download-watermarked'),
+    btnExportBibtex: document.getElementById('btn-export-bibtex'),
+    btnExportRis: document.getElementById('btn-export-ris'),
+    licenseCheckbox: document.getElementById('license-checkbox'),
     btnCopyShareLink: document.getElementById('btn-copy-share-link'),
     btnCopyHash: document.getElementById('btn-copy-hash'),
     btnCopyCitation: document.getElementById('btn-copy-citation'),
@@ -1274,6 +1333,19 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
     currentTargetFile = getSafeDocUrl(fileUrl);
     syncDocSelect(currentTargetFile);
 
+    // Vague 3 : Vérification SHA-256 WebCrypto en direct dès l'ouverture de la pièce
+    if (window.WGProbatoryTools && typeof window.WGProbatoryTools.verifyLiveSha256 === 'function') {
+      const catDoc = getDocMeta(currentTargetFile);
+      const refHash = (catDoc && /^[a-f0-9]{64}$/i.test(catDoc.sha256 || '')) ? catDoc.sha256 : null;
+      window.WGProbatoryTools.verifyLiveSha256(currentTargetFile, { expectedSha256: refHash })
+        .then((res) => {
+          if (currentTargetFile === getSafeDocUrl(fileUrl)) {
+            window.WGProbatoryTools.updateIntegrityBadges(res);
+          }
+        })
+        .catch(() => {});
+    }
+
     if (!dom.container) return;
     dom.container.innerHTML = '';
 
@@ -1310,7 +1382,7 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
           manifests: []
         },
         i18n: {
-          defaultLocale: 'fr',
+          defaultLocale: VIEWER_UI_LANG,
           locales: [
             {
               code: 'fr',
@@ -1955,6 +2027,7 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
               if (document.visibilityState === 'hidden') saveCurrentAnnotationsNow();
             });
             window.addEventListener('message', (ev) => {
+              if (ev.origin && ev.origin !== window.location.origin) return;
               if (ev.data && ev.data.type === 'wg:reload-annotations-from-storage') {
                 skipUnloadSave = true;
                 hasLoadedAnnotations = false;
@@ -1969,7 +2042,7 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
                   try {
                     const target = ev.source || (window.parent && window.parent !== window ? window.parent : null);
                     if (target && typeof target.postMessage === 'function') {
-                      target.postMessage({ type: 'wg:annotations-saved', requestId: reqId }, '*');
+                      target.postMessage({ type: 'wg:annotations-saved', requestId: reqId }, window.location.origin);
                     }
                   } catch (_) {}
                 });
@@ -2081,16 +2154,6 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
       'Settings': 'Paramètres',
       'Annotate': 'Annoter'
     };
-    s.querySelectorAll('button, [title], [aria-label]').forEach(el => {
-      const title = el.getAttribute('title');
-      if (title && FR_LABELS[title]) {
-        el.setAttribute('title', FR_LABELS[title]);
-      }
-      const aria = el.getAttribute('aria-label');
-      if (aria && FR_LABELS[aria]) {
-        el.setAttribute('aria-label', FR_LABELS[aria]);
-      }
-    });
 
     const TEXT_MAP = {
       'page.spreadmode': 'Disposition des pages',
@@ -2143,21 +2206,34 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
       'blendmode.luminosity': 'Luminosité'
     };
 
-    s.querySelectorAll('*, option').forEach(el => {
-      if (el.children.length === 0 && el.textContent) {
-        const raw = el.textContent.trim().toLowerCase();
-        if (TEXT_MAP[raw]) {
-          el.textContent = TEXT_MAP[raw];
+    if (VIEWER_UI_LANG === 'fr') {
+      s.querySelectorAll('button, [title], [aria-label]').forEach(el => {
+        const title = el.getAttribute('title');
+        if (title && FR_LABELS[title]) {
+          el.setAttribute('title', FR_LABELS[title]);
         }
-      }
-    });
+        const aria = el.getAttribute('aria-label');
+        if (aria && FR_LABELS[aria]) {
+          el.setAttribute('aria-label', FR_LABELS[aria]);
+        }
+      });
 
-    // Injection des vrais boutons Corbeille & Gomme uniquement dans la barre principale d'annotation (à côté de Rétablir)
+      s.querySelectorAll('*, option').forEach(el => {
+        if (el.children.length === 0 && el.textContent) {
+          const raw = el.textContent.trim().toLowerCase();
+          if (TEXT_MAP[raw]) {
+            el.textContent = TEXT_MAP[raw];
+          }
+        }
+      });
+    }
+
+    // Injection des vrais boutons Corbeille & Gomme uniquement dans la barre principale d'annotation (à côté de Rétablir/Redo/Rehacer)
     if (!s.getElementById('wg-shadow-annot-trash')) {
       let anchorBtn = null;
       s.querySelectorAll('button').forEach((b) => {
         const lbl = (b.getAttribute('title') || b.getAttribute('aria-label') || '').trim();
-        if (lbl === 'Rétablir' || lbl === 'Redo') {
+        if (lbl === 'Rétablir' || lbl === 'Redo' || lbl === 'Rehacer') {
           anchorBtn = b;
         }
       });
@@ -2170,13 +2246,16 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
         sep.setAttribute('aria-hidden', 'true');
         sep.style.cssText = 'display:inline-block;width:1px;height:20px;background:rgba(148,163,184,0.45);margin:0 4px;vertical-align:middle;flex-shrink:0;';
 
+        const isCoarsePointer = !!(window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+        const btnDim = isCoarsePointer ? '44px' : '32px';
+
         const makeIconBtn = (id, title, svgMarkup, hoverColor) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.id = id;
           btn.title = title;
           btn.setAttribute('aria-label', title);
-          btn.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:none;border-radius:6px;background:transparent;color:currentColor;cursor:pointer;padding:0;flex-shrink:0;transition:background 0.15s ease,color 0.15s ease;';
+          btn.style.cssText = `display:inline-flex;align-items:center;justify-content:center;width:${btnDim};height:${btnDim};min-width:${btnDim};min-height:${btnDim};border:none;border-radius:6px;background:transparent;color:currentColor;cursor:pointer;padding:0;flex-shrink:0;transition:background 0.15s ease,color 0.15s ease;`;
           btn.innerHTML = svgMarkup;
           btn.addEventListener('mouseenter', () => { btn.style.background = hoverColor; });
           btn.addEventListener('mouseleave', () => { if (!btn.getAttribute('aria-pressed') || btn.getAttribute('aria-pressed') !== 'true') btn.style.background = 'transparent'; });
@@ -2187,8 +2266,8 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
         const eraserIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>';
 
         let wgEraserMode = false;
-        const trashBtn = makeIconBtn('wg-shadow-annot-trash', 'Supprimer la sélection (Corbeille)', trashIcon, 'rgba(220,38,38,0.12)');
-        const eraserBtn = makeIconBtn('wg-shadow-annot-clear', 'Gomme (cliquez sur une annotation pour la supprimer)', eraserIcon, 'rgba(217,119,6,0.14)');
+        const trashBtn = makeIconBtn('wg-shadow-annot-trash', VIEWER_L10N.trashTitle, trashIcon, 'rgba(220,38,38,0.12)');
+        const eraserBtn = makeIconBtn('wg-shadow-annot-clear', VIEWER_L10N.eraserTitle, eraserIcon, 'rgba(217,119,6,0.14)');
 
         function setEraserMode(on) {
           wgEraserMode = !!on;
@@ -2334,12 +2413,21 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
     initEmbedPDF(safeFile);
   }
 
-  // Bouton Retour : redirection directe et propre vers la racine (williamguindon.me)
+  // Bouton Retour : respecte la cible locale ou le portail de réciprocité (/en/, /es/, /reciprocite.html)
   const backBtn = document.querySelector('.viewer-back-btn');
   if (backBtn) {
     backBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      window.location.href = '/';
+      const targetHref = backBtn.getAttribute('href');
+      if (targetHref && (targetHref.startsWith('/') || targetHref.startsWith('index.html'))) {
+        window.location.href = targetHref.startsWith('index.html') ? '/' : targetHref;
+      } else if (window.location.pathname.startsWith('/en/')) {
+        window.location.href = '/en/';
+      } else if (window.location.pathname.startsWith('/es/')) {
+        window.location.href = '/es/';
+      } else {
+        window.location.href = '/';
+      }
     });
   }
 
@@ -2348,7 +2436,8 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
     dom.docSelect.addEventListener('change', () => {
       const val = dom.docSelect.value;
       if (val === '__open_drive__') {
-        window.location.href = 'dossier-journalistes.html';
+        const langPrefix = window.location.pathname.startsWith('/en/') ? '/en/' : (window.location.pathname.startsWith('/es/') ? '/es/' : '/');
+        window.location.href = `${langPrefix}dossier-journalistes.html`;
         return;
       }
       if (DOCS_CATALOG[val]) {
@@ -2400,8 +2489,24 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
     const meta = getDocMeta(currentTargetFile);
     if (dom.licenseTitle) dom.licenseTitle.textContent = meta.title;
     if (dom.licenseBadgePill) dom.licenseBadgePill.textContent = meta.badge || "Pièce Officielle";
-    if (dom.licenseHash) dom.licenseHash.textContent = meta.sha256 || "Calcul en cours...";
+    if (dom.licenseHash) {
+      dom.licenseHash.textContent = /^[a-f0-9]{64}$/i.test(meta.sha256 || '')
+        ? meta.sha256
+        : (window.WGProbatoryTools ? window.WGProbatoryTools.I18N.shaVerifying : "Calcul SHA-256 en cours…");
+    }
     if (dom.licenseCitation) dom.licenseCitation.textContent = meta.citation || meta.title;
+
+    if (window.WGProbatoryTools && typeof window.WGProbatoryTools.verifyLiveSha256 === 'function') {
+      const refHash = /^[a-f0-9]{64}$/i.test(meta.sha256 || '') ? meta.sha256 : null;
+      window.WGProbatoryTools.verifyLiveSha256(currentTargetFile, { expectedSha256: refHash })
+        .then((res) => {
+          if (res && res.computedHash && dom.licenseHash) {
+            dom.licenseHash.textContent = res.computedHash;
+          }
+          window.WGProbatoryTools.updateIntegrityBadges(res);
+        })
+        .catch(() => {});
+    }
 
     if (dom.licenseDialog && typeof dom.licenseDialog.showModal === 'function') {
       dom.licenseDialog.showModal();
@@ -2414,29 +2519,71 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
     });
   }
 
+  function resolveSafeDownloadTarget() {
+    const safeTarget = getSafeDocUrl(currentTargetFile);
+    const safeDownloadUrl = new URL(safeTarget, window.location.origin);
+    const host = safeDownloadUrl.hostname.toLowerCase();
+    const isAllowedArchive = host === 'archive.org' || host === 'web.archive.org' || host.endsWith('.archive.org');
+    const finalHref = (safeDownloadUrl.origin === window.location.origin || isAllowedArchive)
+      ? safeDownloadUrl.href
+      : (window.location.origin + '/assets/docs/observations-reponse-canada-sem26003.pdf');
+    const filename = safeTarget.split('/').pop().split('?')[0] || 'document.pdf';
+    return { finalHref, filename, isLocalOrigin: safeDownloadUrl.origin === window.location.origin };
+  }
+
+  function downloadTextBlob(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  if (dom.licenseCheckbox) {
+    dom.licenseCheckbox.addEventListener('change', () => {
+      const disabled = !dom.licenseCheckbox.checked;
+      if (dom.btnConfirmDownload) dom.btnConfirmDownload.disabled = disabled;
+      if (dom.btnDownloadWatermarked) dom.btnDownloadWatermarked.disabled = disabled;
+    });
+  }
+
+  // Téléchargement probatoire intact : binaire original strictement identique au SHA-256 affiché et signatures PKCS#7 préservées
   if (dom.btnConfirmDownload) {
     dom.btnConfirmDownload.addEventListener('click', () => {
-      const safeTarget = getSafeDocUrl(currentTargetFile);
-      const safeDownloadUrl = new URL(safeTarget, window.location.origin);
-      const host = safeDownloadUrl.hostname.toLowerCase();
-      const isAllowedArchive = host === 'archive.org' || host === 'web.archive.org' || host.endsWith('.archive.org');
-      const finalHref = (safeDownloadUrl.origin === window.location.origin || isAllowedArchive)
-        ? safeDownloadUrl.href
-        : (window.location.origin + '/assets/docs/observations-reponse-canada-sem26003.pdf');
-      const filename = safeTarget.split('/').pop().split('?')[0];
+      const { finalHref, filename } = resolveSafeDownloadTarget();
+      if (dom.licenseDialog) dom.licenseDialog.close();
+      const a = document.createElement('a');
+      a.href = finalHref;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+  }
+
+  // Copie de travail estampillée (horodatée côté client via pdf-lib, distincte de l'original certifié SHA-256)
+  if (dom.btnDownloadWatermarked) {
+    dom.btnDownloadWatermarked.addEventListener('click', () => {
+      const { finalHref, filename, isLocalOrigin } = resolveSafeDownloadTarget();
+      const suffix = VIEWER_UI_LANG === 'en' ? '-working-copy.pdf' : (VIEWER_UI_LANG === 'es' ? '-copia-trabajo.pdf' : '-copie-travail.pdf');
+      const stampedName = filename.replace(/\.pdf$/i, '') + suffix;
       if (dom.licenseDialog) dom.licenseDialog.close();
 
-      if (finalHref.toLowerCase().endsWith('.pdf') && safeDownloadUrl.origin === window.location.origin) {
+      if (finalHref.toLowerCase().endsWith('.pdf') && isLocalOrigin) {
         const originSource = `https://williamguindon.me${window.location.pathname}${window.location.search || ''}`;
         if (typeof window.wgDownloadWatermarkedPdf === 'function') {
-          window.wgDownloadWatermarkedPdf(finalHref, filename, originSource);
+          window.wgDownloadWatermarkedPdf(finalHref, stampedName, originSource);
           return;
         }
         const s = document.createElement('script');
         s.src = '/assets/js/wg-pdf-watermark.js';
         s.onload = () => {
           if (typeof window.wgDownloadWatermarkedPdf === 'function') {
-            window.wgDownloadWatermarkedPdf(finalHref, filename, originSource);
+            window.wgDownloadWatermarkedPdf(finalHref, stampedName, originSource);
           }
         };
         document.head.appendChild(s);
@@ -2452,30 +2599,56 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
     });
   }
 
+  if (dom.btnExportBibtex) {
+    dom.btnExportBibtex.addEventListener('click', () => {
+      const meta = getDocMeta(currentTargetFile);
+      const slug = String(meta.file || currentTargetFile || 'sem26003').split('/').pop().replace(/[^a-zA-Z0-9_-]/g, '_').replace(/_pdf$/i, '');
+      const authorField = meta.isOriginalWork ? 'Guindon, William' : (meta.author || 'Commission de coopération environnementale');
+      const shaNote = meta.sha256 && /^[a-f0-9]{64}$/i.test(meta.sha256) ? ` · SHA-256: ${meta.sha256}` : '';
+      const bib = `@misc{sem26003_${slug},\n  author = {${authorField}},\n  title = {${meta.title}},\n  year = {2026},\n  howpublished = {Registre public CCE SEM-26-003},\n  url = {https://williamguindon.me/viewer.html?file=${encodeURIComponent(currentTargetFile)}},\n  note = {${meta.license || 'Dossier public SEM-26-003'}${shaNote}}\n}\n`;
+      downloadTextBlob(`${slug}.bib`, bib, 'application/x-bibtex;charset=utf-8');
+    });
+  }
+
+  if (dom.btnExportRis) {
+    dom.btnExportRis.addEventListener('click', () => {
+      const meta = getDocMeta(currentTargetFile);
+      const slug = String(meta.file || currentTargetFile || 'sem26003').split('/').pop().replace(/[^a-zA-Z0-9_-]/g, '_').replace(/_pdf$/i, '');
+      const authorField = meta.isOriginalWork ? 'Guindon, William' : (meta.author || 'Commission de coopération environnementale');
+      const shaNote = meta.sha256 && /^[a-f0-9]{64}$/i.test(meta.sha256) ? ` · SHA-256: ${meta.sha256}` : '';
+      const ris = `TY  - ELEC\nAU  - ${authorField}\nTI  - ${meta.title}\nPY  - 2026\nPB  - Commission de coopération environnementale\nUR  - https://williamguindon.me/viewer.html?file=${encodeURIComponent(currentTargetFile)}\nM3  - Dossier CCE SEM-26-003\nN1  - ${meta.license || 'Dossier public SEM-26-003'}${shaNote}\nER  - \n`;
+      downloadTextBlob(`${slug}.ris`, ris, 'application/x-research-info-systems;charset=utf-8');
+    });
+  }
+
   if (dom.btnCopyHash && dom.licenseHash) {
+    const origCopyHashText = (dom.btnCopyHash.textContent || '').trim() || VIEWER_L10N.copyHash;
     dom.btnCopyHash.addEventListener('click', () => {
       navigator.clipboard.writeText(dom.licenseHash.textContent).then(() => {
-        dom.btnCopyHash.textContent = 'Copié !';
-        setTimeout(() => dom.btnCopyHash.textContent = 'Copier SHA-256', 2000);
+        dom.btnCopyHash.textContent = VIEWER_L10N.copied;
+        setTimeout(() => { dom.btnCopyHash.textContent = origCopyHashText; }, 2000);
       });
     });
   }
 
   if (dom.btnCopyCitation && dom.licenseCitation) {
+    const origCopyCiteText = (dom.btnCopyCitation.textContent || '').trim() || VIEWER_L10N.copy;
     dom.btnCopyCitation.addEventListener('click', () => {
       navigator.clipboard.writeText(dom.licenseCitation.textContent).then(() => {
-        dom.btnCopyCitation.textContent = 'Copié !';
-        setTimeout(() => dom.btnCopyCitation.textContent = 'Copier', 2000);
+        dom.btnCopyCitation.textContent = VIEWER_L10N.copied;
+        setTimeout(() => { dom.btnCopyCitation.textContent = origCopyCiteText; }, 2000);
       });
     });
   }
 
   if (dom.btnCopyShareLink) {
+    const origShareText = (dom.btnCopyShareLink.textContent || '').trim() || VIEWER_L10N.copyShareLink;
     dom.btnCopyShareLink.addEventListener('click', () => {
-      const shareUrl = `${window.location.origin}/viewer.html?file=${encodeURIComponent(currentTargetFile)}`;
+      const langPrefix = VIEWER_UI_LANG === 'en' ? '/en/' : (VIEWER_UI_LANG === 'es' ? '/es/' : '/');
+      const shareUrl = `${window.location.origin}${langPrefix}viewer.html?file=${encodeURIComponent(currentTargetFile)}`;
       navigator.clipboard.writeText(shareUrl).then(() => {
-        dom.btnCopyShareLink.textContent = 'Lien copié !';
-        setTimeout(() => dom.btnCopyShareLink.textContent = 'Copier le lien avec attribution', 2500);
+        dom.btnCopyShareLink.textContent = VIEWER_L10N.linkCopied;
+        setTimeout(() => { dom.btnCopyShareLink.textContent = origShareText; }, 2500);
       });
     });
   }
@@ -2760,11 +2933,16 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
 
   function redirectToLecteur(doc, lang, theme) {
     const safeDoc = getSafeDocUrl(doc);
-    const safeUrl = new URL('lecteur.html', window.location.origin);
+    const langPrefix = window.location.pathname.startsWith('/en/') ? '/en/' : (window.location.pathname.startsWith('/es/') ? '/es/' : '/');
+    const safeUrl = new URL(`${langPrefix}lecteur.html`, window.location.origin);
     safeUrl.searchParams.set('file', safeDoc);
     if (lang) safeUrl.searchParams.set('lang', lang);
     if (theme) safeUrl.searchParams.set('theme', theme);
     safeUrl.searchParams.set('tab', 'translation');
+    const curParams = new URLSearchParams(window.location.search);
+    if (curParams.get('preview') === '1') {
+      safeUrl.searchParams.set('preview', '1');
+    }
     window.location.href = safeUrl.pathname + safeUrl.search;
   }
 
@@ -2799,11 +2977,12 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
   }
 
   if (dom.btnTranslateCopy) {
+    const origTranslateCopyText = (dom.btnTranslateCopy.textContent || '').trim() || VIEWER_L10N.copyTranslation;
     dom.btnTranslateCopy.addEventListener('click', () => {
       if (!dom.translateOutput || !dom.translateOutput.textContent) return;
       navigator.clipboard.writeText(dom.translateOutput.textContent).then(() => {
-        dom.btnTranslateCopy.textContent = 'Copié !';
-        setTimeout(() => dom.btnTranslateCopy.textContent = 'Copier la traduction', 2000);
+        dom.btnTranslateCopy.textContent = VIEWER_L10N.copied;
+        setTimeout(() => { dom.btnTranslateCopy.textContent = origTranslateCopyText; }, 2000);
       });
     });
   }
@@ -2816,12 +2995,15 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
     });
   }
 
-  // Écoute des messages cross-fenêtres (ex: depuis dossier-journalistes.html)
+  // Écoute des messages cross-fenêtres (même origine uniquement, ex: dossier-journalistes.html)
   window.addEventListener('message', (e) => {
+    if (e.origin && e.origin !== window.location.origin) return;
     if (e.data && e.data.type === 'wg_theme_change') {
       applyViewerTheme(e.data.theme || 'light');
     } else if (e.data && e.data.type === 'wg_toggle_translation') {
-      const lang = dom.selectTranslateLang ? dom.selectTranslateLang.value : 'en';
+      const lang = (e.data.lang && ['en', 'es'].includes(e.data.lang))
+        ? e.data.lang
+        : (dom.selectTranslateLang ? dom.selectTranslateLang.value : 'en');
       const theme = getCurrentTheme();
       redirectToLecteur(currentTargetFile, lang, theme);
     }
@@ -2880,7 +3062,170 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
 
   initEmbedPDF(initialFile);
 
-  if ((urlParams.get('tab') === 'translation' || urlParams.get('openTranslate') === '1') && window.self === window.top && urlParams.get('preview') !== '1') {
+  // =========================================================================
+  // VAGUE 3 : CITATION SUR SÉLECTION, SPLIT-VIEW FR/EN, PINCH 60 FPS & CMD+K
+  // =========================================================================
+  function readShadowOrWindowSelection() {
+    try {
+      const sRoot = getEmbedPdfShadowRoot();
+      if (sRoot && typeof sRoot.getSelection === 'function') {
+        const sSel = sRoot.getSelection();
+        if (sSel && sSel.toString().trim()) return sSel.toString().trim();
+      }
+      const wSel = window.getSelection ? window.getSelection() : null;
+      if (wSel && wSel.toString().trim()) return wSel.toString().trim();
+    } catch (_) {}
+    return '';
+  }
+
+  function readCurrentEmbedPage() {
+    try {
+      const hashM = (window.location.hash || '').match(/page=(\d+)/i);
+      if (hashM) return Math.max(1, parseInt(hashM[1], 10));
+      const pParam = parseInt(urlParams.get('page') || '1', 10);
+      if (pParam > 1) return pParam;
+    } catch (_) {}
+    return 1;
+  }
+
+  function launchSynchronizedSplitView() {
+    const counterpart = (window.WGProbatoryTools && typeof window.WGProbatoryTools.detectCounterpartDoc === 'function')
+      ? window.WGProbatoryTools.detectCounterpartDoc(currentTargetFile)
+      : (BILINGUAL_PAIRS[currentTargetFile] || 'assets/docs/72-rsp_fr.pdf');
+    const langPrefix = VIEWER_UI_LANG === 'en' ? '/en/' : (VIEWER_UI_LANG === 'es' ? '/es/' : '/');
+    const u = new URL(`${langPrefix}lecteur.html`, window.location.origin);
+    u.searchParams.set('file', currentTargetFile);
+    u.searchParams.set('compare', counterpart);
+    u.searchParams.set('split', '1');
+    u.searchParams.set('sync', '1');
+    u.searchParams.set('mode', 'custom');
+    const curP = readCurrentEmbedPage();
+    window.location.href = u.pathname + u.search + `#page=${curP}`;
+  }
+
+  const btnCiteDoc = document.getElementById('btn-cite-doc');
+  if (btnCiteDoc) {
+    btnCiteDoc.addEventListener('click', () => {
+      if (!window.WGProbatoryTools) return;
+      const meta = getDocMeta(currentTargetFile);
+      window.WGProbatoryTools.openCitationModal({
+        file: currentTargetFile,
+        page: readCurrentEmbedPage(),
+        excerpt: readShadowOrWindowSelection(),
+        title: meta ? meta.title : document.title,
+        sha256: (meta && /^[a-f0-9]{64}$/i.test(meta.sha256 || '')) ? meta.sha256 : ''
+      });
+    });
+  }
+
+  const btnSplitSyncLaunch = document.getElementById('btn-split-sync-launch');
+  if (btnSplitSyncLaunch) {
+    btnSplitSyncLaunch.addEventListener('click', launchSynchronizedSplitView);
+  }
+
+  if (window.WGProbatoryTools && typeof window.WGProbatoryTools.registerReaderContext === 'function') {
+    window.WGProbatoryTools.registerReaderContext(() => {
+      const meta = getDocMeta(currentTargetFile);
+      return {
+        currentFile: currentTargetFile,
+        currentPage: readCurrentEmbedPage(),
+        docTitle: meta ? meta.title : document.title,
+        expectedSha256: (meta && /^[a-f0-9]{64}$/i.test(meta.sha256 || '')) ? meta.sha256 : null,
+        toggleSplitSync: launchSynchronizedSplitView,
+        getSelectedText: readShadowOrWindowSelection
+      };
+    });
+  }
+
+  // Pinch-to-zoom tactile 60 fps GPU sur le conteneur EmbedPDF mobile/tablette
+  if (dom.container) {
+    let epPinching = false;
+    let epStartDist = 0;
+    let epLiveRatio = 1;
+    let epRaf = 0;
+    let epOriginX = 0;
+    let epOriginY = 0;
+
+    dom.container.addEventListener('touchstart', (e) => {
+      if (!e.touches || e.touches.length !== 2) return;
+      const d = Math.hypot(e.touches[1].clientX - e.touches[0].clientX, e.touches[1].clientY - e.touches[0].clientY);
+      if (d < 14) return;
+      epPinching = true;
+      epStartDist = d;
+      epLiveRatio = 1;
+      const rect = dom.container.getBoundingClientRect();
+      epOriginX = ((e.touches[0].clientX + e.touches[1].clientX) * 0.5) - rect.left;
+      epOriginY = ((e.touches[0].clientY + e.touches[1].clientY) * 0.5) - rect.top;
+      dom.container.style.willChange = 'transform';
+      dom.container.style.transformOrigin = `${epOriginX.toFixed(1)}px ${epOriginY.toFixed(1)}px`;
+    }, { passive: true });
+
+    dom.container.addEventListener('touchmove', (e) => {
+      if (!epPinching || !e.touches || e.touches.length !== 2) return;
+      e.preventDefault();
+      const d = Math.hypot(e.touches[1].clientX - e.touches[0].clientX, e.touches[1].clientY - e.touches[0].clientY);
+      epLiveRatio = Math.min(2.6, Math.max(0.65, d / (epStartDist || 1)));
+      if (!epRaf) {
+        epRaf = window.requestAnimationFrame(() => {
+          epRaf = 0;
+          if (epPinching && dom.container) {
+            dom.container.style.transform = `translate3d(0,0,0) scale(${epLiveRatio.toFixed(4)})`;
+          }
+        });
+      }
+    }, { passive: false });
+
+    const endEpPinch = (e) => {
+      if (!epPinching || (e.touches && e.touches.length >= 2)) return;
+      if (epRaf) {
+        window.cancelAnimationFrame(epRaf);
+        epRaf = 0;
+      }
+      epPinching = false;
+      dom.container.style.transform = '';
+      dom.container.style.willChange = '';
+      if (Math.abs(epLiveRatio - 1) > 0.12 && activeEmbedRegistry && typeof activeEmbedRegistry.getPlugin === 'function') {
+        try {
+          const zoomPlugin = activeEmbedRegistry.getPlugin('zoom');
+          const zp = zoomPlugin && typeof zoomPlugin.provides === 'function' ? zoomPlugin.provides() : null;
+          if (zp) {
+            if (epLiveRatio > 1.12 && typeof zp.zoomIn === 'function') zp.zoomIn();
+            else if (epLiveRatio < 0.88 && typeof zp.zoomOut === 'function') zp.zoomOut();
+          }
+        } catch (_) {}
+      }
+    };
+    dom.container.addEventListener('touchend', endEpPinch, { passive: true });
+    dom.container.addEventListener('touchcancel', endEpPinch, { passive: true });
+  }
+
+  // Si un deep-link avec extrait (?q=...) est ouvert dans viewer.html, afficher une bannière de surlignage rapide
+  if (window.WGProbatoryTools) {
+    const dlInfo = window.WGProbatoryTools.extractUrlDeepLinkQuery();
+    if (dlInfo.quote && window.self === window.top) {
+      const banner = document.createElement('div');
+      banner.className = 'deep-link-citation-banner';
+      const txt = document.createElement('span');
+      txt.textContent = `${window.WGProbatoryTools.I18N.citeBannerLabel.replace('{page}', String(dlInfo.page))} : « ${dlInfo.quote.slice(0, 90)}${dlInfo.quote.length > 90 ? '…' : ''} »`;
+      const goBtn = document.createElement('a');
+      const langPrefix = VIEWER_UI_LANG === 'en' ? '/en/' : (VIEWER_UI_LANG === 'es' ? '/es/' : '/');
+      const precUrl = new URL(`${langPrefix}lecteur.html`, window.location.origin);
+      precUrl.searchParams.set('file', currentTargetFile);
+      precUrl.searchParams.set('page', String(dlInfo.page));
+      precUrl.searchParams.set('q', dlInfo.quote);
+      precUrl.searchParams.set('mode', 'custom');
+      goBtn.href = precUrl.pathname + precUrl.search + `#page=${dlInfo.page}`;
+      goBtn.style.cssText = 'color:#6ee7b7;font-weight:700;white-space:nowrap;text-decoration:underline;';
+      goBtn.textContent = window.WGProbatoryTools.I18N.citeBannerOpenPrecision;
+      banner.appendChild(txt);
+      banner.appendChild(goBtn);
+      if (dom.container && dom.container.parentElement) {
+        dom.container.parentElement.insertBefore(banner, dom.container);
+      }
+    }
+  }
+
+  if (urlParams.get('openTranslate') === '1' || (urlParams.get('tab') === 'translation' && window.self === window.top && urlParams.get('preview') !== '1')) {
     setTimeout(openTranslateModal, 400);
   }
 
