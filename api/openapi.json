@@ -138,7 +138,7 @@
     "/llms-full.txt": {
       "get": {
         "summary": "Corpus texte brut non compressé pour LLMs (/llms-full.txt)",
-        "description": "Document texte continu de plus de 215 Ko contenant la totalité des faits vérifiés, analyses juridiques, transcriptions et repères probatoires pour injection directe dans les contextes LLM.",
+        "description": "Document texte continu de plus de 300 Ko contenant la totalité des faits vérifiés (incluant les réponses fédérales à la Pétition BVG n° 0546 du 10 novembre 2026 et la Notification officielle CCE A24.27(2)(3)/SEM/26-003/89/PP du 25 novembre 2026), analyses juridiques, transcriptions et repères probatoires.",
         "operationId": "getLlmsFullTxt",
         "responses": {
           "200": {
@@ -147,6 +147,44 @@
               "text/plain": {
                 "schema": {
                   "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/docs-sha256.txt": {
+      "get": {
+        "summary": "Registre cryptographique officiel SHA-256 des pièces PDF",
+        "description": "Liste de contrôle SHA-256 (format shasum -a 256) permettant la vérification binaire en direct des documents officiels CCE SEM-26-003 (89-PP, 72-RSP, 73-REC, 26-2-DET2, Pétition 0546, etc.).",
+        "operationId": "getDocsSha256Registry",
+        "responses": {
+          "200": {
+            "description": "Empreintes SHA-256 officielles en texte brut",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/dossier-search-index.json": {
+      "get": {
+        "summary": "Index plein texte OCR des 165 pièces du dossier journalistes",
+        "description": "Index JSON plein texte permettant la recherche instantanée dans l'ensemble des pièces du dossier probatoire SEM-26-003.",
+        "operationId": "getDossierOcrSearchIndex",
+        "responses": {
+          "200": {
+            "description": "Index OCR structuré",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
                 }
               }
             }

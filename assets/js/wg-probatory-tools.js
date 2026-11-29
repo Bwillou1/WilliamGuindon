@@ -1645,8 +1645,20 @@
       sub: 'Light / Dark',
       kbd: '◐',
       run: () => {
-        const btn = document.getElementById('btn-theme-toggle') || document.getElementById('btn-theme-toggle-dj');
-        if (btn) btn.click();
+        const btn = document.getElementById('btn-theme-toggle') ||
+          document.getElementById('btn-theme-toggle-dj') ||
+          document.getElementById('theme-toggle') ||
+          document.querySelector('[data-theme-toggle]');
+        if (btn) {
+          btn.click();
+          return;
+        }
+        const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', cur);
+        try {
+          localStorage.setItem('william-guindon-theme', cur);
+          localStorage.setItem('wg_theme', cur);
+        } catch (_) {}
       }
     });
 
@@ -1682,21 +1694,39 @@
   }
 
   function switchPageLang(targetLang) {
-    const p = window.location.pathname || '';
-    const basePage = p.includes('dossier-journalistes')
-      ? 'dossier-journalistes'
-      : (p.includes('lecteur') ? 'lecteur' : 'viewer');
+    // 1. Prefer explicit <link rel="alternate" hreflang="..."> if present on the current page
+    const altLink = document.querySelector(`link[rel="alternate"][hreflang="${targetLang}"], link[rel="alternate"][hreflang^="${targetLang}-"]`);
+    if (altLink && altLink.getAttribute('href')) {
+      try {
+        const u = new URL(altLink.getAttribute('href'), window.location.origin);
+        window.location.href = u.pathname + window.location.search + window.location.hash;
+        return;
+      } catch (_) {}
+    }
+    // 2. Fallback slug mapping
+    const rawPath = (window.location.pathname || '/').replace(/^\/(en|es)(\/|$)/, '/');
+    const cleanSlug = rawPath.replace(/^\/+/, '').replace(/\.html$/, '') || 'index';
+    if (cleanSlug === 'index') {
+      window.location.href = (targetLang === 'fr' ? '/' : `/${targetLang}/`) + window.location.search + window.location.hash;
+      return;
+    }
     const dest = targetLang === 'fr'
-      ? `/${basePage}.html`
-      : `/${targetLang}/${basePage}.html`;
+      ? `/${cleanSlug}.html`
+      : `/${targetLang}/${cleanSlug}.html`;
     window.location.href = dest + window.location.search + window.location.hash;
   }
 
   function openExhibitFromPalette(docPath, queryTerms = '') {
     const pathname = window.location.pathname || '';
     if (pathname.includes('dossier-journalistes')) {
-      const escaped = window.CSS && CSS.escape ? CSS.escape(docPath) : docPath.replace(/"/g, '\\"');
-      const item = document.querySelector(`.drive-item[data-fullpath="${escaped}"]`);
+      const candidates = document.querySelectorAll('.drive-item[data-fullpath]');
+      let item = null;
+      for (let i = 0; i < candidates.length; i++) {
+        if (candidates[i].getAttribute('data-fullpath') === docPath) {
+          item = candidates[i];
+          break;
+        }
+      }
       if (item) {
         const link = item.querySelector('.drive-item-name') || item;
         link.click();

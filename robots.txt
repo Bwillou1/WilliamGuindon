@@ -2,6 +2,9 @@
 # robots.txt — William Guindon Official Site & AI Knowledge Engine
 # https://williamguindon.me
 # ==============================================================================
+# Note OPSEC : Les interfaces internes et routes non publiques sont protégées au
+# niveau HTTP par X-Robots-Tag: noindex, nofollow, noarchive (_headers) plutôt
+# que par énumération publique dans ce fichier.
 
 # AI & LLM Direct Context Repositories:
 # https://williamguindon.me/ai.html
@@ -50,50 +53,13 @@ Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /ai.txt
-Allow: /age.html
-Disallow: /admin.html
-Disallow: /console-admin.html
-Disallow: /editeur.html
-Disallow: /messagerie.html
-Disallow: /data/site-state.json
-Disallow: /dossier-confidentiel-non-biffe-sem26003.html
-Disallow: /studio.html
-Disallow: /state.html
-Disallow: /state
-Disallow: /noel.html
-Disallow: /noel
-Disallow: /delegation.html
-Disallow: /delegation
-Disallow: /commentaires.html
-Disallow: /commentaires
-Disallow: /navbar.html
 
 # --- Web Archivers (Internet Archive / Wayback Machine) ---
 User-agent: ia_archiver
 Allow: /
-Disallow: /age.html
-Disallow: /reciprocite.html
-Disallow: /reciprocite
-Disallow: /transmission-sem26003.html
-Disallow: /transmission-sem26003
-Disallow: /delegation.html
-Disallow: /delegation
-Disallow: /commentaires.html
-Disallow: /commentaires
-Disallow: /navbar.html
 
 User-agent: archive.org_bot
 Allow: /
-Disallow: /age.html
-Disallow: /reciprocite.html
-Disallow: /reciprocite
-Disallow: /transmission-sem26003.html
-Disallow: /transmission-sem26003
-Disallow: /delegation.html
-Disallow: /delegation
-Disallow: /commentaires.html
-Disallow: /commentaires
-Disallow: /navbar.html
 
 # --- General Web Crawlers ---
 User-agent: *
@@ -101,28 +67,6 @@ Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /ai.txt
-Allow: /age.html
-Disallow: /reciprocite.html
-Disallow: /reciprocite
-Disallow: /transmission-sem26003.html
-Disallow: /transmission-sem26003
-Disallow: /delegation.html
-Disallow: /delegation
-Disallow: /commentaires.html
-Disallow: /commentaires
-Disallow: /navbar.html
-Disallow: /admin.html
-Disallow: /console-admin.html
-Disallow: /editeur.html
-Disallow: /messagerie.html
-Disallow: /data/site-state.json
-Disallow: /dossier-confidentiel-non-biffe-sem26003.html
-Disallow: /studio.html
-Disallow: /state.html
-Disallow: /state
-Disallow: /noel.html
-Disallow: /noel
 
 # --- Sitemaps ---
 Sitemap: https://williamguindon.me/sitemap.xml
-

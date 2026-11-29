@@ -82,7 +82,7 @@ jobs:
           node-version: '20'
 
       - name: Validation HTML5
-        run: npx --yes html-validate "*.html"
+        run: npx --yes html-validate "*.html" "en/*.html" "es/*.html"
 
   secrets:
     name: Détection des Secrets (Gitleaks)

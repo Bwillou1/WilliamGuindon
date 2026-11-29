@@ -444,12 +444,21 @@
 
     if (typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && isRendering) {
+        if (!document.hidden && isRendering && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
           startRendering();
         } else {
           stopRendering();
         }
       });
+    }
+
+    if (window.matchMedia) {
+      const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const onMotionChange = (ev) => {
+        if (ev.matches) stopRendering();
+        else if (isRendering && (typeof document === 'undefined' || !document.hidden)) startRendering();
+      };
+      if (typeof motionQuery.addEventListener === 'function') motionQuery.addEventListener('change', onMotionChange);
     }
 
     window.addEventListener('resize', resizeCanvas, { passive: true });

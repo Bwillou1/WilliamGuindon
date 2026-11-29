@@ -1,199 +1,24 @@
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
-  X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://open.spotify.com https://cloud.umami.is https://gateway.umami.is https://cdn.jsdelivr.net https://unpkg.com https://connect.facebook.net https://*.facebook.com https://*.google.com https://*.google.ca https://*.gstatic.com https://*.googleapis.com https://app.cal.com https://cal.com https://static.cloudflareinsights.com https://translate.google.com https://translate.googleapis.com https://cdn.gtranslate.net https://*.gtranslate.net https://gtranslate.com https://router.huggingface.co https://api-inference.huggingface.co https://*.huggingface.co https://huggingface.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://app.cal.com https://cal.com https://translate.googleapis.com https://cdn.gtranslate.net https://*.gtranslate.net https://gtranslate.com https://translate.google.com https://*.gstatic.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com https://*.gstatic.com https://app.cal.com https://cal.com https://cdn.gtranslate.net; connect-src 'self' wss: ws: https://archive.org https://*.archive.org https://*.facebook.com https://facebook.com https://connect.facebook.net https://*.google.com https://*.googleapis.com https://generativelanguage.googleapis.com https://api.openai.com https://api.anthropic.com https://api.mistral.ai https://openrouter.ai http://localhost:11434 http://127.0.0.1:11434 http://localhost:1234 http://127.0.0.1:1234 https://api.github.com https://raw.githubusercontent.com https://*.tile.openstreetmap.org https://unpkg.com https://cdn.jsdelivr.net https://app.cal.com https://cal.com https://cloudflareinsights.com https://*.cloudflareaccess.com https://guindon-security.cloudflareaccess.com https://cloud.umami.is https://gateway.umami.is https://translate.google.com https://translate.googleapis.com https://cdn.gtranslate.net https://*.gtranslate.net https://gtranslate.com https://router.huggingface.co https://api-inference.huggingface.co https://*.huggingface.co https://huggingface.co https://ik.imagekit.io https://*.imagekit.io https://upload.imagekit.io https://represent.opennorth.ca; worker-src 'self' blob:; media-src 'self' blob: data: https://archive.org https://*.archive.org https://ik.imagekit.io https://*.imagekit.io https://github.com https://release-assets.githubusercontent.com; frame-src 'self' https://open.spotify.com https://archive.org https://*.archive.org https://*.facebook.com https://facebook.com https://www.facebook.com https://*.linkedin.com https://www.linkedin.com https://linkedin.com https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.google.com https://translate.google.com https://translate.googleapis.com https://cdn.gtranslate.net https://*.gtranslate.net https://gtranslate.com https://app.cal.com https://cal.com https://www.cec.org https://doi.org https://zenodo.org https://felt.com https://umap.osm.ch https://*.osm.ch https://*.openstreetmap.fr https://umap.openstreetmap.fr; frame-ancestors 'self'; object-src 'none'; base-uri 'self';
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://open.spotify.com https://cloud.umami.is https://gateway.umami.is https://cdn.jsdelivr.net https://unpkg.com https://connect.facebook.net https://*.facebook.com https://*.google.com https://*.google.ca https://*.gstatic.com https://*.googleapis.com https://app.cal.com https://cal.com https://translate.google.com https://translate.googleapis.com https://router.huggingface.co https://api-inference.huggingface.co https://*.huggingface.co https://huggingface.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://app.cal.com https://cal.com https://translate.googleapis.com https://translate.google.com https://*.gstatic.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com https://*.gstatic.com https://app.cal.com https://cal.com; connect-src 'self' wss: ws: https://archive.org https://*.archive.org https://*.facebook.com https://facebook.com https://connect.facebook.net https://*.google.com https://*.googleapis.com https://generativelanguage.googleapis.com https://api.openai.com https://api.anthropic.com https://api.mistral.ai https://openrouter.ai http://localhost:11434 http://127.0.0.1:11434 http://localhost:1234 http://127.0.0.1:1234 https://api.github.com https://raw.githubusercontent.com https://*.tile.openstreetmap.org https://unpkg.com https://cdn.jsdelivr.net https://app.cal.com https://cal.com https://*.cloudflareaccess.com https://guindon-security.cloudflareaccess.com https://cloud.umami.is https://gateway.umami.is https://translate.google.com https://translate.googleapis.com https://router.huggingface.co https://api-inference.huggingface.co https://*.huggingface.co https://huggingface.co https://ik.imagekit.io https://*.imagekit.io https://upload.imagekit.io https://represent.opennorth.ca; worker-src 'self' blob:; media-src 'self' blob: data: https://archive.org https://*.archive.org https://ik.imagekit.io https://*.imagekit.io https://github.com https://release-assets.githubusercontent.com; frame-src 'self' https://open.spotify.com https://archive.org https://*.archive.org https://*.facebook.com https://facebook.com https://www.facebook.com https://*.linkedin.com https://www.linkedin.com https://linkedin.com https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.google.com https://translate.google.com https://translate.googleapis.com https://app.cal.com https://cal.com https://www.cec.org https://doi.org https://zenodo.org https://felt.com https://umap.osm.ch https://*.osm.ch https://*.openstreetmap.fr https://umap.openstreetmap.fr; frame-ancestors 'self'; object-src 'none'; base-uri 'self';
 
-# Fichiers dynamiques et Service Worker (sans mise en cache stale)
-/sw.js
-  Cache-Control: public, max-age=0, must-revalidate
-
-/data/site-state.json
-  Cache-Control: public, max-age=0, must-revalidate
-
-/status.json
-  Cache-Control: public, max-age=60, stale-while-revalidate=300
-
-/meta.json
-  Cache-Control: public, max-age=60, stale-while-revalidate=300
-
-/blainville_latest.png
-  Cache-Control: public, max-age=60, stale-while-revalidate=300
-
-/blainville_capture_*.png
-  Cache-Control: public, max-age=60, stale-while-revalidate=300
-
-/dossier-journalistes.html
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
-
-/dossier-journalistes
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
-
-/en/dossier-journalistes.html
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
-
-/en/dossier-journalistes
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
-
-/es/dossier-journalistes.html
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
-
-/es/dossier-journalistes
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
-
-/d
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
-
-/d/
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
-
-/d/*
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
-
-/en/d/*
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
-
-/es/d/*
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
-
-/viewer.html
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
-
-/viewer
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
-
-/en/viewer.html
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
-
-/en/viewer
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
-
-/es/viewer.html
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
-
-/es/viewer
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
-
-/lecteur.html
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://unpkg.com https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
-
-/lecteur
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://unpkg.com https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
-
-/en/lecteur.html
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://unpkg.com https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
-
-/en/lecteur
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://unpkg.com https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
-
-/es/lecteur.html
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://unpkg.com https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
-
-/es/lecteur
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://unpkg.com https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
-
-/live.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=300
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-ancestors *; object-src 'none';
-
-/live
-  Cache-Control: public, max-age=60, stale-while-revalidate=300
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-ancestors *; object-src 'none';
-
-/satellite.html
-  Cache-Control: public, max-age=600, stale-while-revalidate=86400
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://unpkg.com https://*.tile.openstreetmap.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-src 'self' https://felt.com https://umap.osm.ch https://*.osm.ch https://*.openstreetmap.fr; connect-src 'self' https://*.tile.openstreetmap.org https://represent.opennorth.ca; frame-ancestors *; object-src 'none';
-
-/satellite
-  Cache-Control: public, max-age=600, stale-while-revalidate=86400
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://unpkg.com https://*.tile.openstreetmap.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-src 'self' https://felt.com https://umap.osm.ch https://*.osm.ch https://*.openstreetmap.fr; connect-src 'self' https://*.tile.openstreetmap.org https://represent.opennorth.ca; frame-ancestors *; object-src 'none';
-
-/chronologie.html
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-ancestors *; object-src 'none';
-
-/chronologie
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-ancestors *; object-src 'none';
-
-/embed-chronologie.html
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-ancestors *; object-src 'none';
-
-/embed-chronologie
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-ancestors *; object-src 'none';
-
-/offline.html
-  Cache-Control: public, max-age=0, must-revalidate
+# Cache contrôlé Edge par défaut pour la racine et les pages HTML publiques
+/
+  Cache-Control: public, max-age=600, s-maxage=600, stale-while-revalidate=86400, stale-if-error=86400
+  Cloudflare-CDN-Cache-Control: max-age=600, stale-while-revalidate=86400, stale-if-error=86400
+  CDN-Cache-Control: max-age=600, stale-while-revalidate=86400, stale-if-error=86400
   X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://represent.opennorth.ca; frame-ancestors 'self'; object-src 'none'; base-uri 'self';
+  Link: </llms.txt>; rel="alternate"; type="text/markdown", </llms.txt>; rel="llms-txt"
 
-/offline
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://represent.opennorth.ca; frame-ancestors 'self'; object-src 'none'; base-uri 'self';
-
-/age.html
-  Cache-Control: public, max-age=0, must-revalidate, no-cache, no-store
-  X-Robots-Tag: noarchive
+/*.html
+  Cache-Control: public, max-age=600, s-maxage=600, stale-while-revalidate=86400, stale-if-error=86400
+  Cloudflare-CDN-Cache-Control: max-age=600, stale-while-revalidate=86400, stale-if-error=86400
+  CDN-Cache-Control: max-age=600, stale-while-revalidate=86400, stale-if-error=86400
+  Link: </llms.txt>; rel="alternate"; type="text/markdown", </llms.txt>; rel="llms-txt"
 
 # Cache statique haute performance (1 an) pour les assets immuables
 /assets/*
@@ -220,41 +45,255 @@
 /*.css
   Cache-Control: public, max-age=31536000, immutable
 
-# Interfaces d'administration privées (protection stricte zéro cache)
-/admin.html
-  Cache-Control: private, no-cache, no-store, must-revalidate
-  Cloudflare-CDN-Cache-Control: no-store
-  CDN-Cache-Control: no-store
+# Fichiers dynamiques et Service Worker (placés APRÈS /*.js et /*.png pour primer)
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
 
-/console-admin.html
+/data/site-state.json
   Cache-Control: private, no-cache, no-store, must-revalidate
-  Cloudflare-CDN-Cache-Control: no-store
-  CDN-Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow, noarchive
 
-/editeur.html
-  Cache-Control: private, no-cache, no-store, must-revalidate
-  Cloudflare-CDN-Cache-Control: no-store
-  CDN-Cache-Control: no-store
+/status.json
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
-/state.html
-  Cache-Control: private, no-cache, no-store, must-revalidate
-  Cloudflare-CDN-Cache-Control: no-store
-  CDN-Cache-Control: no-store
+/meta.json
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
-# Cache contrôlé Edge pour la racine et les pages HTML avec qualification serve-stale et annonce Markdown
-/
-  Cache-Control: public, max-age=600, s-maxage=600, stale-while-revalidate=86400, stale-if-error=86400
-  Cloudflare-CDN-Cache-Control: max-age=600, stale-while-revalidate=86400, stale-if-error=86400
-  CDN-Cache-Control: max-age=600, stale-while-revalidate=86400, stale-if-error=86400
+/blainville_latest.png
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+
+/blainville_capture_*.png
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+
+# Lecteurs PDF & Portail probatoire (CSP durcie zéro-pistage + frame-ancestors * standard)
+/dossier-journalistes.html
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
+
+/dossier-journalistes
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
+
+/en/dossier-journalistes.html
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
+
+/en/dossier-journalistes
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
+
+/es/dossier-journalistes.html
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
+
+/es/dossier-journalistes
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
+
+/d
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
+
+/d/*
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
+
+/en/d/*
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
+
+/es/d/*
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://archive.org https://*.archive.org; frame-src 'self' blob: data: https://archive.org https://*.archive.org https://*.youtube.com https://www.youtube.com https://*.youtube-nocookie.com https://www.youtube-nocookie.com https://*.facebook.com https://www.facebook.com https://facebook.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://represent.opennorth.ca https://*.tile.openstreetmap.org https://unpkg.com https://cdn.nostr.build https://*.nostr.build https://nostr.download https://blossom.primal.net https://media.nostr.band https://blossomservers.com; frame-ancestors *; object-src 'none';
+
+/viewer.html
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
+
+/viewer
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
+
+/en/viewer.html
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
+
+/en/viewer
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
+
+/es/viewer.html
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
+
+/es/viewer
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
+
+/lecteur.html
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://unpkg.com https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
+
+/lecteur
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://unpkg.com https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
+
+/en/lecteur.html
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://unpkg.com https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
+
+/en/lecteur
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://unpkg.com https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
+
+/es/lecteur.html
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://unpkg.com https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
+
+/es/lecteur
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://unpkg.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' wss: ws: blob: data: https://archive.org https://*.archive.org https://unpkg.com https://translate.googleapis.com https://represent.opennorth.ca; frame-src 'self' blob: data: https://archive.org https://*.archive.org; frame-ancestors *; object-src 'none';
+
+/live.html
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://gateway.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://represent.opennorth.ca; frame-ancestors *; object-src 'none';
+
+/live
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://gateway.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://represent.opennorth.ca; frame-ancestors *; object-src 'none';
+
+/satellite.html
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://gateway.umami.is https://unpkg.com https://*.tile.openstreetmap.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-src 'self' https://felt.com https://umap.osm.ch https://*.osm.ch https://*.openstreetmap.fr; connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://*.tile.openstreetmap.org https://represent.opennorth.ca; frame-ancestors *; object-src 'none';
+
+/satellite
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://gateway.umami.is https://unpkg.com https://*.tile.openstreetmap.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-src 'self' https://felt.com https://umap.osm.ch https://*.osm.ch https://*.openstreetmap.fr; connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://*.tile.openstreetmap.org https://represent.opennorth.ca; frame-ancestors *; object-src 'none';
+
+/chronologie.html
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://gateway.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://represent.opennorth.ca; frame-ancestors *; object-src 'none';
+
+/chronologie
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://gateway.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://represent.opennorth.ca; frame-ancestors *; object-src 'none';
+
+/embed-chronologie.html
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  X-Robots-Tag: noindex, noarchive
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-ancestors *; object-src 'none';
+
+/embed-chronologie
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  X-Robots-Tag: noindex, noarchive
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-ancestors *; object-src 'none';
+
+/offline.html
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex, noarchive
   X-Frame-Options: SAMEORIGIN
-  Link: </llms.txt>; rel="alternate"; type="text/markdown", </llms.txt>; rel="llms-txt"
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://represent.opennorth.ca; frame-ancestors 'self'; object-src 'none'; base-uri 'self';
 
-/*.html
-  Cache-Control: public, max-age=600, s-maxage=600, stale-while-revalidate=86400, stale-if-error=86400
-  Cloudflare-CDN-Cache-Control: max-age=600, stale-while-revalidate=86400, stale-if-error=86400
-  CDN-Cache-Control: max-age=600, stale-while-revalidate=86400, stale-if-error=86400
+/offline
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex, noarchive
   X-Frame-Options: SAMEORIGIN
-  Link: </llms.txt>; rel="alternate"; type="text/markdown", </llms.txt>; rel="llms-txt"
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://represent.opennorth.ca; frame-ancestors 'self'; object-src 'none'; base-uri 'self';
+
+/age.html
+  Cache-Control: public, max-age=0, must-revalidate, no-cache, no-store
+  X-Robots-Tag: noarchive
+
+# Interfaces internes, administratives et privées (zéro cache + X-Robots-Tag strict)
+/admin*
+  Cache-Control: private, no-cache, no-store, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-store
+  CDN-Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow, noarchive
+  X-Frame-Options: DENY
+
+/console-admin*
+  Cache-Control: private, no-cache, no-store, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-store
+  CDN-Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow, noarchive
+  X-Frame-Options: DENY
+
+/editeur*
+  Cache-Control: private, no-cache, no-store, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-store
+  CDN-Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow, noarchive
+  X-Frame-Options: DENY
+
+/studio*
+  Cache-Control: private, no-cache, no-store, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-store
+  CDN-Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow, noarchive
+  X-Frame-Options: DENY
+
+/state*
+  Cache-Control: private, no-cache, no-store, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-store
+  CDN-Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow, noarchive
+  X-Frame-Options: DENY
+
+/cle*
+  Cache-Control: private, no-cache, no-store, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-store
+  CDN-Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow, noarchive
+  X-Frame-Options: DENY
+
+/dossier-confidentiel-non-biffe-sem26003*
+  Cache-Control: private, no-cache, no-store, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-store
+  CDN-Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow, noarchive
+  X-Frame-Options: DENY
+
+/transmission-sem26003*
+  Cache-Control: private, no-cache, no-store, must-revalidate
+  X-Robots-Tag: noindex, nofollow, noarchive
+  X-Frame-Options: SAMEORIGIN
+
+/delegation*
+  Cache-Control: private, no-cache, no-store, must-revalidate
+  X-Robots-Tag: noindex, nofollow, noarchive
+  X-Frame-Options: SAMEORIGIN
+
+/reciprocite*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/en/reciprocite*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/es/reciprocite*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/commentaires*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/noel*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/navbar*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/reload*
+  Cache-Control: private, no-cache, no-store, must-revalidate
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/404*
+  X-Robots-Tag: noindex, noarchive
 
 # Fichiers IA / LLM (Standard ouvert)
 /llms.txt
@@ -290,5 +329,3 @@
   Content-Disposition: inline; filename="william-guindon.vcf"
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-
