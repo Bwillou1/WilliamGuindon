@@ -4,13 +4,15 @@
  *
  * Automatise :
  * 1. Capture intégrale du flux MIME brut .eml (RFC 822)
- * 2. Extraction automatique de TOUTES les pièces jointes (photos, PDF, docs) dans /pieces-jointes/
- * 3. Double empreinte cryptographique SHA-256 et SHA-512
- * 4. Ancrage blockchain Bitcoin via OpenTimestamps (.ots)
- * 5. Horodatage légal qualifié RFC 3161 (.tsr avec certificat X.509 FreeTSA eIDAS)
- * 6. Classement hiérarchique clair : archives/AAAA/MM/AAAA-MM-JJ_Heure_Sujet_Hash/
- * 7. Mise à jour automatique d'un registre d'indexation central : INDEX.md
- * 8. Transfert immédiat vers guindonwilliam2@gmail.com avec en-têtes certifiés
+ * 2. Décodage RFC 2047 complet des objets et en-têtes (=?UTF-8?Q?...?= et =?UTF-8?B?...?=)
+ * 3. Extraction automatique de TOUTES les pièces jointes (photos, PDF, docs) dans /pieces-jointes/
+ * 4. Double empreinte cryptographique SHA-256 et SHA-512
+ * 5. Ancrage blockchain Bitcoin via OpenTimestamps (.ots)
+ * 6. Horodatage légal qualifié RFC 3161 (.tsr avec certificat X.509 FreeTSA eIDAS)
+ * 7. Classement hiérarchique clair : archives/AAAA/MM/AAAA-MM-JJ_Heure_SujetPropre_Hash/
+ * 8. Messages de commit clairs avec le véritable sujet décodé
+ * 9. Mise à jour automatique d'un registre d'indexation central : INDEX.md
+ * 10. Transfert immédiat vers guindonwilliam2@gmail.com avec en-têtes certifiés
  */
 
 export default {
@@ -23,10 +25,18 @@ export default {
       const rawBytes = new Uint8Array(rawBuffer);
       const rawText = new TextDecoder("utf-8", { fatal: false }).decode(rawBytes);
 
-      // 2. Extraction automatique de toutes les pièces jointes (photos, PDF, etc.)
+      // 2. Décodage des en-têtes (sujet, expéditeur)
+      const rawSubject = message.headers.get("subject") || "(Sans objet)";
+      const decodedSubject = decodeRfc2047(rawSubject).trim() || "(Sans objet)";
+      const decodedFrom = decodeRfc2047(message.from || "");
+      const decodedTo = decodeRfc2047(message.to || "");
+      const messageId = message.headers.get("message-id") || "";
+      const dateHeader = message.headers.get("date") || "";
+
+      // 3. Extraction automatique de toutes les pièces jointes (photos, PDF, etc.)
       const attachments = extractAllAttachments(rawText);
 
-      // 3. Empreintes cryptographiques (SHA-256 et SHA-512 sur le fichier .eml complet)
+      // 4. Empreintes cryptographiques (SHA-256 et SHA-512 sur le fichier .eml complet)
       const hashBuffer256 = await crypto.subtle.digest("SHA-256", rawBuffer);
       const sha256Hex = Array.from(new Uint8Array(hashBuffer256))
         .map(b => b.toString(16).padStart(2, "0"))
@@ -38,14 +48,12 @@ export default {
         .join("");
 
       const receivedAt = new Date().toISOString();
-      const subject = message.headers.get("subject") || "(Sans objet)";
-      const messageId = message.headers.get("message-id") || "";
-      const dateHeader = message.headers.get("date") || "";
 
       const metadata = {
-        from: message.from,
-        to: message.to,
-        subject: subject,
+        from: decodedFrom,
+        to: decodedTo,
+        subject: decodedSubject,
+        rawSubject: rawSubject !== decodedSubject ? rawSubject : undefined,
         messageId: messageId,
         dateHeader: dateHeader,
         receivedAt: receivedAt,
@@ -56,7 +64,7 @@ export default {
         attachmentsList: attachments.map(a => a.filename)
       };
 
-      // 4. Ancrage décentralisé OpenTimestamps (Bitcoin)
+      // 5. Ancrage décentralisé OpenTimestamps (Bitcoin)
       let otsBase64 = null;
       try {
         const otsRes = await fetch("https://alice.btc.calendar.opentimestamps.org/digest", {
@@ -73,7 +81,7 @@ export default {
         console.warn("[OpenTimestamps] Avertissement calendrier :", otsErr);
       }
 
-      // 5. Horodatage légal qualifié RFC 3161 (FreeTSA eIDAS)
+      // 6. Horodatage légal qualifié RFC 3161 (FreeTSA eIDAS)
       let tsrBase64 = null;
       try {
         const tsReq = buildRfc3161Request(new Uint8Array(hashBuffer256));
@@ -91,7 +99,7 @@ export default {
         console.warn("[RFC3161] Avertissement FreeTSA :", tsaErr);
       }
 
-      // 6. Sauvegarde asynchrone sur GitHub privé avec pièces jointes extraites
+      // 7. Sauvegarde asynchrone sur GitHub privé avec pièces jointes extraites et arborescence propre
       if (env && env.GITHUB_ARCHIVE_TOKEN && env.GITHUB_ARCHIVE_REPO) {
         ctx.waitUntil((async () => {
           try {
@@ -102,7 +110,7 @@ export default {
         })());
       }
 
-      // 7. Transfert immédiat vers le mail principal avec en-têtes certifiés
+      // 8. Transfert immédiat vers le mail principal avec en-têtes certifiés
       const forwardHeaders = new Headers();
       forwardHeaders.set("X-WG-Probatory-SHA256", sha256Hex);
       forwardHeaders.set("X-WG-Probatory-SHA512", sha512Hex);
@@ -121,6 +129,34 @@ export default {
     }
   }
 };
+
+/**
+ * Décode intégralement les en-têtes MIME RFC 2047 (=?UTF-8?Q?...?= et =?UTF-8?B?...?=)
+ */
+function decodeRfc2047(text) {
+  if (!text) return "";
+  return text.replace(/=\?([^?]+)\?([BQbq])\?([^?]+)\?=/g, (_, charset, encoding, data) => {
+    const enc = encoding.toUpperCase();
+    if (enc === "B") {
+      try {
+        const bin = atob(data.replace(/\s/g, ""));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder("utf-8").decode(bytes);
+      } catch (_) {
+        return data;
+      }
+    } else if (enc === "Q") {
+      try {
+        const hexDecoded = data.replace(/_/g, " ").replace(/=([0-9A-Fa-f]{2})/g, (_, hex) => "%" + hex);
+        return decodeURIComponent(hexDecoded);
+      } catch (_) {
+        return data;
+      }
+    }
+    return data;
+  });
+}
 
 /**
  * Extrait toutes les pièces jointes (fichiers, images, PDF) d'un flux MIME brut
@@ -160,7 +196,6 @@ function extractAllAttachments(rawEmlText) {
       const headers = part.slice(0, splitIndex);
       const body = part.slice(splitIndex).trim();
 
-      // Extraction du nom de fichier (RFC 2047 / RFC 2231)
       const fnMatch = headers.match(/filename\*?=(?:UTF-8''|"?)?([^"\r\n;]+)"?/i) ||
                       headers.match(/name\*?=(?:UTF-8''|"?)?([^"\r\n;]+)"?/i);
 
@@ -169,7 +204,7 @@ function extractAllAttachments(rawEmlText) {
 
       if (fnMatch && isAttachment) {
         let rawFn = fnMatch[1].trim();
-        let filename = decodeMimeFilename(rawFn);
+        let filename = decodeRfc2047(rawFn);
         filename = filename.replace(/[\/\\?%*:|"<>]/g, "_").trim();
 
         const isBase64 = /Content-Transfer-Encoding:\s*base64/i.test(headers);
@@ -177,7 +212,6 @@ function extractAllAttachments(rawEmlText) {
         if (isBase64) {
           base64Data = body.replace(/\s/g, "");
         } else {
-          // Si encodé en binary/quoted-printable
           const bytes = new TextEncoder().encode(body);
           base64Data = uint8ToBase64(bytes);
         }
@@ -194,30 +228,6 @@ function extractAllAttachments(rawEmlText) {
 
   scan(rawEmlText, Array.from(boundaries));
   return attachments;
-}
-
-/**
- * Décode les noms de fichiers encodés selon RFC 2047 (=?UTF-8?B?...?=)
- */
-function decodeMimeFilename(name) {
-  if (!name) return "piece-jointe";
-  try {
-    return name.replace(/=\?([^?]+)\?([BQ])\?([^?]+)\?=/gi, (_, charset, encoding, text) => {
-      try {
-        if (encoding.toUpperCase() === "B") {
-          const binStr = atob(text.replace(/\s/g, ""));
-          const bytes = new Uint8Array(binStr.length);
-          for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
-          return new TextDecoder().decode(bytes);
-        } else if (encoding.toUpperCase() === "Q") {
-          return text.replace(/=([0-9A-F]{2})/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16))).replace(/_/g, " ");
-        }
-      } catch (_) {}
-      return text;
-    });
-  } catch (_) {
-    return name;
-  }
 }
 
 /**
@@ -276,7 +286,7 @@ function base64ToUtf8(b64) {
 }
 
 /**
- * Commit sur le dépôt GitHub d'archivage privé avec arborescence claire et pièces jointes
+ * Commit sur le dépôt GitHub d'archivage privé avec arborescence propre et décodée
  */
 async function commitArchiveToGitHub(env, meta, rawBytes, attachments, otsBase64, tsrBase64) {
   const token = env.GITHUB_ARCHIVE_TOKEN;
@@ -289,19 +299,23 @@ async function commitArchiveToGitHub(env, meta, rawBytes, attachments, otsBase64
   const hours = String(now.getUTCHours()).padStart(2, "0");
   const minutes = String(now.getUTCMinutes()).padStart(2, "0");
 
+  // Slug propre et lisible dérivé du sujet décodé (ex: "mail-test-1-verification-du-systeme")
   const cleanSubject = (meta.subject || "sans-objet")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "") // Supprime les accents
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/[^a-z0-9]+/g, "-") // Remplace caractères spéciaux par tirets
     .replace(/^-+|-+$/g, "")
-    .slice(0, 40) || "message";
+    .slice(0, 45) || "message";
 
   const shortHash = meta.sha256.slice(0, 8);
   const folderName = `${year}-${month}-${day}_${hours}h${minutes}_${cleanSubject}_${shortHash}`;
   const pathPrefix = `archives/${year}/${month}/${folderName}`;
 
+  // Message de commit propre (ex: "archive(eml): Mail test 1 – Vérification du système")
+  const commitSubject = meta.subject.slice(0, 60);
+
   // 1. EML brut (courriel original complet pour scellement juridique)
-  await putGitHubFile(token, repo, `${pathPrefix}/message.eml`, uint8ToBase64(rawBytes), `archive(eml): ${meta.subject}`);
+  await putGitHubFile(token, repo, `${pathPrefix}/message.eml`, uint8ToBase64(rawBytes), `archive(eml): ${commitSubject}`);
 
   // 2. Pièces jointes extraites individuellement (photos, PDF, audio)
   if (attachments && attachments.length > 0) {
@@ -313,16 +327,16 @@ async function commitArchiveToGitHub(env, meta, rawBytes, attachments, otsBase64
   // 3. Métadonnées JSON
   const metaJsonStr = JSON.stringify(meta, null, 2);
   const metaBytes = new TextEncoder().encode(metaJsonStr);
-  await putGitHubFile(token, repo, `${pathPrefix}/meta.json`, uint8ToBase64(metaBytes), `archive(meta): ${meta.subject}`);
+  await putGitHubFile(token, repo, `${pathPrefix}/meta.json`, uint8ToBase64(metaBytes), `archive(meta): ${commitSubject}`);
 
   // 4. Preuve OpenTimestamps (Bitcoin)
   if (otsBase64) {
-    await putGitHubFile(token, repo, `${pathPrefix}/message.eml.ots`, otsBase64, `archive(ots): ${meta.subject}`);
+    await putGitHubFile(token, repo, `${pathPrefix}/message.eml.ots`, otsBase64, `archive(ots): ${commitSubject}`);
   }
 
   // 5. Preuve RFC 3161 TSR (Horodatage officiel eIDAS)
   if (tsrBase64) {
-    await putGitHubFile(token, repo, `${pathPrefix}/message.eml.tsr`, tsrBase64, `archive(tsr): ${meta.subject}`);
+    await putGitHubFile(token, repo, `${pathPrefix}/message.eml.tsr`, tsrBase64, `archive(tsr): ${commitSubject}`);
   }
 
   // 6. Mise à jour du tableau de bord INDEX.md à la racine du dépôt
@@ -382,7 +396,7 @@ Chaque entrée conserve le fichier brut \`.eml\` (RFC 822 / MIME), toutes les pi
   const contentB64 = uint8ToBase64(contentBytes);
 
   const bodyPayload = {
-    message: `index: ajout archive ${year}-${month}-${day} ${cleanTitle}`,
+    message: `index: ajout archive ${year}-${month}-${day} ${cleanTitle.slice(0, 40)}`,
     content: contentB64
   };
   if (fileSha) bodyPayload.sha = fileSha;
@@ -390,7 +404,7 @@ Chaque entrée conserve le fichier brut \`.eml\` (RFC 822 / MIME), toutes les pi
   await fetch(indexUrl, {
     method: "PUT",
     headers: {
-      "Authorization": `Bearer ${token}`,
+      "Authorization": "Bearer " + token,
       "User-Agent": "WG-Archiver-2040",
       "Content-Type": "application/json"
     },
@@ -403,7 +417,7 @@ async function putGitHubFile(token, repo, path, base64Content, commitMessage) {
   await fetch(url, {
     method: "PUT",
     headers: {
-      "Authorization": `Bearer ${token}`,
+      "Authorization": "Bearer " + token,
       "User-Agent": "WG-Archiver-2040",
       "Content-Type": "application/json"
     },
