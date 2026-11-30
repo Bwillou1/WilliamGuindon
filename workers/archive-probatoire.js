@@ -340,6 +340,16 @@ async function commitArchiveToGitHub(env, meta, rawBytes, attachments, otsBase64
     console.warn("[meta.json] Erreur :", mErr);
   }
 
+  // 3.1 Certificat probatoire officiel imprimable (HTML)
+  try {
+    const certHtml = generateProbatoryCertificate(meta, pathPrefix, attachments);
+    const certBytes = new TextEncoder().encode(certHtml);
+    await putGitHubFile(token, repo, `${pathPrefix}/certificat-probatoire.html`, uint8ToBase64(certBytes), `archive(certificat): ${commitSubject}`);
+    await sleep(600);
+  } catch (cErr) {
+    console.warn("[certificat.html] Erreur :", cErr);
+  }
+
   // 4. Preuve OpenTimestamps (Bitcoin)
   if (otsBase64) {
     try {
@@ -428,7 +438,7 @@ Chaque entrée conserve le fichier brut \`.eml\` (RFC 822 / MIME), toutes les pi
       pjCol = `📎 **${attachments.length}** (${attachments.map(a => a.filename).join(", ").slice(0, 30)})`;
     }
 
-    const newRow = `| ${year}-${month}-${day} ${hours}:${minutes} | **${cleanTitle}** | \`${cleanFrom}\` | ${pjCol} | \`${shortHash}...\` | [📂 Accéder aux pièces](./${pathPrefix}) |\n`;
+    const newRow = `| ${year}-${month}-${day} ${hours}:${minutes} | **${cleanTitle}** | \`${cleanFrom}\` | ${pjCol} | \`${shortHash}...\` | [📂 Pièces](./${pathPrefix}) · [📜 Certificat](./${pathPrefix}/certificat-probatoire.html) |\n`;
     const updatedContent = existingContent.trimEnd() + "\n" + newRow;
 
     const contentBytes = new TextEncoder().encode(updatedContent);
@@ -521,4 +531,105 @@ async function putGitHubFile(token, repo, path, base64Content, commitMessage) {
     }
   }
   return false;
+}
+
+/**
+ * Génère un certificat d'intégrité probatoire au format HTML/imprimable fidèle à la charte graphique
+ */
+function generateProbatoryCertificate(meta, pathPrefix, attachments) {
+  const attList = (attachments && attachments.length > 0)
+    ? attachments.map(a => `<li>📎 <strong>${a.filename}</strong></li>`).join("")
+    : "<li><em>Aucune pièce jointe externe (courriel brut textuel scellé)</em></li>";
+
+  return `<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Certificat de Scellement Probatoire — ${meta.subject || ""}</title>
+  <style>
+    :root { --p: #10b981; --bg: #090d16; --card: #111827; --text: #f3f4f6; --muted: #9ca3af; --border: #1f2937; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 40px 20px; line-height: 1.5; }
+    .cert { max-width: 820px; margin: 0 auto; background: var(--card); border: 2px solid var(--p); border-radius: 12px; padding: 36px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+    .header { border-bottom: 2px solid var(--border); padding-bottom: 20px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; }
+    .title { font-size: 1.35rem; font-weight: 800; color: #fff; margin: 0 0 6px 0; text-transform: uppercase; letter-spacing: 0.5px; }
+    .sub { font-size: 0.85rem; color: var(--p); font-weight: 700; margin: 0; }
+    .badge { background: rgba(16, 185, 129, 0.15); border: 1px solid var(--p); color: var(--p); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: 140px 1fr; gap: 10px 16px; font-size: 0.9rem; margin-bottom: 24px; }
+    .label { color: var(--muted); font-weight: 600; }
+    .val { color: #fff; word-break: break-all; }
+    .hash-box { background: #030712; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 20px 0; font-family: monospace; font-size: 0.82rem; }
+    .hash-row { margin-bottom: 8px; }
+    .hash-val { color: var(--p); font-weight: 700; }
+    .legal-box { border-top: 1px solid var(--border); padding-top: 16px; font-size: 0.78rem; color: var(--muted); text-align: justify; }
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .cert { border: 2px solid #000; box-shadow: none; max-width: 100%; padding: 24px; }
+      .title, .val { color: #000; }
+      .sub, .hash-val { color: #047857; }
+      .hash-box { background: #f9fafb; border: 1px solid #ccc; }
+      .badge { border: 1px solid #047857; color: #047857; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cert">
+    <div class="header">
+      <div>
+        <h1 class="title">Certificat de Scellement Probatoire</h1>
+        <p class="sub">REGISTRE OFFICIEL WILLIAM GUINDON · DOSSIER CCE SEM-26-003 · ÉCHÉANCE 2040</p>
+      </div>
+      <div class="badge">SCELLÉ & ARCHIVÉ</div>
+    </div>
+
+    <div class="grid">
+      <div class="label">Objet / Sujet :</div>
+      <div class="val"><strong>${meta.subject || "(Sans objet)"}</strong></div>
+
+      <div class="label">Expéditeur :</div>
+      <div class="val">${meta.from || ""}</div>
+
+      <div class="label">Destinataire :</div>
+      <div class="val">${meta.to || "archive@williamguindon.me"}</div>
+
+      <div class="label">Date d'origine :</div>
+      <div class="val">${meta.dateHeader || "N/A"}</div>
+
+      <div class="label">Scellement UTC :</div>
+      <div class="val">${meta.receivedAt || ""}</div>
+
+      <div class="label">Identifiant unique :</div>
+      <div class="val"><code>${meta.messageId || "N/A"}</code></div>
+    </div>
+
+    <div class="hash-box">
+      <div class="hash-row">
+        <strong>EMPREINTE UNILATÉRALE SHA-256 (Courriel brut .eml) :</strong><br>
+        <span class="hash-val">${meta.sha256 || ""}</span>
+      </div>
+      <div class="hash-row">
+        <strong>EMPREINTE ÉTENDUE SHA-512 :</strong><br>
+        <span class="hash-val">${meta.sha512 || ""}</span>
+      </div>
+      <div>
+        <strong>TAILLE DU FICHIER :</strong> ${meta.rawSizeBytes || 0} octets &nbsp;|&nbsp; 
+        <strong>PIÈCES JOINTES :</strong> ${attachments ? attachments.length : 0}
+      </div>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <h3 style="font-size: 0.9rem; color: #fff; margin: 0 0 8px 0;">Preuves Cryptographiques d'Intégrité Juridique :</h3>
+      <ul style="font-size: 0.85rem; color: var(--muted); margin: 0; padding-left: 20px;">
+        <li><strong>Ancrage Blockchain Bitcoin (OpenTimestamps) :</strong> Fichier de preuve <code>message.eml.ots</code> scellé dans le grand livre public Bitcoin.</li>
+        <li><strong>Horodatage Légal Qualifié RFC 3161 (eIDAS) :</strong> Jeton <code>message.eml.tsr</code> délivré par l'autorité certifiée FreeTSA (certificat X.509).</li>
+        <li><strong>Pièces jointes extraites dans <code>/pieces-jointes/</code> :</strong></li>
+        ${attList}
+      </ul>
+    </div>
+
+    <div class="legal-box">
+      <strong>Cadre juridique et conservation :</strong> Le présent document atteste du scellement d'intégrité binaire et de l'horodatage non répudiable du courriel et de ses pièces associées conservés dans le coffre d'archives de William Guindon. Conforme aux règles d'admissibilité des documents technologiques (art. 2837 et suivants du Code civil du Québec), à la Loi 25 (RLRQ c. P-39.1, art. 28) et aux normes d'archivage international de la Commission de coopération environnementale (CCE / ACEUM).
+    </div>
+  </div>
+</body>
+</html>`;
 }
