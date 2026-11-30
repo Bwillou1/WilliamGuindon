@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wg-pwa-v302';
+const CACHE_NAME = 'wg-pwa-v303';
 const MAX_CACHE_ENTRIES = 256;
 
 // Pré-cache ultra-léger (coque applicative trilingue et moteurs PDFium + PDF.js) pour une vitesse d'affichage éclair.
@@ -29,11 +29,13 @@ const ASSETS_TO_CACHE = [
   '/assets/js/theme-core.js',
   '/assets/js/cce-live-watcher.js',
   '/assets/js/annotations-idb.js',
+  '/assets/js/opendocket-engine.js',
   '/assets/js/wg-probatory-tools.js',
   '/assets/js/wg-pdf-watermark.js',
   '/assets/js/wg-blackbox.js',
   '/assets/js/viewer-embedpdf.js',
   '/assets/js/pdf-viewer.js',
+  '/opendocket.config.json',
   '/data/docs-sha256.txt',
   '/data/dossier-blossom-manifest.json',
   '/assets/vendor/embedpdf/embedpdf.js',

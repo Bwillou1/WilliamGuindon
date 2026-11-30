@@ -1,0 +1,272 @@
+{
+  "$schema": "https://opendocket.org/schema/v1.json",
+  "version": "1.0.0",
+  "meta": {
+    "name": "Dossier CCE SEM-26-003 — Salle de presse & Pièces probatoires",
+    "shortName": "SEM-26-003",
+    "tagline": "Explorateur documentaire d'investigation, analyses scientifiques et démarches citoyennes",
+    "author": "William Guindon",
+    "organization": "Dossier citoyen Grande Tourbière de Blainville & CCE",
+    "logoUrl": "/favicon.svg",
+    "backUrl": "https://williamguindon.me",
+    "backLabel": {
+      "fr": "Retour à l'accueil officiel",
+      "en": "Back to official homepage",
+      "es": "Volver a la portada oficial"
+    },
+    "theme": {
+      "defaultMode": "dark",
+      "primaryColor": "#10b981",
+      "accentColor": "#059669",
+      "surfaceDark": "#0b1310",
+      "surfaceLight": "#ffffff"
+    }
+  },
+  "governance_and_security": {
+    "calculateSha256": true,
+    "verifyLiveCrypto": true,
+    "antiAiScraping": {
+      "enabled": true,
+      "blockAiCrawlers": true,
+      "injectNoAiMeta": true,
+      "notice": "Toute réutilisation pour l'entraînement de modèles IA fermés ou commerciaux est strictement interdite (CC BY-NC-ND 4.0)."
+    },
+    "embed": {
+      "allowed": true,
+      "showOriginBanner": true,
+      "allowedOrigins": [
+        "https://williamguindon.me",
+        "https://bwillou1.github.io",
+        "http://localhost:8080"
+      ]
+    },
+    "requireJavascript": {
+      "enabled": true,
+      "fallbackUrl": "/txt.html",
+      "fallbackMessage": {
+        "fr": "L'explorateur probatoire exige JavaScript pour la vérification cryptographique SHA-256 locale.",
+        "en": "The evidentiary explorer requires JavaScript for local SHA-256 cryptographic verification.",
+        "es": "El explorador probatorio requiere JavaScript para la verificación criptográfica local SHA-256."
+      }
+    },
+    "customScriptInject": "",
+    "blackbox": {
+      "enabled": true,
+      "collectConsoleLogs": true,
+      "collectErrors": true,
+      "filterSecrets": true,
+      "anonymizeIp": true
+    }
+  },
+  "probatory_and_stamping": {
+    "printWatermark": {
+      "enabled": true,
+      "watermarkUrl": "https://williamguindon.me/dossier-journalistes.html",
+      "watermarkLogo": "/favicon.svg",
+      "includeTimestamp": true,
+      "includeSha256": true
+    },
+    "vault": {
+      "enabled": true,
+      "extension": ".wg",
+      "allowRename": true,
+      "kdfIterations": 210000,
+      "cipher": "AES-256-GCM"
+    }
+  },
+  "client_sandbox_and_annotations": {
+    "allowClientUploads": true,
+    "clientUploadsMaxMb": 100,
+    "annotations": {
+      "storage": "indexedDB",
+      "defaultSort": "page_asc",
+      "availableSorts": [
+        "page_asc",
+        "page_desc",
+        "date_desc",
+        "color"
+      ]
+    }
+  },
+  "i18n": {
+    "defaultLanguage": "fr",
+    "supportedLanguages": [
+      "fr",
+      "en",
+      "es"
+    ],
+    "translationTools": {
+      "enabled": true,
+      "targetLanguages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt"
+      ]
+    }
+  },
+  "search_and_ocr": {
+    "autoOcrIndex": true,
+    "ocrIndexFile": "/data/dossier-search-index.json",
+    "cmdkShortcuts": [
+      "Meta+k",
+      "Control+k",
+      "/"
+    ],
+    "maxResultsPerCategory": 8
+  },
+  "offline_pwa": {
+    "enabled": true,
+    "cacheName": "opendocket-cache-v1",
+    "excludedPatterns": [
+      "/api/*",
+      "*.tmp",
+      "*.log"
+    ]
+  },
+  "tree_structure": [
+    {
+      "id": "root-pieces-officielles",
+      "name": {
+        "fr": "00 - Pièces officielles CCE",
+        "en": "00 - Official CEC Documents",
+        "es": "00 - Documentos oficiales CCA"
+      },
+      "icon": "shield",
+      "items": [
+        {
+          "id": "89-pp",
+          "name": {
+            "fr": "Notification CCE 89/PP (25 nov. 2026)",
+            "en": "CEC Notification 89/PP (Nov. 25, 2026)",
+            "es": "Notificación CCA 89/PP (25 nov. 2026)"
+          },
+          "file": "assets/docs/89-pp_fr.pdf",
+          "fileEn": "assets/docs/89-pp_en.pdf",
+          "icon": "legal",
+          "badge": "89/PP · 13 pp.",
+          "translationEnabled": true,
+          "embargo": null,
+          "keywords": [
+            "cce",
+            "aceum",
+            "solano",
+            "canada",
+            "bvg 0546",
+            "rejet exception"
+          ],
+          "sha256": "4e28047af518df575a53890c09d68d5f5715a341576f5d7a401ae5de063f9b50",
+          "sha256En": "e79ebd5b680019e72c20f363cd1e48a2e3f41c580ad2df3723ab232d9e5e5456"
+        },
+        {
+          "id": "observations-auteur",
+          "name": {
+            "fr": "Observations de l'auteur sur la réponse du Canada (17 oct. 2026)",
+            "en": "Submitter Observations on Canada Response (Oct. 17, 2026)",
+            "es": "Observaciones del autor sobre la respuesta de Canadá (17 oct. 2026)"
+          },
+          "file": "assets/docs/observations-reponse-canada-sem26003.pdf",
+          "icon": "legal",
+          "badge": "Observations · 14 pp.",
+          "translationEnabled": true,
+          "embargo": null,
+          "keywords": [
+            "observations",
+            "william guindon",
+            "canada",
+            "reponse",
+            "cadmium"
+          ],
+          "sha256": "b6f045810fdcf995acf5a6b5775cbaace353ba7f7eb3007003c0692a4e281da7"
+        },
+        {
+          "id": "26-2-det2",
+          "name": {
+            "fr": "Détermination CCE Art. 24.27(2)(3) (14 août 2026)",
+            "en": "CEC Determination Art. 24.27(2)(3) (Aug. 14, 2026)",
+            "es": "Determinación CCA Art. 24.27(2)(3) (14 ago. 2026)"
+          },
+          "file": "assets/docs/26-2-det2_fr.pdf",
+          "fileEn": "assets/docs/26-2-det2_en.pdf",
+          "icon": "legal",
+          "badge": "DET-26-003 · 18 pp.",
+          "translationEnabled": true,
+          "embargo": null,
+          "keywords": [
+            "determination",
+            "cce",
+            "recevabilite",
+            "sem-26-003"
+          ],
+          "sha256": "33dc8c088e6b9d24b8c8f2ca45b279a7ac4dd2ab15e83c19b3af76e93715e59c",
+          "sha256En": "62c347cb38ab553c0b292bfd8bdf9181669d03764dfc7036dc7df04a0e71eb64"
+        }
+      ]
+    },
+    {
+      "id": "root-bvg-parlement",
+      "name": {
+        "fr": "01 - Pétition BVG 0546 & Réponses ministérielles",
+        "en": "01 - OAG Petition 0546 & Ministerial Responses",
+        "es": "01 - Petición BVG 0546 y respuestas ministeriales"
+      },
+      "icon": "folder",
+      "items": [
+        {
+          "id": "bvg-0546-dossier",
+          "name": {
+            "fr": "Pétition BVG 0546 au Commissaire à l'environnement",
+            "en": "OAG Petition 0546 to Commissioner of Environment",
+            "es": "Petición BVG 0546 ante el Comisionado de Medio Ambiente"
+          },
+          "file": "assets/docs/petition-546-cedd-bvg.pdf",
+          "icon": "legal",
+          "badge": "BVG 0546",
+          "translationEnabled": true,
+          "embargo": null,
+          "keywords": [
+            "bvg",
+            "parlement",
+            "reponses",
+            "eccc",
+            "mpo",
+            "dabrusin"
+          ],
+          "sha256": "4f84c0e44495257dbe3b0756bbc8c224b6952cb2ef343b1b53d44051da9dd243"
+        }
+      ]
+    },
+    {
+      "id": "root-chronologie-synthèse",
+      "name": {
+        "fr": "02 - Chronologie & Synthèse trilingue",
+        "en": "02 - Timeline & Trilingual Summary",
+        "es": "02 - Cronología y Resumen trilingüe"
+      },
+      "icon": "shield",
+      "items": [
+        {
+          "id": "chronologie-trilingue",
+          "name": {
+            "fr": "Chronologie officielle trilingue CCE SEM-26-003 (FR / EN / ES)",
+            "en": "Official Trilingual Timeline CEC SEM-26-003 (FR / EN / ES)",
+            "es": "Cronología oficial trilingüe CCA SEM-26-003 (FR / EN / ES)"
+          },
+          "file": "assets/docs/chronologie-cce-sem26003-trilingue-fr-en-es.pdf",
+          "icon": "pdf",
+          "badge": "Trilingue · 6 pp.",
+          "translationEnabled": false,
+          "embargo": null,
+          "keywords": [
+            "chronologie",
+            "timeline",
+            "trilingue",
+            "etapes"
+          ],
+          "sha256": "f028661bde7a8096a655a3bbaf9413b8a380ed9990f18974e4996a679f959287"
+        }
+      ]
+    }
+  ]
+}
