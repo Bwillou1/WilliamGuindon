@@ -205,7 +205,7 @@ function extractAllAttachments(rawEmlText) {
       if (fnMatch && isAttachment) {
         let rawFn = fnMatch[1].trim();
         let filename = decodeRfc2047(rawFn);
-        filename = filename.replace(/[\/\\?%*:|"<>]/g, "_").trim();
+        filename = filename.normalize("NFC").replace(/[\/\\?%*:|"<>]/g, "_").trim();
 
         const isBase64 = /Content-Transfer-Encoding:\s*base64/i.test(headers);
         let base64Data = "";
@@ -316,27 +316,48 @@ async function commitArchiveToGitHub(env, meta, rawBytes, attachments, otsBase64
 
   // 1. EML brut (courriel original complet pour scellement juridique)
   await putGitHubFile(token, repo, `${pathPrefix}/message.eml`, uint8ToBase64(rawBytes), `archive(eml): ${commitSubject}`);
+  await sleep(600);
 
   // 2. Pièces jointes extraites individuellement (photos, PDF, audio)
   if (attachments && attachments.length > 0) {
     for (const att of attachments) {
-      await putGitHubFile(token, repo, `${pathPrefix}/pieces-jointes/${att.filename}`, att.base64, `archive(piece-jointe): ${att.filename}`);
+      try {
+        await putGitHubFile(token, repo, `${pathPrefix}/pieces-jointes/${att.filename}`, att.base64, `archive(piece-jointe): ${att.filename}`);
+        await sleep(600);
+      } catch (attErr) {
+        console.warn("[Pièce jointe] Échec sauvegarde :", att.filename, attErr);
+      }
     }
   }
 
   // 3. Métadonnées JSON
-  const metaJsonStr = JSON.stringify(meta, null, 2);
-  const metaBytes = new TextEncoder().encode(metaJsonStr);
-  await putGitHubFile(token, repo, `${pathPrefix}/meta.json`, uint8ToBase64(metaBytes), `archive(meta): ${commitSubject}`);
+  try {
+    const metaJsonStr = JSON.stringify(meta, null, 2);
+    const metaBytes = new TextEncoder().encode(metaJsonStr);
+    await putGitHubFile(token, repo, `${pathPrefix}/meta.json`, uint8ToBase64(metaBytes), `archive(meta): ${commitSubject}`);
+    await sleep(600);
+  } catch (mErr) {
+    console.warn("[meta.json] Erreur :", mErr);
+  }
 
   // 4. Preuve OpenTimestamps (Bitcoin)
   if (otsBase64) {
-    await putGitHubFile(token, repo, `${pathPrefix}/message.eml.ots`, otsBase64, `archive(ots): ${commitSubject}`);
+    try {
+      await putGitHubFile(token, repo, `${pathPrefix}/message.eml.ots`, otsBase64, `archive(ots): ${commitSubject}`);
+      await sleep(600);
+    } catch (oErr) {
+      console.warn("[ots] Erreur :", oErr);
+    }
   }
 
   // 5. Preuve RFC 3161 TSR (Horodatage officiel eIDAS)
   if (tsrBase64) {
-    await putGitHubFile(token, repo, `${pathPrefix}/message.eml.tsr`, tsrBase64, `archive(tsr): ${commitSubject}`);
+    try {
+      await putGitHubFile(token, repo, `${pathPrefix}/message.eml.tsr`, tsrBase64, `archive(tsr): ${commitSubject}`);
+      await sleep(600);
+    } catch (tErr) {
+      console.warn("[tsr] Erreur :", tErr);
+    }
   }
 
   // 6. Mise à jour du tableau de bord INDEX.md à la racine du dépôt
@@ -348,30 +369,43 @@ async function commitArchiveToGitHub(env, meta, rawBytes, attachments, otsBase64
 }
 
 /**
- * Met à jour le tableau chronologique INDEX.md à la racine du dépôt GitHub privé
+ * Pause asynchrone pour respecter le rythme de rafraîchissement des références Git
+ */
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+/**
+ * Met à jour le tableau chronologique INDEX.md à la racine du dépôt GitHub privé avec retry
  */
 async function updateIndexMarkdown(token, repo, meta, pathPrefix, year, month, day, hours, minutes, shortHash, attachments) {
   const indexUrl = `https://api.github.com/repos/${repo}/contents/INDEX.md`;
-  let existingContent = "";
-  let fileSha = null;
 
-  try {
-    const getRes = await fetch(indexUrl, {
-      headers: {
-        "Authorization": "Bearer " + token,
-        "User-Agent": "WG-Archiver-2040",
-        "Accept": "application/vnd.github.v3+json"
-      }
-    });
-    if (getRes.ok) {
-      const data = await getRes.json();
-      existingContent = base64ToUtf8(data.content || "");
-      fileSha = data.sha;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt > 0) {
+      await sleep(1000 * attempt);
     }
-  } catch (_) {}
 
-  if (!existingContent || !existingContent.includes("| Date (UTC) |")) {
-    existingContent = `# Registre d'Archivage Probatoire Immuable — William Guindon
+    let existingContent = "";
+    let fileSha = null;
+
+    try {
+      const getRes = await fetch(indexUrl, {
+        headers: {
+          "Authorization": "Bearer " + token,
+          "User-Agent": "WG-Archiver-2040",
+          "Accept": "application/vnd.github.v3+json"
+        }
+      });
+      if (getRes.ok) {
+        const data = await getRes.json();
+        existingContent = base64ToUtf8(data.content || "");
+        fileSha = data.sha;
+      }
+    } catch (_) {}
+
+    if (!existingContent || !existingContent.includes("| Date (UTC) |")) {
+      existingContent = `# Registre d'Archivage Probatoire Immuable — William Guindon
 
 Coffre-fort légal et certifié des correspondances officielles, mémoires et dépositions (SEM-26-003 · Échéance 2040).
 Chaque entrée conserve le fichier brut \`.eml\` (RFC 822 / MIME), toutes les pièces jointes extraites dans \`/pieces-jointes/\`, l'empreinte SHA-256/512, le scellement Bitcoin OpenTimestamps (\`.ots\`) et le jeton d'horodatage qualifié RFC 3161 (\`.tsr\` FreeTSA eIDAS).
@@ -379,51 +413,112 @@ Chaque entrée conserve le fichier brut \`.eml\` (RFC 822 / MIME), toutes les pi
 | Date (UTC) | Objet du courriel | De | Pièces jointes | Empreinte SHA-256 | Dossier probatoire |
 |:---|:---|:---|:---|:---|:---|
 `;
+    }
+
+    // Évite l'insertion en double en cas de réessai
+    if (existingContent.includes(pathPrefix)) {
+      return;
+    }
+
+    const cleanTitle = (meta.subject || "(Sans objet)").replace(/\|/g, "-");
+    const cleanFrom = (meta.from || "").replace(/\|/g, "-");
+    
+    let pjCol = "0";
+    if (attachments && attachments.length > 0) {
+      pjCol = `📎 **${attachments.length}** (${attachments.map(a => a.filename).join(", ").slice(0, 30)})`;
+    }
+
+    const newRow = `| ${year}-${month}-${day} ${hours}:${minutes} | **${cleanTitle}** | \`${cleanFrom}\` | ${pjCol} | \`${shortHash}...\` | [📂 Accéder aux pièces](./${pathPrefix}) |\n`;
+    const updatedContent = existingContent.trimEnd() + "\n" + newRow;
+
+    const contentBytes = new TextEncoder().encode(updatedContent);
+    const contentB64 = uint8ToBase64(contentBytes);
+
+    const bodyPayload = {
+      message: `index: ajout archive ${year}-${month}-${day} ${cleanTitle.slice(0, 40)}`,
+      content: contentB64
+    };
+    if (fileSha) bodyPayload.sha = fileSha;
+
+    const putRes = await fetch(indexUrl, {
+      method: "PUT",
+      headers: {
+        "Authorization": "Bearer " + token,
+        "User-Agent": "WG-Archiver-2040",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(bodyPayload)
+    });
+
+    if (putRes.ok) {
+      return;
+    }
+
+    if (putRes.status === 409 || putRes.status >= 500) {
+      continue;
+    }
+    break;
   }
-
-  const cleanTitle = (meta.subject || "(Sans objet)").replace(/\|/g, "-");
-  const cleanFrom = (meta.from || "").replace(/\|/g, "-");
-  
-  let pjCol = "0";
-  if (attachments && attachments.length > 0) {
-    pjCol = `📎 **${attachments.length}** (${attachments.map(a => a.filename).join(", ").slice(0, 30)})`;
-  }
-
-  const newRow = `| ${year}-${month}-${day} ${hours}:${minutes} | **${cleanTitle}** | \`${cleanFrom}\` | ${pjCol} | \`${shortHash}...\` | [📂 Accéder aux pièces](./${pathPrefix}) |\n`;
-  const updatedContent = existingContent.trimEnd() + "\n" + newRow;
-
-  const contentBytes = new TextEncoder().encode(updatedContent);
-  const contentB64 = uint8ToBase64(contentBytes);
-
-  const bodyPayload = {
-    message: `index: ajout archive ${year}-${month}-${day} ${cleanTitle.slice(0, 40)}`,
-    content: contentB64
-  };
-  if (fileSha) bodyPayload.sha = fileSha;
-
-  await fetch(indexUrl, {
-    method: "PUT",
-    headers: {
-      "Authorization": "Bearer " + token,
-      "User-Agent": "WG-Archiver-2040",
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(bodyPayload)
-  });
 }
 
+/**
+ * Pousse un fichier vers GitHub avec encodage d'URL strict et gestion des conflits (409)
+ */
 async function putGitHubFile(token, repo, path, base64Content, commitMessage) {
-  const url = `https://api.github.com/repos/${repo}/contents/${path}`;
-  await fetch(url, {
-    method: "PUT",
-    headers: {
-      "Authorization": "Bearer " + token,
-      "User-Agent": "WG-Archiver-2040",
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      message: commitMessage,
-      content: base64Content
-    })
-  });
+  // Encodage individuel de chaque segment du chemin pour supporter les espaces, accents et caractères spéciaux
+  const encodedPath = path.split("/").map(seg => encodeURIComponent(seg)).join("/");
+  const url = `https://api.github.com/repos/${repo}/contents/${encodedPath}`;
+
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt > 0) {
+      await sleep(1000 * attempt);
+    }
+
+    try {
+      let existingSha = undefined;
+      const getRes = await fetch(url, {
+        headers: {
+          "Authorization": "Bearer " + token,
+          "User-Agent": "WG-Archiver-2040",
+          "Accept": "application/vnd.github.v3+json"
+        }
+      });
+      if (getRes.ok) {
+        const data = await getRes.json();
+        existingSha = data.sha;
+      }
+
+      const bodyPayload = {
+        message: commitMessage,
+        content: base64Content
+      };
+      if (existingSha) bodyPayload.sha = existingSha;
+
+      const putRes = await fetch(url, {
+        method: "PUT",
+        headers: {
+          "Authorization": "Bearer " + token,
+          "User-Agent": "WG-Archiver-2040",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(bodyPayload)
+      });
+
+      if (putRes.ok) {
+        return true;
+      }
+
+      const errText = await putRes.text();
+      console.warn(`[putGitHubFile] Tentative ${attempt + 1} (${putRes.status}) pour ${path}:`, errText);
+
+      // Si conflit de concurrence (409) ou erreur temporaire, on réessaie
+      if (putRes.status === 409 || putRes.status >= 500) {
+        continue;
+      }
+      break;
+    } catch (fetchErr) {
+      console.warn(`[putGitHubFile] Erreur tentative ${attempt + 1} pour ${path}:`, fetchErr);
+    }
+  }
+  return false;
 }
