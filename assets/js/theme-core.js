@@ -3777,35 +3777,34 @@
         overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:10005;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;opacity:0;pointer-events:none;transition:opacity 0.25s ease;';
 
         overlay.innerHTML = `
-          <div class="cce-notif-dialog-card" style="background:var(--bg-card,#111813);border:1.5px solid #d97706;border-radius:14px;max-width:520px;width:100%;padding:22px 20px;box-shadow:0 14px 44px rgba(0,0,0,0.65);color:var(--text,#f9fafb);box-sizing:border-box;text-align:left;transform:translateY(12px) scale(0.98);transition:transform 0.25s cubic-bezier(0.16,1,0.3,1);font-family:system-ui,-apple-system,sans-serif;">
-            <div class="cce-notif-dialog-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(217,119,6,0.3);padding-bottom:12px;">
+          <div class="cce-notif-dialog-card" style="background:var(--bg-card,#111813);border:1.5px solid #059669;border-radius:14px;max-width:520px;width:100%;padding:22px 20px;box-shadow:0 14px 44px rgba(0,0,0,0.65);color:var(--text,#f9fafb);box-sizing:border-box;text-align:left;transform:translateY(12px) scale(0.98);transition:transform 0.25s cubic-bezier(0.16,1,0.3,1);font-family:system-ui,-apple-system,sans-serif;">
+            <div class="cce-notif-dialog-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(5,150,105,0.3);padding-bottom:12px;">
               <div style="display:flex;align-items:center;gap:10px;">
-                <span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;background:rgba(217,119,6,0.15);color:#d97706;flex-shrink:0;">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;background:rgba(5,150,105,0.15);color:#059669;flex-shrink:0;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 </span>
                 <div>
-                  <h3 id="petition-pending-title" style="margin:0;font-size:16px;font-weight:700;color:var(--text,#ffffff);line-height:1.3;">Pétition e-7834 — En cours de parrainage</h3>
-                  <span style="font-size:11.5px;color:#d97706;font-weight:600;">Parlement du Canada · Chambre des communes</span>
+                  <h3 id="petition-pending-title" style="margin:0;font-size:16px;font-weight:700;color:var(--text,#ffffff);line-height:1.3;">Pétition e-7834 — Autorisation accordée</h3>
+                  <span style="font-size:11.5px;color:#059669;font-weight:600;">Parlement du Canada · Chambre des communes</span>
                 </div>
               </div>
               <button type="button" class="cce-notif-dialog-close" aria-label="Fermer la boîte de dialogue" style="background:transparent;border:none;font-size:26px;line-height:1;color:var(--text-muted,#94a3b8);cursor:pointer;padding:4px 8px;border-radius:6px;">&times;</button>
             </div>
             <div style="margin:16px 0 14px;font-size:13.5px;line-height:1.6;color:var(--text,#f9fafb);">
-              <div style="background:rgba(220,38,38,0.12);border-left:4px solid #dc2626;padding:10px 14px;border-radius:0 6px 6px 0;margin-bottom:14px;font-size:13px;color:var(--text,#ffffff);">
-                <strong>Statut parlementaire :</strong> Demande transmise à Madeleine Chenette (Thérèse-De Blainville) le 31 oct. 2026 (20 h 34 HE) suite au refus formel d'Anna Gainey (19 h 18 HE). En attente d'autorisation de publication.
+              <div style="background:rgba(5,150,105,0.12);border-left:4px solid #059669;padding:10px 14px;border-radius:0 6px 6px 0;margin-bottom:14px;font-size:13px;color:var(--text,#ffffff);">
+                <strong>Statut parlementaire :</strong> Autorisation officielle de publication accordée par Madeleine Chenette (Thérèse-De Blainville). Rencontre de travail envisagée en décembre 2026 / janvier 2027.
               </div>
               <p style="margin:0 0 10px;">
-                La pétition <strong>e-7834</strong> est enregistrée auprès du greffe de la Chambre des communes du Canada avec 5 citoyens appuyeurs vérifiés. <strong>Elle est toujours retenue en attente d'autorisation</strong> : William attend l'approbation formelle de la députée de circonscription pour procéder à l'ouverture publique des signatures sur <em>NosCommunes.ca</em>.
+                La pétition <strong>e-7834</strong> a reçu l'autorisation officielle de publication de la députée de circonscription <strong>Madeleine Chenette</strong>. Les citoyennes et citoyens pourront signer la pétition sur <em>NosCommunes.ca</em> dès la parution publique.
               </p>
               <p style="margin:0;font-size:12.5px;color:var(--text-muted,#94a3b8);">
-                Conformément aux règles parlementaires fédérales, l'accès public pour signer en ligne débutera dès l'autorisation officielle de la députée.
+                Une rencontre bilatérale est envisagée prochainement pour assurer le suivi parlementaire de ce dossier civique.
               </p>
             </div>
             <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.1);padding-top:14px;margin-top:16px;">
-              <a href="adultisme.html#chrono-e7834" style="font-size:12px;padding:7px 12px;border-radius:6px;border:1px solid #dc2626;color:#fca5a5;text-decoration:none;display:inline-flex;align-items:center;background:rgba(220,38,38,0.15);font-weight:700;">Chronomètre officiel e-7834 ⏱</a>
+              <a href="e7834.html" style="font-size:12px;padding:7px 12px;border-radius:6px;border:1px solid #059669;color:#34d399;text-decoration:none;display:inline-flex;align-items:center;background:rgba(5,150,105,0.15);font-weight:700;">Dossier officiel e-7834 ↗</a>
               <a href="https://www.noscommunes.ca/petitions/fr/Petitioner/PetitionDetails?Petition=e-7834" target="_blank" rel="noopener noreferrer" style="font-size:12px;padding:7px 12px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);color:var(--text,#f9fafb);text-decoration:none;display:inline-flex;align-items:center;background:rgba(255,255,255,0.05);">NosCommunes.ca ↗</a>
-              <a href="adultisme.html#chronologie-parrainage" style="font-size:12px;padding:7px 12px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);color:var(--text,#f9fafb);text-decoration:none;display:inline-flex;align-items:center;background:rgba(255,255,255,0.05);">Chronologie ↗</a>
-              <button type="button" class="btn-close-pending-modal" style="font-size:12px;padding:7px 18px;border-radius:6px;background:#d97706;border:1px solid #b45309;font-weight:700;color:#ffffff;cursor:pointer;">Compris</button>
+              <button type="button" class="btn-close-pending-modal" style="font-size:12px;padding:7px 18px;border-radius:6px;background:#059669;border:1px solid #047857;font-weight:700;color:#ffffff;cursor:pointer;">Compris</button>
             </div>
           </div>
         `;
