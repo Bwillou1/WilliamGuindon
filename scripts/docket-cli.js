@@ -30,8 +30,14 @@ function loadConfig() {
   }
 }
 
+function resolveFsPath(rawFile) {
+  if (!rawFile) return '';
+  let clean = decodeURIComponent(rawFile.replace(/^\/+/, ''));
+  return path.join(ROOT_DIR, clean);
+}
+
 function calculateFileSha256(filePath) {
-  const absPath = path.isAbsolute(filePath) ? filePath : path.join(ROOT_DIR, filePath);
+  const absPath = path.isAbsolute(filePath) ? filePath : resolveFsPath(filePath);
   if (!fs.existsSync(absPath)) return null;
   const buffer = fs.readFileSync(absPath);
   return crypto.createHash('sha256').update(buffer).digest('hex');
@@ -68,8 +74,8 @@ function cmdValidate(config) {
   console.log(`📂 ${items.length} pièces documentaires référencées dans l'arborescence.`);
 
   for (const item of items) {
-    const relPath = item.file.replace(/^\/+/, '');
-    const absPath = path.join(ROOT_DIR, relPath);
+    const absPath = resolveFsPath(item.file);
+    const relPath = path.relative(ROOT_DIR, absPath);
     if (!fs.existsSync(absPath)) {
       console.error(`  ❌ Fichier manquant : ${relPath} (ID: ${item.id})`);
       errors++;
@@ -118,11 +124,11 @@ function cmdScan(config) {
 
   let updatedCount = 0;
   for (const item of items) {
-    const relPath = item.file.replace(/^\/+/, '');
-    const absPath = path.join(ROOT_DIR, relPath);
+    const absPath = resolveFsPath(item.file);
+    const relPath = path.relative(ROOT_DIR, absPath);
     if (fs.existsSync(absPath)) {
       const computed = calculateFileSha256(absPath);
-      const bname = path.basename(relPath);
+      const bname = path.basename(absPath);
       if (!hashes.has(bname) || hashes.get(bname) !== computed) {
         hashes.set(bname, computed);
         updatedCount++;
@@ -152,7 +158,7 @@ function cmdStatus(config) {
   const items = getAllConfigItems(config.tree_structure || []);
   let totalBytes = 0;
   for (const item of items) {
-    const absPath = path.join(ROOT_DIR, item.file.replace(/^\/+/, ''));
+    const absPath = resolveFsPath(item.file);
     if (fs.existsSync(absPath)) {
       totalBytes += fs.statSync(absPath).size;
     }
