@@ -33,6 +33,19 @@ export default {
       const messageId = message.headers.get("message-id") || "";
       const dateHeader = message.headers.get("date") || "";
 
+      // Déclencheur sécurisé de maintenance pour William Guindon (depuis guindonwilliam2@gmail.com)
+      if (message.from && message.from.includes("guindonwilliam2@gmail.com") && decodedSubject.toUpperCase().includes("REPARER-ARCHIVES")) {
+        ctx.waitUntil((async () => {
+          try {
+            await repairHistoricalArchives(env);
+          } catch (rErr) {
+            console.error("[Maintenance] Erreur réparation :", rErr);
+          }
+        })());
+        await message.forward(SAFE_DESTINATION);
+        return;
+      }
+
       // 3. Extraction automatique de toutes les pièces jointes (photos, PDF, etc.)
       const attachments = extractAllAttachments(rawText);
 
@@ -651,4 +664,176 @@ function generateProbatoryCertificate(meta, pathPrefix, attachments) {
   </div>
 </body>
 </html>`;
+}
+
+/**
+ * Répare les archives historiques incomplètes ou comportant une anomalie de nommage
+ */
+async function repairHistoricalArchives(env) {
+  const token = env.GITHUB_ARCHIVE_TOKEN;
+  const repo = env.GITHUB_ARCHIVE_REPO;
+  const logs = [];
+
+  async function getFile(path) {
+    const encoded = path.split("/").map(encodeURIComponent).join("/");
+    const res = await fetch(`https://api.github.com/repos/${repo}/contents/${encoded}`, {
+      headers: {
+        "Authorization": "Bearer " + token,
+        "User-Agent": "WG-Archiver-2040",
+        "Accept": "application/vnd.github.v3+json"
+      }
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  }
+
+  async function deleteFile(path, sha, commitMsg) {
+    const encoded = path.split("/").map(encodeURIComponent).join("/");
+    const res = await fetch(`https://api.github.com/repos/${repo}/contents/${encoded}`, {
+      method: "DELETE",
+      headers: {
+        "Authorization": "Bearer " + token,
+        "User-Agent": "WG-Archiver-2040",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message: commitMsg, sha: sha })
+    });
+    return res.ok;
+  }
+
+  // 1. Réparation du dossier 23h13 (abecb344)
+  try {
+    const folder1 = "archives/2026/11/2026-11-30_23h13_demande-d-acces-aux-documents-dossier-stablex_abecb344";
+    const emlData = await getFile(`${folder1}/message.eml`);
+    if (emlData && emlData.content) {
+      const rawEmlBase64 = emlData.content.replace(/\s/g, "");
+      const rawBin = atob(rawEmlBase64);
+      const rawBytes = new Uint8Array(rawBin.length);
+      for (let i = 0; i < rawBin.length; i++) rawBytes[i] = rawBin.charCodeAt(i);
+      const rawText = new TextDecoder("utf-8", { fatal: false }).decode(rawBytes);
+
+      const hash256 = await crypto.subtle.digest("SHA-256", rawBytes);
+      const sha256Hex = Array.from(new Uint8Array(hash256)).map(b => b.toString(16).padStart(2, "0")).join("");
+      const hash512 = await crypto.subtle.digest("SHA-512", rawBytes);
+      const sha512Hex = Array.from(new Uint8Array(hash512)).map(b => b.toString(16).padStart(2, "0")).join("");
+
+      const attachments = extractAllAttachments(rawText);
+
+      for (const att of attachments) {
+        await putGitHubFile(token, repo, `${folder1}/pieces-jointes/${att.filename}`, att.base64, `archive(piece-jointe): ${att.filename}`);
+        await sleep(600);
+      }
+
+      const meta = {
+        from: "William Guindon <guindonwilliam2@gmail.com>",
+        to: "archive@williamguindon.me",
+        subject: "Demande d'accès aux documents – Dossier Stablex (Cellule 6)",
+        messageId: "<CAKMgxLabPKtiCj7OpsR=bjXrLDhemDpcBoQJny8g3OEZXzG64g@mail.gmail.com>",
+        dateHeader: "Mon, 30 Nov 2026 18:13:20 -0500",
+        receivedAt: "2026-11-30T23:13:20.000Z",
+        sha256: sha256Hex,
+        sha512: sha512Hex,
+        rawSizeBytes: rawBytes.byteLength,
+        attachmentsCount: attachments.length,
+        attachmentsList: attachments.map(a => a.filename)
+      };
+
+      let otsBase64 = null;
+      try {
+        const otsRes = await fetch("https://alice.btc.calendar.opentimestamps.org/digest", {
+          method: "POST",
+          headers: { "Content-Type": "application/octet-stream" },
+          body: hash256
+        });
+        if (otsRes.ok) {
+          const otsBytes = await otsRes.arrayBuffer();
+          otsBase64 = uint8ToBase64(new Uint8Array(otsBytes));
+          meta.opentimestamps = "anchored-alice-pool";
+          await putGitHubFile(token, repo, `${folder1}/message.eml.ots`, otsBase64, `archive(ots): ${meta.subject.slice(0, 60)}`);
+          await sleep(600);
+        }
+      } catch (_) {}
+
+      let tsrBase64 = null;
+      try {
+        const tsReq = buildRfc3161Request(new Uint8Array(hash256));
+        const tsaRes = await fetch("https://freetsa.org/tsr", {
+          method: "POST",
+          headers: { "Content-Type": "application/timestamp-query" },
+          body: tsReq
+        });
+        if (tsaRes.ok) {
+          const tsrBytes = await tsaRes.arrayBuffer();
+          tsrBase64 = uint8ToBase64(new Uint8Array(tsrBytes));
+          meta.rfc3161 = "freetsa-eidas-certified";
+          await putGitHubFile(token, repo, `${folder1}/message.eml.tsr`, tsrBase64, `archive(tsr): ${meta.subject.slice(0, 60)}`);
+          await sleep(600);
+        }
+      } catch (_) {}
+
+      const metaBytes = new TextEncoder().encode(JSON.stringify(meta, null, 2));
+      await putGitHubFile(token, repo, `${folder1}/meta.json`, uint8ToBase64(metaBytes), `archive(meta): ${meta.subject.slice(0, 60)}`);
+      await sleep(600);
+
+      const certHtml = generateProbatoryCertificate(meta, folder1, attachments);
+      const certBytes = new TextEncoder().encode(certHtml);
+      await putGitHubFile(token, repo, `${folder1}/certificat-probatoire.html`, uint8ToBase64(certBytes), `archive(certificat): ${meta.subject.slice(0, 60)}`);
+      await sleep(600);
+
+      await updateIndexMarkdown(token, repo, meta, folder1, "2026", "11", "30", "23", "13", "abecb344", attachments);
+      logs.push("23h13 (abecb344) : 100% repare");
+    }
+  } catch (err1) {
+    logs.push("23h13 (abecb344) Erreur: " + String(err1));
+  }
+
+  // 2. Réparation du dossier 23h45 (2705085e)
+  try {
+    const folder2 = "archives/2026/11/2026-11-30_23h45_fwd-demande-d-acces-aux-documents-dossier-sta_2705085e";
+    const emlData2 = await getFile(`${folder2}/message.eml`);
+    if (emlData2 && emlData2.content) {
+      const rawEmlBase64 = emlData2.content.replace(/\s/g, "");
+      const rawBin = atob(rawEmlBase64);
+      const rawBytes = new Uint8Array(rawBin.length);
+      for (let i = 0; i < rawBin.length; i++) rawBytes[i] = rawBin.charCodeAt(i);
+      const rawText = new TextDecoder("utf-8", { fatal: false }).decode(rawBytes);
+
+      const attachments2 = extractAllAttachments(rawText);
+
+      for (const att of attachments2) {
+        await putGitHubFile(token, repo, `${folder2}/pieces-jointes/${att.filename}`, att.base64, `archive(piece-jointe): ${att.filename}`);
+        await sleep(600);
+      }
+
+      const badFile = await getFile(`${folder2}/pieces-jointes/Formulaire accèsV2026.pd`);
+      if (badFile && badFile.sha) {
+        await deleteFile(`${folder2}/pieces-jointes/Formulaire accèsV2026.pd`, badFile.sha, "fix(archiver): suppression du fichier tronque .pd remplace par .pdf");
+        await sleep(600);
+      }
+
+      const metaData2 = await getFile(`${folder2}/meta.json`);
+      let meta2 = null;
+      if (metaData2 && metaData2.content) {
+        meta2 = JSON.parse(base64ToUtf8(metaData2.content));
+        meta2.attachmentsList = attachments2.map(a => a.filename);
+        meta2.attachmentsCount = attachments2.length;
+        const metaBytes = new TextEncoder().encode(JSON.stringify(meta2, null, 2));
+        await putGitHubFile(token, repo, `${folder2}/meta.json`, uint8ToBase64(metaBytes), "fix(meta): mise a jour de la liste des pieces jointes avec extension .pdf");
+        await sleep(600);
+      }
+
+      if (meta2) {
+        const certHtml2 = generateProbatoryCertificate(meta2, folder2, attachments2);
+        const certBytes2 = new TextEncoder().encode(certHtml2);
+        await putGitHubFile(token, repo, `${folder2}/certificat-probatoire.html`, uint8ToBase64(certBytes2), "archive(certificat): Certificat de scellement probatoire");
+        await sleep(600);
+      }
+
+      logs.push("23h45 (2705085e) : 100% repare");
+    }
+  } catch (err2) {
+    logs.push("23h45 (2705085e) Erreur: " + String(err2));
+  }
+
+  return logs;
 }
