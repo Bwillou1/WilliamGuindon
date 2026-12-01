@@ -135,7 +135,9 @@ export default {
  */
 function decodeRfc2047(text) {
   if (!text) return "";
-  return text.replace(/=\?([^?]+)\?([BQbq])\?([^?]+)\?=/g, (_, charset, encoding, data) => {
+  // Dépliage des en-têtes RFC 2822 / RFC 2047 : suppression des retours à la ligne au milieu des mots encodés
+  const cleaned = text.replace(/(\?=\r?\n[ \t]+=\?)/g, "?==?").replace(/\r?\n[ \t]+/g, " ");
+  return cleaned.replace(/=\?([^?]+)\?([BQbq])\?([^?]+)\?=/g, (_, charset, encoding, data) => {
     const enc = encoding.toUpperCase();
     if (enc === "B") {
       try {
@@ -196,16 +198,33 @@ function extractAllAttachments(rawEmlText) {
       const headers = part.slice(0, splitIndex);
       const body = part.slice(splitIndex).trim();
 
-      const fnMatch = headers.match(/filename\*?=(?:UTF-8''|"?)?([^"\r\n;]+)"?/i) ||
-                      headers.match(/name\*?=(?:UTF-8''|"?)?([^"\r\n;]+)"?/i);
+      // Dépliage des en-têtes MIME (RFC 2822 / RFC 2047)
+      // Élimine les retours à la ligne insérés par les serveurs de messagerie (ex: Gmail) au milieu d'un nom de fichier
+      let unfoldedHeaders = headers.replace(/(\?=\r?\n[ \t]+=\?)/g, "?==?");
+      unfoldedHeaders = unfoldedHeaders.replace(/\r?\n[ \t]+/g, " ");
 
-      const isAttachment = /Content-Disposition:\s*(?:attachment|inline)/i.test(headers) ||
-                           /Content-Type:\s*(?:image|video|audio|application)\//i.test(headers);
+      const fnMatch = unfoldedHeaders.match(/filename\*?=(?:UTF-8''|"?)?([^"\r\n;]+)"?/i) ||
+                      unfoldedHeaders.match(/name\*?=(?:UTF-8''|"?)?([^"\r\n;]+)"?/i);
+
+      const isAttachment = /Content-Disposition:\s*(?:attachment|inline)/i.test(unfoldedHeaders) ||
+                           /Content-Type:\s*(?:image|video|audio|application)\//i.test(unfoldedHeaders);
 
       if (fnMatch && isAttachment) {
         let rawFn = fnMatch[1].trim();
         let filename = decodeRfc2047(rawFn);
+        if (filename.includes("%")) {
+          try { filename = decodeURIComponent(filename); } catch (_) {}
+        }
         filename = filename.normalize("NFC").replace(/[\/\\?%*:|"<>]/g, "_").trim();
+
+        // Correction de sécurité si l'extension a été tronquée lors d'un découpage MIME
+        if (/\.pd$/i.test(filename) && /application\/pdf/i.test(unfoldedHeaders)) {
+          filename = filename.replace(/\.pd$/i, ".pdf");
+        } else if (!/\.[a-z0-9]{2,5}$/i.test(filename)) {
+          if (/application\/pdf/i.test(unfoldedHeaders)) filename += ".pdf";
+          else if (/image\/png/i.test(unfoldedHeaders)) filename += ".png";
+          else if (/image\/jpe?g/i.test(unfoldedHeaders)) filename += ".jpg";
+        }
 
         const isBase64 = /Content-Transfer-Encoding:\s*base64/i.test(headers);
         let base64Data = "";
