@@ -5313,7 +5313,7 @@
       modal.innerHTML = `<div style="width:min(76vw,780px);min-height:min(64vh,460px);max-height:88vh;overflow-y:auto;background:var(--bg-card,#ffffff);color:var(--text,#0f172a);border:2px solid #059669;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,0.35);padding:clamp(22px,4vw,38px);display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
           <span style="display:inline-flex;align-items:center;gap:8px;background:#065f46;color:#ffffff;padding:5px 12px;border-radius:999px;font-size:0.78rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;">${badge}</span>
-          <button type="button" id="wg-pet-close-btn" disabled style="padding:7px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.45);background:rgba(148,163,184,0.12);color:inherit;font-size:0.85rem;font-weight:700;cursor:not-allowed;opacity:0.65;">${closeLabel} (3s)</button>
+          <button type="button" id="wg-pet-close-btn" disabled style="padding:7px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.45);background:rgba(148,163,184,0.12);color:inherit;font-size:0.85rem;font-weight:700;cursor:not-allowed;opacity:0.65;">${closeLabel} (5s)</button>
         </div>
         <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;">
           <img src="/assets/media/william-guindon.webp" alt="William Guindon" width="96" height="96" style="width:88px;height:88px;border-radius:16px;object-fit:cover;border:2px solid #059669;flex-shrink:0;">
@@ -5332,7 +5332,7 @@
 
       const closeBtn = document.getElementById('wg-pet-close-btn');
       const signLink = document.getElementById('wg-pet-sign-link');
-      let sec = 3;
+      let sec = 5;
       const timer = setInterval(() => {
         sec--;
         if (sec > 0) {
