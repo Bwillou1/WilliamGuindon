@@ -16,6 +16,24 @@
  */
 
 export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.pathname === "/repair") {
+      try {
+        const logs = await repairHistoricalArchives(env);
+        return new Response(JSON.stringify({ ok: true, logs }, null, 2), {
+          headers: { "Content-Type": "application/json" }
+        });
+      } catch (err) {
+        return new Response(JSON.stringify({ ok: false, error: String(err) }, null, 2), {
+          status: 500,
+          headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return new Response("WG Probatoire Archive Worker", { status: 200 });
+  },
+
   async email(message, env, ctx) {
     const SAFE_DESTINATION = "guindonwilliam2@gmail.com";
 

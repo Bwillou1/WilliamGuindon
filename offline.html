@@ -754,7 +754,11 @@
           }
           if (reloadLabel) reloadLabel.textContent = "Connecté !";
           setTimeout(function() {
-            window.location.replace('/');
+            if (window.self !== window.top) {
+              window.top.location.reload();
+            } else {
+              window.location.replace('/');
+            }
           }, 400);
         })
         .catch(function() {

@@ -2348,6 +2348,10 @@
               <div class="mmenu-quick-links">
                 <span class="mobile-flat-group-title">${isEn ? 'Quick Shortcuts' : (isEs ? 'Accesos rápidos' : 'Accès rapides')}</span>
                 <div class="mmenu-quick-grid">
+                  <a href="dossier-journalistes.html" class="mmenu-quick-item">
+                    <span>${mSvg.folder}</span>
+                    <small>${isEn ? 'Evidence' : (isEs ? 'Pruebas' : 'Dossier preuves')}</small>
+                  </a>
                   <a href="apercu.html" class="mmenu-quick-item">
                     <span>${mSvg.book}</span>
                     <small>Vulgarisation</small>
@@ -2355,10 +2359,6 @@
                   <a href="registre.html" class="mmenu-quick-item">
                     <span>${mSvg.scale}</span>
                     <small>Registre CCE</small>
-                  </a>
-                  <a href="live.html" class="mmenu-quick-item">
-                    <span>${mSvg.clock}</span>
-                    <small>Horloge 16 oct.</small>
                   </a>
                   <a href="presse.html" class="mmenu-quick-item">
                     <span>${mSvg.news}</span>
@@ -2375,6 +2375,11 @@
                 <span class="mmenu-panel-heading">${mSvg.folder} ${isEn ? 'Investigation & CEC' : (isEs ? 'Expediente CCE' : 'Dossier CCE & Enquêtes')}</span>
               </div>
               <div class="mmenu-links-list">
+                <a href="dossier-journalistes.html" class="mobile-flat-link">
+                  <span class="mobile-link-icon">${mSvg.search}</span>
+                  <span class="mobile-link-text">Dossier preuves &amp; journalistes (222 pièces)</span>
+                  <span class="mobile-link-arrow">›</span>
+                </a>
                 <a href="stablex.html" class="mobile-flat-link">
                   <span class="mobile-link-icon">${mSvg.folder}</span>
                   <span class="mobile-link-text">Dossier d'enquête Stablex</span>
@@ -2388,11 +2393,6 @@
                 <a href="registre.html" class="mobile-flat-link">
                   <span class="mobile-link-icon">${mSvg.scale}</span>
                   <span class="mobile-link-text">Registre officiel CCE (Direct)</span>
-                  <span class="mobile-link-arrow">›</span>
-                </a>
-                <a href="dossier-journalistes.html" class="mobile-flat-link">
-                  <span class="mobile-link-icon">${mSvg.search}</span>
-                  <span class="mobile-link-text">Explorateur documentaire (222 pièces)</span>
                   <span class="mobile-link-arrow">›</span>
                 </a>
                 <a href="enquete-partis.html" class="mobile-flat-link">
