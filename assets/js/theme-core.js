@@ -5279,10 +5279,86 @@
     document.head.appendChild(sWatcher);
   }
 
+  function initGlobalPetitionModal() {
+    try {
+      if (window.location.hostname === 'archive.williamguindon.me') return;
+      const p = window.location.pathname || '';
+      if (p.includes('viewer.html') || p.includes('lecteur.html') || p.includes('offline.html') || p.includes('dossier-journalistes.html') || p.includes('console-admin.html') || p.includes('admin.html')) return;
+      if (localStorage.getItem('wg_petition_e7834_dismissed') === '1') return;
+      if (document.getElementById('wg-petition-e7834-modal')) return;
+
+      const isEn = p.startsWith('/en/');
+      const isEs = p.startsWith('/es/');
+      const url = isEn
+        ? 'https://www.noscommunes.ca/petitions/en/Petition/Sign/e-7834'
+        : 'https://www.noscommunes.ca/petitions/fr/Petition/Sign/e-7834';
+      const badge = isEn ? 'Official Parliamentary Petition · e-7834' : (isEs ? 'Petición Parlamentaria Oficial · e-7834' : 'Pétition parlementaire officielle · e-7834');
+      const title = isEn ? 'Take 1 minute to sign a petition that gives a voice' : (isEs ? 'Tómese 1 minuto para firmar una petición que da voz' : 'Prenez 1 minute pour signer une pétition qui donne une voix');
+      const desc = isEn
+        ? 'Official House of Commons petition <strong>e-7834</strong> is now open. Your signature gives a direct citizen voice and requires an official federal response in Parliament.'
+        : (isEs
+          ? 'La petición oficial <strong>e-7834</strong> ante la Cámara de los Comunes de Canadá ya está abierta. Su firma da voz ciudadana directa y exige una respuesta oficial del gobierno federal.'
+          : 'La pétition officielle <strong>e-7834</strong> est ouverte à la Chambre des communes du Canada. Votre signature donne une voix citoyenne directe et oblige le gouvernement fédéral à déposer une réponse officielle au Parlement.');
+      const cta = isEn ? 'Sign Petition e-7834 ↗' : (isEs ? 'Firmar la petición e-7834 ↗' : 'Signer la pétition e-7834 ↗');
+      const closeLabel = isEn ? 'Close' : (isEs ? 'Cerrar' : 'Fermer');
+      const note = isEn ? 'Will not appear again once closed.' : (isEs ? 'No volverá a mostrarse al cerrarla.' : "Ne s'affichera plus une fois fermé.");
+      const linkLbl = isEn ? 'Official link:' : (isEs ? 'Enlace oficial:' : 'Lien officiel :');
+
+      const modal = document.createElement('div');
+      modal.id = 'wg-petition-e7834-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'wg-pet-title');
+      modal.style.cssText = 'display:flex;position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,0.72);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;';
+      modal.innerHTML = `<div style="width:min(76vw,780px);min-height:min(64vh,460px);max-height:88vh;overflow-y:auto;background:var(--bg-card,#ffffff);color:var(--text,#0f172a);border:2px solid #059669;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,0.35);padding:clamp(22px,4vw,38px);display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <span style="display:inline-flex;align-items:center;gap:8px;background:#065f46;color:#ffffff;padding:5px 12px;border-radius:999px;font-size:0.78rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;">${badge}</span>
+          <button type="button" id="wg-pet-close-btn" disabled style="padding:7px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.45);background:rgba(148,163,184,0.12);color:inherit;font-size:0.85rem;font-weight:700;cursor:not-allowed;opacity:0.65;">${closeLabel} (3s)</button>
+        </div>
+        <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;">
+          <img src="/assets/media/william-guindon.webp" alt="William Guindon" width="96" height="96" style="width:88px;height:88px;border-radius:16px;object-fit:cover;border:2px solid #059669;flex-shrink:0;">
+          <div style="flex:1;min-width:220px;">
+            <h2 id="wg-pet-title" style="margin:0 0 10px;font-size:clamp(1.3rem,2.5vw,1.85rem);line-height:1.25;color:#065f46;">${title}</h2>
+            <p style="margin:0 0 10px;font-size:1rem;line-height:1.58;">${desc}</p>
+            <p style="margin:0;font-size:0.88rem;word-break:break-all;opacity:0.88;">${linkLbl} <a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#059669;font-weight:700;text-decoration:underline;">${url}</a></p>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid rgba(148,163,184,0.25);padding-top:14px;">
+          <a id="wg-pet-sign-link" href="${url}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;background:#059669;color:#ffffff;font-weight:800;font-size:1rem;text-decoration:none;box-shadow:0 6px 18px rgba(5,150,105,0.3);">${cta}</a>
+          <span style="font-size:0.8rem;opacity:0.75;">${note}</span>
+        </div>
+      </div>`;
+      document.body.appendChild(modal);
+
+      const closeBtn = document.getElementById('wg-pet-close-btn');
+      const signLink = document.getElementById('wg-pet-sign-link');
+      let sec = 3;
+      const timer = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+          closeBtn.textContent = `${closeLabel} (${sec}s)`;
+        } else {
+          clearInterval(timer);
+          closeBtn.disabled = false;
+          closeBtn.style.cursor = 'pointer';
+          closeBtn.style.opacity = '1';
+          closeBtn.textContent = `✕ ${closeLabel}`;
+        }
+      }, 1000);
+      function dismiss() {
+        try { localStorage.setItem('wg_petition_e7834_dismissed', '1'); } catch (_) {}
+        modal.remove();
+      }
+      closeBtn.addEventListener('click', () => { if (!closeBtn.disabled) dismiss(); });
+      if (signLink) signLink.addEventListener('click', dismiss);
+    } catch (_) {}
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       initApp();
       initGlobalSimpleMode();
+      initGlobalPetitionModal();
       setTimeout(initLegalGlossaryTooltips, 300);
       loadVideoJsEnhancementsIfNeeded();
       loadGpuShaderIfNeeded();
@@ -5292,6 +5368,7 @@
   } else {
     initApp();
     initGlobalSimpleMode();
+    initGlobalPetitionModal();
     setTimeout(initLegalGlossaryTooltips, 300);
     loadVideoJsEnhancementsIfNeeded();
     loadGpuShaderIfNeeded();
