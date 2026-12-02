@@ -5354,6 +5354,18 @@
     } catch (_) {}
   }
 
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('.lang-select-btn') : null;
+    if (!btn) return;
+    const l = (btn.getAttribute('data-lang') || '').toLowerCase();
+    if (l === 'fr' || l === 'en' || l === 'es') {
+      document.cookie = 'wg_lang=' + l + '; path=/; max-age=31536000; SameSite=Lax';
+    }
+  }, true);
+  document.addEventListener('swup:contentReplaced', () => {
+    setTimeout(initGlobalPetitionModal, 50);
+  });
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       initApp();

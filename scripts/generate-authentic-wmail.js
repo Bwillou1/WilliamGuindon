@@ -857,7 +857,7 @@ const fullHtml = `<!doctype html>
   } catch(e) {}
 })();
 </script>
-<script src="assets/js/theme-core.js?v=20261107-v145" defer></script>
+<script src="assets/js/theme-core.js?v=20261201-v150" defer></script>
 <link rel="stylesheet" href="style.css?v=20261018-v87">
 <script src="assets/js/navbar-loader.js" defer></script>
 
