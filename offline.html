@@ -526,7 +526,7 @@
       document.getElementById('status-text').textContent = 'Information temporaire';
       document.getElementById('notice-box').hidden = true;
       document.getElementById('emergency-panel').classList.add('is-active');
-      document.getElementById('reload-btn-label').textContent = 'Actualiser la page';
+      document.getElementById('reload-btn-label').textContent = 'Retourner au site principal';
     } else {
       var missingDoc = urlParams.get('doc');
       if (missingDoc || urlParams.get('missing') === '1') {
@@ -613,7 +613,7 @@
 
     function tryReconnect() {
       if (isEmergency) {
-        window.location.reload();
+        window.location.href = 'https://williamguindon.me/';
         return;
       }
       var button = document.getElementById('btn-reload');
