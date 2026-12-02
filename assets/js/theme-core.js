@@ -1944,7 +1944,7 @@
               <span class="site-deadline-phase">${phaseLbl}</span>
               <span class="site-deadline-sep sep-date">·</span>
               <span class="site-deadline-date">${dateLbl}</span>
-              <span class="site-deadline-pill" id="site-deadline-days-left">J+40</span>
+              <span class="site-deadline-pill" id="site-deadline-days-left">${(isEnBanner || isEsBanner) ? 'D+' : 'J+'}${Math.max(0, Math.floor((Date.now() - CCE_60D_EXPIRED_TS) / 86400000))}</span>
             </span>
           </div>
           <div class="site-deadline-right">
