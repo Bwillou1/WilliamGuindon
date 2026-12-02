@@ -5,8 +5,8 @@
   <script>(function(){try{if(!window.history||!window.history.replaceState)return;var s=window.location.search,h=window.location.hash;if(!s&&(!h||h.indexOf('?')===-1))return;var u=new URL(window.location.href);var t=new Set(['fbclid','fbadid','gclid','gbraid','wbraid','_ga','_gl','igshid','twclid','ttclid','msclkid','mc_cid','mc_eid','yclid','dclid','ref_src','gad_source','gclsrc']);var isT=function(k){var l=(k||'').toLowerCase();return l.indexOf('utm_')===0||l.indexOf('fb_')===0||l.indexOf('_aem')===0||t.has(l);};var c=false;if(s){var r=[];u.searchParams.forEach(function(_,k){if(isT(k))r.push(k);});if(r.length){for(var i=0;i<r.length;i++)u.searchParams.delete(r[i]);c=true;}}if(h&&h.indexOf('?')!==-1){var p=u.hash.split('?'),b=p[0],hp=new URLSearchParams(p.slice(1).join('?')),hr=[];hp.forEach(function(_,k){if(isT(k))hr.push(k);});if(hr.length){for(var j=0;j<hr.length;j++)hp.delete(hr[j]);var q=hp.toString();u.hash=b+(q?'?'+q:'');c=true;}}if(c){var ns=u.searchParams.toString();window.history.replaceState(null,'',u.pathname+(ns?'?'+ns:'')+u.hash);}}catch(_){}})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self';">
-  <title>Mode Hors-Ligne · Registre SEM-26-003 — William Guindon</title>
-  <meta name="description" content="Accès sécurisé hors ligne au dossier documentaire et aux pièces probatoires du recours citoyen SEM-26-003 (CCE / ACEUM).">
+  <title>Accès temporairement indisponible · William Guindon</title>
+  <meta name="description" content="Informations et accès alternatifs au site et au dossier SEM-26-003.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://williamguindon.me/offline.html">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -38,7 +38,7 @@
       --card-bg: #ffffff;
       --card-border: #dce5df;
       --text-main: #0b160e;
-      --text-muted: #52796f;
+      --text-muted: #3e6258;
       --accent-green: #064e3b;
       --accent-emerald: #10b981;
       --accent-hover: #04382a;
@@ -249,7 +249,7 @@
     }
 
     h1 {
-      font-size: 23px;
+      font-size: clamp(24px, 5vw, 30px);
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text-main);
@@ -257,7 +257,7 @@
     }
 
     .subtitle {
-      font-size: 14px;
+      font-size: 16px;
       color: var(--text-muted);
       margin-bottom: 26px;
       max-width: 480px;
@@ -277,15 +277,18 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
+      min-height: 48px;
       padding: 13px 20px;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
       transition: all 0.18s ease;
     }
+
+    [hidden] { display: none !important; }
 
     .btn:disabled {
       opacity: 0.65;
@@ -359,7 +362,7 @@
     }
 
     .notice-text {
-      font-size: 12.5px;
+      font-size: 14px;
       color: var(--text-muted);
       line-height: 1.45;
     }
@@ -375,71 +378,35 @@
       color: var(--text-muted);
     }
 
-    /* Mode Urgence / Verrouillage officiel */
     .status-pill.is-emergency {
       background: rgba(245, 158, 11, 0.12);
-      border-color: rgba(245, 158, 11, 0.35);
-      color: #f59e0b;
+      border-color: rgba(180, 83, 9, 0.4);
+      color: #92400e;
     }
+    [data-theme="dark"] .status-pill.is-emergency { color: #fcd34d; }
     .status-pill.is-emergency .status-dot {
-      background: #f59e0b;
-      box-shadow: 0 0 8px #f59e0b;
+      background: #d97706;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2);
     }
-    .emergency-panel {
-      display: none;
-      width: 100%;
-      text-align: left;
-      margin-top: 14px;
-    }
-    .emergency-panel.is-active {
-      display: block;
-    }
-    .emergency-reasons {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin: 16px 0;
-    }
-    .emergency-reason-item {
-      background: rgba(0, 0, 0, 0.12);
+    .emergency-panel { display: none; }
+    .emergency-panel.is-active { display: block; }
+    .situation {
+      background: var(--btn-secondary-bg);
       border: 1px solid var(--card-border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 11.5px;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
       color: var(--text-muted);
-      line-height: 1.4;
+      font-size: 14px;
     }
-    [data-theme="dark"] .emergency-reason-item {
-      background: rgba(255, 255, 255, 0.03);
+    .situation strong { color: var(--text-main); display: block; margin-bottom: 4px; }
+    .network-note { color: var(--text-muted); font-size: 13px; margin: -12px 0 24px; }
+    .btn:focus-visible, a:focus-visible {
+      outline: 3px solid var(--accent-emerald);
+      outline-offset: 3px;
     }
-    .emergency-reason-title {
-      font-weight: 700;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 2px;
-      font-size: 12px;
-    }
-    .emergency-guarantee {
-      background: rgba(16, 185, 129, 0.07);
-      border: 1px solid rgba(16, 185, 129, 0.22);
-      border-radius: 8px;
-      padding: 12px;
-      margin-top: 14px;
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-    .emergency-guarantee strong {
-      color: var(--accent-emerald);
-      display: block;
-      margin-bottom: 3px;
-    }
-    .emergency-guarantee a {
-      color: var(--accent-emerald);
-      font-weight: 600;
-      text-decoration: underline;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -498,357 +465,179 @@
         </div>
       </div>
 
-      <!-- Pastille de statut avec indicateur dynamique -->
-      <div class="status-pill is-offline" id="status-pill">
-        <span class="status-dot" id="status-dot" aria-hidden="true"></span>
-        <span class="status-icon" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="1" y1="1" x2="23" y2="23"/>
-            <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
-            <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
-            <path d="M10.71 5.05A16 16 0 0 1 22.58 9"/>
-            <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/>
-            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
-            <line x1="12" y1="20" x2="12.01" y2="20"/>
-          </svg>
-        </span>
-        <span id="status-text">Mode Hors-Ligne Probatoire</span>
+      <div class="status-pill is-offline" id="status-pill" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Connexion indisponible</span>
       </div>
 
-      <h1>Connexion réseau interrompue</h1>
+      <h1>Connexion indisponible</h1>
       <p class="subtitle" id="subtitle-msg">
-        L'accès au réseau est momentanément indisponible. L'environnement sécurisé et les pièces probatoires synchronisées restent opérationnels sur cet appareil.
+        Le site est momentanément inaccessible. Vérifiez votre connexion ou consultez les autres points d'accès lorsque vous serez en ligne.
       </p>
 
       <div class="actions-grid">
-        <!-- Bouton conditionnel : ne s'affiche que si >= 1 pièce est en mémoire locale -->
-        <a href="/dossier-journalistes.html?offline=1" class="btn btn-primary" id="btn-offline-docs" style="display: none;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-          </svg>
-          <span id="btn-offline-label">Consulter les pièces hors ligne</span>
-          <span class="badge-count" id="badge-offline-count" style="display: none;">0</span>
+        <a href="https://wg.s.gy/miroirs" class="btn btn-primary">
+          Consulter les miroirs et les archives <span aria-hidden="true">↗</span>
         </a>
-
-        <!-- Bouton de tentative de reconnexion avec indicateur dynamique -->
+        <a href="https://www.cec.org/fr/communications/registre-des-communications/enfouissement-de-matieres-dangereuses-a-blainville/" class="btn btn-reload">
+          Consulter le registre officiel de la CCE <span aria-hidden="true">↗</span>
+        </a>
+        <a href="/dossier-journalistes.html?offline=1" class="btn btn-reload" id="btn-offline-docs" hidden>
+          Consulter les documents enregistrés sur cet appareil
+        </a>
         <button type="button" class="btn btn-reload" id="btn-reload" onclick="tryReconnect();">
-          <svg class="" id="reload-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="23 4 23 10 17 10"/>
-            <polyline points="1 20 1 14 7 14"/>
-            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-          </svg>
           <span id="reload-btn-label">Réessayer la connexion</span>
         </button>
       </div>
+      <p class="network-note">Les liens vers les miroirs et la CCE nécessitent une connexion Internet.</p>
 
-      <!-- Panneau officiel du Mode Urgence & Verrouillage (Affiché dynamiquement) -->
       <div class="emergency-panel" id="emergency-panel">
-        <div class="emergency-reasons">
-          <div class="emergency-reason-item">
-            <div class="emergency-reason-title"><span>⏳</span> Échéance légale imminente</div>
-            <div>Verrouillage conservatoire avant dépôt de pièces officielles, mémoire de réplique ou délibéré CCE.</div>
-          </div>
-          <div class="emergency-reason-item">
-            <div class="emergency-reason-title"><span>⚡</span> Déploiement critique &amp; refonte globale</div>
-            <div>Opération de maintenance d'infrastructure majeure pour prévenir les bogues ou désynchronisations de cache.</div>
-          </div>
-          <div class="emergency-reason-item">
-            <div class="emergency-reason-title"><span>⚖️</span> Réserve d'instruction &amp; embargo</div>
-            <div>Suspension temporaire sous protocole strict de conformité juridique et probatoire.</div>
-          </div>
-        </div>
-
-        <div class="emergency-guarantee">
-          <strong>Garantie probatoire internationale</strong>
-          L'intégralité du dossier <strong>SEM-26-003</strong> demeure consultable en tout temps sur les serveurs de la <a href="https://www.cec.org/fr/communications/registre-des-communications/enfouissement-de-matieres-dangereuses-a-blainville/" target="_blank" rel="noopener noreferrer">Commission de coopération environnementale (CCE) ↗</a>.
+        <div class="situation">
+          <strong>Situation actuelle</strong>
+          Le portail est temporairement indisponible. La cause et le délai de rétablissement ne sont pas précisés sur cette page.
         </div>
       </div>
 
-      <!-- Boîte d'information dynamique sur l'état des pièces enregistrées -->
-      <div class="notice-box" id="notice-box">
+      <div class="notice-box" id="notice-box" role="status" aria-live="polite">
         <div class="notice-icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
           </svg>
         </div>
         <div class="notice-text" id="notice-text">
-          <strong>Vérification du stockage local :</strong> Détection des pièces probatoires enregistrées sur votre appareil...
+          <strong>Stockage local :</strong> vérification des documents enregistrés sur cet appareil…
         </div>
       </div>
-
     </div>
 
     <p class="footer-note">
-      Recours CCE SEM-26-003 · William Guindon · Registre officiel public
+      William Guindon · Communication SEM-26-003
     </p>
   </main>
 
   <script>
-    // Détection du Mode Urgence / Verrouillage (ex: via Cloudflare ?urgence=1 ou ?alerte=1)
     var urlParams = new URLSearchParams(window.location.search);
     var isEmergency = urlParams.has('urgence') || urlParams.has('alerte') || urlParams.has('crise') || urlParams.get('mode') === 'urgence';
 
     if (isEmergency) {
-      try {
-        var h1El = document.querySelector('h1');
-        var subtitleEl = document.getElementById('subtitle-msg');
-        var statusPill = document.getElementById('status-pill');
-        var statusText = document.getElementById('status-text');
-        var noticeBox = document.getElementById('notice-box');
-        var emergencyPanel = document.getElementById('emergency-panel');
-        var btnOfflineDocs = document.getElementById('btn-offline-docs');
-        var btnReloadLabel = document.getElementById('reload-btn-label');
-
-        if (h1El) h1El.textContent = "Accès documentaire temporairement suspendu";
-        if (subtitleEl) {
-          subtitleEl.textContent = "Ce portail fait actuellement l'objet d'un verrouillage administratif ou d'un déploiement d'urgence immédiat.";
-        }
-        if (statusPill && statusText) {
-          statusPill.className = 'status-pill is-emergency';
-          statusText.textContent = "Mode Urgence & Verrouillage Temporaire";
-        }
-        // Masquer formellement l'accès documentaire hors-ligne et l'inventaire
-        if (btnOfflineDocs) btnOfflineDocs.style.display = 'none';
-        if (noticeBox) noticeBox.style.display = 'none';
-        if (emergencyPanel) emergencyPanel.classList.add('is-active');
-        if (btnReloadLabel) btnReloadLabel.textContent = "Vérifier le rétablissement";
-      } catch (_) {}
+      document.querySelector('h1').textContent = 'Site temporairement indisponible';
+      document.getElementById('subtitle-msg').textContent = 'Le portail est momentanément inaccessible. Vous pouvez consulter les autres points d’accès et les archives pendant son rétablissement.';
+      document.getElementById('status-pill').className = 'status-pill is-emergency';
+      document.getElementById('status-text').textContent = 'Information temporaire';
+      document.getElementById('notice-box').hidden = true;
+      document.getElementById('emergency-panel').classList.add('is-active');
+      document.getElementById('reload-btn-label').textContent = 'Actualiser la page';
+    } else {
+      var missingDoc = urlParams.get('doc');
+      if (missingDoc || urlParams.get('missing') === '1') {
+        document.querySelector('h1').textContent = 'Document indisponible hors ligne';
+        document.getElementById('subtitle-msg').textContent = missingDoc
+          ? 'Le document « ' + missingDoc + ' » n’est pas disponible sur cet appareil. Retrouvez les autres accès lorsque votre connexion sera rétablie.'
+          : 'Ce document n’est pas disponible sur cet appareil. Retrouvez les autres accès lorsque votre connexion sera rétablie.';
+      }
+      checkOfflineInventory();
     }
 
-    // 1. Détection dynamique des pièces enregistrées en mémoire locale (CacheStorage + IndexedDB)
+    // Ne compter que des réponses ou blobs réellement présents, sans supposer que le SW a précaché les PDF.
     async function checkOfflineInventory() {
-      if (isEmergency) {
-        var btnDocs = document.getElementById('btn-offline-docs');
-        if (btnDocs) btnDocs.style.display = 'none';
-        return;
+      var found = new Set();
+      var storageError = false;
+      var dossierAvailable = false;
+      function addUrl(value) {
+        try {
+          var url = new URL(value, window.location.origin);
+          url.hash = '';
+          url.search = '';
+          found.add(url.href);
+        } catch (_) {}
       }
-      var count = 0;
-
-      // Documents phares pré-cachés par le Service Worker dans le bundle
-      var siteAssetDocs = [
-        'assets/docs/observations-reponse-canada-sem26003.pdf',
-        'assets/docs/72-rsp_fr.pdf',
-        'assets/docs/72-rsp_en.pdf',
-        'assets/docs/73-rec_fr.pdf',
-        'assets/docs/73-rec_en.pdf',
-        'assets/docs/petition-546-cedd-bvg.pdf',
-        'assets/docs/26-2-det2_fr.pdf',
-        'assets/docs/26-3-det_fr.pdf',
-        'assets/docs/26-3-rsub_fr_redacted.pdf',
-        'assets/docs/declaration-appui-manfred-liebel-e7834.pdf'
-      ];
-
-      var foundUrls = new Set();
-
-      // Vérification dans CacheStorage
       if ('caches' in window) {
         try {
-          var cacheNames = await caches.keys();
-          for (var i = 0; i < cacheNames.length; i++) {
-            var cName = cacheNames[i];
-            if (cName.startsWith('wg-sem26003-docs') || cName.startsWith('wg-docs') || cName.startsWith('wg-pwa')) {
-              var c = await caches.open(cName);
-              var keys = await c.keys();
-              for (var j = 0; j < keys.length; j++) {
-                var u = keys[j].url;
-                if (u.includes('.pdf') || u.includes('.csv') || u.includes('/docs/')) {
-                  foundUrls.add(u);
-                }
-              }
+          var names = await caches.keys();
+          for (var i = 0; i < names.length; i++) {
+            if (!/^wg-(sem26003-docs|docs|pwa)/.test(names[i])) continue;
+            var cache = await caches.open(names[i]);
+            var keys = await cache.keys();
+            for (var j = 0; j < keys.length; j++) {
+              var url = new URL(keys[j].url);
+              var response = await cache.match(keys[j]);
+              if (!response || !response.ok) continue;
+              if (url.origin === window.location.origin && url.pathname === '/dossier-journalistes.html') dossierAvailable = true;
+              if (/\.(pdf|csv)$/i.test(url.pathname) || url.pathname.indexOf('/docs/') !== -1) addUrl(url.href);
             }
           }
-        } catch (_) {}
+        } catch (_) { storageError = true; }
       }
-
-      // Vérification dans IndexedDB (wg_sem26003_vault) avec déduplication exacte des clés
       if ('indexedDB' in window) {
         try {
-          var vaultKeys = await new Promise(function(resolve) {
+          var records = await new Promise(function(resolve, reject) {
             var req = indexedDB.open('wg_sem26003_vault', 1);
-            req.onsuccess = function(e) {
-              try {
-                var db = e.target.result;
-                if (db.objectStoreNames.contains('documents')) {
-                  var tx = db.transaction('documents', 'readonly');
-                  var keysReq = tx.objectStore('documents').getAllKeys();
-                  keysReq.onsuccess = function() { resolve(keysReq.result || []); };
-                  keysReq.onerror = function() { resolve([]); };
-                } else {
-                  resolve([]);
-                }
-              } catch (_) { resolve([]); }
+            // Ne pas créer une base incomplète avant la première utilisation du dossier.
+            req.onupgradeneeded = function() { req.transaction.abort(); };
+            req.onerror = function() {
+              if (req.error && req.error.name === 'AbortError') resolve([]);
+              else reject(req.error);
             };
-            req.onerror = function() { resolve([]); };
+            req.onblocked = function() { reject(new Error('Stockage local indisponible')); };
+            req.onsuccess = function() {
+              var db = req.result;
+              if (!db.objectStoreNames.contains('documents')) { db.close(); resolve([]); return; }
+              var tx = db.transaction('documents', 'readonly');
+              var documents = [];
+              var cursor = tx.objectStore('documents').openCursor();
+              cursor.onsuccess = function() {
+                var item = cursor.result;
+                if (!item) return;
+                if (item.value && item.value.blob instanceof Blob && item.value.blob.size > 0) documents.push(item.value.url);
+                item.continue();
+              };
+              tx.oncomplete = function() { db.close(); resolve(documents); };
+              tx.onerror = tx.onabort = function() { db.close(); reject(tx.error); };
+            };
           });
-          if (Array.isArray(vaultKeys)) {
-            for (var v = 0; v < vaultKeys.length; v++) {
-              foundUrls.add(String(vaultKeys[v]));
-            }
-          }
-        } catch (_) {}
+          records.forEach(addUrl);
+        } catch (_) { storageError = true; }
       }
-
-      // Si le Service Worker est actif, les pièces du site sont accessibles
-      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
-        siteAssetDocs.forEach(function(doc) {
-          foundUrls.add(doc);
-        });
-      }
-
-      count = foundUrls.size;
-
-      var btnDocs = document.getElementById('btn-offline-docs');
-      var badgeCount = document.getElementById('badge-offline-count');
-      var noticeText = document.getElementById('notice-text');
-
-      if (count >= 1) {
-        if (btnDocs) {
-          btnDocs.style.display = 'inline-flex';
-        }
-        if (badgeCount) {
-          badgeCount.textContent = count;
-          badgeCount.style.display = 'inline-block';
-        }
-        if (noticeText) {
-          noticeText.innerHTML = '<strong>' + count + ' ' + (count > 1 ? 'pièces probatoires prêtes' : 'pièce probatoire prête') + ' :</strong> Les documents que vous avez synchronisés ou consultés sont conservés en mémoire locale blindée (Cache &amp; IndexedDB) et restent consultables sans Internet.';
-        }
+      var notice = document.getElementById('notice-text');
+      if (found.size) {
+        notice.textContent = found.size + (found.size === 1 ? ' document enregistré' : ' documents enregistrés') + ' détecté' + (found.size === 1 ? '' : 's') + ' sur cet appareil. Leur ouverture dépend des ressources locales disponibles.';
+        if (storageError) notice.textContent += ' La vérification du stockage est partielle.';
+        if (dossierAvailable) document.getElementById('btn-offline-docs').hidden = false;
+        else notice.textContent += ' La page du dossier n’a pas été trouvée dans le cache.';
+      } else if (storageError) {
+        notice.textContent = 'Impossible de vérifier complètement le stockage local sur cet appareil.';
       } else {
-        if (btnDocs) {
-          btnDocs.style.display = 'none';
-        }
-        if (noticeText) {
-          noticeText.innerHTML = '<strong>Aucune pièce synchronisée en local :</strong> Aucun document n\'est encore enregistré en mémoire sur cet appareil. L\'intégralité du dossier redeviendra consultable dès le rétablissement de votre connexion.';
-        }
+        notice.textContent = 'Aucun document enregistré n’a été détecté sur cet appareil.';
       }
     }
 
-    // 2. Tentative active de reconnexion avec pastille dynamique (rouge -> orange -> vert)
     function tryReconnect() {
       if (isEmergency) {
         window.location.reload();
         return;
       }
-      var statusPill = document.getElementById('status-pill');
-      var statusText = document.getElementById('status-text');
-      var btnReload = document.getElementById('btn-reload');
-      var reloadIcon = document.getElementById('reload-icon');
-      var reloadLabel = document.getElementById('reload-btn-label');
-
-      if (statusPill && statusText) {
-        statusPill.className = 'status-pill is-checking';
-        statusText.textContent = "Tentative de reconnexion...";
-      }
-      if (reloadIcon) reloadIcon.classList.add('is-spinning');
-      if (reloadLabel) reloadLabel.textContent = "Vérification...";
-      if (btnReload) btnReload.disabled = true;
-
+      var button = document.getElementById('btn-reload');
+      var status = document.getElementById('status-text');
+      var pill = document.getElementById('status-pill');
+      button.disabled = true;
+      pill.className = 'status-pill is-checking';
+      status.textContent = 'Vérification de la connexion…';
       var controller = new AbortController();
-      var tid = setTimeout(function() { controller.abort(); }, 2000);
-
+      var timeout = setTimeout(function() { controller.abort(); }, 3000);
+      // Les requêtes HEAD ne sont pas interceptées par le service worker du site.
       fetch('/favicon.ico?_ping=' + Date.now(), { method: 'HEAD', cache: 'no-store', signal: controller.signal })
-        .then(function(res) {
-          clearTimeout(tid);
-          if (statusPill && statusText) {
-            statusPill.className = 'status-pill is-online';
-            statusText.textContent = "Connexion rétablie · Redirection vers williamguindon.me...";
-          }
-          if (reloadLabel) reloadLabel.textContent = "Connecté !";
-          setTimeout(function() {
-            if (window.self !== window.top) {
-              window.top.location.reload();
-            } else {
-              window.location.replace('/');
-            }
-          }, 400);
+        .then(function(response) {
+          if (!response.ok || response.redirected || (response.headers.get('content-type') || '').includes('text/html')) throw new Error('Serveur indisponible');
+          pill.className = 'status-pill is-online';
+          status.textContent = 'Connexion au serveur détectée';
+          document.getElementById('reload-btn-label').textContent = 'Retourner à l’accueil';
+          button.onclick = function() { window.location.href = '/'; };
         })
         .catch(function() {
-          clearTimeout(tid);
-          setTimeout(function() {
-            if (statusPill && statusText) {
-              statusPill.className = 'status-pill is-offline';
-              statusText.textContent = "Hors ligne (serveurs inaccessibles)";
-            }
-            if (reloadIcon) reloadIcon.classList.remove('is-spinning');
-            if (reloadLabel) reloadLabel.textContent = "Réessayer la connexion";
-            if (btnReload) btnReload.disabled = false;
-          }, 400);
-        });
-    }
-
-    // 3. Écouteur automatique de reconnexion du navigateur : redirection directe vers l'accueil
-    function triggerOnlineRedirect() {
-      if (isEmergency) return;
-      if (window.self !== window.top) {
-        // En mode iFrame, ne pas rediriger la fenêtre parente vers l'accueil
-        return;
-      }
-      var statusPill = document.getElementById('status-pill');
-      var statusText = document.getElementById('status-text');
-      if (statusPill && statusText) {
-        statusPill.className = 'status-pill is-online';
-        statusText.textContent = "Connexion détectée · Redirection vers williamguindon.me...";
-      }
-      setTimeout(function() {
-        window.location.replace('/');
-      }, 350);
-    }
-
-    // Gestion du paramètre ?doc= et ?missing=1 lorsqu'une pièce non mise en cache est cliquée hors ligne
-    try {
-      var urlParams = new URLSearchParams(window.location.search);
-      var missingDoc = urlParams.get('doc');
-      if (missingDoc || urlParams.get('missing') === '1') {
-        var h1El = document.querySelector('h1');
-        var subtitleEl = document.getElementById('subtitle-msg');
-        if (h1El) h1El.textContent = "Pièce non disponible hors-ligne";
-        if (subtitleEl && missingDoc) {
-          subtitleEl.innerHTML = "La pièce <strong>" + missingDoc.replace(/</g, '&lt;').replace(/>/g, '&gt;') + "</strong> n'a pas encore été mise en cache local sur cet appareil.<br>Activez le <strong>Mode Local Blindé</strong> pour la consulter sans connexion. Les pièces déjà archivées restent consultables ci-dessous.";
-        }
-      }
-    } catch (_) {}
-
-    window.addEventListener('online', function() {
-      triggerOnlineRedirect();
-    });
-
-    // 4. Détection immédiate au chargement et surveillance périodique
-    function checkLiveConnectivity() {
-      if (isEmergency) return;
-      if (!navigator.onLine) return;
-      var ctrl = new AbortController();
-      var t = setTimeout(function() { ctrl.abort(); }, 1800);
-      fetch('/favicon.ico?_ping=' + Date.now(), { method: 'HEAD', cache: 'no-store', signal: ctrl.signal })
-        .then(function(res) {
-          clearTimeout(t);
-          if (res.ok || res.status === 200 || res.status === 304) {
-            triggerOnlineRedirect();
-          }
+          pill.className = 'status-pill is-offline';
+          status.textContent = 'Connexion au site indisponible';
         })
-        .catch(function() {
-          clearTimeout(t);
-        });
-    }
-
-    // Polling discret toutes les 3,5 secondes si la connexion revient en arrière-plan (désactivé en mode urgence)
-    var autoRecheckInterval = null;
-    if (!isEmergency) {
-      autoRecheckInterval = setInterval(function() {
-        if (navigator.onLine) {
-          checkLiveConnectivity();
-        }
-      }, 3500);
-    }
-
-    // Lancement de l'inventaire et vérification de connexion au chargement
-    function initOfflinePage() {
-      checkOfflineInventory();
-      checkLiveConnectivity();
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initOfflinePage);
-    } else {
-      initOfflinePage();
+        .finally(function() { clearTimeout(timeout); button.disabled = false; });
     }
   </script>
 
