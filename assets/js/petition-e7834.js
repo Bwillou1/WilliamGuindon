@@ -2,6 +2,7 @@
   function showPetitionModal() {
     try {
       if (window.location.hostname === 'archive.williamguindon.me') return;
+      if (navigator.webdriver || /bot|crawler|spider|gptbot|chatgpt|claudebot|anthropic|perplexity|googlebot|bingbot|slurp|duckduckbot|yandex|baidu|headless|playwright|puppeteer|lighthouse|curl|wget/i.test(navigator.userAgent || '')) return;
       const p = window.location.pathname || '';
       if (p.includes('viewer.html') || p.includes('lecteur.html') || p.includes('offline.html') || p.includes('dossier-journalistes.html') || p.includes('console-admin.html') || p.includes('admin.html')) return;
       if (localStorage.getItem('wg_petition_e7834_dismissed') === '1') return;
