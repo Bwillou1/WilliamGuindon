@@ -5309,23 +5309,23 @@
       modal.setAttribute('role', 'dialog');
       modal.setAttribute('aria-modal', 'true');
       modal.setAttribute('aria-labelledby', 'wg-pet-title');
-      modal.style.cssText = 'display:flex;position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,0.72);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;';
-      modal.innerHTML = `<div style="width:min(76vw,780px);min-height:min(64vh,460px);max-height:88vh;overflow-y:auto;background:var(--bg-card,#ffffff);color:var(--text,#0f172a);border:2px solid #059669;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,0.35);padding:clamp(22px,4vw,38px);display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-          <span style="display:inline-flex;align-items:center;gap:8px;background:#065f46;color:#ffffff;padding:5px 12px;border-radius:999px;font-size:0.78rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;">${badge}</span>
-          <button type="button" id="wg-pet-close-btn" disabled style="padding:7px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.45);background:rgba(148,163,184,0.12);color:inherit;font-size:0.85rem;font-weight:700;cursor:not-allowed;opacity:0.65;">${closeLabel} (5s)</button>
+      modal.style.cssText = 'display:flex;position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,0.72);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:12px;';
+      modal.innerHTML = `<div style="width:min(94vw,720px);max-height:90vh;overflow-y:auto;background:var(--bg-card,#ffffff);color:var(--text,#0f172a);border:2px solid #059669;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,0.35);padding:clamp(16px,3.2vw,32px);display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span style="display:inline-flex;align-items:center;gap:6px;background:#065f46;color:#ffffff;padding:4px 10px;border-radius:999px;font-size:0.72rem;font-weight:800;letter-spacing:0.03em;text-transform:uppercase;">${badge}</span>
+          <button type="button" id="wg-pet-close-btn" disabled style="padding:6px 12px;border-radius:9px;border:1px solid rgba(148,163,184,0.45);background:rgba(148,163,184,0.12);color:inherit;font-size:0.82rem;font-weight:700;cursor:not-allowed;opacity:0.65;">${closeLabel} (5s)</button>
         </div>
-        <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;">
-          <img src="/assets/media/william-guindon.webp" alt="William Guindon" width="96" height="96" style="width:88px;height:88px;border-radius:16px;object-fit:cover;border:2px solid #059669;flex-shrink:0;">
-          <div style="flex:1;min-width:220px;">
-            <h2 id="wg-pet-title" style="margin:0 0 10px;font-size:clamp(1.3rem,2.5vw,1.85rem);line-height:1.25;color:#065f46;">${title}</h2>
-            <p style="margin:0 0 10px;font-size:1rem;line-height:1.58;">${desc}</p>
-            <p style="margin:0;font-size:0.88rem;word-break:break-all;opacity:0.88;">${linkLbl} <a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#059669;font-weight:700;text-decoration:underline;">${url}</a></p>
+        <div style="display:flex;gap:14px;align-items:flex-start;">
+          <img src="/assets/media/william-guindon.webp" alt="William Guindon" width="68" height="68" style="width:clamp(56px,14vw,84px);height:clamp(56px,14vw,84px);border-radius:14px;object-fit:cover;border:2px solid #059669;flex-shrink:0;">
+          <div style="flex:1;min-width:0;">
+            <h2 id="wg-pet-title" style="margin:0 0 8px;font-size:clamp(1.12rem,2.4vw,1.65rem);line-height:1.25;color:#065f46;">${title}</h2>
+            <p style="margin:0 0 8px;font-size:clamp(0.88rem,1.8vw,0.98rem);line-height:1.5;">${desc}</p>
+            <p style="margin:0;font-size:0.8rem;word-break:break-all;opacity:0.85;">${linkLbl} <a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#059669;font-weight:700;text-decoration:underline;">${url}</a></p>
           </div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid rgba(148,163,184,0.25);padding-top:14px;">
-          <a id="wg-pet-sign-link" href="${url}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;background:#059669;color:#ffffff;font-weight:800;font-size:1rem;text-decoration:none;box-shadow:0 6px 18px rgba(5,150,105,0.3);">${cta}</a>
-          <span style="font-size:0.8rem;opacity:0.75;">${note}</span>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid rgba(148,163,184,0.25);padding-top:12px;">
+          <a id="wg-pet-sign-link" href="${url}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:11px;background:#059669;color:#ffffff;font-weight:800;font-size:0.95rem;text-decoration:none;box-shadow:0 6px 18px rgba(5,150,105,0.3);flex:1 1 auto;text-align:center;">${cta}</a>
+          <span style="font-size:0.78rem;opacity:0.75;">${note}</span>
         </div>
       </div>`;
       document.body.appendChild(modal);
