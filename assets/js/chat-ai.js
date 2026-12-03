@@ -507,19 +507,19 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
 
     const siteLang = detectSiteLang();
     const t = getLocalizedStrings(siteLang);
-    const POLICY_SESSION_KEY = 'wg_ai_policy_accepted_v1';
+    const POLICY_STORAGE_SLOT = 'wg_ai_policy_ok';
 
     function isPolicyAccepted() {
       try {
-        return sessionStorage.getItem(POLICY_SESSION_KEY) === '1' || localStorage.getItem(POLICY_SESSION_KEY) === '1';
+        return sessionStorage.getItem(POLICY_STORAGE_SLOT) === '1' || localStorage.getItem(POLICY_STORAGE_SLOT) === '1';
       } catch (_) {
         return false;
       }
     }
 
     function setPolicyAccepted() {
-      try { sessionStorage.setItem(POLICY_SESSION_KEY, '1'); } catch (_) {}
-      try { localStorage.setItem(POLICY_SESSION_KEY, '1'); } catch (_) {}
+      try { sessionStorage.setItem(POLICY_STORAGE_SLOT, '1'); } catch (_) {}
+      try { localStorage.setItem(POLICY_STORAGE_SLOT, '1'); } catch (_) {}
     }
 
     if (!document.getElementById('wg-ai-dock-styles')) {
