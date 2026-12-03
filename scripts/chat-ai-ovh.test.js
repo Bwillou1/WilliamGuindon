@@ -780,3 +780,18 @@ test('citation exacte : un marqueur de coordonnées omises ne devient pas une ci
   const answer=api.validateEvidenceAnswer(JSON.stringify({citations:[{source_id:'x',page:1,quote}]}),evidence,'Cite exactement');
   assert.match(answer,/Je ne peux pas fournir/);
 });
+
+
+test('identité visible : Liam dans le titre, le badge et le bouton FR/EN/ES', () => {
+  const api = loadChatAiWithMockFetch(async () => ({}));
+  for (const [lang,title] of [
+    ['fr','Liam Assistant IA · SEM-26-003'],
+    ['en','Liam AI Assistant · SEM-26-003'],
+    ['es','Liam Asistente IA · SEM-26-003']
+  ]) {
+    const strings = api.getLocalizedStrings(lang);
+    assert.equal(strings.title,title);
+    assert.equal(strings.badgeText,title);
+    assert.match(strings.fabLabel,/Liam/);
+  }
+});

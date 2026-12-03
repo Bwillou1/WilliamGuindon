@@ -90,8 +90,8 @@
   function getLocalizedStrings(lang) {
     const dict = {
       fr: {
-        fabLabel: "Clavarder avec l'assistant documentaire IA",
-        title: 'Assistant IA · SEM-26-003',
+        fabLabel: "Clavarder avec Liam Assistant IA",
+        title: 'Liam Assistant IA · SEM-26-003',
         tabChat: 'Clavarder',
         tabLinks: 'Liens IA',
         policyBtnTitle: "Consulter la politique d'utilisation et de confidentialité",
@@ -100,7 +100,7 @@
         expandBtnTitle: 'Élargir ou réduire le panneau latéral',
         closeBtnLabel: 'Fermer le panneau IA',
         resizeTitle: 'Glisser pour ajuster la largeur du panneau',
-        badgeText: 'Assistant documentaire IA',
+        badgeText: 'Liam Assistant IA · SEM-26-003',
         welcomeHtml: 'Bonjour ! Posez-moi vos questions sur le dossier <strong>SEM-26-003</strong>, la décision CCE du 25 novembre 2026 (<strong>89/PP</strong>), les 24 réponses BVG 0546, le rapport du BAPE 371, la Loi 93 ou la Grande Tourbière de Blainville.',
         pillsSummary: 'Questions rapides sur le dossier',
         pills: [
@@ -155,8 +155,8 @@
         adminLockedAlert: "Le clavardage est actuellement verrouillé par l'administration."
       },
       en: {
-        fabLabel: 'Chat with the documentary AI assistant',
-        title: 'AI Assistant · SEM-26-003',
+        fabLabel: 'Chat with Liam AI Assistant',
+        title: 'Liam AI Assistant · SEM-26-003',
         tabChat: 'Chat',
         tabLinks: 'AI Links',
         policyBtnTitle: 'View AI usage and privacy policy',
@@ -165,7 +165,7 @@
         expandBtnTitle: 'Expand or shrink the side panel',
         closeBtnLabel: 'Close AI panel',
         resizeTitle: 'Drag to resize panel width',
-        badgeText: 'Documentary AI Assistant',
+        badgeText: 'Liam AI Assistant · SEM-26-003',
         welcomeHtml: 'Hello! Ask me any factual question about submission <strong>SEM-26-003</strong>, the November 25, 2026 CEC ruling (<strong>89/PP</strong>), OAG Petition 0546, BAPE Report 371, Bill 93, or the Grande Tourbière de Blainville.',
         pillsSummary: 'Quick questions on the record',
         pills: [
@@ -220,8 +220,8 @@
         adminLockedAlert: 'Chat is currently locked by site administration.'
       },
       es: {
-        fabLabel: 'Chatear con el asistente documental de IA',
-        title: 'Asistente IA · SEM-26-003',
+        fabLabel: 'Chatear con Liam Asistente IA',
+        title: 'Liam Asistente IA · SEM-26-003',
         tabChat: 'Chatear',
         tabLinks: 'Enlaces IA',
         policyBtnTitle: 'Consultar la política de uso y privacidad',
@@ -230,7 +230,7 @@
         expandBtnTitle: 'Ampliar o reducir el panel lateral',
         closeBtnLabel: 'Cerrar panel de IA',
         resizeTitle: 'Arrastrar para ajustar el ancho del panel',
-        badgeText: 'Asistente documental de IA',
+        badgeText: 'Liam Asistente IA · SEM-26-003',
         welcomeHtml: '¡Hola! Haga sus preguntas sobre la petición <strong>SEM-26-003</strong>, la resolución de la CCA del 25 de noviembre de 2026 (<strong>89/PP</strong>), las 24 respuestas BVG 0546, el informe BAPE 371, la Ley 93 o la Grande Tourbière de Blainville.',
         pillsSummary: 'Preguntas rápidas sobre el expediente',
         pills: [
