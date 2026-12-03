@@ -481,6 +481,45 @@ console.log(`✔ [NOINDEX OK] ${publicPagesAudited} pages publiques vérifiées 
 console.log(`✔ [CANONICAL OK] Balises rel="canonical" vérifiées sur l'ensemble des pages publiques.`);
 console.log(`✔ [JSON-LD OK] ${jsonLdBlocksAudited} blocs de données structurées analysés et 100% valides.`);
 
+// 8. Vérification de non-dérive des spécifications API générées en miroir
+const mirroredApiPairs = [
+  ['openapi.json', 'api/openapi.json'],
+  ['apis.json', '.well-known/apis.json']
+];
+for (const [primaryRel, mirrorRel] of mirroredApiPairs) {
+  const primaryPath = path.join(__dirname, '..', primaryRel);
+  const mirrorPath = path.join(__dirname, '..', mirrorRel);
+  if (!fs.existsSync(primaryPath) || !fs.existsSync(mirrorPath)) {
+    errors.push(`[API MIROIR] Fichier manquant dans la paire ${primaryRel} ↔ ${mirrorRel} (relancez npm run generate:api).`);
+  } else {
+    const primaryBuf = fs.readFileSync(primaryPath);
+    const mirrorBuf = fs.readFileSync(mirrorPath);
+    if (!primaryBuf.equals(mirrorBuf)) {
+      errors.push(`[API DÉRIVE] "${primaryRel}" et "${mirrorRel}" ont divergé (relancez npm run generate:api pour les resynchroniser).`);
+    } else {
+      console.log(`✔ [API PARITÉ OK] ${primaryRel} === ${mirrorRel}`);
+    }
+  }
+}
+
+// 9. Vérification du périmètre CSP pour l'assistant IA direct OVHcloud (moindre privilège)
+const OVH_CSP_ORIGIN = 'https://oai.endpoints.kepler.ai.cloud.ovh.net';
+const headersPath = path.join(__dirname, '..', '_headers');
+const indexHtmlPath = path.join(__dirname, '..', 'index.html');
+if (fs.existsSync(headersPath) && !fs.readFileSync(headersPath, 'utf8').includes(OVH_CSP_ORIGIN)) {
+  errors.push(`[CSP OVH] Origine "${OVH_CSP_ORIGIN}" absente du connect-src de _headers.`);
+}
+if (fs.existsSync(indexHtmlPath) && !fs.readFileSync(indexHtmlPath, 'utf8').includes(OVH_CSP_ORIGIN)) {
+  errors.push(`[CSP OVH] Origine "${OVH_CSP_ORIGIN}" absente du connect-src de index.html.`);
+}
+for (const restrictedFile of ['admin.html', 'console-admin.html', 'viewer.html']) {
+  const rPath = path.join(__dirname, '..', restrictedFile);
+  if (fs.existsSync(rPath) && fs.readFileSync(rPath, 'utf8').includes(OVH_CSP_ORIGIN)) {
+    errors.push(`[CSP SÉCURITÉ] Origine "${OVH_CSP_ORIGIN}" ne doit pas figurer sur la page restreinte "${restrictedFile}".`);
+  }
+}
+console.log('✔ [CSP OVH OK] connect-src autorisé sur les pages publiques et isolé des consoles/lecteurs.');
+
 if (errors.length > 0) {
   console.error('\n❌ ERREURS DÉTECTÉES :');
   errors.forEach(err => console.error(`  - ${err}`));

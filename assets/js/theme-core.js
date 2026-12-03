@@ -1715,7 +1715,7 @@
     // Module IA documentaire global (désactivé sur les pages de politiques et les lecteurs de documents probatoires)
     if (!isPolicyPage && !isDocViewer && !document.querySelector('script[src*="chat-ai.js"]')) {
       const chatScript = document.createElement('script');
-      chatScript.src = (window.location.protocol === 'file:' ? '' : '/') + 'assets/js/chat-ai.js?v=20260925-v5';
+      chatScript.src = (window.location.protocol === 'file:' ? '' : '/') + 'assets/js/chat-ai.js?v=20261203-ovh1';
       chatScript.defer = true;
       document.head.appendChild(chatScript);
     }

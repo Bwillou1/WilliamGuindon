@@ -612,11 +612,12 @@
         <li><strong>Technical transparency:</strong> Encryption keys are managed server-side to enable direct web distribution without requiring the installation of third-party software at the recipient.</li>
       </ul>
 
-      <h2>5. AI Virtual Assistance Module (Cloudflare Workers & Groq)</h2>
+      <h2>5. AI Virtual Assistance Module (OVHcloud AI Endpoints, Cloudflare Workers &amp; Groq)</h2>
       <p>The site provides a citizen conversational assistant to facilitate access and understanding of public environmental documentation (folder CCE <strong>SEM-26-003</strong>). The processing is governed by the following rules:</p>
       <ul>
-        <li><strong>Secure Serverless Proxy (Cloudflare Workers):</strong> Requests to the helper are routed through a serverless function (Serverless Edge Worker) running on Cloudflare's edge network. This proxy completely isolates the inference secret key, filters requests, and enforces strict guardrails without ever storing content on a persistent server.</li>
-        <li><strong>Transient and anonymous processing:</strong> The questions asked and a contextual extract from the public documentation are transmitted in real time by the Worker to the Groq inference engine. No user account, cookie or personal identifier is required or transmitted.</li>
+        <li><strong>Zero-storage direct inference by default (OVHcloud AI Endpoints):</strong> By default, the browser sends the question and public contextual extract directly to <strong>OVHcloud AI Endpoints</strong> (<code>oai.endpoints.kepler.ai.cloud.ovh.net</code>, model <em>DeepSeek-V4.1-Flash-1017</em>) without any account, cookie or personal API key. The visitor's IP address is processed solely for anonymous rate limiting; under OVHcloud's Specific Conditions (Appendix 10 — AI Endpoints), prompts and outputs undergo neither backup nor storage, even ephemeral, and are never reused for model training.</li>
+        <li><strong>Secure Serverless Fallback Proxy (Cloudflare Workers &amp; Groq):</strong> If the primary endpoint is unreachable, requests automatically fall back to a serverless function (Serverless Edge Worker) running on Cloudflare's edge network, which isolates the secret inference key and relays the query in real time to <em>Groq</em> without persistent storage by the publisher.</li>
+        <li><strong>Transient and anonymous processing:</strong> No user account, cookie or personal identifier is required or transmitted in either mode.</li>
         <li><strong>Persistent lack of logging:</strong> The site editor does not keep any logs of conversations, any chat history or any log of prompts submitted to the assistant.</li>
         <li><strong>Non-use for training:</strong> The data from your queries is in no way used by the publisher to train or refine artificial intelligence models.</li>
         <li><strong>Absence of automated decision (Loi 25, art. 12.1):</strong> The assistance module is a purely informative and documentary tool. It does not render any automated decision producing legal effects or affecting in any way the persons concerned.</li>
