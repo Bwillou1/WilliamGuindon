@@ -48,7 +48,7 @@ dépôt `Bwillou1/WilliamGuindon`.
 - **Conséquence :** aucune date, aucun chiffre, aucun article de loi, aucune citation ne peut être
   inventé, arrondi ou « amélioré ». Ce qui manque est écrit comme manquant.
 - **Stack :** HTML/CSS/JS statique. **Aucun framework, aucun build, aucune dépendance npm runtime.**
-  Une seule fonction serveur : `workers/groq-chat.js` (Cloudflare Worker). Données dans `status.json` et
+  Chat OVHcloud direct ; Workers actifs pour archives probatoires et cartes OpenGraph. Données dans `status.json` et
   `data/*.json`. CI et synchronisation par GitHub Actions.
 - **Échéance structurante :** 16 octobre 2026 (réponse du Canada à la CCE).
 
@@ -140,12 +140,9 @@ Un code de sortie à zéro n'est pas une réussite quand le contenu est faux.
 
 ## 7. Interdits propres à ce projet
 
-1. **`GROQ_API_KEY`** est une variable d'environnement Netlify. Jamais dans le dépôt, le HTML ou
-   le JS client.
-2. Ne pas élargir la CSP (`netlify.toml`, `_headers`, `vercel.json`), la liste blanche
-   `AUTHORIZED_SEARCH_DOMAINS` ni le CORS de `workers/groq-chat.js`.
-3. Ne pas augmenter les garde-fous de la fonction Groq (corps ≤ 32 Ko, ≤ 12 messages,
-   ≤ 7 000 caractères/message, `max_tokens` 700, `temperature` 0.2).
+1. **Secrets des Workers :** uniquement chez le prestataire. Jamais dans le dépôt, le HTML ou le JS client.
+2. Ne pas élargir la CSP (`netlify.toml`, `_headers`, `vercel.json`) ni affaiblir les protections des Workers actifs.
+3. Ne pas réactiver l’ancienne route IA (HTTP 410) ; suivre la migration de retrait dans DEVELOPMENT.md.
 4. **Anti-fork :** `assets/js/security-guard.js` bloque tout domaine hors
    `williamguindon.me`, `www.`, `localhost`, `127.0.0.1`, `bwillou1.github.io`. Un déploiement
    miroir non listé affichera un écran d'erreur : ce n'est pas un bug.

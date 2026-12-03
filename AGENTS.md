@@ -61,9 +61,8 @@ de documents sources dans `assets/docs/` — jamais d'une déduction.
 - `sw.js` — service worker PWA, cache `wg-pwa-v15`
 - `assets/vendor/pdfjs/` — **dépendance embarquée, ne jamais modifier ni reformater**
 
-### Backend (il n'y en a qu'un)
-- `workers/groq-chat.js` (Cloudflare Worker) — **unique fonction serveur**. Proxy vers Groq.
-  Exposé sur `/api/groq-chat` via Cloudflare Workers.
+### Services distants
+- Le chat appelle directement OVHcloud depuis le navigateur. Les Workers actifs assurent l’archivage probatoire et les cartes OpenGraph ; l’ancienne route IA ne renvoie plus que HTTP 410 (déploiement de retrait à vérifier, voir DEVELOPMENT.md).
 - `scripts/sync-cec.js` — script Node exécuté par GitHub Actions, réécrit `status.json`.
 - `scripts/generate-countdown-svg.js` — régénère `countdown-live.svg`.
 - `scripts/kg-monitor.py` — script manuel de vérification du Google Knowledge Graph (nécessite une clé API).
@@ -124,7 +123,7 @@ Le bot de sync utilise `chore(sync): … [skip ci]` — **toujours garder `[skip
 
 ### 🔒 Secrets
 - **Jamais** de clé API, token ou mot de passe dans le dépôt, le HTML ou le JS client.
-- `GROQ_API_KEY` **uniquement** en variable d'environnement Netlify.
+- Les secrets des Workers restent dans Cloudflare ; l’ancienne clé d’inférence doit être révoquée lors du retrait du relais (DEVELOPMENT.md).
 - Ne jamais écrire un jeton GitHub (`ghp_…`, `github_pat_…`) dans un fichier versionné.
 - `.gitignore` couvre `.env`, `*.pem`, `*.key` — ne pas l'affaiblir.
 
@@ -138,7 +137,7 @@ Le bot de sync utilise `chore(sync): … [skip ci]` — **toujours garder `[skip
 ### ⚡ Système de sécurité (voir §5)
 - Ne pas toucher à `assets/js/security-guard.js`, `data/site-state.json` ou au mécanisme
   d'authentification de `console-admin.html` / `admin.html` sans instruction explicite.
-- Ne pas retirer la liste blanche de domaines ni la politique de routage de `groq-chat.js`.
+- Ne pas réactiver l’ancienne route IA neutralisée ni affaiblir les protections des Workers actifs.
 
 ### 🌐 CSP et en-têtes
 - Trois fichiers d'en-têtes coexistent : `netlify.toml`, `_headers`, `vercel.json`.
@@ -208,7 +207,7 @@ la fréquence du cron.
 
 ### 🐛 3 — README désynchronisé
 - Il liste `en.html` et `es.html` dans l'arborescence : **absentes**.
-- Il indique `GROQ_MODEL` par défaut `llama-3.3-70b-versatile` ; le code utilise les modèles actifs vérifiés sur Groq (`openai/gpt-oss-120b` en mode expert et `openai/gpt-oss-20b` en mode rapide, avec secours sur `qwen/qwen3.8-27b`).
+- Le chat appelle désormais OVHcloud directement ; les anciens modes de relais serveur ont été retirés.
 - Il ne mentionne ni `console-admin.html`, ni `messagerie.html`, ni `editeur.html`, ni
   `kg-monitor.py`, ni `sw.js`.
 
@@ -257,17 +256,14 @@ réduit la charge de ~80 % sans changer le comportement.
 
 ---
 
-## 8. Fonction serveur Groq — le contrat à respecter
+## 8. Assistant documentaire — contrat actuel
 
-`workers/groq-chat.js` applique une politique stricte :
-
-- **Architecture à deux niveaux (Haute précision & Zéro panne)** :
-  1. Modèle principal (haute précision) : `openai/gpt-oss-120b` (ou variable `GROQ_MODEL`) avec prompt documentaire complet (Loi 93, BAPE 371, échéance 16 octobre 2026, cadmium, CCE).
-  2. Filet de secours automatique & Mode rapide affluence : `openai/gpt-oss-20b` (secours : `qwen/qwen3.8-27b`) basculant instantanément sans interruption pour l'utilisateur.
-- **Limites :** corps ≤ 32 Ko, ≤ 12 messages, ≤ 7 000 caractères/message, `max_tokens: 350`,
-  `temperature: 0.2`.
-- **Protections d'interface :** `maxlength="400"` et délai anti-spam (cooldown) de 3 secondes.
-- CORS verrouillé sur `https://williamguindon.me`.
+- Chat OVHcloud direct, sans clé visiteur, sans relais serveur d’inférence. Réponse documentaire locale si tous les modèles disponibles échouent.
+- Réflexion affichée progressivement uniquement lorsque le service la transmet ; aucun raisonnement manquant n’est inventé. HTML non fiable jamais interprété pendant le flux.
+- Priorité, rotation après HTTP 429 et nouvelle tentative au prochain message après le délai `Retry-After` (ou 60 secondes par défaut).
+- 50 messages locaux et ouverture bornée à 4 000 caractères ; contexte transmis limité à 24 messages / 28 000 caractères. Effacement local possible, pas de mémoire illimitée.
+- L’ancienne route IA répond uniquement HTTP 410. Le fichier conservé est un dispositif de retrait, pas un service d’inférence actif ; voir DEVELOPMENT.md pour le déploiement et la révocation de l’ancienne clé.
+- Les limites d’entrée, le consentement et le délai anti-spam restent appliqués.
 
 ---
 
@@ -287,7 +283,7 @@ réduit la charge de ~80 % sans changer le comportement.
 7. **Doute sur un fait juridique → on s'arrête et on demande.** On n'invente pas.
 8. **Modèles recommandés** pour ce dépôt (contexte large utile, coût nul) : modèles gratuits à
    1 M de contexte via Kilo Gateway (`minimax/minimax-m3:free`, `thinkingmachines/inkling:free`)
-   ou Groq pour les tâches répétitives. Le dépôt entier ≈ 27 000 lignes ≈ 150-200 K tokens :
+   pour les tâches répétitives. Le dépôt entier ≈ 27 000 lignes ≈ 150-200 K tokens :
    il tient dans un seul contexte, mais ce n'est **pas** une raison pour le charger à chaque tour.
 
 ---

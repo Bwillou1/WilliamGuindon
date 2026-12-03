@@ -54,6 +54,8 @@ function loadChatAiWithMockFetch(fetchImpl, customNowFn, withoutPurifier = false
     navigator: { storage: {} },
     customElements: { get() { return true; } },
     AbortController,
+    TextDecoder,
+    ReadableStream,
     fetch: (url, opts) => {
       if (String(url).includes('/data/site-state.json')) {
         return Promise.resolve({ ok: true, json: async () => ({ disableAI: false }) });
@@ -97,7 +99,7 @@ test('chat-ai.js : appelle DeepSeek-V4.1-Flash-1017 avec max_tokens=8192 et affi
     };
   });
 
-  const detailed = await api.callGroqDetailed([
+  const detailed = await api.callAiDetailed([
     { role: 'user', content: 'Qu’a décidé la CCE le 25 novembre 2026 ?' }
   ]);
 
@@ -173,7 +175,7 @@ test('chat-ai.js : relance automatiquement une continuation si finish_reason ===
     };
   });
 
-  const res = await api.callGroqDetailed([{ role: 'user', content: 'Explique la conclusion de 89/PP.' }]);
+  const res = await api.callAiDetailed([{ role: 'user', content: 'Explique la conclusion de 89/PP.' }]);
   assert.equal(callIndex, 2);
   assert.equal(
     res.answer,
@@ -192,7 +194,7 @@ test('anticapture.js : tous les floutages et blocages anti-capture d’écran so
   assert.equal(code.includes('PrintScreen'), false);
 });
 
-test('chat-ai.js : effectue la rotation de modèle OVH sur HTTP 429 puis bascule sur /api/groq-chat si OVH échoue', async () => {
+test('chat-ai.js : effectue la rotation de modèle OVH sur HTTP 429 sans relais serveur tiers', async () => {
   const modelsTried = [];
   const apiRotate = loadChatAiWithMockFetch(async (_url, opts) => {
     const body = JSON.parse(opts.body);
@@ -209,37 +211,19 @@ test('chat-ai.js : effectue la rotation de modèle OVH sur HTTP 429 puis bascule
     };
   });
 
-  const rotatedAnswer = await apiRotate.callGroq([{ role: 'user', content: 'Qu’est-ce que le rapport BAPE 371 ?' }]);
+  const rotatedAnswer = await apiRotate.callAi([{ role: 'user', content: 'Qu’est-ce que le rapport BAPE 371 ?' }]);
   assert.deepEqual(modelsTried, ['DeepSeek-V4.1-Flash-1017', 'gpt-oss-120b']);
   assert.equal(rotatedAnswer, 'Réponse via modèle OVH de rotation');
 
-  // Simulation d'un blocage réseau / CORS sur OVHcloud -> repli transparent vers /api/groq-chat
+  // Un échec réseau ne déclenche aucun relais serveur.
   const endpointsCalled = [];
-  const apiFallback = loadChatAiWithMockFetch(async (url, _opts) => {
+  const chat = loadChatAiWithMockFetch(async url => {
     endpointsCalled.push(url);
-    let isOvhUrl = false;
-    try {
-      const parsed = new URL(String(url), 'https://placeholder.invalid');
-      isOvhUrl = parsed.hostname === 'oai.endpoints.kepler.ai.cloud.ovh.net' || parsed.hostname.endsWith('.ovh.net');
-    } catch (_) {
-      isOvhUrl = false;
-    }
-    if (isOvhUrl) {
-      throw new TypeError('Failed to fetch');
-    }
-    return {
-      ok: true,
-      status: 200,
-      async json() {
-        return { answer: 'Réponse servie par le Worker de secours Groq' };
-      }
-    };
+    throw new TypeError('Failed to fetch');
   });
+  await assert.rejects(chat.callAi([{ role: 'user', content: 'Résumé de la Loi 93 ?' }]));
+  assert.ok(endpointsCalled.every(url => url === 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions'));
 
-  const fallbackAnswer = await apiFallback.callGroq([{ role: 'user', content: 'Résumé de la Loi 93 ?' }]);
-  assert.equal(endpointsCalled[0], 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions');
-  assert.equal(endpointsCalled[1], '/api/groq-chat');
-  assert.equal(fallbackAnswer, 'Réponse servie par le Worker de secours Groq');
 });
 
 test('chat-ai.js : revient automatiquement à DeepSeek-V4.1-Flash-1017 dès que la minute de quota 429 est écoulée', async () => {
@@ -271,14 +255,14 @@ test('chat-ai.js : revient automatiquement à DeepSeek-V4.1-Flash-1017 dès que 
   );
 
   // 1. t = 0 s : DeepSeek renvoie 429 -> bascule sur gpt-oss-120b et met DeepSeek en pause 60 s
-  const r1 = await api.callGroq([{ role: 'user', content: 'Question 1' }]);
+  const r1 = await api.callAi([{ role: 'user', content: 'Question 1' }]);
   assert.equal(r1, 'Réponse de gpt-oss-120b');
   assert.deepEqual(sequence, ['DeepSeek-V4.1-Flash-1017', 'gpt-oss-120b']);
 
   // 2. t = +30 s (minute non écoulée) : appelle directement gpt-oss-120b sans gaspiller un aller-retour 429
   sequence.length = 0;
   fakeNow += 30_000;
-  const r2 = await api.callGroq([{ role: 'user', content: 'Question 2' }]);
+  const r2 = await api.callAi([{ role: 'user', content: 'Question 2' }]);
   assert.equal(r2, 'Réponse de gpt-oss-120b');
   assert.deepEqual(sequence, ['gpt-oss-120b']);
 
@@ -286,7 +270,7 @@ test('chat-ai.js : revient automatiquement à DeepSeek-V4.1-Flash-1017 dès que 
   sequence.length = 0;
   fakeNow += 31_000;
   blockDeepSeek = false;
-  const r3 = await api.callGroq([{ role: 'user', content: 'Question 3' }]);
+  const r3 = await api.callAi([{ role: 'user', content: 'Question 3' }]);
   assert.equal(r3, 'Réponse de DeepSeek-V4.1-Flash-1017');
   assert.deepEqual(sequence, ['DeepSeek-V4.1-Flash-1017']);
 });
@@ -320,7 +304,7 @@ test('chat-ai.js : charge dynamiquement llms.txt et llms-full.txt et injecte les
   assert.ok(excerpts.includes('VERIFIED EXCERPTS FROM OFFICIAL SITE DOCUMENTS'));
   assert.ok(excerpts.includes('385380-701620') || excerpts.includes('Vincent Ngan'));
 
-  await api.callGroqDetailed([
+  await api.callAiDetailed([
     { role: 'user', content: 'Que révèle le rapport 385380-701620 sur Vincent Ngan et le lobbyisme ?' }
   ]);
   assert.equal(ovhPayloads.length, 1);
@@ -402,4 +386,183 @@ test('site : absence de blocages F12/capture et du moteur Mode simple résiduel'
     assert.doesNotMatch(read(file), /key\s*===\s*['"]F12['"]|keyCode\s*===\s*123|triggerScreenshotBlur|triggerWhiteout/, file);
   }
   assert.doesNotMatch(read('assets/js/theme-core.js'), /function (?:applyGlobalSimpleMode|initGlobalSimpleMode)/);
+});
+
+test('confidentialité : distingue les prestataires tiers, l’historique local et leurs politiques', () => {
+  const chat = loadChatAiWithMockFetch(async () => ({ ok: false }));
+  for (const lang of ['fr', 'en', 'es']) {
+    const bullets = chat.getLocalizedStrings(lang).policyBullets.join(' ');
+    assert.doesNotMatch(bullets, /nos serveurs|nuestros servidores|processed statelessly/i);
+    assert.ok(bullets.includes('OVHcloud'));
+    assert.doesNotMatch(bullets, /Groq|Cloudflare/);
+    const prefix = lang === 'fr' ? '' : lang + '/';
+    const privacy = fs.readFileSync(path.resolve(__dirname, '..', prefix + 'privacy.html'), 'utf8');
+    const links = Array.from(privacy.matchAll(/href="([^"]+)"/g), match => match[1]);
+    assert.ok(links.some(href => href === 'https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-getting-started'));
+    assert.ok(privacy.includes('localStorage'));
+    const charter = fs.readFileSync(path.resolve(__dirname, '..', prefix + 'ia-ethique.html'), 'utf8');
+    assert.doesNotMatch(charter, /<h2>8\.[^<]*BYO-API/);
+  }
+});
+
+function streamedResponse(chunks) {
+  const encoder = new TextEncoder();
+  return {
+    ok: true, status: 200,
+    headers: new Headers({ 'Content-Type': 'text/event-stream' }),
+    body: new ReadableStream({
+      start(controller) {
+        for (const chunk of chunks) controller.enqueue(encoder.encode(chunk));
+        controller.close();
+      }
+    })
+  };
+}
+
+function sse(delta, finish = null) {
+  return 'data: ' + JSON.stringify({ choices: [{ delta, finish_reason: finish }] }) + '\r\n\r\n';
+}
+
+test('flux SSE : raisonnement et réponse progressifs, UTF-8 et événements fragmentés', async () => {
+  const api = loadChatAiWithMockFetch(async () => {});
+  const wire = ': heartbeat\r\n\r\n' + sse({ reasoning_content: 'Vérification ' }) + sse({ reasoning: 'des pièces.' }) + sse({ content: 'Réponse ' }) + sse({ content: 'vérifiée.' }, 'stop') + 'data: [DONE]\r\n\r\n';
+  const encoder = new TextEncoder();
+  const bytes = encoder.encode(wire);
+  // Découper octet par octet exerce aussi les caractères accentués fragmentés.
+  const response = { headers: new Headers({ 'Content-Type': 'text/event-stream; charset=utf-8' }), body: new ReadableStream({start(c) { for (const byte of bytes) c.enqueue(new Uint8Array([byte])); c.close(); }}) };
+  const updates = [];
+  const result = await api.readAiCompletion(response, partial => updates.push({ ...partial }));
+  assert.equal(updates[0].reasoning, 'Vérification');
+  assert.equal(updates[0].answer, '');
+  assert.equal(updates[1].reasoning, 'Vérification des pièces.');
+  assert.equal(updates[2].answer, 'Réponse');
+  assert.equal(result.choices[0].message.content, 'Réponse vérifiée.');
+  assert.equal(result.choices[0].finish_reason, 'stop');
+});
+
+test('flux : refuse une coupure sans fin, un JSON malformé et une erreur du fournisseur', async () => {
+  const api = loadChatAiWithMockFetch(async () => {});
+  for (const wire of [sse({ content: 'Incomplet' }), 'data: {invalide}\n\n', 'data: {"error":{"message":"interruption"}}\n\n']) {
+    await assert.rejects(api.readAiCompletion(streamedResponse([wire])));
+  }
+});
+
+test('flux : ne fabrique pas de réflexion quand le fournisseur n’en transmet pas', async () => {
+  const api = loadChatAiWithMockFetch(async () => streamedResponse([sse({ content: 'Réponse seule' }, 'stop')]));
+  const updates = [];
+  const result = await api.callAiDetailed([{ role: 'user', content: 'Question' }], partial => updates.push(partial));
+  assert.equal(result.answer, 'Réponse seule');
+  assert.equal(result.reasoning, '');
+  assert.equal(result.profile, 'priority');
+  assert.ok(updates.every(partial => partial.reasoning === ''));
+});
+
+test('flux : raisonnement inline reçu avant la réponse finale', async () => {
+  const api = loadChatAiWithMockFetch(async () => {});
+  const updates = [];
+  await api.readAiCompletion(streamedResponse([sse({ content: '<think>Élément transmis' }), sse({ content: '</think>Réponse' }, 'stop')]), p => updates.push(p));
+  assert.equal(updates[0].reasoning, 'Élément transmis');
+  assert.equal(updates[0].answer, '');
+  assert.equal(updates[1].answer, 'Réponse');
+});
+
+test('contexte : conserve le début et les échanges récents, bornés à 24 messages / 28 000 caractères', () => {
+  const api = loadChatAiWithMockFetch(async () => {});
+  const messages = [{ role: 'system', content: 'Ne pas reprendre ce système' }, { role: 'user', content: 'Essentiel du début' }];
+  for (let i = 0; i < 60; i++) messages.push({ role: i % 2 ? 'assistant' : 'user', content: `Échange ${i} ` + 'x'.repeat(1300) });
+  messages.push({ role: 'user', content: 'Dernière question' });
+  const selected = api.selectConversationMessages(messages);
+  assert.equal(selected[0].content, 'Essentiel du début');
+  assert.equal(selected.at(-1).content, 'Dernière question');
+  assert.ok(selected.length > 4 && selected.length <= 24);
+  assert.ok(selected.reduce((sum, m) => sum + m.content.length, 0) <= 28000);
+  assert.ok(selected.every(m => m.role !== 'system'));
+  const cleaned = api.selectConversationMessages([{ role: 'user', content: 'Début' }, { role: 'assistant', content: '<think>Ancienne réflexion</think>Réponse' }]);
+  assert.equal(cleaned[1].content, 'Réponse');
+});
+
+test('contexte : limite aussi les messages individuels et traite une liste vide', () => {
+  const api = loadChatAiWithMockFetch(async () => {});
+  assert.equal(api.selectConversationMessages([]).length, 0);
+  const selected = api.selectConversationMessages([{role:'user',content:'a'.repeat(9000)}, {role:'assistant',content:'b'.repeat(9000)}]);
+  assert.equal(selected[0].content.length, 4000);
+  assert.equal(selected[1].content.length, 7000);
+});
+
+test('429 : respecte une date HTTP Retry-After et ne sollicite pas les modèles suspendus', async () => {
+  let now = Date.parse('2026-12-03T10:00:00Z');
+  let calls = 0;
+  const api = loadChatAiWithMockFetch(async () => {
+    calls++;
+    return { ok: false, status: 429, headers: new Headers({'Retry-After':'Thu, 03 Dec 2026 10:02:00 GMT'}) };
+  }, () => now);
+  const messages = [{role:'user',content:'Question'}];
+  await assert.rejects(api.callAiDetailed(messages));
+  assert.equal(calls, 4);
+  now += 61000;
+  await assert.rejects(api.callAiDetailed(messages));
+  assert.equal(calls, 4);
+  now += 60000;
+  await assert.rejects(api.callAiDetailed(messages));
+  assert.equal(calls, 8);
+});
+
+test('400 : compatibilité JSON sans streaming, sans recours à un autre fournisseur', async () => {
+  const requests = [];
+  const api = loadChatAiWithMockFetch(async (_url, options) => {
+    const body = JSON.parse(options.body);
+    requests.push(body);
+    if (body.stream) return {ok:false,status:400};
+    return {ok:true, json:async () => ({choices:[{message:{content:'Réponse JSON'},finish_reason:'stop'}]})};
+  });
+  const result = await api.callAiDetailed([{role:'user',content:'Question'}]);
+  assert.equal(result.answer, 'Réponse JSON');
+  assert.equal(requests[0].stream, true);
+  assert.equal(requests[1].stream, false);
+  assert.equal(requests[1].max_tokens, 4096);
+});
+
+test('suppression du relais : aucun appel dans le chat ou les lecteurs ; documentation publiée cohérente', () => {
+  for (const file of ['assets/js/chat-ai.js', 'assets/js/pdf-viewer.js', 'assets/js/viewer-embedpdf.js']) {
+    assert.doesNotMatch(fs.readFileSync(path.resolve(__dirname, '..', file), 'utf8'), /groq|api\/groq-chat/i);
+  }
+  for (const lang of ['', 'en/', 'es/']) {
+    for (const name of ['terms', 'privacy', 'ia-ethique', 'dependances-licences']) {
+      assert.doesNotMatch(fs.readFileSync(path.resolve(__dirname, '..', lang + name + '.html'), 'utf8'), /groq/i);
+    }
+  }
+  for (const lang of ['fr','en','es']) {
+    assert.doesNotMatch(fs.readFileSync(path.resolve(__dirname,'..','data/i18n-txt/llms-'+lang+'.txt'),'utf8'), /groq/i);
+  }
+});
+
+test('429 : Retry-After zéro autorise immédiatement la prochaine question', async () => {
+  let calls = 0;
+  const api = loadChatAiWithMockFetch(async () => { calls++; return {ok:false,status:429,headers:new Headers({'Retry-After':'0'})}; });
+  await assert.rejects(api.callAiDetailed([{role:'user',content:'Question'}]));
+  await assert.rejects(api.callAiDetailed([{role:'user',content:'Question suivante'}]));
+  assert.equal(calls,8);
+});
+
+test('lecteur PDF : traduction Google disponible, ou erreur explicite (jamais un faux succès)', async () => {
+  const code = fs.readFileSync(path.resolve(__dirname,'..','assets/js/pdf-viewer.js'),'utf8');
+  const start = code.indexOf('  async function requestRobustTranslation(');
+  const end = code.indexOf('  async function translateCurrentPage(',start);
+  const functionCode = code.slice(start,end) + '\nrequestRobustTranslation;';
+  const urls = [];
+  let available = true;
+  const translate = vm.runInNewContext(functionCode, {
+    AbortController,
+    setTimeout: () => 1,
+    clearTimeout: () => {},
+    fetch: async url => {
+      urls.push(url);
+      if (!available) throw new Error('Réseau indisponible');
+      return {ok:true,json:async () => [[['Translation']]]};
+    }
+  });
+  assert.equal(await translate('Texte documentaire','en'),'Translation');
+  available = false;
+  await assert.rejects(translate('Texte documentaire','en'), /Services de traduction indisponibles/);
+  assert.ok(urls.every(url => new URL(url).hostname === 'translate.googleapis.com'));
 });
