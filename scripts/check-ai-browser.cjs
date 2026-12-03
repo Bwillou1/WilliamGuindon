@@ -119,6 +119,116 @@ const server = http.createServer((req,res) => {
       }
       await page.close();
     }
+    // Cartes éditoriales : consentement, routage sans fournisseur, actions,
+    // variantes, restauration sûre et complément d'une vraie réponse générée.
+    for (const [language,width,height,dark] of [['fr',390,844,false],['fr',1440,900,true],['en',390,844,false],['es',320,740,false]]) {
+      const page=await browser.newPage({viewport:{width,height},locale:language});
+      const errors=[];
+      const providerRequests=[];
+      page.on('pageerror',error=>errors.push(error.message));
+      await page.addInitScript(()=>{
+        window.__liamClipboard=[]; window.__liamShared=[];
+        Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.__liamClipboard.push(text);}}});
+        Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.__liamShared.push(data);}});
+      });
+      await page.route('**/*',async route=>{
+        const url=new URL(route.request().url());
+        if (url.hostname==='oai.endpoints.kepler.ai.cloud.ovh.net') {
+          providerRequests.push(route.request().postDataJSON());
+          return route.fulfill({json:{choices:[{finish_reason:'stop',message:{content:'Analyse de test : vérifier les textes originaux.',reasoning_content:'Contexte documentaire de test.'}}]}});
+        }
+        return url.hostname==='localhost'?route.continue():route.abort();
+      });
+      const prefix=language==='fr'?'':language+'/';
+      await page.goto(`http://localhost:${port}/${prefix}index.html`,{waitUntil:'domcontentloaded'});
+      await page.waitForFunction(()=>typeof window.openAiChat==='function');
+      if(dark) await page.evaluate(()=>{document.documentElement.dataset.theme='dark';});
+      const queries={
+        fr:['Comment contacter William ?','Je suis journaliste','Je veux aider','Comment partager le dossier ?','Qui est William ?','Le dictionnaire du dossier','Je découvre le dossier','Affiche une frise chronologique','Que peux-tu faire ?','Confidentialité du chat','Les lois','La pétition BVG'],
+        en:['How to contact William?','I am a journalist','How can I help?','How to share the dossier?','Who is William?','Show the glossary','Discover the case','Show the timeline','What can Liam do?','Chat privacy','Show the laws','Show the OAG petition'],
+        es:['¿Cómo contactar a William?','Soy periodista','Quiero ayudar','¿Cómo compartir el expediente?','¿Quién es William?','Mostrar el diccionario','Quiero descubrir el expediente','Mostrar la cronología','¿Qué puede hacer Liam?','Privacidad del chat','Ver las leyes','Ver la petición BVG']
+      }[language];
+      const ids=['contact','press','act','share','profile','glossary','discover','timeline','capabilities','privacy','laws','petition'];
+      await page.evaluate(query=>window.openAiChat(query),queries[0]);
+      assert.equal(await page.locator('#ai-policy-accept-btn').isVisible(),true);
+      assert.equal(await page.locator('[data-liam-card]').count(),0);
+      assert.equal(providerRequests.length,0);
+      await page.locator('#ai-policy-accept-btn').click();
+      assert.equal(await page.locator('#ai-user-input').inputValue(),queries[0]);
+      for(let index=0;index<queries.length;index++) {
+        await page.locator('#ai-user-input').fill(queries[index]);
+        await page.locator('#ai-send-btn').click();
+        const bubble=page.locator('.ai-chat-bubble.bot').last();
+        await bubble.locator(`[data-liam-card="${ids[index]}"]`).waitFor({state:'attached'});
+        assert.equal(await bubble.getAttribute('aria-busy'),'false');
+        assert.match(await bubble.locator('.ai-route-badge').innerText(),/sans appel IA|no AI request|sin consulta de IA/,queries[index]);
+        assert.equal(providerRequests.length,0,queries[index]);
+        assert.equal(await page.locator('.ai-modal-card').evaluate(el=>el.scrollWidth>el.clientWidth),false,ids[index]+' overflow '+width);
+      }
+      const contact=page.locator('[data-liam-card="contact"]').first();
+      assert.equal(await contact.locator('a[href^="mailto:contact"]').getAttribute('href'),'mailto:contact@williamguindon.me?cc=parents@williamguindon.me');
+      assert.equal(await contact.locator('a[href="tel:+15145651108"]').count(),1);
+      assert.equal(await contact.locator('a[href*="m.me"]').count(),0);
+      const share=page.locator('[data-liam-card="share"]').first();
+      await share.locator('[data-liam-action="copy"]').click();
+      await page.waitForFunction(()=>window.__liamClipboard.length>0);
+      assert.equal(await page.evaluate(()=>window.__liamClipboard[0]),'https://williamguindon.me/');
+      await share.locator('[data-liam-action="share"]').click();
+      await page.waitForFunction(()=>window.__liamShared.length>0);
+      const shared=await page.evaluate(()=>window.__liamShared[0]);
+      assert.deepEqual(shared,{title:'Dossier SEM-26-003',url:'https://williamguindon.me/'});
+      await contact.locator('[data-liam-value="session"]').click();
+      await page.waitForFunction(()=>window.__liamClipboard.length>1);
+      assert.match(await page.evaluate(()=>window.__liamClipboard[1]),/^05[a-f0-9]{64}$/);
+      await page.evaluate(()=>{
+        Object.defineProperty(navigator,'clipboard',{configurable:true,value:undefined});
+        Object.defineProperty(navigator,'share',{configurable:true,value:undefined});
+      });
+      await share.locator('[data-liam-action="copy"]').click();
+      assert.match(await share.locator('..').locator('.liam-action-status').innerText(),/https:\/\/williamguindon.me\//);
+      // Une seconde demande donne la variante prévue, avec les mêmes liens.
+      await page.locator('#ai-user-input').fill(queries[0]);
+      await page.locator('#ai-send-btn').click();
+      await page.locator('[data-liam-card="contact"].liam-card--v1').waitFor({state:'attached'});
+      assert.equal(providerRequests.length,0);
+      const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('wg_ai_chat_history_native')));
+      assert.equal(saved.at(-1).cardOnly,true);
+      assert.equal(saved.at(-1).html,'');
+      assert.equal(saved.at(-1).cards[0].id,'contact');
+      await page.reload({waitUntil:'domcontentloaded'});
+      await page.waitForFunction(()=>typeof window.openAiChat==='function');
+      await page.evaluate(()=>window.openAiChat());
+      await page.locator('[data-liam-card="contact"].liam-card--v1').waitFor({state:'attached'});
+      const lastBubble=page.locator('.ai-chat-bubble.bot').last();
+      await lastBubble.locator('[data-liam-value="capabilities"]').click();
+      await page.locator('.ai-chat-bubble.bot').last().locator('[data-liam-card="capabilities"]').waitFor({state:'attached'});
+      assert.equal(providerRequests.length,0);
+      // Les questions complexes restent générées ; une carte ne remplace pas l'analyse.
+      await page.locator('#ai-user-input').fill('Analyse le contexte de la loi 93');
+      await page.locator('#ai-send-btn').click();
+      await page.waitForFunction(()=>document.querySelector('[aria-busy="false"] .ai-final-answer'));
+      const generated=page.locator('.ai-chat-bubble.bot').last();
+      assert.match(await generated.locator('.ai-final-answer').innerText(),/Analyse de test/);
+      assert.equal(await generated.locator('[data-liam-card="laws"]').count(),1);
+      assert.ok(providerRequests.length>0);
+      const beforeReload=providerRequests.length;
+      await page.reload({waitUntil:'domcontentloaded'});
+      await page.waitForFunction(()=>typeof window.openAiChat==='function');
+      await page.evaluate(()=>window.openAiChat());
+      const restored=page.locator('.ai-chat-bubble.bot').last();
+      assert.equal(await restored.locator('[data-liam-card="laws"]').count(),1);
+      assert.equal(providerRequests.length,beforeReload);
+      assert.equal(await page.locator('.ai-modal-card').evaluate(el=>el.scrollWidth>el.clientWidth),false);
+      await page.screenshot({path:`.cache/ai-browser/liam-cards-${language}-${width}.png`});
+      // Pagefind is an unrelated existing search module: the static test server
+      // deliberately retains the site's CSP, which blocks its WASM compiler.
+      const cardErrors=errors.filter(message=>!(message.startsWith('Failed to load the Pagefind WASM:') && message.includes('Content Security policy')));
+      assert.deepEqual(cardErrors,[]);
+      if(errors.length) console.log('Recherche Pagefind : compilation WASM bloquée par la CSP existante (hors cartes).');
+      await page.close();
+      console.log(`Cartes Liam ${language} ${width}px : 12 intentions locales sans fournisseur, actions, variantes, historique, analyse IA et complément : OK`);
+    }
+
     // Régression signalée : délai énorme et fausses références juridiques.
     {
       const page = await browser.newPage({viewport:{width:390,height:844},locale:'fr-CA'});
