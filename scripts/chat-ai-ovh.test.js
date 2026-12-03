@@ -37,12 +37,12 @@ function loadChatAiWithMockFetch(fetchImpl, customNowFn) {
     addEventListener() {}
   };
 
-  const FakeDate = Object.assign(function (...args) {
+  const FakeDate = function (...args) {
     return new Date(...args);
-  }, Date);
-  if (typeof customNowFn === 'function') {
-    FakeDate.now = customNowFn;
-  }
+  };
+  FakeDate.now = typeof customNowFn === 'function' ? customNowFn : () => Date.now();
+  FakeDate.parse = Date.parse;
+  FakeDate.UTC = Date.UTC;
 
   const sandbox = {
     window: windowObj,
