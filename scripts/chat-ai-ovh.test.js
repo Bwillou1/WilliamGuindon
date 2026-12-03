@@ -795,3 +795,100 @@ test('identité visible : Liam dans le titre, le badge et le bouton FR/EN/ES', (
     assert.match(strings.fabLabel,/Liam/);
   }
 });
+
+test('cartes Liam : 12 cartes éditoriales FR/EN/ES, 3 à 5 éléments, deux variantes sûres', () => {
+  const api=loadChatAiWithMockFetch(async()=>{throw new Error('No network expected');});
+  for (const lang of ['fr','en','es']) {
+    for (const id of ['contact','press','act','share','profile','glossary','discover','timeline','capabilities','privacy','laws','petition']) {
+      const card=api.getLiamCard(id,lang);
+      assert.ok(card.rows.length>=3 && card.rows.length<=5,id);
+      assert.ok(card.title && card.intro,id);
+      assert.notEqual(card.title,api.getLiamCard(id,lang,1).title,id);
+      assert.match(api.renderLiamCard(id,lang),new RegExp('data-liam-card="'+id+'"'));
+      assert.match(api.renderLiamCard(id,lang,1),/liam-card--v1/);
+      assert.ok(api.liamCardPlainText(id,lang).includes(card.title));
+      assert.equal(api.renderLiamCard(id,lang).includes('undefined'),false,id);
+      for (const row of card.rows) {
+        if (row.href) assert.match(row.href,/^(?:\/(?!\/)|https:\/\/|mailto:|tel:)/);
+      }
+    }
+  }
+  assert.equal(api.getLiamCard('__proto__'),null);
+  assert.equal(api.renderLiamCard('<script>alert(1)</script>'),'');
+  assert.match(api.renderLiamCard('contact','fr','<script>'),/liam-card--v0/);
+});
+
+test('cartes Liam : coordonnées publiques, copie parentale et téléphone directement actionnables', () => {
+  const api=loadChatAiWithMockFetch(async()=>({}));
+  const contact=api.getLiamCard('contact');
+  const email=contact.rows.find(row=>row.label.includes('Courriel'));
+  assert.equal(email.href,'mailto:contact@williamguindon.me?cc=parents@williamguindon.me');
+  assert.ok(contact.rows.some(row=>row.href==='tel:+15145651108'));
+  assert.ok(contact.rows.some(row=>row.label==='Messenger' && !row.href));
+  const press=api.getLiamCard('press');
+  assert.match(press.rows[0].href,/cc=parents@williamguindon.me&subject=/);
+  assert.ok(decodeURIComponent(press.rows[0].href).includes('Échéance :'));
+  const source=fs.readFileSync(path.resolve(__dirname,'..','contact.html'),'utf8');
+  assert.ok(source.includes(email.href));
+  assert.ok(source.includes('tel:+15145651108'));
+});
+
+test('cartes Liam : nombreuses formulations directes reconnues sans appel IA', () => {
+  const api=loadChatAiWithMockFetch(async()=>{throw new Error('No provider call');});
+  for (const [query,id] of [
+    ['Comment contacter William ?','contact'],['Je voudrais lui écrire par courriel','contact'],['Son téléphone ?','contact'],
+    ['Coordonnées','contact'],['Je suis journaliste','press'],['Comment demander une entrevue ?','press'],
+    ['Je veux aider','act'],['Comment agir ?','act'],['Je veux signer la pétition','act'],
+    ['Comment partager le dossier ?','share'],['Qui est William ?','profile'],
+    ['Le dictionnaire du dossier','glossary'],['Que veut dire ACEUM ?','glossary'],
+    ['Je découvre le dossier','discover'],["C’est quoi le dossier ?",'discover'],
+    ['Affiche une frise chronologique','timeline'],['Ce que Liam peut faire','capabilities'],
+    ['Que peux-tu faire ?','capabilities'],["C’est quoi Liam ?",'capabilities'],
+    ['Confidentialité du chat','privacy'],['Les lois','laws'],['La pétition BVG','petition'],
+    ['How to contact William?','contact'],['I am a journalist','press'],['How can I help?','act'],
+    ['Show the timeline','timeline'],['Discover the case','discover'],['Chat privacy','privacy'],['Soy periodista','press'],['What can Liam do?','capabilities'],['Who is William?','profile'],
+    ['¿Cómo contactar a William?','contact'],['Quiero ayudar','act'],['¿Quién es William?','profile'],
+    ['¿Cómo compartir el expediente?','share'],['Mostrar el diccionario','glossary'],['Quiero descubrir el expediente','discover'],
+    ['Mostrar la cronología','timeline'],['¿Qué puede hacer Liam?','capabilities'],['Privacidad del chat','privacy'],['Ver las leyes','laws'],['Ver la petición BVG','petition']
+  ]) {
+    const selected=api.selectLiamCards(query);
+    assert.ok(selected.ids.includes(id),query+' expected '+id+' got '+selected.ids.join(','));
+    assert.equal(selected.local,true,query);
+  }
+});
+
+test('cartes Liam : une analyse, citation, négation ou demande ambiguë ne court-circuite pas l’IA', () => {
+  const api=loadChatAiWithMockFetch(async()=>({}));
+  for (const query of [
+    'Pourquoi la loi 93 a-t-elle été adoptée ?',
+    'Compare les réponses de la pétition BVG avec la détermination',
+    'Quels articles précis de la Loi sur les pêches sont cités dans 89/PP ?',
+    'Quelles lois ont été violées ?',
+    'Je ne veux pas contacter William',
+    'Explain the legal impact of the petition',
+    'Je suis journaliste et je souhaite une analyse juridique',
+    'Raconte une histoire avec un téléphone',
+    'Comment partager mon secret confidentiel ?',
+    'x'.repeat(501)+' contact',
+    'Quels documents consulter ?'
+  ]) assert.equal(api.selectLiamCards(query).local,false,query);
+  assert.equal(api.selectLiamCards('Je veux signer la pétition').ids.includes('petition'),false);
+  assert.equal(api.selectLiamCards('Peux-tu aider à contacter William ?').ids.includes('act'),false);
+});
+
+test('cartes Liam : liens internes existants, sources datées et aucune promesse de signature ouverte', () => {
+  const api=loadChatAiWithMockFetch(async()=>({}));
+  const root=path.resolve(__dirname,'..');
+  for (const lang of ['fr','en','es']) {
+    for (const id of ['contact','press','act','share','profile','glossary','discover','timeline','capabilities','privacy','laws','petition']) {
+      const card=api.getLiamCard(id,lang);
+      for (const href of [...card.rows.map(row=>row.href),card.more].filter(Boolean)) {
+        if (href.startsWith('/')) assert.ok(fs.existsSync(path.join(root,href.split('#')[0])),href);
+      }
+    }
+  }
+  assert.match(api.getLiamCard('timeline').intro,/pas un état en temps réel/);
+  assert.match(api.getLiamCard('act').note,/si la signature est encore ouverte/);
+  assert.match(api.getLiamCard('petition').note,/pages 1–2/);
+  assert.equal(api.getLiamCard('timeline').rows.length,5);
+});
