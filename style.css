@@ -2792,11 +2792,6 @@ body.no-scroll {
   overflow: hidden;
 }
 
-/* Sécurité absolue anti-bouton fantôme : seul le bouton dans .header-tools ou .mobile-nav-header est affiché */
-nav > .nav-simple-mode-btn {
-  display: none !important;
-}
-
 .header-tools {
   display: inline-flex;
   align-items: center;
@@ -2849,12 +2844,6 @@ nav > .nav-simple-mode-btn {
   .nav-search-btn {
     padding: 0 8px !important;
     min-width: 32px !important;
-  }
-  .nav-simple-mode-btn .mode-status-text {
-    display: none !important;
-  }
-  .nav-simple-mode-btn {
-    padding: 6px 9px !important;
   }
   .brand {
     font-size: 13.5px !important;
@@ -3608,7 +3597,6 @@ nav > .nav-simple-mode-btn {
     gap: 4px !important;
   }
 
-  .header-tools .nav-simple-mode-btn,
   .header-tools .nav-notif-btn,
   .header-tools .theme-toggle-btn,
   .header-tools .menu-toggle {
@@ -14745,202 +14733,6 @@ html.is-preview-mode #pdf-app {
   body.stage3-active #hero-stage3-card,
   body.stage2-active #hero-stage2-summary-block {
     display: none !important;
-  }
-}
-
-/* ==========================================================================
-   MODE SIMPLE (VUE ÉPURÉE SANS LE SUPERFLU)
-   ========================================================================== */
-/* Mode simple : masquage de tout le superflu uniquement si la classe body.mode-simple est explicitement active */
-body.mode-simple #tracker,
-body.mode-simple #revue-presse,
-body.mode-simple #actualites-blog,
-body.mode-simple #carte,
-body.mode-simple #autochtones,
-body.mode-simple #faits,
-body.mode-simple #stablex,
-body.mode-simple #documents,
-body.mode-simple #faq,
-body.mode-simple #dernier-post,
-body.mode-simple .audio-player-widget,
-body.mode-simple .citation-hero,
-body.mode-simple .scroll-indicator,
-body.mode-simple .stage2-comp-box,
-body.mode-simple .agenda-subscribe-card,
-body.mode-simple .doc-proofs-grid,
-body.mode-simple .events-banner-grid,
-body.mode-simple .mode-simple-hide {
-  display: none !important;
-}
-
-/* Bloc de synthèse exclusif au mode simple */
-.simple-mode-only {
-  display: none !important;
-}
-body.mode-simple .simple-mode-only {
-  display: block !important;
-}
-
-/* Bouton de bascule dans la barre de navigation */
-.nav-simple-mode-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  color: var(--accent);
-  padding: 6px 12px;
-  border-radius: 9999px;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  white-space: nowrap;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-}
-.nav-simple-mode-btn:hover {
-  background: var(--accent);
-  color: #064e3b;
-  border-color: var(--accent);
-  transform: translateY(-1px);
-}
-body.mode-simple .nav-simple-mode-btn,
-.nav-simple-mode-btn.is-active {
-  background: #10b981 !important;
-  color: #064e3b !important;
-  border-color: #10b981 !important;
-  box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
-}
-
-/* En mode simple : affichage immédiat de la synthèse express et masquage des blocs encombrants */
-body.mode-simple #hero-stage3-card {
-  display: none !important;
-}
-
-body.mode-simple #synthese-rapide,
-body.mode-simple .simple-mode-only {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
-
-/* Allègement du contenu des pages en mode simple sur tout le site (masquage des enquêtes lourdes et trucs techniques pour le grand public) */
-body.mode-simple .secondary-appendix,
-body.mode-simple .social-sync-section,
-body.mode-simple .docu-revelations-grid,
-body.mode-simple .press-archive-accordion,
-body.mode-simple .long-biography-chapter,
-body.mode-simple .audio-player-widget,
-body.mode-simple #accordion-chiffre,
-body.mode-simple .official-card-session-sub,
-body.mode-simple .apropos-fiche-block,
-body.mode-simple .signature-block,
-body.mode-simple .cce-alert-banner,
-body.mode-simple .investigation-card,
-body.mode-simple .investigation-block {
-  display: none !important;
-}
-
-/* Bannière de bascule rapide Hero (Haute visibilité contrastée sur fond d'image) */
-.hero-version-quick-switch-wrap {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  margin: 20px 0 24px 0;
-  position: relative;
-  z-index: 5;
-}
-
-.hero-version-quick-switch {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  background: rgba(15, 23, 42, 0.94);
-  border: 1.5px solid #10b981;
-  border-radius: 9999px;
-  padding: 8px 18px 8px 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 18px rgba(16, 185, 129, 0.35);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  max-width: 95%;
-}
-
-.hero-version-quick-switch:hover {
-  border-color: #34d399;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.8), 0 0 24px rgba(16, 185, 129, 0.5);
-  transform: translateY(-1px);
-}
-
-.hero-version-quick-switch .version-switch-prompt {
-  color: #ffffff !important;
-  font-size: 0.96rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
-}
-
-.hero-version-quick-switch .btn-text-simple-switch {
-  background: #10b981;
-  color: #064e3b !important;
-  font-size: 0.9rem;
-  font-weight: 800;
-  border: none;
-  border-radius: 9999px;
-  padding: 6px 14px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.45);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.hero-version-quick-switch .btn-text-simple-switch:hover {
-  background: #34d399;
-  color: #022c22 !important;
-  transform: scale(1.04);
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.6);
-}
-
-.hero-version-quick-switch .btn-text-simple-switch svg {
-  color: #064e3b;
-}
-
-body.mode-simple .hero-version-quick-switch {
-  background: rgba(6, 78, 59, 0.94);
-  border-color: #34d399;
-}
-
-body.mode-simple .hero-version-quick-switch .btn-text-simple-switch {
-  background: #ffffff;
-  color: #064e3b !important;
-  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.3);
-}
-
-body.mode-simple .hero-version-quick-switch .btn-text-simple-switch:hover {
-  background: #ecfdf5;
-  color: #022c22 !important;
-}
-
-@media (max-width: 600px) {
-  .hero-version-quick-switch {
-    border-radius: 18px;
-    padding: 10px 14px;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .hero-version-quick-switch .version-switch-prompt {
-    font-size: 0.88rem;
-  }
-  .hero-version-quick-switch .btn-text-simple-switch {
-    font-size: 0.82rem;
-    padding: 5px 12px;
   }
 }
 

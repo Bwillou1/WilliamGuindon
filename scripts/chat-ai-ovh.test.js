@@ -29,6 +29,7 @@ function loadChatAiWithMockFetch(fetchImpl, customNowFn) {
 
   const documentObj = {
     readyState: 'complete',
+    documentElement: { lang: 'fr', classList: { add() {}, remove() {}, contains() { return false; } }, style: { setProperty() {}, removeProperty() {} } },
     head: dummyElement(),
     body: dummyElement(),
     querySelector() { return dummyElement(); },
@@ -282,4 +283,68 @@ test('chat-ai.js : revient automatiquement à DeepSeek-V4.1-Flash-1017 dès que 
   assert.equal(r3, 'Réponse de DeepSeek-V4.1-Flash-1017');
   assert.deepEqual(sequence, ['DeepSeek-V4.1-Flash-1017']);
 });
+
+test('chat-ai.js : charge dynamiquement llms.txt et llms-full.txt et injecte les extraits pertinents dans le prompt système anglais', async () => {
+  const ovhPayloads = [];
+  const realLlmsTxt = fs.readFileSync(path.resolve(__dirname, '..', 'llms.txt'), 'utf8');
+  const realLlmsFullTxt = fs.readFileSync(path.resolve(__dirname, '..', 'llms-full.txt'), 'utf8');
+
+  const api = loadChatAiWithMockFetch(async (url, opts) => {
+    if (String(url).endsWith('/llms.txt')) {
+      return { ok: true, status: 200, async text() { return realLlmsTxt; } };
+    }
+    if (String(url).endsWith('/llms-full.txt')) {
+      return { ok: true, status: 200, async text() { return realLlmsFullTxt; } };
+    }
+    ovhPayloads.push(JSON.parse(opts.body));
+    return {
+      ok: true,
+      status: 200,
+      async json() {
+        return { choices: [{ finish_reason: 'stop', message: { content: 'Réponse sourcée depuis llms-full.txt' } }] };
+      }
+    };
+  });
+
+  const loaded = await api.ensureLlmsCorpusLoaded();
+  assert.equal(loaded, true);
+
+  const excerpts = api.retrieveRelevantCorpusExcerpts('Que révèle le rapport 385380-701620 sur Vincent Ngan et le lobbyisme ?', '/lobby.html');
+  assert.ok(excerpts.includes('VERIFIED EXCERPTS FROM OFFICIAL SITE DOCUMENTS'));
+  assert.ok(excerpts.includes('385380-701620') || excerpts.includes('Vincent Ngan'));
+
+  await api.callGroqDetailed([
+    { role: 'user', content: 'Que révèle le rapport 385380-701620 sur Vincent Ngan et le lobbyisme ?' }
+  ]);
+  assert.equal(ovhPayloads.length, 1);
+  assert.equal(ovhPayloads[0].model, 'DeepSeek-V4.1-Flash-1017');
+  assert.ok(ovhPayloads[0].messages[0].content.includes('ROLE & LEGAL DISCLAIMER:'));
+  assert.ok(ovhPayloads[0].messages[0].content.includes('VERIFIED EXCERPTS FROM OFFICIAL SITE DOCUMENTS'));
+});
+
+test('chat-ai.js & site : verrouillage moteur sans clés API perso, politique pré-chat présente, liens expirés et Mode simple retirés', () => {
+  const chatCode = fs.readFileSync(path.resolve(__dirname, '..', 'assets', 'js', 'chat-ai.js'), 'utf8');
+  // Moteur verrouillé sans sélecteur BYO-AI ni formulaire d'import de fichier
+  assert.equal(chatCode.includes('id="ai-provider"'), false);
+  assert.equal(chatCode.includes('unpkg.com/deep-chat'), false);
+  assert.equal(chatCode.includes('type="file"'), false);
+  // Politique avant clavardage + mention d'acceptation à l'envoi
+  assert.equal(chatCode.includes('id="ai-policy-gate"'), true);
+  assert.equal(chatCode.includes('En envoyant, vous acceptez les'), true);
+  assert.equal(chatCode.includes('By sending, you accept the'), true);
+  assert.equal(chatCode.includes('Al enviar, acepta las'), true);
+  // Retrait du Gemini Custom Gem expiré et de la carte ai.html
+  assert.equal(chatCode.includes('1yFZ47fwfqXd-CDL5Cefcue-c7rTXmeIq'), false);
+  assert.equal(chatCode.includes('Registre Documentaire IA (ai.html)'), false);
+
+  // Retrait du Mode simple sur l'ensemble des pages d'accueil et du CSS
+  for (const htmlFile of ['index.html', 'en/index.html', 'es/index.html']) {
+    const html = fs.readFileSync(path.resolve(__dirname, '..', htmlFile), 'utf8');
+    assert.equal(html.includes('js-toggle-simple-mode'), false, `Bouton mode simple résiduel dans ${htmlFile}`);
+    assert.equal(html.includes('id="synthese-rapide"'), false, `Bloc synthese-rapide résiduel dans ${htmlFile}`);
+  }
+  const styleCss = fs.readFileSync(path.resolve(__dirname, '..', 'style.css'), 'utf8');
+  assert.equal(styleCss.includes('body.mode-simple'), false);
+});
+
 
