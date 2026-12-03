@@ -69,3 +69,20 @@ Ils sont injectés via GitHub Secrets (CI) ou `wrangler secret put` (Cloudflare 
 npm test
 npm run lint
 ```
+
+## Test navigateur du panneau IA (facultatif, Linux)
+
+Ce contrôle utilise Chromium en local avec Playwright, sans ajout de dépendance à l'application :
+
+```sh
+npm install --prefix .cache/ai-browser --no-save --package-lock=false --ignore-scripts playwright-core@1.65.2 @sparticuz/chromium@158.0.0
+node scripts/check-ai-browser.cjs
+```
+
+Il exécute les vrais scripts du site : ouverture du panneau, acceptation des conditions,
+saisie/envoi, rendu du raisonnement, navigation compacte quand le site est réduit, retour
+au bureau à la fermeture et absence de blocage des raccourcis F12/capture/copie.
+Les tailles vont de 320 × 568 à 1 440 × 900 ; les écrans FR, EN et ES sont contrôlés.
+Les connexions externes sont bloquées et la réponse IA est simulée : **ce n'est pas un test de
+disponibilité des fournisseurs IA**. Les captures et binaires restent dans `.cache/` (ignoré par Git).
+Les bibliothèques Linux nécessaires au navigateur de test sont extraites de son paquet npm.

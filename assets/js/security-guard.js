@@ -767,85 +767,7 @@
     // Pas de blocage clic-droit ni devtools par défaut
   }
 
-  // --- MODE ANTI-CAPTURE D'ÉCRAN À LA VOLÉE ---
-  let screenshotShieldTimeout = null;
-  function triggerScreenshotBlur() {
-    let shield = document.getElementById('wg-screenshot-shield');
-    if (!shield) {
-      shield = document.createElement('div');
-      shield.id = 'wg-screenshot-shield';
-      shield.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:9999999999;backdrop-filter:blur(45px);-webkit-backdrop-filter:blur(45px);background:rgba(6,10,8,0.94);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:all;transition:opacity 0.2s ease;';
-      shield.innerHTML = `
-        <div style="font-size:52px;font-weight:900;color:#22c55e;letter-spacing:4px;text-shadow:0 0 50px rgba(34,197,94,0.95);font-family:system-ui,-apple-system,sans-serif;text-align:center;">William Guindon</div>
-        <div style="font-size:13px;color:#86efac;margin-top:14px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:6px;"><svg class="svg-icon" viewBox="0 0 24 24" style="width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:2;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Protection Anti-Capture d'Écran Active</div>
-      `;
-      (document.body || document.documentElement).appendChild(shield);
-    }
-    shield.style.display = 'flex';
-    shield.style.opacity = '1';
-
-    if (document.body) {
-      document.body.style.filter = 'blur(40px)';
-      document.body.style.userSelect = 'none';
-      document.body.style.webkitUserSelect = 'none';
-    }
-
-    if (screenshotShieldTimeout) clearTimeout(screenshotShieldTimeout);
-    screenshotShieldTimeout = setTimeout(() => {
-      const s = document.getElementById('wg-screenshot-shield');
-      if (s) {
-        s.style.opacity = '0';
-        setTimeout(() => {
-          if (s && s.style.opacity === '0') s.remove();
-        }, 250);
-      }
-      if (document.body) {
-        document.body.style.filter = '';
-        document.body.style.userSelect = '';
-        document.body.style.webkitUserSelect = '';
-      }
-    }, 3500);
-  }
-
-  let antiScreenshotTrapAttached = false;
-  function setupAntiScreenshotListeners() {
-    if (antiScreenshotTrapAttached) return;
-    antiScreenshotTrapAttached = true;
-
-    // Détection des raccourcis de capture d'écran en phase de capture (Windows, Mac, Linux)
-    window.addEventListener('keydown', e => {
-      if (!lastAppliedStateJson || !lastAppliedStateJson.includes('"blockScreenshots":true')) return;
-      const key = (e.key || '').toLowerCase();
-      const code = e.keyCode || e.which;
-      const isMac = (navigator.platform || '').toUpperCase().indexOf('MAC') >= 0;
-      const cmdOrCtrl = isMac ? (e.metaKey || e.ctrlKey) : (e.ctrlKey || e.metaKey);
-
-      // Touche Impr. Écran (PrintScreen standard Windows/Linux, code 44)
-      if (key === 'printscreen' || code === 44) {
-        triggerScreenshotBlur();
-        return false;
-      }
-
-      // Raccourcis Capture Mac: Cmd + Shift + 3, Cmd + Shift + 4, Cmd + Shift + 5, Cmd + Shift + 6
-      if (cmdOrCtrl && e.shiftKey && (['3', '4', '5', '6'].includes(key) || (code >= 51 && code <= 54))) {
-        triggerScreenshotBlur();
-      }
-
-      // Raccourcis Outil Capture Windows: Win + Shift + S ou Ctrl + Shift + S
-      if ((e.metaKey || e.ctrlKey) && e.shiftKey && (key === 's' || code === 83)) {
-        triggerScreenshotBlur();
-      }
-    }, true);
-
-    window.addEventListener('keyup', e => {
-      if (!lastAppliedStateJson || !lastAppliedStateJson.includes('"blockScreenshots":true')) return;
-      const key = (e.key || '').toLowerCase();
-      const code = e.keyCode || e.which;
-      if (key === 'printscreen' || code === 44) {
-        triggerScreenshotBlur();
-      }
-    }, true);
-  }
+  // La lecture, les captures d’écran et les raccourcis système restent libres.
 
   // --- MODE BLACKOUT / MAINTENANCE (CALQUE RÉVERSIBLE) ---
   function renderMaintenanceScreen(untilTimestamp) {
@@ -1104,43 +1026,7 @@
   }
 
   // --- MODE VERROUILLAGE BLINDÉ DU VISUALISATEUR PDF (100% INFRANCHISSABLE) ---
-  let pdfLockdownListenersAttached = false;
-  function attachPdfLockdownStrictSecurity() {
-    if (pdfLockdownListenersAttached) return;
-    pdfLockdownListenersAttached = true;
-
-    const blockEvent = function(e) {
-      e.preventDefault();
-      e.stopPropagation();
-      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-      return false;
-    };
-
-    window.addEventListener('contextmenu', blockEvent, true);
-    window.addEventListener('copy', blockEvent, true);
-    window.addEventListener('cut', blockEvent, true);
-    window.addEventListener('selectstart', blockEvent, true);
-    window.addEventListener('dragstart', blockEvent, true);
-
-    window.addEventListener('keydown', function(e) {
-      const key = e.key || '';
-      const isCtrlOrMeta = Boolean(e.ctrlKey || e.metaKey);
-      if (
-        key === 'F12' ||
-        (isCtrlOrMeta && (key === 'u' || key === 'U' || key === 's' || key === 'S' || key === 'p' || key === 'P')) ||
-        (isCtrlOrMeta && e.shiftKey && (key === 'i' || key === 'I' || key === 'j' || key === 'J' || key === 'c' || key === 'C' || key === 'k' || key === 'K')) ||
-        (isCtrlOrMeta && (key === 'c' || key === 'C' || key === 'x' || key === 'X' || key === 'a' || key === 'A'))
-      ) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-        return false;
-      }
-    }, true);
-  }
-
   function renderPdfLockdownScreen(untilTimestamp, customMessage) {
-    attachPdfLockdownStrictSecurity();
 
     const now = Date.now();
     let timeLeftStr = '';
@@ -1683,20 +1569,8 @@
       css.push('#backToTop, .scroll-to-top, .back-to-top-btn, a[href="#top"], .leaf-scroll-top { display: none !important; }');
     }
 
-    // Mode Bloquer Capture d'Écran (Déclenchement réactif uniquement lors d'une tentative de capture)
-    if (state.blockScreenshots) {
-      setupAntiScreenshotListeners();
-      css.push('@media print { body { display: none !important; } html::after { content: "William Guindon"; font-size: 40px; font-weight: bold; color: black; display: block; text-align: center; margin-top: 150px; } }');
-    } else {
-      const shield = document.getElementById('wg-screenshot-shield');
-      if (shield) shield.remove();
-      if (screenshotShieldTimeout) clearTimeout(screenshotShieldTimeout);
-      if (document.body) {
-        document.body.style.filter = '';
-        document.body.style.userSelect = '';
-        document.body.style.webkitUserSelect = '';
-      }
-    }
+    // Aucune interception des captures, de l’impression ou des raccourcis navigateur.
+
 
     // Mode Désactiver le JavaScript (Mode Statique No-Script)
     if (state.disableSiteJS) {

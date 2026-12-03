@@ -30,7 +30,7 @@
 <meta name="theme-color" content="#ffffff">
 
 <link rel="stylesheet" href="/style.css?v=20261019-v88">
-<script src="/assets/js/theme-core.js?v=20261201-v151" defer></script>
+<script src="/assets/js/theme-core.js?v=20261203-v152" defer></script>
 
 <style>
 :root {
@@ -51,13 +51,6 @@
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
 }
 
-/* Print Lockdown: Completely Blank on Print */
-@media print {
-  html, body {
-    display: none !important;
-    visibility: hidden !important;
-  }
-}
 
 html, body {
   background-color: var(--mur-bg) !important;
@@ -66,10 +59,6 @@ html, body {
   margin: 0;
   padding: 0;
   line-height: 1.6;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
 }
 
 .mur-container {
@@ -323,7 +312,6 @@ html, body {
   color: #334155;
   cursor: pointer;
   transition: all 0.15s ease;
-  user-select: none;
 }
 
 .mur-term-chip:hover {
@@ -734,102 +722,13 @@ html, body {
   transform: translateY(-1px);
 }
 
-/* Anti-Screenshot Pure Whiteout Shield (Turns pure white upon screenshot attempt) */
-#antiScreenshotWhiteout {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: #ffffff !important;
-  z-index: 2147483647 !important;
-  pointer-events: all;
-  opacity: 1 !important;
-}
-#antiScreenshotWhiteout.active {
-  display: block !important;
-}
-
-@media print {
-  html, body {
-    background: #ffffff !important;
-    color: #ffffff !important;
-  }
-  body * {
-    display: none !important;
-    visibility: hidden !important;
-  }
-}
 </style>
 </head>
 <body class="mur-page">
 
-<!-- PURE WHITEOUT SHIELD -->
-<div id="antiScreenshotWhiteout" aria-hidden="true"></div>
 
-<!-- ANTI-INSPECTION, ANTI-F12, ANTI-COPY & ANTI-PRINT SECURITY SUITE -->
-<script>
-(function() {
-  'use strict';
-  
-  // Disable right-click context menu
-  document.addEventListener('contextmenu', function(e) {
-    e.preventDefault();
-    return false;
-  });
 
-  // Disable text selection, drag & copy
-  document.addEventListener('selectstart', function(e) { e.preventDefault(); return false; });
-  document.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
-  document.addEventListener('copy', function(e) { e.preventDefault(); return false; });
-  document.addEventListener('cut', function(e) { e.preventDefault(); return false; });
 
-  // Keyboard protection (F12, DevTools shortcuts, Save, Print, View Source)
-  document.addEventListener('keydown', function(e) {
-    // F12
-    if (e.keyCode === 123 || e.key === 'F12') {
-      e.preventDefault();
-      return false;
-    }
-    // Ctrl+Shift+I / Cmd+Option+I (Inspect)
-    if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.keyCode === 73)) {
-      e.preventDefault();
-      return false;
-    }
-    // Ctrl+Shift+J / Cmd+Option+J (Console)
-    if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'J' || e.key === 'j' || e.keyCode === 74)) {
-      e.preventDefault();
-      return false;
-    }
-    // Ctrl+Shift+C / Cmd+Option+C (Element Inspector)
-    if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'C' || e.key === 'c' || e.keyCode === 67)) {
-      e.preventDefault();
-      return false;
-    }
-    // Ctrl+U / Cmd+U (View Source)
-    if ((e.ctrlKey || e.metaKey) && (e.key === 'u' || e.key === 'U' || e.keyCode === 85)) {
-      e.preventDefault();
-      return false;
-    }
-    // Ctrl+S / Cmd+S (Save Page)
-    if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S' || e.keyCode === 83)) {
-      e.preventDefault();
-      return false;
-    }
-    // Ctrl+P / Cmd+P (Print Page)
-    if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P' || e.keyCode === 80)) {
-      e.preventDefault();
-      return false;
-    }
-    // Ctrl+A / Cmd+A (Select All)
-    if ((e.ctrlKey || e.metaKey) && (e.key === 'a' || e.key === 'A' || e.keyCode === 65)) {
-      e.preventDefault();
-      return false;
-    }
-  });
-})();
-</script>
 
 <!-- OFFICIAL SITE NAVBAR -->
 <header class="site" aria-label="En-tête du site">
@@ -2259,54 +2158,6 @@ html, body {
   // Initialisation : affiche immédiatement l'ensemble des 490+ témoignages citoyens archivés
   applyFilters();
 
-  // 3. Anti-Screenshot Pure Whiteout Shield
-  var whiteout = document.getElementById('antiScreenshotWhiteout');
-  var whiteoutTimer = null;
-
-  function triggerWhiteout() {
-    if (whiteout) {
-      whiteout.classList.add('active');
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      try { navigator.clipboard.writeText(''); } catch (_) {}
-    }
-    if (whiteoutTimer) clearTimeout(whiteoutTimer);
-    whiteoutTimer = setTimeout(function() {
-      if (whiteout) whiteout.classList.remove('active');
-    }, 3200);
-  }
-
-  // Screenshot shortcuts detection
-  window.addEventListener('keydown', function(e) {
-    var key = (e.key || '').toLowerCase();
-    var code = e.keyCode || e.which;
-    var isMac = (navigator.platform || '').toUpperCase().indexOf('MAC') >= 0;
-    var cmdOrCtrl = isMac ? (e.metaKey || e.ctrlKey) : (e.ctrlKey || e.metaKey);
-
-    // PrintScreen
-    if (key === 'printscreen' || code === 44) {
-      triggerWhiteout();
-      return;
-    }
-    // Mac: Cmd+Shift+3, Cmd+Shift+4, Cmd+Shift+5, Cmd+Shift+6
-    if (cmdOrCtrl && e.shiftKey && (['3', '4', '5', '6'].indexOf(key) !== -1 || (code >= 51 && code <= 54))) {
-      triggerWhiteout();
-      return;
-    }
-    // Windows: Win/Ctrl+Shift+S
-    if ((e.metaKey || e.ctrlKey) && e.shiftKey && (key === 's' || code === 83)) {
-      triggerWhiteout();
-      return;
-    }
-    // Print: Cmd/Ctrl+P
-    if (cmdOrCtrl && (key === 'p' || code === 80)) {
-      triggerWhiteout();
-    }
-  }, true);
-
-  window.addEventListener('beforeprint', function() {
-    triggerWhiteout();
-  });
 })();
 </script>
 
