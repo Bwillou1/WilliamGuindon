@@ -9,13 +9,18 @@ const chromiumPackage = testRequire('@sparticuz/chromium');
 const binary = chromiumPackage.default;
 const root = process.cwd();
 const types = {'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.txt':'text/plain'};
+let finishAiStream;
 const server = http.createServer((req,res) => {
+  if (req.url === '/__test-ai-stream-finish') {
+    if (finishAiStream) {finishAiStream(); finishAiStream = null;}
+    res.writeHead(204); res.end(); return;
+  }
   if (req.url === '/__test-ai-stream') {
     const event = (delta, finish_reason = null) => 'data: ' + JSON.stringify({choices:[{delta, finish_reason}]}) + '\n\n';
     res.writeHead(200, {'Content-Type':'text/event-stream','Cache-Control':'no-store'});
     res.write(event({reasoning_content:'Première étape.'}));
     setTimeout(() => res.write(event({reasoning_content:' Deuxième étape. <img src=x onerror="window.__streamXss=1">'})), 900);
-    setTimeout(() => {res.write(event({content:'Réponse finale du flux.'},'stop')); res.end('data: [DONE]\n\n');}, 1800);
+    finishAiStream = () => {res.write(event({content:'Réponse finale du flux.'},'stop')); res.end('data: [DONE]\n\n');};
     return;
   }
   let file = path.join(root, decodeURIComponent(req.url.split('?')[0]));
@@ -105,6 +110,45 @@ const server = http.createServer((req,res) => {
       }
       await page.close();
     }
+    // Régression signalée : délai énorme et fausses références juridiques.
+    {
+      const page = await browser.newPage({viewport:{width:390,height:844},locale:'fr-CA'});
+      const requests = [];
+      await page.route('**/*', async route => {
+        const url = new URL(route.request().url());
+        if (url.hostname === 'oai.endpoints.kepler.ai.cloud.ovh.net') {
+          const body = route.request().postDataJSON();
+          requests.push(body);
+          if (requests.length === 1) return route.fulfill({status:429,headers:{'retry-after':'2426099','access-control-allow-origin':'*','access-control-expose-headers':'retry-after'},body:'{}'});
+          await new Promise(resolve=>setTimeout(resolve,900));
+          return route.fulfill({json:{choices:[{finish_reason:'stop',message:{reasoning_content:'Réflexion non vérifiée du service.',content:'Une fausse loi imaginaire, article 999.'}}]}});
+        }
+        return url.hostname === 'localhost' ? route.continue() : route.abort();
+      });
+      await page.goto(`http://localhost:${port}/index.html`,{waitUntil:'domcontentloaded'});
+      await page.waitForFunction(()=>typeof window.openAiChat==='function');
+      await page.evaluate(()=>window.openAiChat());
+      await page.locator('#ai-policy-accept-btn').click();
+      await page.locator('#ai-user-input').fill('Quels sont les articles précis des lois dans 89/PP ? Cite les paragraphes exacts.');
+      await page.locator('#ai-send-btn').click();
+      await page.waitForFunction(()=>document.querySelector('.ai-route-status')?.textContent.includes('délai prolongé'));
+      assert.doesNotMatch(await page.locator('.ai-route-status').textContent(),/2426099/);
+      await page.waitForFunction(()=>document.querySelector('[aria-busy="false"] .ai-final-answer'));
+      const result = await page.locator('.ai-final-answer').innerText();
+      assert.match(result,/5\.1\(1\)/);
+      assert.match(result,/2\(1\)\(a\.2\), 2\(1\)\(a\.3\)/);
+      assert.match(result,/§ 22, p\. 6/);
+      assert.doesNotMatch(result,/article 999|fausse loi/);
+      assert.equal(requests[0].model,'DeepSeek-V4.1-Flash-1017');
+      for(let n=1;n<=13;n++) assert.ok(requests[1].messages[0].content.includes(`[PRIMARY SOURCE 89-pp-fr | PDF page ${n}]`));
+      assert.ok(await page.locator('.ai-final-answer a[href$="#page=6"]').count()>0);
+      assert.equal(await page.locator('.ai-copy-alert').isVisible(),false);
+      assert.match(await page.locator('.ai-thinking-caution').innerText(),/non vérifié/);
+      assert.equal(await page.locator('.ai-modal-card').evaluate(el=>el.scrollWidth>el.clientWidth),false);
+      await page.screenshot({path:'.cache/ai-browser/primary-89-fr-390.png'});
+      await page.close();
+      console.log('Régression 89/PP : 13 pages, références vérifiées, grand délai lisible, toast masqué : OK');
+    }
     // Vrai flux HTTP local en plusieurs écritures : vérifier que le navigateur
     // peint le raisonnement avant de recevoir la réponse finale, sans HTML actif.
     {
@@ -125,6 +169,7 @@ const server = http.createServer((req,res) => {
       await page.locator('.ai-thinking-summary').click();
       await page.waitForFunction(()=>document.querySelector('.ai-thinking-body')?.textContent.includes('Deuxième étape.'));
       assert.equal(await page.locator('.ai-final-answer').textContent(), '');
+      await page.evaluate(() => fetch('/__test-ai-stream-finish'));
       await page.waitForFunction(()=>document.querySelector('[aria-busy="false"] .ai-final-answer'));
       assert.equal(await page.locator('.ai-thinking-box').evaluate(el => el.open),false);
       assert.equal(await page.locator('.ai-final-answer').innerText(),'Réponse finale du flux.');
