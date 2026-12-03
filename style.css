@@ -8050,9 +8050,9 @@ html.nav-drawer-open .ai-modal-overlay,
   bottom: 0;
   left: auto;
   width: var(--ai-sidebar-width, clamp(460px, 42vw, 660px));
-  height: 100vh;
   height: 100dvh;
-  background: transparent;
+  max-height: 100dvh;
+  background-color: var(--bg-surface, var(--bg-card));
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   z-index: var(--z-modal);
@@ -8072,7 +8072,7 @@ html.nav-drawer-open .ai-modal-overlay,
   pointer-events: none;
 }
 .ai-modal-card {
-  background: var(--bg-card);
+  background-color: var(--bg-surface, var(--bg-card));
   border-left: 2px solid var(--line);
   border-top: none;
   border-right: none;
@@ -8080,9 +8080,7 @@ html.nav-drawer-open .ai-modal-overlay,
   border-radius: 0;
   width: 100%;
   max-width: 100%;
-  height: 100vh;
   height: 100dvh;
-  max-height: 100vh;
   max-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -8958,9 +8956,7 @@ html.nav-drawer-open .ai-modal-overlay,
     width: 100vw;
     min-width: 100vw;
     max-width: 100vw;
-    height: 100vh;
     height: 100dvh;
-    max-height: 100vh;
     max-height: 100dvh;
     max-height: -webkit-fill-available;
     border-left: none;

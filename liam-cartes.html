@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Catalogue des cartes — Liam</title>
+  <link rel="stylesheet" href="/assets/css/liam-cards.css?v=20261203-liam2">
+  <style>
+    :root { --bg-card:#fff; --bg:#f4f8f7; --text:#193d49; }
+    body { margin:0; background:var(--bg); color:var(--text); font:15px/1.6 system-ui,sans-serif; }
+    main { max-width:1100px; margin:28px auto; padding:0 18px; }
+    h1 { font-size:26px; } label { display:inline-block; margin:0 12px 10px 0; }
+    select,button { padding:10px; font:inherit; border:1px solid #aacbc4; border-radius:8px; background:white; }
+    #liam-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); gap:18px; align-items:start; }
+    .liam-card { margin:0; } .liam-card * { box-sizing:border-box; } .liam-card-rows { grid-template-columns:1fr!important; }
+    #gallery-status { overflow-wrap:anywhere; } .notice { max-width:800px; }
+  </style>
+  <script src="/assets/js/liam-cards.js?v=20261203-liam2" defer></script>
+  <script src="/assets/js/liam-cards-gallery.js?v=20261203-liam2" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Catalogue des cartes de Liam</h1>
+    <p class="notice">Page de prévisualisation non indexée, sans lien dans la navigation. Elle reste publique : ce n’est pas un espace privé. Les cartes sont reconstruites depuis un catalogue unique ; le clavardage n’affiche que celles qui correspondent à la demande.</p>
+    <label>Langue <select id="gallery-language"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option></select></label>
+    <label>Affichage <select id="gallery-mode"><option value="all">Toutes les cartes</option><option value="contact">Les 10 variantes de contact</option></select></label>
+    <p id="gallery-status" role="status">Prévisualisation : les actions internes du clavardage sont illustrées ici ; les courriels, téléphones et liens sont utilisables.</p>
+    <div id="liam-gallery"></div>
+  </main>
+</body>
+</html>

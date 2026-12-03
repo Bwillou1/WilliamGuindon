@@ -76,6 +76,7 @@ function loadChatAiWithMockFetch(fetchImpl, customNowFn, withoutPurifier = false
     console
   };
 
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'..','assets/js/liam-cards.js'),'utf8'),sandbox,{filename:'liam-cards.js'});
   vm.runInNewContext(code, sandbox, { filename: 'chat-ai.js' });
   return windowObj.__WG_TEST_AI;
 }
@@ -785,9 +786,9 @@ test('citation exacte : un marqueur de coordonnées omises ne devient pas une ci
 test('identité visible : Liam dans le titre, le badge et le bouton FR/EN/ES', () => {
   const api = loadChatAiWithMockFetch(async () => ({}));
   for (const [lang,title] of [
-    ['fr','Liam Assistant IA · SEM-26-003'],
-    ['en','Liam AI Assistant · SEM-26-003'],
-    ['es','Liam Asistente IA · SEM-26-003']
+    ['fr','Liam Assistant'],
+    ['en','Liam Assistant'],
+    ['es','Liam Asistente']
   ]) {
     const strings = api.getLocalizedStrings(lang);
     assert.equal(strings.title,title);
@@ -891,4 +892,53 @@ test('cartes Liam : liens internes existants, sources datées et aucune promesse
   assert.match(api.getLiamCard('act').note,/si la signature est encore ouverte/);
   assert.match(api.getLiamCard('petition').note,/pages 1–2/);
   assert.equal(api.getLiamCard('timeline').rows.length,5);
+});
+
+test('contact : dix variantes distinctes, mêmes coordonnées et actions vérifiées',()=>{
+  const api=loadChatAiWithMockFetch(async()=>({}));
+  for (const lang of ['fr','en','es']) {
+    const titles=new Set(),leads=new Set();
+    const actions=card=>card.rows.map(row=>JSON.stringify([row.label,row.text,row.href,row.action,row.value])).sort().join('|');
+    const expected=actions(api.getLiamCard('contact',lang));
+    for(let variant=0;variant<10;variant++) {
+      const card=api.getLiamCard('contact',lang,variant);
+      titles.add(card.title);leads.add(card.intro);
+      assert.equal(card.variant,variant);
+      assert.equal(actions(card),expected);
+      assert.match(api.renderLiamCard('contact',lang,variant),new RegExp('liam-card--v'+variant));
+    }
+    assert.equal(titles.size,10);assert.equal(leads.size,10);
+    assert.equal(api.getLiamCard('contact',lang,10).variant,0);
+  }
+});
+
+test('protocole cartes : identifiants fermés, jamais de HTML ni URL transmis par le modèle',()=>{
+  const api=loadChatAiWithMockFetch(async()=>({}));
+  assert.equal(api.parseCardRequest('*contact*'),'contact');
+  assert.equal(api.parseCardRequest('{"card":"press"}'),'press');
+  for(const input of ['contact','*__proto__*','*unknown*','{"card":"contact","url":"https://evil.test"}','{"card":"<script>"}','*contact* puis autre chose','["contact"]']) assert.equal(api.parseCardRequest(input),null,input);
+  for(const partial of ['*','*con','*contact*','{','{"c','{"card":"con','{"card":"contact"}']) assert.equal(api.maskCardRequest(partial),'',partial);
+  assert.equal(api.maskCardRequest('Bonjour, voici la réponse.'),'Bonjour, voici la réponse.');
+  assert.equal(api.maskCardRequest('**Bonjour**'),'**Bonjour**');
+});
+
+test('sélection sémantique : le modèle peut demander *contact* sans exposer la commande au visiteur',async()=>{
+  let sent;
+  const api=loadChatAiWithMockFetch(async(_url,options)=>{
+    sent=JSON.parse(options.body);
+    return {ok:true,json:async()=>({choices:[{finish_reason:'stop',message:{content:'*contact*'}}]})};
+  });
+  const progress=[];
+  const result=await api.callAiDetailed([{role:'user',content:'Je souhaite échanger avec le jeune auteur de cette démarche.'}],partial=>progress.push(partial));
+  assert.equal(result.cardRequest,'contact');
+  assert.match(result.answer,/contact@williamguindon.me/);
+  assert.ok(sent.messages[0].content.includes('PREPARED CARDS'));
+  assert.ok(!progress.some(partial=>String(partial.answer).includes('*contact*')));
+});
+
+test('preuve exacte : une commande de carte ne contourne jamais la validation des citations',async()=>{
+  const api=loadChatAiWithMockFetch(async()=>({ok:true,json:async()=>({choices:[{finish_reason:'stop',message:{content:'*contact*'}}]})}));
+  const result=await api.callAiDetailed([{role:'user',content:'Cite exactement les paragraphes de cette loi.'}]);
+  assert.equal(result.cardRequest,null);
+  assert.match(result.answer,/Je ne peux pas fournir/);
 });
