@@ -396,3 +396,20 @@ test('site : absence de blocages F12/capture et du moteur Mode simple résiduel'
   }
   assert.doesNotMatch(read('assets/js/theme-core.js'), /function (?:applyGlobalSimpleMode|initGlobalSimpleMode)/);
 });
+
+test('confidentialité : distingue les prestataires tiers, l’historique local et leurs politiques', () => {
+  const chat = loadChatAiWithMockFetch(async () => ({ ok: false }));
+  for (const lang of ['fr', 'en', 'es']) {
+    const bullets = chat.getLocalizedStrings(lang).policyBullets.join(' ');
+    assert.doesNotMatch(bullets, /nos serveurs|nuestros servidores|processed statelessly/i);
+    for (const provider of ['OVHcloud', 'Cloudflare', 'Groq']) assert.ok(bullets.includes(provider));
+    const prefix = lang === 'fr' ? '' : lang + '/';
+    const privacy = fs.readFileSync(path.resolve(__dirname, '..', prefix + 'privacy.html'), 'utf8');
+    assert.ok(privacy.includes('https://console.groq.com/docs/your-data'));
+    assert.ok(privacy.includes('https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-getting-started'));
+    assert.ok(privacy.includes('https://developers.cloudflare.com/workers/observability/logs/workers-logs/'));
+    assert.ok(privacy.includes('localStorage'));
+    const charter = fs.readFileSync(path.resolve(__dirname, '..', prefix + 'ia-ethique.html'), 'utf8');
+    assert.doesNotMatch(charter, /<h2>8\.[^<]*BYO-API/);
+  }
+});

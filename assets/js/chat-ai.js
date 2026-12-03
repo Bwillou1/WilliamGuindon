@@ -124,7 +124,8 @@
         policyGateIntro: "Avant d'utiliser le clavardage documentaire, veuillez prendre connaissance des conditions essentielles :",
         policyBullets: [
           '<strong>Outil automatisé indépendant :</strong> Cet assistant IA est un outil informatique de synthèse documentaire distinct de William Guindon. Il ne fournit aucun avis juridique et n’a pas valeur d’engagement officiel.',
-          '<strong>Traitement direct & confidentialité (Loi 25) :</strong> Vos questions sont traitées directement sans sauvegarde sur nos serveurs depuis votre adresse IP via <em>OVHcloud AI Endpoints</em>, avec relais de dernier recours via Cloudflare/Groq en cas de panne.',
+          '<strong>Traitement par des prestataires tiers :</strong> Le calcul IA est effectué sur les infrastructures d’OVHcloud, pas par un moteur hébergé par William Guindon. Votre navigateur envoie votre question, les échanges récents utiles et des extraits documentaires à <em>OVHcloud AI Endpoints</em>, qui reçoit aussi votre adresse IP. OVHcloud indique ne pas stocker les données utilisateur. En dernier recours, la requête passe par une fonction du site exécutée chez <em>Cloudflare</em>, puis par <em>Groq</em>, selon les politiques de ces prestataires. Cela ne garantit pas une absence de journaux techniques ou une conservation nulle de bout en bout.',
+          '<strong>Historique sur votre appareil :</strong> La conversation est enregistrée dans le stockage local de votre navigateur et peut être effacée avec le bouton d’historique. Des échanges récents sont renvoyés au prestataire pour assurer le contexte des réponses.',
           '<strong>Votre responsabilité et sources primaires :</strong> Vous restez responsable de l’utilisation, de la vérification et de la diffusion des réponses. L’IA peut se tromper : consultez les documents originaux et les sources primaires citées avant toute décision. Une réponse ne constitue ni la position officielle de William Guindon ni un avis professionnel.',
           '<strong>Aucun fichier ni donnée sensible :</strong> L’envoi de fichiers est désactivé. Ne saisissez aucun renseignement personnel, médical ou document confidentiel (utilisez la messagerie chiffrée <em>Session</em> pour toute pièce sensible).'
         ],
@@ -176,7 +177,8 @@
         policyGateIntro: 'Before using the documentary chat, please review these essential conditions:',
         policyBullets: [
           '<strong>Independent automated tool:</strong> This AI assistant is an automated documentary synthesis tool distinct from William Guindon. It does not provide legal advice or official commitments.',
-          '<strong>Direct visitor-IP processing (Law 25):</strong> Queries are processed statelessly from your IP address via <em>OVHcloud AI Endpoints</em>, with Cloudflare/Groq used strictly as a last-resort fallback.',
+          '<strong>Processing by third-party providers:</strong> AI computation runs on OVHcloud infrastructure, not on an AI engine hosted by William Guindon. Your browser sends your question, relevant recent exchanges and documentary excerpts to <em>OVHcloud AI Endpoints</em>, which also receives your IP address. OVHcloud states that it does not store user data. As a last resort, the request passes through a site function running on <em>Cloudflare</em> and then to <em>Groq</em>, under these providers’ policies. This is not a guarantee of no technical logs or end-to-end zero retention.',
+          '<strong>History on your device:</strong> The conversation is saved in your browser’s local storage and can be deleted using the history button. Recent exchanges are sent again to the provider to give subsequent answers context.',
           '<strong>Your responsibility and primary sources:</strong> You remain responsible for using, checking and sharing the answers. AI can make mistakes: consult the original documents and cited primary sources before making a decision. An answer is neither an official statement by William Guindon nor professional advice.',
           '<strong>No file uploads or sensitive data:</strong> File imports are disabled. Never submit personal, medical, or confidential records here (use encrypted <em>Session</em> for sensitive disclosures).'
         ],
@@ -228,7 +230,8 @@
         policyGateIntro: 'Antes de utilizar el chat documental, lea las siguientes condiciones esenciales:',
         policyBullets: [
           '<strong>Herramienta automatizada independiente:</strong> Este asistente de IA es una herramienta informática distinta de William Guindon. No constituye asesoramiento jurídico ni compromiso oficial.',
-          '<strong>Procesamiento directo y privacidad (Ley 25):</strong> Sus consultas se procesan sin almacenamiento en nuestros servidores desde su IP mediante <em>OVHcloud AI Endpoints</em>, con respaldo Cloudflare/Groq solo en último recurso.',
+          '<strong>Tratamiento por proveedores externos:</strong> El cálculo de IA se realiza en la infraestructura de OVHcloud, no en un motor alojado por William Guindon. Su navegador envía su pregunta, los intercambios recientes pertinentes y extractos documentales a <em>OVHcloud AI Endpoints</em>, que también recibe su dirección IP. OVHcloud declara que no almacena los datos de los usuarios. Como último recurso, la solicitud pasa por una función del sitio ejecutada en <em>Cloudflare</em> y después por <em>Groq</em>, según las políticas de estos proveedores. Esto no garantiza la ausencia de registros técnicos ni una retención nula de extremo a extremo.',
+          '<strong>Historial en su dispositivo:</strong> La conversación se guarda en el almacenamiento local de su navegador y puede borrarse con el botón del historial. Los intercambios recientes se vuelven a enviar al proveedor para dar contexto a las respuestas.',
           '<strong>Su responsabilidad y las fuentes primarias:</strong> Usted es responsable del uso, la verificación y la difusión de las respuestas. La IA puede equivocarse: consulte los documentos originales y las fuentes primarias citadas antes de tomar decisiones. Una respuesta no constituye una posición oficial de William Guindon ni asesoramiento profesional.',
           '<strong>Sin archivos ni datos sensibles:</strong> La importación de archivos está bloqueada. No envíe datos personales ni documentos confidenciales (use <em>Session</em> cifrado para información sensible).'
         ],
@@ -534,7 +537,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
 
     const siteLang = detectSiteLang();
     const t = getLocalizedStrings(siteLang);
-    const POLICY_STORAGE_SLOT = 'wg_ai_policy_sources_v2';
+    const POLICY_STORAGE_SLOT = 'wg_ai_policy_sources_v3';
 
     function isPolicyAccepted() {
       try {

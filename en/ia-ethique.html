@@ -566,18 +566,10 @@
       </ul>
 
       <div id="confidentialite-cles-api"></div>
-      <h2>8. Strict protection and non-consultation of personal API keys (BYO-API)</h2>
-      <div class="legal-callout" style="border-left-color: #10b981; background: rgba(16, 185, 129, 0.08);">
-        <h3 class="legal-callout-title" style="color: #10b981;">Integrity commitment: Zero intermediary, zero logging on publisher side</h3>
-        <p class="legal-callout-desc"><strong>William Guindon</strong> has no access to, does not store on any server, and never consults your personal API keys or access tokens (Google Gemini, OpenAI, Anthropic Claude, Mistral AI, OpenRouter, Hugging Face, etc.).</p>
-      </div>
-
-      <ul>
-        <li><strong>Storage confined to local terminal:</strong> Your personal API keys and local instance addresses (Ollama, LM Studio) are stored exclusively in your own browser's secure storage (<code>localStorage</code>, <code>IndexedDB</code>, and <code>CacheStorage</code>). They are never transmitted to any server owned by William Guindon.</li>
-        <li><strong>Direct cloud transit to third-party providers:</strong> Under data privacy standards (Quebec's Law 25, GDPR), privacy cannot be qualified as "absolute" since queries and access keys necessarily travel across the Internet to the cloud infrastructure of the selected AI providers (e.g. <code>generativelanguage.googleapis.com</code>, <code>api.openai.com</code>, <code>api.anthropic.com</code>, <code>api.mistral.ai</code>, <code>openrouter.ai</code>, <code>api.groq.com</code>). These exchanges are end-to-end encrypted via HTTPS/TLS with no publisher intermediary, but remain subject to each cloud host's data processing terms.</li>
-        <li><strong>100% local airtight option (No Cloud):</strong> For users requiring full privacy without contacting remote servers, the assistant supports self-hosted local models (Ollama, LM Studio on <code>localhost</code> or <code>127.0.0.1</code>), ensuring zero network packets leave your machine.</li>
-        <li><strong>Control and immediate right to be forgotten:</strong> You can view your unmasked key at any time using the view button (<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.12em;" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>), modify it or permanently purge it from your browser via the <em>"Forget"</em> button.</li>
-      </ul>
+      <h2>8. Assistant processing by third-party providers</h2>
+      <p>This chat does not request a personal API key or offer a connection to a local instance. AI computation is provided by third parties: OVHcloud AI Endpoints first, then, as a last resort, a site relay running on Cloudflare and forwarding to Groq.</p>
+      <p>History is saved in the browser; relevant recent exchanges are sent to the provider with subsequent requests. Deleting this history does not delete any data already processed or retained by these third parties.</p>
+      <p>Provider statements, retention exceptions and logging limitations are detailed in the <a href="/en/privacy.html">privacy policy, section 5</a>. Neither absolute confidentiality nor end-to-end zero retention is guaranteed.</p>
 
       <p class="legal-no-log">This policy is a stand-alone policy of williamguindon.me, published for public transparency. No signature is required.</p>
 
