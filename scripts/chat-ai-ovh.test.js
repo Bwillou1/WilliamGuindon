@@ -366,3 +366,33 @@ test('chat-ai.js : le nettoyage d’historique ne décode pas récursivement les
   const chat = loadChatAiWithMockFetch(async () => ({ ok: false }));
   assert.equal(chat.stripPreviousThinkingFromHistory('&amp;lt;script&amp;gt;'), '&amp;lt;script&amp;gt;');
 });
+
+test('chat-ai.js : identité neutre et responsabilité explicite dans les trois langues', () => {
+  const chat = loadChatAiWithMockFetch(async () => ({ ok: false }));
+  for (const [lang, primary] of [['fr', 'sources primaires'], ['en', 'primary sources'], ['es', 'fuentes primarias']]) {
+    const ui = chat.getLocalizedStrings(lang);
+    assert.doesNotMatch(ui.badgeText + ui.policyBullets.join(' '), /DeepSeek|gpt-oss|Qwen/i);
+    assert.ok(ui.policyBullets.join(' ').includes(primary));
+    assert.ok(ui.sendConsentHtml.includes(primary));
+    assert.doesNotMatch(ui.thinkingTitle + ui.pillsSummary, /\p{Emoji_Presentation}/u);
+  }
+  const reply = chat.renderReplyWithFullThinking('Réponse', 'Raisonnement', 'DeepSeek-V4.1-Flash-1017');
+  assert.doesNotMatch(reply, /DeepSeek/);
+  assert.match(reply, /<svg/);
+});
+
+test('chat-ai.js : les seuils responsive suivent la largeur disponible sans cumul', () => {
+  const chat = loadChatAiWithMockFetch(async () => ({ ok: false }));
+  const query = '(max-width: 960px) and (min-width: 40em)';
+  assert.equal(chat.shiftWidthMediaQuery(query, 600, 16), '(max-width: 1560px) and (min-width: 77.5em)');
+  assert.equal(chat.shiftWidthMediaQuery(query, 0, 16), query);
+  assert.equal(chat.shiftWidthMediaQuery('(prefers-reduced-motion: reduce)', 600, 16), '(prefers-reduced-motion: reduce)');
+});
+
+test('site : absence de blocages F12/capture et du moteur Mode simple résiduel', () => {
+  const read = file => fs.readFileSync(path.resolve(__dirname, '..', file), 'utf8');
+  for (const file of ['assets/js/security-guard.js', 'assets/js/theme-core.js', 'ai.html', 'en/ai.html', 'es/ai.html', 'reciprocite.html', 'en/reciprocite.html', 'es/reciprocite.html', 'transmission-sem26003.html', 'commentaires.html']) {
+    assert.doesNotMatch(read(file), /key\s*===\s*['"]F12['"]|keyCode\s*===\s*123|triggerScreenshotBlur|triggerWhiteout/, file);
+  }
+  assert.doesNotMatch(read('assets/js/theme-core.js'), /function (?:applyGlobalSimpleMode|initGlobalSimpleMode)/);
+});

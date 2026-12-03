@@ -64,6 +64,30 @@
     return 'fr';
   }
 
+  function aiIcon(name) {
+    const paths = {
+      external: '<path d="M15 3h6v6M10 14 21 3M21 14v7H3V3h7"/>',
+      file: '<path d="M14 2H5v20h14V7l-5-5Z"/><path d="M14 2v6h5M8 12h8M8 16h8"/>',
+      tree: '<path d="m12 2 6 8h-3l5 7H4l5-7H6l6-8ZM12 17v5"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m8 12 3 3 5-6"/>',
+      trash: '<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>',
+      expand: '<path d="m8 8-4 4 4 4m8-8 4 4-4 4M4 12h16"/>',
+      light: '<path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 3H9c0-1 0-2-1-3Z"/>',
+      reasoning: '<path d="M12 4a3 3 0 0 0-5-1 4 4 0 0 0-3 6 4 4 0 0 0 0 7 4 4 0 0 0 8 3V4Zm0 0a3 3 0 0 1 5-1 4 4 0 0 1 3 6 4 4 0 0 1 0 7 4 4 0 0 1-8 3M7 8l2 2m8-2-2 2M7 16l2-2m8 2-2-2"/>'
+    };
+    return `<svg class="ai-ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[name] || paths.shield}</svg>`;
+  }
+
+  // Les media queries du site doivent suivre la place restante, pas la largeur
+  // totale de la fenêtre. Les règles propres au panneau IA restent inchangées.
+  function shiftWidthMediaQuery(query, occupied, rootFontSize) {
+    return query.replace(/\(\s*(min|max)-width\s*:\s*([\d.]+)(px|em|rem)\s*\)/gi,
+      (_all, bound, amount, unit) => {
+        const factor = unit.toLowerCase() === 'px' ? 1 : rootFontSize;
+        return `(${bound}-width: ${Number(amount) + occupied / factor}${unit})`;
+      });
+  }
+
   function getLocalizedStrings(lang) {
     const dict = {
       fr: {
@@ -77,9 +101,9 @@
         expandBtnTitle: 'Élargir ou réduire le panneau latéral',
         closeBtnLabel: 'Fermer le panneau IA',
         resizeTitle: 'Glisser pour ajuster la largeur du panneau',
-        badgeText: 'Assistant Documentaire IA · DeepSeek-V4.1-Flash',
+        badgeText: 'Assistant documentaire IA',
         welcomeHtml: 'Bonjour ! Posez-moi vos questions sur le dossier <strong>SEM-26-003</strong>, la décision CCE du 25 novembre 2026 (<strong>89/PP</strong>), les 24 réponses BVG 0546, le rapport du BAPE 371, la Loi 93 ou la Grande Tourbière de Blainville.',
-        pillsSummary: '💡 Questions rapides sur le dossier',
+        pillsSummary: 'Questions rapides sur le dossier',
         pills: [
           { q: "Que décide la Notification CCE 89/PP du 25 novembre 2026 contre l'exception du Canada ?", label: 'Décision CCE 25 nov. (89/PP)' },
           { q: "Qu'ont répondu ECCC et le MPO aux 24 questions de la Pétition 0546 le 10 novembre 2026 ?", label: '24 réponses BVG 0546 (/bgv)' },
@@ -92,20 +116,21 @@
         sendingBtn: 'Envoi...',
         waitBtn: (s) => `Attente (${s}s)`,
         thinkingStatus: '<em>Consultation du corpus documentaire (llms.txt) et réflexion en cours...</em>',
-        thinkingTitle: '🧠 Réflexion complète (Thinking)',
+        thinkingTitle: 'Réflexion complète (Thinking)',
         thinkingToggleHint: 'Cliquer pour replier/déplier',
-        offlineNotice: '⚡ Connexion directe indisponible — réponse locale de secours active',
-        fileBlockedMsg: "🔒 Par mesure de sécurité et de protection de la vie privée (Loi 25), l'importation ou le dépôt de fichiers est désactivé dans ce clavardage. Pour transmettre un document confidentiel de façon chiffrée, utilisez Session (ID : 05dc60b62a6ed477b1f0dc5ce1b6a9db7603bf39f1a0efe13c68d63a6cb8a7c072).",
+        offlineNotice: 'Connexion directe indisponible — réponse locale de secours active',
+        fileBlockedMsg: "Par mesure de sécurité et de protection de la vie privée (Loi 25), l'importation ou le dépôt de fichiers est désactivé dans ce clavardage. Pour transmettre un document confidentiel de façon chiffrée, utilisez Session (ID : 05dc60b62a6ed477b1f0dc5ce1b6a9db7603bf39f1a0efe13c68d63a6cb8a7c072).",
         policyGateTitle: "Politique d'utilisation & Confidentialité — Assistant IA",
         policyGateIntro: "Avant d'utiliser le clavardage documentaire, veuillez prendre connaissance des conditions essentielles :",
         policyBullets: [
           '<strong>Outil automatisé indépendant :</strong> Cet assistant IA est un outil informatique de synthèse documentaire distinct de William Guindon. Il ne fournit aucun avis juridique et n’a pas valeur d’engagement officiel.',
-          '<strong>Traitement direct & confidentialité (Loi 25) :</strong> Vos questions sont traitées directement sans sauvegarde sur nos serveurs depuis votre adresse IP via <em>OVHcloud AI Endpoints</em> (<code>DeepSeek-V4.1-Flash-1017</code>), avec relais de dernier recours via Cloudflare/Groq en cas de panne.',
+          '<strong>Traitement direct & confidentialité (Loi 25) :</strong> Vos questions sont traitées directement sans sauvegarde sur nos serveurs depuis votre adresse IP via <em>OVHcloud AI Endpoints</em>, avec relais de dernier recours via Cloudflare/Groq en cas de panne.',
+          '<strong>Votre responsabilité et sources primaires :</strong> Vous restez responsable de l’utilisation, de la vérification et de la diffusion des réponses. L’IA peut se tromper : consultez les documents originaux et les sources primaires citées avant toute décision. Une réponse ne constitue ni la position officielle de William Guindon ni un avis professionnel.',
           '<strong>Aucun fichier ni donnée sensible :</strong> L’envoi de fichiers est désactivé. Ne saisissez aucun renseignement personnel, médical ou document confidentiel (utilisez la messagerie chiffrée <em>Session</em> pour toute pièce sensible).'
         ],
         policyLinksHtml: 'Lire : <a href="/terms.html" target="_blank" rel="noopener noreferrer">Conditions d’utilisation ↗</a> · <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Politique de confidentialité ↗</a> · <a href="/ia-ethique.html#exclusion-assistant-ia" target="_blank" rel="noopener noreferrer">Charte d’éthique IA ↗</a>',
-        policyAcceptBtn: "J'ai lu et j'accepte les conditions — Accéder au clavardage",
-        sendConsentHtml: 'En envoyant, vous acceptez les <a href="/terms.html" target="_blank" rel="noopener noreferrer">conditions</a>, la <a href="/privacy.html" target="_blank" rel="noopener noreferrer">politique de confidentialité</a> et la <a href="/ia-ethique.html#exclusion-assistant-ia" target="_blank" rel="noopener noreferrer">charte IA</a>.',
+        policyAcceptBtn: "J'ai lu et j'accepte — Utiliser avec discernement",
+        sendConsentHtml: 'En envoyant, vous acceptez les <a href="/terms.html" target="_blank" rel="noopener noreferrer">conditions</a>, la <a href="/privacy.html" target="_blank" rel="noopener noreferrer">politique de confidentialité</a> et la <a href="/ia-ethique.html#exclusion-assistant-ia" target="_blank" rel="noopener noreferrer">charte IA</a>. Vérifiez les sources primaires ; vous restez responsable de l’utilisation des réponses.',
         linksIntro: 'Explorez le dossier complet avec vos outils externes grâce au prompt officiel anti-hallucination et aux fichiers sources ouverts :',
         promptBoxTitle: 'Prompt Documentaire Officiel',
         copyBtn: 'Copier le prompt',
@@ -128,9 +153,9 @@
         expandBtnTitle: 'Expand or shrink the side panel',
         closeBtnLabel: 'Close AI panel',
         resizeTitle: 'Drag to resize panel width',
-        badgeText: 'Documentary AI Assistant · DeepSeek-V4.1-Flash',
+        badgeText: 'Documentary AI Assistant',
         welcomeHtml: 'Hello! Ask me any factual question about submission <strong>SEM-26-003</strong>, the November 25, 2026 CEC ruling (<strong>89/PP</strong>), OAG Petition 0546, BAPE Report 371, Bill 93, or the Grande Tourbière de Blainville.',
-        pillsSummary: '💡 Quick questions on the record',
+        pillsSummary: 'Quick questions on the record',
         pills: [
           { q: "What did the CEC decide on November 25, 2026 in Notification 89/PP rejecting Canada's objection?", label: 'CEC Ruling Nov 25 (89/PP)' },
           { q: 'What did ECCC and DFO answer to the 24 questions of Petition 0546 on November 10, 2026?', label: '24 OAG 0546 Answers (/bgv)' },
@@ -143,20 +168,21 @@
         sendingBtn: 'Sending...',
         waitBtn: (s) => `Wait (${s}s)`,
         thinkingStatus: '<em>Consulting official site corpus (llms.txt) and reasoning...</em>',
-        thinkingTitle: '🧠 Full Reasoning (Thinking)',
+        thinkingTitle: 'Full Reasoning (Thinking)',
         thinkingToggleHint: 'Click to collapse/expand',
-        offlineNotice: '⚡ Direct AI endpoint unreachable — local fallback active',
-        fileBlockedMsg: '🔒 For security and privacy protection (Quebec Law 25), file uploads are disabled in this chat. To transmit confidential documents securely, please use encrypted Session (ID: 05dc60b62a6ed477b1f0dc5ce1b6a9db7603bf39f1a0efe13c68d63a6cb8a7c072).',
+        offlineNotice: 'Direct AI endpoint unreachable — local fallback active',
+        fileBlockedMsg: 'For security and privacy protection (Quebec Law 25), file uploads are disabled in this chat. To transmit confidential documents securely, please use encrypted Session (ID: 05dc60b62a6ed477b1f0dc5ce1b6a9db7603bf39f1a0efe13c68d63a6cb8a7c072).',
         policyGateTitle: 'Terms of Use & Privacy Policy — AI Assistant',
         policyGateIntro: 'Before using the documentary chat, please review these essential conditions:',
         policyBullets: [
           '<strong>Independent automated tool:</strong> This AI assistant is an automated documentary synthesis tool distinct from William Guindon. It does not provide legal advice or official commitments.',
-          '<strong>Direct visitor-IP processing (Law 25):</strong> Queries are processed statelessly from your IP address via <em>OVHcloud AI Endpoints</em> (<code>DeepSeek-V4.1-Flash-1017</code>), with Cloudflare/Groq used strictly as a last-resort fallback.',
+          '<strong>Direct visitor-IP processing (Law 25):</strong> Queries are processed statelessly from your IP address via <em>OVHcloud AI Endpoints</em>, with Cloudflare/Groq used strictly as a last-resort fallback.',
+          '<strong>Your responsibility and primary sources:</strong> You remain responsible for using, checking and sharing the answers. AI can make mistakes: consult the original documents and cited primary sources before making a decision. An answer is neither an official statement by William Guindon nor professional advice.',
           '<strong>No file uploads or sensitive data:</strong> File imports are disabled. Never submit personal, medical, or confidential records here (use encrypted <em>Session</em> for sensitive disclosures).'
         ],
         policyLinksHtml: 'Read: <a href="/en/terms.html" target="_blank" rel="noopener noreferrer">Terms of Use ↗</a> · <a href="/en/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy ↗</a> · <a href="/en/ia-ethique.html#exclusion-assistant-ia" target="_blank" rel="noopener noreferrer">AI Ethics Charter ↗</a>',
-        policyAcceptBtn: 'I have read and accept the terms — Access chat',
-        sendConsentHtml: 'By sending, you accept the <a href="/en/terms.html" target="_blank" rel="noopener noreferrer">terms</a>, <a href="/en/privacy.html" target="_blank" rel="noopener noreferrer">privacy policy</a>, and <a href="/en/ia-ethique.html#exclusion-assistant-ia" target="_blank" rel="noopener noreferrer">AI charter</a>.',
+        policyAcceptBtn: 'I have read and accept — Use with care',
+        sendConsentHtml: 'By sending, you accept the <a href="/en/terms.html" target="_blank" rel="noopener noreferrer">terms</a>, <a href="/en/privacy.html" target="_blank" rel="noopener noreferrer">privacy policy</a>, and <a href="/en/ia-ethique.html#exclusion-assistant-ia" target="_blank" rel="noopener noreferrer">AI charter</a>. Check primary sources; you remain responsible for how you use the answers.',
         linksIntro: 'Explore the complete evidentiary record with external tools using our anti-hallucination prompt and open data files:',
         promptBoxTitle: 'Official Documentary Prompt',
         copyBtn: 'Copy prompt',
@@ -179,9 +205,9 @@
         expandBtnTitle: 'Ampliar o reducir el panel lateral',
         closeBtnLabel: 'Cerrar panel de IA',
         resizeTitle: 'Arrastrar para ajustar el ancho del panel',
-        badgeText: 'Asistente Documental IA · DeepSeek-V4.1-Flash',
+        badgeText: 'Asistente documental de IA',
         welcomeHtml: '¡Hola! Haga sus preguntas sobre la petición <strong>SEM-26-003</strong>, la resolución de la CCA del 25 de noviembre de 2026 (<strong>89/PP</strong>), las 24 respuestas BVG 0546, el informe BAPE 371, la Ley 93 o la Grande Tourbière de Blainville.',
-        pillsSummary: '💡 Preguntas rápidas sobre el expediente',
+        pillsSummary: 'Preguntas rápidas sobre el expediente',
         pills: [
           { q: '¿Qué decidió la Notificación 89/PP de la CCA el 25 de noviembre de 2026 frente a la objeción de Canadá?', label: 'Resolución CCA 25 nov. (89/PP)' },
           { q: '¿Qué respondieron ECCC y DFO a las 24 preguntas de la Petición 0546 el 10 de noviembre de 2026?', label: '24 respuestas BVG 0546 (/bgv)' },
@@ -194,20 +220,21 @@
         sendingBtn: 'Enviando...',
         waitBtn: (s) => `Espera (${s}s)`,
         thinkingStatus: '<em>Consultando el corpus documental (llms.txt) y razonando...</em>',
-        thinkingTitle: '🧠 Razonamiento completo (Thinking)',
+        thinkingTitle: 'Razonamiento completo (Thinking)',
         thinkingToggleHint: 'Clic para plegar/desplegar',
-        offlineNotice: '⚡ Conexión directa no disponible — modo local de respaldo activo',
-        fileBlockedMsg: '🔒 Por seguridad y privacidad (Ley 25 de Quebec), la carga de archivos está desactivada en este chat. Para enviar documentos confidenciales con cifrado, utilice Session (ID: 05dc60b62a6ed477b1f0dc5ce1b6a9db7603bf39f1a0efe13c68d63a6cb8a7c072).',
+        offlineNotice: 'Conexión directa no disponible — modo local de respaldo activo',
+        fileBlockedMsg: 'Por seguridad y privacidad (Ley 25 de Quebec), la carga de archivos está desactivada en este chat. Para enviar documentos confidenciales con cifrado, utilice Session (ID: 05dc60b62a6ed477b1f0dc5ce1b6a9db7603bf39f1a0efe13c68d63a6cb8a7c072).',
         policyGateTitle: 'Política de Uso y Privacidad — Asistente de IA',
         policyGateIntro: 'Antes de utilizar el chat documental, lea las siguientes condiciones esenciales:',
         policyBullets: [
           '<strong>Herramienta automatizada independiente:</strong> Este asistente de IA es una herramienta informática distinta de William Guindon. No constituye asesoramiento jurídico ni compromiso oficial.',
-          '<strong>Procesamiento directo y privacidad (Ley 25):</strong> Sus consultas se procesan sin almacenamiento en nuestros servidores desde su IP mediante <em>OVHcloud AI Endpoints</em> (<code>DeepSeek-V4.1-Flash-1017</code>), con respaldo Cloudflare/Groq solo en último recurso.',
+          '<strong>Procesamiento directo y privacidad (Ley 25):</strong> Sus consultas se procesan sin almacenamiento en nuestros servidores desde su IP mediante <em>OVHcloud AI Endpoints</em>, con respaldo Cloudflare/Groq solo en último recurso.',
+          '<strong>Su responsabilidad y las fuentes primarias:</strong> Usted es responsable del uso, la verificación y la difusión de las respuestas. La IA puede equivocarse: consulte los documentos originales y las fuentes primarias citadas antes de tomar decisiones. Una respuesta no constituye una posición oficial de William Guindon ni asesoramiento profesional.',
           '<strong>Sin archivos ni datos sensibles:</strong> La importación de archivos está bloqueada. No envíe datos personales ni documentos confidenciales (use <em>Session</em> cifrado para información sensible).'
         ],
         policyLinksHtml: 'Leer: <a href="/es/terms.html" target="_blank" rel="noopener noreferrer">Condiciones de uso ↗</a> · <a href="/es/privacy.html" target="_blank" rel="noopener noreferrer">Política de privacidad ↗</a> · <a href="/es/ia-ethique.html#exclusion-assistant-ia" target="_blank" rel="noopener noreferrer">Carta ética de IA ↗</a>',
-        policyAcceptBtn: 'He leído y acepto las condiciones — Acceder al chat',
-        sendConsentHtml: 'Al enviar, acepta las <a href="/es/terms.html" target="_blank" rel="noopener noreferrer">condiciones</a>, la <a href="/es/privacy.html" target="_blank" rel="noopener noreferrer">política de privacidad</a> y la <a href="/es/ia-ethique.html#exclusion-assistant-ia" target="_blank" rel="noopener noreferrer">carta de IA</a>.',
+        policyAcceptBtn: 'He leído y acepto — Usar con criterio',
+        sendConsentHtml: 'Al enviar, acepta las <a href="/es/terms.html" target="_blank" rel="noopener noreferrer">condiciones</a>, la <a href="/es/privacy.html" target="_blank" rel="noopener noreferrer">política de privacidad</a> y la <a href="/es/ia-ethique.html#exclusion-assistant-ia" target="_blank" rel="noopener noreferrer">carta de IA</a>. Verifique las fuentes primarias; usted es responsable del uso de las respuestas.',
         linksIntro: 'Explore el expediente completo con herramientas externas utilizando nuestro prompt oficial y archivos abiertos:',
         promptBoxTitle: 'Prompt Documental Oficial',
         copyBtn: 'Copiar prompt',
@@ -507,7 +534,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
 
     const siteLang = detectSiteLang();
     const t = getLocalizedStrings(siteLang);
-    const POLICY_STORAGE_SLOT = 'wg_ai_policy_ok';
+    const POLICY_STORAGE_SLOT = 'wg_ai_policy_sources_v2';
 
     function isPolicyAccepted() {
       try {
@@ -527,10 +554,10 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
       dockStyle.id = 'wg-ai-dock-styles';
       dockStyle.textContent = `
         :root {
-          --ai-sidebar-width: clamp(460px, 42vw, 660px);
+          --ai-sidebar-width: min(clamp(460px, 42vw, 660px), calc(100vw - 320px));
         }
         body.ai-sidebar-active.ai-sidebar-expanded {
-          --ai-sidebar-width: clamp(580px, 56vw, 880px);
+          --ai-sidebar-width: min(clamp(580px, 56vw, 880px), calc(100vw - 320px));
         }
         @media (min-width: 769px) {
           body.ai-sidebar-active {
@@ -778,6 +805,62 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
           padding-top: 5px;
           flex-shrink: 0;
         }
+
+        .ai-ui-icon { display: inline-block; vertical-align: middle; flex: 0 0 auto; }
+        .ai-thinking-summary > span:first-child { display: inline-flex; align-items: center; gap: 7px; }
+        .ai-pills-summary .ai-ui-icon { width: 15px; height: 15px; }
+        .ai-header-icon-btn, .ai-modal-close { min-width: 40px; min-height: 40px; border-radius: 12px; }
+        .ai-modal-card { padding: 16px !important; gap: 6px; container-type: inline-size; container-name: ai-panel; }
+        .ai-modal-title { min-width: 0; font-size: 14px !important; }
+        .ai-policy-gate > div { flex-shrink: 0; }
+        .ai-policy-gate { min-height: 0; border-radius: 18px; background: var(--bg-card); }
+        .ai-policy-list { line-height: 1.65; }
+        .ai-policy-list li + li { margin-top: 12px; }
+        .ai-policy-accept-btn { min-height: 48px; border-radius: 12px; line-height: 1.45; }
+        .ai-chat-messages { overscroll-behavior: contain; overflow-wrap: anywhere; }
+        .ai-chat-input { font-size: 16px !important; min-width: 0; min-height: 48px; }
+        .ai-chat-send-btn { min-height: 48px; border-radius: 12px; }
+        .ai-chat-input-row { flex-shrink: 0; }
+        .ai-quick-pills { overflow-x: auto; scrollbar-width: thin; }
+        body.ai-sidebar-active { overflow-x: clip; }
+        @media (min-width: 769px) {
+          body.ai-sidebar-active header.site { width: var(--wg-site-width); max-width: var(--wg-site-width); right: auto; }
+          body.ai-sidebar-active .mobile-nav-backdrop { width: var(--wg-site-width); right: auto; }
+          body.ai-sidebar-active.nav-drawer-open .ai-modal-overlay,
+          html.nav-drawer-open body.ai-sidebar-active .ai-modal-overlay,
+          body.ai-sidebar-active.no-scroll .ai-modal-overlay {
+            display: flex !important; opacity: 1 !important; visibility: visible !important;
+            transform: none !important; pointer-events: none !important;
+          }
+        }
+        @media (max-width: 768px) {
+          .ai-modal-overlay { height: var(--ai-viewport-height, 100dvh) !important; top: var(--ai-viewport-top, 0px) !important; bottom: auto !important; overflow: hidden; z-index: 100010; }
+          body.ai-sidebar-active { overflow: hidden !important; }
+          .ai-modal-card {
+            height: 100% !important; max-height: 100% !important; min-width: 0 !important;
+            width: 100% !important; border: 0; border-radius: 0;
+            padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)) !important;
+          }
+          .ai-modal-header { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+          .ai-header-actions { display: flex; justify-content: space-between; gap: 6px; width: 100%; }
+          .ai-tabs-compact { flex: 1; }
+          .ai-tabs-compact .ai-tab-btn { flex: 1; min-height: 40px; font-size: 13px !important; }
+          .ai-modal-title { font-size: 15px !important; padding: 2px 0; }
+          .ai-policy-gate { padding: 16px; }
+          .ai-policy-gate p, .ai-policy-list, .ai-policy-links { font-size: 13px; }
+          .ai-send-consent { font-size: 11px; line-height: 1.5; }
+          .ai-thinking-summary { align-items: flex-start; flex-direction: column; }
+        }
+        @container ai-panel (max-width: 520px) {
+          .ai-modal-header { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+          .ai-header-actions { display: flex; justify-content: space-between; width: 100%; }
+          .ai-tabs-compact { flex: 1; }
+          .ai-tabs-compact .ai-tab-btn { flex: 1; min-height: 40px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .ai-modal-overlay, .ai-modal-card, body.ai-sidebar-active { transition: none !important; }
+          .ai-bubble-pulse { animation: none !important; }
+        }
       `;
       document.head.appendChild(dockStyle);
     }
@@ -786,6 +869,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
     let aiModal = null;
     let copyAlert = null;
     let pendingQueryAfterConsent = '';
+    let focusBeforeChat = null;
 
     if (!floatingBtn) {
       floatingBtn = document.createElement('button');
@@ -801,6 +885,65 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
         </div>
       `;
       document.body.appendChild(floatingBtn);
+    }
+
+    const siteMediaRules = new Map();
+    let viewportUpdatePending = false;
+    let lastSiteWidth = 0;
+    function syncSiteViewport() {
+      viewportUpdatePending = false;
+      const docked = aiModal && aiModal.classList.contains('active') && window.innerWidth > 768;
+      if (aiModal) {
+        const card = aiModal.querySelector('.ai-modal-card');
+        card.setAttribute('role', docked ? 'complementary' : 'dialog');
+        card.setAttribute('aria-modal', docked ? 'false' : 'true');
+      }
+      const visual = window.visualViewport;
+      document.documentElement.style.setProperty('--ai-viewport-height', (visual ? visual.height : window.innerHeight) + 'px');
+      document.documentElement.style.setProperty('--ai-viewport-top', (visual ? visual.offsetTop : 0) + 'px');
+      const occupied = docked ? Math.round(aiModal.getBoundingClientRect().width) : 0;
+      const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const visit = (rules) => {
+        Array.from(rules).forEach(rule => {
+          if (rule.type === 4 && /(?:min|max)-width\s*:/i.test(rule.media.mediaText)) {
+            if (!siteMediaRules.has(rule)) {
+              // Un groupe de styles IA dépend de la fenêtre réelle, pas du site réduit.
+              if (/\.(?:ai-|floating-ai)|#(?:ai-|js-floating-ai)|ai-sidebar/.test(rule.cssText)) return;
+              siteMediaRules.set(rule, rule.media.mediaText);
+            }
+            const original = siteMediaRules.get(rule);
+            const next = shiftWidthMediaQuery(original, occupied, rootFontSize);
+            if (rule.media.mediaText !== next) rule.media.mediaText = next;
+          }
+          if (rule.cssRules) visit(rule.cssRules);
+        });
+      };
+      Array.from(document.styleSheets).forEach(sheet => {
+        if (sheet.disabled || (sheet.ownerNode && sheet.ownerNode.id === 'wg-ai-dock-styles')) return;
+        try { visit(sheet.cssRules); } catch (_) { /* Feuilles tierces non accessibles : inchangées. */ }
+      });
+      const available = Math.max(0, window.innerWidth - occupied);
+      document.documentElement.style.setProperty('--wg-site-width', available + 'px');
+      window.wgSiteViewportWidth = available;
+      document.body.classList.toggle('ai-site-compact', Boolean(docked && available <= 1024));
+      if (available !== lastSiteWidth) {
+        lastSiteWidth = available;
+        window.dispatchEvent(new Event('wg:site-resize'));
+      }
+    }
+    function scheduleSiteViewport() {
+      if (viewportUpdatePending || typeof window.requestAnimationFrame !== 'function') return;
+      viewportUpdatePending = true;
+      window.requestAnimationFrame(syncSiteViewport);
+    }
+    window.addEventListener('resize', scheduleSiteViewport);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', scheduleSiteViewport);
+      window.visualViewport.addEventListener('scroll', scheduleSiteViewport);
+    }
+    document.addEventListener('load', scheduleSiteViewport, true);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(scheduleSiteViewport).observe(document.body);
     }
 
     function formatAiResponse(raw) {
@@ -934,21 +1077,23 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
         target.innerHTML = window.DOMPurify.sanitize(item.html, {
           ADD_TAGS: ['details', 'summary'], ADD_ATTR: ['target', 'rel', 'style', 'open', 'class']
         });
+        target.querySelectorAll('.ai-thinking-summary > span:first-child').forEach(label => {
+          label.textContent = t.thinkingTitle;
+        });
       } else {
         // Sans assainisseur, ne jamais réinterpréter l'historique stocké comme HTML.
         target.textContent = typeof item.text === 'string' ? item.text : item.html;
       }
     }
 
-    function renderReplyWithFullThinking(answerMarkdown, reasoningText, modelLabel) {
+    function renderReplyWithFullThinking(answerMarkdown, reasoningText) {
       const formattedAnswer = formatAiResponse(answerMarkdown || '');
       const cleanThinking = String(reasoningText || '').trim();
       if (!cleanThinking) {
         return formattedAnswer;
       }
-      const safeModelBadge = modelLabel ? ` · ${escapeHtmlPlain(modelLabel)}` : '';
       const safeThinkingHtml = escapeHtmlPlain(cleanThinking);
-      const htmlBlock = `<details class="ai-thinking-box" open><summary class="ai-thinking-summary"><span>${escapeHtmlPlain(t.thinkingTitle)}${safeModelBadge}</span><span style="font-size:10.5px;opacity:0.8;">${escapeHtmlPlain(t.thinkingToggleHint)}</span></summary><div class="ai-thinking-body">${safeThinkingHtml}</div></details><div class="ai-final-answer">${formattedAnswer}</div>`;
+      const htmlBlock = `<details class="ai-thinking-box" open><summary class="ai-thinking-summary"><span>${aiIcon('reasoning')} ${escapeHtmlPlain(t.thinkingTitle)}</span><span style="font-size:10.5px;opacity:0.8;">${escapeHtmlPlain(t.thinkingToggleHint)}</span></summary><div class="ai-thinking-body">${safeThinkingHtml}</div></details><div class="ai-final-answer">${formattedAnswer}</div>`;
       if (typeof window.DOMPurify !== 'undefined' && typeof window.DOMPurify.sanitize === 'function') {
         return window.DOMPurify.sanitize(htmlBlock, {
           ADD_TAGS: ['details', 'summary'],
@@ -1270,19 +1415,19 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
                 <button class="ai-tab-btn active" data-tab="chat" role="tab" aria-selected="true">${escapeHtmlPlain(t.tabChat)}</button>
                 <button class="ai-tab-btn" data-tab="models" role="tab" aria-selected="false">${escapeHtmlPlain(t.tabLinks)}</button>
               </div>
-              <button type="button" class="ai-header-icon-btn" id="ai-show-policy-btn" title="${escapeHtmlPlain(t.policyBtnTitle)}" aria-label="${escapeHtmlPlain(t.policyBtnTitle)}">🛡️</button>
-              <button type="button" class="ai-header-icon-btn" id="ai-clear-history-btn" title="${escapeHtmlPlain(t.clearBtnTitle)}" aria-label="${escapeHtmlPlain(t.clearBtnTitle)}">🗑️</button>
-              <button type="button" class="ai-header-icon-btn ai-expand-btn" id="ai-expand-width-btn" title="${escapeHtmlPlain(t.expandBtnTitle)}" aria-label="${escapeHtmlPlain(t.expandBtnTitle)}">⇔</button>
+              <button type="button" class="ai-header-icon-btn" id="ai-show-policy-btn" title="${escapeHtmlPlain(t.policyBtnTitle)}" aria-label="${escapeHtmlPlain(t.policyBtnTitle)}">${aiIcon('shield')}</button>
+              <button type="button" class="ai-header-icon-btn" id="ai-clear-history-btn" title="${escapeHtmlPlain(t.clearBtnTitle)}" aria-label="${escapeHtmlPlain(t.clearBtnTitle)}">${aiIcon('trash')}</button>
+              <button type="button" class="ai-header-icon-btn ai-expand-btn" id="ai-expand-width-btn" title="${escapeHtmlPlain(t.expandBtnTitle)}" aria-label="${escapeHtmlPlain(t.expandBtnTitle)}">${aiIcon('expand')}</button>
               <button class="ai-modal-close" aria-label="${escapeHtmlPlain(t.closeBtnLabel)}" style="width:28px;height:28px;"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
             </div>
           </div>
 
-          <!-- Onglet 1 : Clavardage officiel verrouillé sur DeepSeek-V4.1-Flash-1017 -->
+          <!-- Onglet 1 : Assistant documentaire -->
           <div class="ai-tab-content active" id="ai-tab-chat">
             <!-- Écran de politique et conditions affiché avant de pouvoir clavarder -->
             <div class="ai-policy-gate" id="ai-policy-gate" style="${alreadyAccepted ? 'display:none;' : 'display:flex;'}">
               <div>
-                <h3>🛡️ ${escapeHtmlPlain(t.policyGateTitle)}</h3>
+                <h3>${aiIcon('shield')} ${escapeHtmlPlain(t.policyGateTitle)}</h3>
                 <p>${escapeHtmlPlain(t.policyGateIntro)}</p>
                 <ul class="ai-policy-list">
                   ${policyBulletsHtml}
@@ -1304,7 +1449,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
               </div>
 
               <details class="ai-pills-details" id="ai-pills-details" open>
-                <summary class="ai-pills-summary">${escapeHtmlPlain(t.pillsSummary)}</summary>
+                <summary class="ai-pills-summary">${aiIcon('light')} ${escapeHtmlPlain(t.pillsSummary)}</summary>
                 <div class="ai-quick-pills" id="ai-contextual-pills" style="padding:4px 0 4px 0;">
                   ${pillsHtml}
                 </div>
@@ -1352,7 +1497,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
               <div class="ai-models-grid">
                 <a href="https://ai.viro.app/chat" class="ai-model-card" target="_blank" rel="noopener noreferrer">
                   <div class="ai-model-header">
-                    <div class="ai-model-icon">✨</div>
+                    <div class="ai-model-icon">${aiIcon('light')}</div>
                     <div class="ai-model-info">
                       <div class="ai-model-name">Viro AI Chat ↗</div>
                       <div class="ai-model-desc">Clavardez avec des modèles externes en y collant le prompt officiel ci-dessus.</div>
@@ -1362,7 +1507,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
 
                 <a href="https://www.ecosia.org/search?q=William+Guindon+SEM-26-003+Blainville" class="ai-model-card" target="_blank" rel="noopener noreferrer">
                   <div class="ai-model-header">
-                    <div class="ai-model-icon">🌳</div>
+                    <div class="ai-model-icon">${aiIcon('tree')}</div>
                     <div class="ai-model-info">
                       <div class="ai-model-name">Recherche Ecosia ↗</div>
                       <div class="ai-model-desc">Moteur écologique &amp; indexation web sur l'actualité à Blainville.</div>
@@ -1375,7 +1520,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
               <div class="ai-models-grid">
                 <a href="/llms-full.txt" class="ai-model-card" target="_blank" rel="noopener noreferrer">
                   <div class="ai-model-header">
-                    <div class="ai-model-icon">📄</div>
+                    <div class="ai-model-icon">${aiIcon('file')}</div>
                     <div class="ai-model-info">
                       <div class="ai-model-name">Fichier Source llms-full.txt ↗</div>
                       <div class="ai-model-desc">Corpus intégral vérifié (décision 89/PP, soumission et chronologie complète).</div>
@@ -1385,7 +1530,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
 
                 <a href="/llms.txt" class="ai-model-card" target="_blank" rel="noopener noreferrer">
                   <div class="ai-model-header">
-                    <div class="ai-model-icon">📋</div>
+                    <div class="ai-model-icon">${aiIcon('file')}</div>
                     <div class="ai-model-info">
                       <div class="ai-model-name">Fichier Standard llms.txt ↗</div>
                       <div class="ai-model-desc">Index documentaire standardisé, URLs officielles et empreintes SHA-256.</div>
@@ -1477,6 +1622,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
           document.documentElement.style.removeProperty('--ai-sidebar-width');
           const expanded = document.body.classList.toggle('ai-sidebar-expanded');
           expandWidthBtn.classList.toggle('active', expanded);
+          scheduleSiteViewport();
         });
       }
 
@@ -1485,7 +1631,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
         try {
           const savedW = parseInt(localStorage.getItem('wg_ai_sidebar_px') || '', 10);
           if (Number.isFinite(savedW) && savedW >= 360 && savedW <= 1100) {
-            document.documentElement.style.setProperty('--ai-sidebar-width', savedW + 'px');
+            document.documentElement.style.setProperty('--ai-sidebar-width', `min(${savedW}px, 72vw, calc(100vw - 320px))`);
           }
         } catch (_) {}
 
@@ -1495,15 +1641,14 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
           document.body.classList.add('ai-sidebar-resizing');
           const onMove = (moveEv) => {
             const newW = Math.min(Math.floor(window.innerWidth * 0.72), Math.max(360, window.innerWidth - moveEv.clientX));
-            document.documentElement.style.setProperty('--ai-sidebar-width', newW + 'px');
+            document.documentElement.style.setProperty('--ai-sidebar-width', `min(${newW}px, 72vw, calc(100vw - 320px))`);
           };
           const onUp = () => {
             document.body.classList.remove('ai-sidebar-resizing');
             window.removeEventListener('mousemove', onMove);
             window.removeEventListener('mouseup', onUp);
             try {
-              const cur = getComputedStyle(document.documentElement).getPropertyValue('--ai-sidebar-width').trim();
-              if (cur.endsWith('px')) localStorage.setItem('wg_ai_sidebar_px', String(parseInt(cur, 10)));
+              localStorage.setItem('wg_ai_sidebar_px', String(Math.round(aiModal.getBoundingClientRect().width)));
             } catch (_) {}
           };
           window.addEventListener('mousemove', onMove);
@@ -1732,7 +1877,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
             const res = await callGroqDetailed(messages);
             hideOfflineBanner();
             plainAnswer = res.answer;
-            htmlRendered = renderReplyWithFullThinking(res.answer, res.reasoning, res.model);
+            htmlRendered = renderReplyWithFullThinking(res.answer, res.reasoning);
           } catch (_) {
             showOfflineBanner();
             plainAnswer = generateLocalAnswer(question);
@@ -1771,15 +1916,24 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
         });
       });
 
-      aiModal.querySelector('.ai-modal-close').addEventListener('click', () => {
-        aiModal.classList.remove('active');
-        document.body.classList.remove('ai-sidebar-active');
-      });
+      aiModal.querySelector('.ai-modal-close').addEventListener('click', closeChat);
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && aiModal.classList.contains('active') && aiModal.contains(document.activeElement)) {
-          aiModal.classList.remove('active');
-          document.body.classList.remove('ai-sidebar-active');
+        if (!aiModal.classList.contains('active')) return;
+        if (e.key === 'Escape' && aiModal.contains(document.activeElement)) {
+          closeChat();
+        }
+        // Sur mobile uniquement, conserver le parcours clavier dans le dialogue plein écran.
+        if (e.key === 'Tab' && window.innerWidth <= 768) {
+          const controls = Array.from(aiModal.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), summary, [tabindex="0"]'))
+            .filter(el => el.getClientRects().length > 0);
+          const first = controls[0];
+          const last = controls[controls.length - 1];
+          if (first && e.shiftKey && document.activeElement === first) {
+            e.preventDefault(); last.focus();
+          } else if (last && !e.shiftKey && document.activeElement === last) {
+            e.preventDefault(); first.focus();
+          }
         }
       });
 
@@ -1823,10 +1977,12 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
         alert(t.adminLockedAlert);
         return;
       }
+      if (!aiModal || !aiModal.classList.contains('active')) focusBeforeChat = document.activeElement;
       initAiModal();
       if (!aiModal.classList.contains('active')) {
         aiModal.classList.add('active');
         document.body.classList.add('ai-sidebar-active');
+        scheduleSiteViewport();
       }
       if (query && typeof query === 'string' && query.trim()) {
         if (!isPolicyAccepted()) {
@@ -1845,7 +2001,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
         } else {
           const acceptBtn = document.getElementById('ai-policy-accept-btn');
           if (acceptBtn) {
-            try { acceptBtn.focus(); } catch (_) {}
+            try { acceptBtn.focus({ preventScroll: true }); } catch (_) {}
           }
         }
       }, 100);
@@ -1855,6 +2011,9 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
       if (aiModal && aiModal.classList.contains('active')) {
         aiModal.classList.remove('active');
         document.body.classList.remove('ai-sidebar-active');
+        scheduleSiteViewport();
+        const restore = focusBeforeChat && focusBeforeChat.isConnected && !aiModal.contains(focusBeforeChat) ? focusBeforeChat : floatingBtn;
+        if (restore && typeof restore.focus === 'function') restore.focus({ preventScroll: true });
       }
     }
 
@@ -1873,6 +2032,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
         if (aiModal && aiModal.classList.contains('active')) {
           aiModal.classList.remove('active');
           document.body.classList.remove('ai-sidebar-active');
+        scheduleSiteViewport();
         }
         const chatBox = document.getElementById('ai-chat-box');
         if (chatBox) chatBox.innerHTML = '';
@@ -1922,6 +2082,8 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
         callGroqDetailed,
         extractReasoningAndAnswer,
         renderReplyWithFullThinking,
+        shiftWidthMediaQuery,
+        getLocalizedStrings,
         stripPreviousThinkingFromHistory,
         restoreHistoryContent,
         cleanReasoningTags,

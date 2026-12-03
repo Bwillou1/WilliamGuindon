@@ -976,21 +976,6 @@
           } catch (_) {}
         }
 
-        // 4. Neutralisation de F12, clic droit et raccourcis d'inspection pour les sessions sous verrou
-        try {
-          document.addEventListener('contextmenu', function(e) { e.preventDefault(); }, true);
-          window.addEventListener('keydown', function(e) {
-            const k = e.key || '';
-            const c = e.keyCode || e.which;
-            const m = e.ctrlKey || e.metaKey;
-            if (k === 'F12' || c === 123 || (m && e.shiftKey && (c === 73 || c === 74 || c === 67)) || (m && (c === 85 || c === 83))) {
-              e.preventDefault();
-              e.stopPropagation();
-              return false;
-            }
-          }, true);
-        } catch (_) {}
-
         // Auto-défense contre suppression dans les outils de développement (uniquement si verrouillé)
         window.addEventListener('storage', function(e) {
           if (e.key === KEY || e.key === LEGACY_KEY) {
@@ -1715,7 +1700,7 @@
     // Module IA documentaire global (désactivé sur les pages de politiques et les lecteurs de documents probatoires)
     if (!isPolicyPage && !isDocViewer && !document.querySelector('script[src*="chat-ai.js"]')) {
       const chatScript = document.createElement('script');
-      chatScript.src = (window.location.protocol === 'file:' ? '' : '/') + 'assets/js/chat-ai.js?v=20261203-ovh3';
+      chatScript.src = (window.location.protocol === 'file:' ? '' : '/') + 'assets/js/chat-ai.js?v=20261203-ui4';
       chatScript.defer = true;
       document.head.appendChild(chatScript);
     }
@@ -2694,11 +2679,11 @@
         }
       }, { passive: true });
 
-      window.addEventListener('resize', () => {
-        if (window.innerWidth > 960 && nav.classList.contains('active')) {
-          closeMobileNav();
-        }
-      });
+      const onSiteResize = () => {
+        if ((window.wgSiteViewportWidth || window.innerWidth) > 960 && nav.classList.contains('active')) closeMobileNav();
+      };
+      window.addEventListener('resize', onSiteResize);
+      window.addEventListener('wg:site-resize', onSiteResize);
     }
 
     // Date calendaire de l'échéance CCE SEM-26-003 déjà déclarée au début de initApp
@@ -3319,7 +3304,7 @@
       const items = dropdown.querySelectorAll('.nav-dropdown-item');
       items.forEach(item => {
         item.addEventListener('click', () => {
-          if (window.innerWidth > 1024) {
+          if ((window.wgSiteViewportWidth || window.innerWidth) > 1024) {
             dropdown.classList.remove('active');
             btn.setAttribute('aria-expanded', 'false');
           } else {
@@ -3366,7 +3351,7 @@
       });
 
       dropdown.addEventListener('mouseenter', () => {
-        if (window.innerWidth > 1024) {
+        if ((window.wgSiteViewportWidth || window.innerWidth) > 1024) {
           dropdowns.forEach(d => {
             if (d !== dropdown && d.classList.contains('active')) {
               d.classList.remove('active');
@@ -4641,102 +4626,12 @@
     if (e.key === 'wg_pdf_reader_pref') {
       applyPdfReaderPrefUI(e.newValue);
     }
-    if (e.key === 'wg_simple_view_mode') {
-      applyGlobalSimpleMode(e.newValue === '1');
-    }
   });
   window.addEventListener('wg_pdf_reader_pref_change', (e) => {
     if (e.detail && e.detail.pref) {
       applyPdfReaderPrefUI(e.detail.pref);
     }
   });
-
-  /* --- Mode Simple Global (Vue épurée sans superflu sur tout le site) --- */
-  const SIMPLE_MODE_KEY = 'wg_simple_view_mode';
-
-  function applyGlobalSimpleMode(isSimple) {
-    // Retirer tout reliquat de classe de chargement bloquante
-    document.documentElement.classList.remove('mode-simple-loading');
-    document.body.classList.remove('mode-simple-loading');
-
-    const synthese = document.getElementById('synthese-rapide');
-    if (synthese) {
-      synthese.style.display = isSimple ? 'block' : 'none';
-    }
-
-    if (isSimple) {
-      document.body.classList.add('mode-simple');
-      document.documentElement.classList.add('mode-simple');
-      document.querySelectorAll('.js-toggle-simple-mode').forEach(btn => {
-        btn.classList.add('is-active');
-        btn.setAttribute('aria-pressed', 'true');
-        const txt = btn.querySelector('.mode-status-text');
-        if (txt) txt.textContent = 'Vue complète';
-        btn.setAttribute('title', 'Désactiver le mode simple et afficher la vue complète');
-      });
-      const promptElem = document.querySelector('.version-switch-prompt');
-      const labelElem = document.querySelector('.version-switch-action-label');
-      if (promptElem) promptElem.textContent = 'Vous consultez la version épurée (sans superflu) ·';
-      if (labelElem) labelElem.textContent = 'Afficher la version complète';
-    } else {
-      document.body.classList.remove('mode-simple');
-      document.documentElement.classList.remove('mode-simple');
-      document.querySelectorAll('.js-toggle-simple-mode').forEach(btn => {
-        btn.classList.remove('is-active');
-        btn.setAttribute('aria-pressed', 'false');
-        const txt = btn.querySelector('.mode-status-text');
-        if (txt) txt.textContent = 'Mode simple';
-        btn.setAttribute('title', 'Activer le mode simple sans superflu');
-      });
-      const promptElem = document.querySelector('.version-switch-prompt');
-      const labelElem = document.querySelector('.version-switch-action-label');
-      if (promptElem) promptElem.textContent = 'Vous préférez une version courte ?';
-      if (labelElem) labelElem.textContent = 'Cliquez ici';
-    }
-  }
-
-  function initGlobalSimpleMode() {
-    try {
-      // Purge systématique pour garantir la VERSION COMPLÈTE PAR DÉFAUT à l'arrivée
-      const isSimpleUrl = new URLSearchParams(window.location.search).get('mode') === 'simple';
-      if (!isSimpleUrl) {
-        try {
-          sessionStorage.removeItem(SIMPLE_MODE_KEY);
-          localStorage.removeItem(SIMPLE_MODE_KEY);
-        } catch (_) {}
-      }
-      // La version complète est TOUJOURS active par défaut sauf si demandé explicitement via URL ?mode=simple
-      const activeSimple = isSimpleUrl;
-      applyGlobalSimpleMode(activeSimple);
-
-      document.addEventListener('click', (e) => {
-        const toggleBtn = e.target.closest('.js-toggle-simple-mode');
-        if (toggleBtn) {
-          e.preventDefault();
-          const isCurrentlySimple = document.body.classList.contains('mode-simple') || document.documentElement.classList.contains('mode-simple');
-          const nextState = !isCurrentlySimple;
-          applyGlobalSimpleMode(nextState);
-          try {
-            if (nextState) {
-              sessionStorage.setItem(SIMPLE_MODE_KEY, '1');
-            } else {
-              sessionStorage.removeItem(SIMPLE_MODE_KEY);
-              localStorage.removeItem(SIMPLE_MODE_KEY);
-            }
-          } catch (_) {}
-
-          if (nextState) {
-            const summary = document.getElementById('synthese-rapide');
-            if (summary) {
-              setTimeout(() => {
-                summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }, 60);
-            }
-          }
-        }
-      });
-    } catch (_) {}
-  }
 
   /* --- Glossaire juridique & scientifique infobulle (Tooltips automatiques) --- */
   function initLegalGlossaryTooltips() {
@@ -5344,7 +5239,6 @@
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       initApp();
-      initGlobalSimpleMode();
       initGlobalPetitionModal();
       setTimeout(initLegalGlossaryTooltips, 300);
       loadVideoJsEnhancementsIfNeeded();
@@ -5354,7 +5248,6 @@
     });
   } else {
     initApp();
-    initGlobalSimpleMode();
     initGlobalPetitionModal();
     setTimeout(initLegalGlossaryTooltips, 300);
     loadVideoJsEnhancementsIfNeeded();
