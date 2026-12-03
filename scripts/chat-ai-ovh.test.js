@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-function loadChatAiWithMockFetch(fetchImpl) {
+function loadChatAiWithMockFetch(fetchImpl, customNowFn) {
   const code = fs.readFileSync(path.resolve(__dirname, '..', 'assets', 'js', 'chat-ai.js'), 'utf8');
   const timers = [];
 
@@ -37,9 +37,17 @@ function loadChatAiWithMockFetch(fetchImpl) {
     addEventListener() {}
   };
 
+  const FakeDate = Object.assign(function (...args) {
+    return new Date(...args);
+  }, Date);
+  if (typeof customNowFn === 'function') {
+    FakeDate.now = customNowFn;
+  }
+
   const sandbox = {
     window: windowObj,
     document: documentObj,
+    Date: FakeDate,
     localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} },
     sessionStorage: { getItem() { return null; }, setItem() {}, removeItem() {} },
     navigator: { storage: {} },
@@ -153,3 +161,53 @@ test('chat-ai.js : effectue la rotation de modèle OVH sur HTTP 429 puis bascule
   assert.equal(endpointsCalled[1], '/api/groq-chat');
   assert.equal(fallbackAnswer, 'Réponse servie par le Worker de secours Groq');
 });
+
+test('chat-ai.js : revient automatiquement à DeepSeek-V4.1-Flash-1017 dès que la minute de quota 429 est écoulée', async () => {
+  let fakeNow = 1_000_000;
+  let blockDeepSeek = true;
+  const sequence = [];
+
+  const api = loadChatAiWithMockFetch(
+    async (_url, opts) => {
+      const body = JSON.parse(opts.body);
+      sequence.push(body.model);
+      if (body.model === 'DeepSeek-V4.1-Flash-1017' && blockDeepSeek) {
+        return {
+          ok: false,
+          status: 429,
+          headers: new Headers(),
+          async json() { return { error: 'rate limit' }; }
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        async json() {
+          return { choices: [{ message: { content: `Réponse de ${body.model}` } }] };
+        }
+      };
+    },
+    () => fakeNow
+  );
+
+  // 1. t = 0 s : DeepSeek renvoie 429 -> bascule sur gpt-oss-120b et met DeepSeek en pause 60 s
+  const r1 = await api.callGroq([{ role: 'user', content: 'Question 1' }]);
+  assert.equal(r1, 'Réponse de gpt-oss-120b');
+  assert.deepEqual(sequence, ['DeepSeek-V4.1-Flash-1017', 'gpt-oss-120b']);
+
+  // 2. t = +30 s (minute non écoulée) : appelle directement gpt-oss-120b sans gaspiller un aller-retour 429
+  sequence.length = 0;
+  fakeNow += 30_000;
+  const r2 = await api.callGroq([{ role: 'user', content: 'Question 2' }]);
+  assert.equal(r2, 'Réponse de gpt-oss-120b');
+  assert.deepEqual(sequence, ['gpt-oss-120b']);
+
+  // 3. t = +61 s (minute écoulée) : revient AUTOMATIQUEMENT au plus puissant (DeepSeek-V4.1-Flash-1017) en n° 1
+  sequence.length = 0;
+  fakeNow += 31_000;
+  blockDeepSeek = false;
+  const r3 = await api.callGroq([{ role: 'user', content: 'Question 3' }]);
+  assert.equal(r3, 'Réponse de DeepSeek-V4.1-Flash-1017');
+  assert.deepEqual(sequence, ['DeepSeek-V4.1-Flash-1017']);
+});
+

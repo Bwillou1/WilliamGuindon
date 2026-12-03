@@ -293,6 +293,11 @@ DIRECTIVES DE LANGUE ET DE RÉPONSE :
     const OVH_CHAT_ENDPOINT = 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions';
     const OVH_DEFAULT_MODEL = 'DeepSeek-V4.1-Flash-1017';
     const OVH_FALLBACK_MODELS = ['gpt-oss-120b', 'Qwen3.8-27B', 'gpt-oss-20b'];
+    const OVH_RATE_LIMIT_COOLDOWN_MS = 60 * 1000;
+    // Mémorise l'expiration (timestamp ms) d'un HTTP 429 par modèle afin d'éviter un appel
+    // inutile pendant la minute en cours, puis de revenir AUTOMATIQUEMENT au modèle le plus
+    // puissant (DeepSeek-V4.1-Flash-1017) dès que la minute de quota OVHcloud est écoulée.
+    const ovhModelCooldownUntil = Object.create(null);
 
     function cleanReasoningTags(text) {
       if (!text) return '';
@@ -345,11 +350,25 @@ DIRECTIVES DE LANGUE ET DE RÉPONSE :
       // 1. PRIORITÉ 1 : Appel direct depuis l'IP du visiteur vers OVHcloud AI Endpoints
       //    Modèle par défaut : DeepSeek-V4.1-Flash-1017 (paramètres recommandés : TEXT,
       //    max_tokens=4096, temperature=0.2, top_p=0.9, frequency_penalty=0.1, aucun stop).
-      //    En cas de limite anonyme (2 req/min par IP et par modèle -> HTTP 429), rotation
-      //    automatique vers les modèles suivants sur la même IP du visiteur.
-      const ovhModelsToTry = primaryMode === 'fast'
+      //    En cas de limite anonyme (2 req/min par IP et par modèle -> HTTP 429), le modèle
+      //    saturé est mis en pause ~60 s (ou Retry-After) au profit du suivant, puis redevient
+      //    AUTOMATIQUEMENT prioritaire n° 1 dès que la fenêtre d'une minute est écoulée.
+      const baseOvhOrder = primaryMode === 'fast'
         ? [OVH_DEFAULT_MODEL, 'gpt-oss-20b', 'Qwen3.8-27B']
         : [OVH_DEFAULT_MODEL, ...OVH_FALLBACK_MODELS];
+
+      const nowMs = Date.now();
+      const readyModels = [];
+      const coolingModels = [];
+      for (const mName of baseOvhOrder) {
+        if (ovhModelCooldownUntil[mName] && nowMs < ovhModelCooldownUntil[mName]) {
+          coolingModels.push(mName);
+        } else {
+          delete ovhModelCooldownUntil[mName];
+          readyModels.push(mName);
+        }
+      }
+      const ovhModelsToTry = [...readyModels, ...coolingModels];
 
       const ovhMessages = [
         { role: 'system', content: DOSSIER_CONTEXT.trim() },
@@ -376,6 +395,7 @@ DIRECTIVES DE LANGUE ET DE RÉPONSE :
           if (timeoutId) clearTimeout(timeoutId);
 
           if (ovhResp.ok) {
+            delete ovhModelCooldownUntil[ovhModel];
             const ovhJson = await ovhResp.json();
             const rawContent = ovhJson && ovhJson.choices && ovhJson.choices[0] && ovhJson.choices[0].message
               ? (ovhJson.choices[0].message.content || '')
@@ -386,8 +406,17 @@ DIRECTIVES DE LANGUE ET DE RÉPONSE :
             }
           } else {
             lastErrMsg = `OVH HTTP ${ovhResp.status}`;
-            // Si erreur autre que 429 (quota par modèle) ou 5xx, inutile d'épuiser toute la liste OVH
-            if (ovhResp.status !== 429 && ovhResp.status < 500) {
+            if (ovhResp.status === 429) {
+              let waitMs = OVH_RATE_LIMIT_COOLDOWN_MS;
+              if (ovhResp.headers && typeof ovhResp.headers.get === 'function') {
+                const retryHeader = parseInt(ovhResp.headers.get('retry-after') || '', 10);
+                if (Number.isFinite(retryHeader) && retryHeader > 0 && retryHeader <= 300) {
+                  waitMs = retryHeader * 1000;
+                }
+              }
+              ovhModelCooldownUntil[ovhModel] = Date.now() + waitMs;
+            } else if (ovhResp.status < 500) {
+              // Si erreur autre que 429 (quota par modèle) ou 5xx, inutile d'épuiser toute la liste OVH
               break;
             }
           }
