@@ -15,3 +15,34 @@ GROQ_MODEL_LOW = "openai/gpt-oss-20b"
 GROQ_MODEL_NORMAL = "openai/gpt-oss-20b"
 GROQ_MODEL_MEDIUM = "qwen/qwen3.8-27b"
 GROQ_MODEL_EXPERT = "openai/gpt-oss-120b"
+
+# Worker Email d'archivage probatoire (archive@williamguindon.me)
+# Déploiement : npm run deploy:worker:archive (wrangler deploy --env archive-probatoire)
+# Secrets requis (wrangler secret put <NOM> --env archive-probatoire) :
+#   - GITHUB_ARCHIVE_TOKEN
+#   - GITHUB_ARCHIVE_REPO
+#   - REPAIR_SECRET
+# Le routage courriel entrant (archive@williamguindon.me -> ce Worker) s'active
+# dans le tableau de bord Cloudflare > Email > Email Routing > Email Workers.
+[env.archive-probatoire]
+name = "williamguindon-archive-probatoire"
+main = "workers/archive-probatoire.js"
+workers_dev = false
+
+[[env.archive-probatoire.send_email]]
+name = "SEND_EMAIL"
+destination_address = "guindonwilliam2@gmail.com"
+
+# Worker de génération dynamique de cartes OpenGraph SVG (/api/og-card*)
+# Déploiement : npm run deploy:worker:og (wrangler deploy --env og-card)
+[env.og-card]
+name = "williamguindon-og-card"
+main = "workers/og-card.ts"
+routes = [
+  { pattern = "williamguindon.me/api/og-card*", zone_name = "williamguindon.me" },
+  { pattern = "www.williamguindon.me/api/og-card*", zone_name = "williamguindon.me" }
+]
+
+[env.og-card.vars]
+SITE_TITLE = "William Guindon — Dossier CCE SEM-26-003"
+

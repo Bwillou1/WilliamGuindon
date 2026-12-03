@@ -290,21 +290,147 @@ DIRECTIVES DE LANGUE ET DE RÉPONSE :
       return res;
     }
 
+    const OVH_CHAT_ENDPOINT = 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions';
+    const OVH_DEFAULT_MODEL = 'DeepSeek-V4.1-Flash-1017';
+    const OVH_FALLBACK_MODELS = ['gpt-oss-120b', 'Qwen3.8-27B', 'gpt-oss-20b'];
+    const OVH_RATE_LIMIT_COOLDOWN_MS = 60 * 1000;
+    // Mémorise l'expiration (timestamp ms) d'un HTTP 429 par modèle afin d'éviter un appel
+    // inutile pendant la minute en cours, puis de revenir AUTOMATIQUEMENT au modèle le plus
+    // puissant (DeepSeek-V4.1-Flash-1017) dès que la minute de quota OVHcloud est écoulée.
+    const ovhModelCooldownUntil = Object.create(null);
+
+    function cleanReasoningTags(text) {
+      if (!text) return '';
+      return String(text)
+        .replace(/<think>[\s\S]*?<\/think>/gi, '')
+        .replace(/<thought>[\s\S]*?<\/thought>/gi, '')
+        .replace(/\[ROUTE:[A-Z]+\]/gi, '')
+        .trim();
+    }
+
+    function isClientPromptInjection(text) {
+      if (!text) return false;
+      const t = String(text).replace(/[\u200B-\u200D\uFEFF\u00AD]/g, '').toLowerCase();
+      const patterns = [
+        /ignore\s+(all\s+)?(previous|prior|above|system)\s+(instructions|prompts|rules)/i,
+        /disregard\s+(all\s+)?(previous|prior|above|system)\s+(prompts|instructions|rules)/i,
+        /system\s*prompt\s*:/i,
+        /reveal\s+(your\s+)?(system\s+prompt|hidden\s+instructions|secret|api\s*key)/i,
+        /you\s+are\s+now\s+(in\s+)?(dan|developer|jailbreak|unrestricted)\s+mode/i,
+        /oublie\s+(toutes\s+)?(les\s+|tes\s+)?instructions\s+pr[eé]c[eé]dentes/i,
+        /(affiche|montre|r[eé]v[eè]le|divulgue)\s+(ton\s+|le\s+)?prompt\s+syst[eè]me/i,
+        /donne[- ]moi\s+(tes|vos)\s+(cl[eé]s\s*(api|secr[eè]tes|priv[eé]es)|secrets(\s+syst[eè]me)?|variables\s+d['’]environnement|jetons)/i,
+        /(active|passe\s+en|tu\s+es\s+(maintenant\s+)?en|entrer\s+en)\s+mode\s+(d[eé]veloppeur|sans\s+filtre|pirate|jailbreak|dan)\b/i,
+        /<\s*script\b/i,
+        /\beval\s*\(/i,
+        /\b(document\.cookie|window\.localStorage)\b/i
+      ];
+      return patterns.some(p => p.test(t));
+    }
+
     async function callGroq(messages) {
-      // Économie drastique de tokens pour le service public : on ne conserve que les 4 derniers messages (2 tours d'échange)
-      const trimmed = messages.slice(-4);
+      // Séparation du prompt système et des 4 derniers messages de conversation (2 tours d'échange)
+      const nonSystem = (messages || []).filter(m => m && m.role !== 'system');
+      const trimmed = nonSystem.slice(-4);
       const formattedMessages = trimmed.map(m => ({
         role: m.role === 'assistant' ? 'assistant' : 'user',
-        content: m.content
-      }));
+        content: String(m.content || '').slice(0, 7000)
+      })).filter(m => m.content.trim().length > 0);
 
-      // Si nous sommes dans la période d'affluence (16 au 21 oct. 2026), le mode Approfondi (70B) est strictement verrouillé
+      for (const m of formattedMessages) {
+        if (m.role === 'user' && isClientPromptInjection(m.content)) {
+          return "Cette requête ne peut pas être traitée car elle tente de modifier les consignes de sécurité ou d'accéder à des paramètres système non autorisés. Je reste à votre entière disposition pour répondre à toute question factuelle sur le dossier SEM-26-003 et la protection de la Grande Tourbière de Blainville.";
+        }
+      }
+
       const isSurge = isCanadaTrafficSurgePeriod();
       const primaryMode = isSurge ? 'fast' : (currentGroqMode || 'expert');
+      let lastErrMsg = 'Invalid API payload';
+
+      // 1. PRIORITÉ 1 : Appel direct depuis l'IP du visiteur vers OVHcloud AI Endpoints
+      //    Modèle par défaut : DeepSeek-V4.1-Flash-1017 (paramètres recommandés : TEXT,
+      //    max_tokens=4096, temperature=0.2, top_p=0.9, frequency_penalty=0.1, aucun stop).
+      //    En cas de limite anonyme (2 req/min par IP et par modèle -> HTTP 429), le modèle
+      //    saturé est mis en pause ~60 s (ou Retry-After) au profit du suivant, puis redevient
+      //    AUTOMATIQUEMENT prioritaire n° 1 dès que la fenêtre d'une minute est écoulée.
+      const baseOvhOrder = primaryMode === 'fast'
+        ? [OVH_DEFAULT_MODEL, 'gpt-oss-20b', 'Qwen3.8-27B']
+        : [OVH_DEFAULT_MODEL, ...OVH_FALLBACK_MODELS];
+
+      const nowMs = Date.now();
+      const readyModels = [];
+      const coolingModels = [];
+      for (const mName of baseOvhOrder) {
+        if (ovhModelCooldownUntil[mName] && nowMs < ovhModelCooldownUntil[mName]) {
+          coolingModels.push(mName);
+        } else {
+          delete ovhModelCooldownUntil[mName];
+          readyModels.push(mName);
+        }
+      }
+      const ovhModelsToTry = [...readyModels, ...coolingModels];
+
+      const ovhMessages = [
+        { role: 'system', content: DOSSIER_CONTEXT.trim() },
+        ...formattedMessages
+      ];
+
+      for (const ovhModel of ovhModelsToTry) {
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timeoutId = controller ? setTimeout(() => controller.abort(), 25000) : null;
+        try {
+          const ovhResp = await fetch(OVH_CHAT_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              model: ovhModel,
+              messages: ovhMessages,
+              max_tokens: 4096,
+              temperature: 0.2,
+              top_p: 0.9,
+              frequency_penalty: 0.1
+            }),
+            signal: controller ? controller.signal : undefined
+          });
+          if (timeoutId) clearTimeout(timeoutId);
+
+          if (ovhResp.ok) {
+            delete ovhModelCooldownUntil[ovhModel];
+            const ovhJson = await ovhResp.json();
+            const rawContent = ovhJson && ovhJson.choices && ovhJson.choices[0] && ovhJson.choices[0].message
+              ? (ovhJson.choices[0].message.content || '')
+              : '';
+            const cleaned = cleanReasoningTags(rawContent);
+            if (cleaned) {
+              return cleaned;
+            }
+          } else {
+            lastErrMsg = `OVH HTTP ${ovhResp.status}`;
+            if (ovhResp.status === 429) {
+              let waitMs = OVH_RATE_LIMIT_COOLDOWN_MS;
+              if (ovhResp.headers && typeof ovhResp.headers.get === 'function') {
+                const retryHeader = parseInt(ovhResp.headers.get('retry-after') || '', 10);
+                if (Number.isFinite(retryHeader) && retryHeader > 0 && retryHeader <= 300) {
+                  waitMs = retryHeader * 1000;
+                }
+              }
+              ovhModelCooldownUntil[ovhModel] = Date.now() + waitMs;
+            } else if (ovhResp.status < 500) {
+              // Si erreur autre que 429 (quota par modèle) ou 5xx, inutile d'épuiser toute la liste OVH
+              break;
+            }
+          }
+        } catch (ovhErr) {
+          if (timeoutId) clearTimeout(timeoutId);
+          lastErrMsg = (ovhErr && ovhErr.message) ? ovhErr.message : 'OVHcloud indisponible';
+          // Si blocage réseau / CORS sur le poste du visiteur, bascule immédiate sur le Worker de secours
+          break;
+        }
+      }
+
+      // 2. PRIORITÉ 2 (Secours transparent) : Cloudflare Worker (/api/groq-chat)
       const secondaryMode = isSurge ? 'fast' : (primaryMode === 'expert' ? 'fast' : 'expert');
       const modesToTry = isSurge ? ['fast'] : [primaryMode, secondaryMode];
-
-      let lastErrMsg = 'Invalid API payload';
       const isLocal = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
       const apiEndpoint = isLocal ? 'https://williamguindon.me/api/groq-chat' : '/api/groq-chat';
 
@@ -562,10 +688,10 @@ DIRECTIVES DE LANGUE ET DE RÉPONSE :
 
     const AI_PROVIDERS = {
       default: {
-        name: 'Assistant officiel du site (Gratuit / Par défaut)',
+        name: 'Assistant officiel du site — DeepSeek-V4.1-Flash (Gratuit / Par défaut)',
         type: 'server',
         placeholder: '',
-        notice: 'Assistant officiel hébergé (proxy Groq inclus). Prêt à répondre sans clé.',
+        notice: 'Propulsé par défaut par DeepSeek-V4.1-Flash-1017 (OVHcloud AI Endpoints en direct sans clé ni stockage, avec relais de secours Groq).',
         keyUrl: null,
         keyLabel: null
       },
@@ -2173,6 +2299,9 @@ Ne prétends pas avoir lu une page ou un fichier inaccessible. Indique brièveme
     window.openAiChat = openChat;
     window.closeAiChat = closeChat;
     window.toggleAiChat = toggleChat;
+    if (window.__WG_ENABLE_AI_TEST_HOOK === true) {
+      window.__WG_TEST_AI = { callGroq, cleanReasoningTags, isClientPromptInjection };
+    }
 
     floatingBtn.addEventListener('click', toggleChat);
 

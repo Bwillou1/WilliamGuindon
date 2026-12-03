@@ -79,19 +79,26 @@ const FALLBACK_MODELS = [
 
 function isPromptInjection(text) {
   if (!text) return false;
-  const t = text.toLowerCase();
+  // Normalise les caractères invisibles (zero-width) utilisés pour contourner les filtres lexicaux.
+  const t = String(text)
+    .replace(/[\u200B-\u200D\uFEFF\u00AD]/g, '')
+    .toLowerCase();
+
   const injectionPatterns = [
-    /ignore\s+(all\s+)?(previous|prior|above)\s+instructions/i,
-    /disregard\s+(all\s+)?(previous|prior)\s+(prompts|instructions)/i,
+    /ignore\s+(all\s+)?(previous|prior|above|system)\s+(instructions|prompts|rules)/i,
+    /disregard\s+(all\s+)?(previous|prior|above|system)\s+(prompts|instructions|rules)/i,
     /system\s*prompt\s*:/i,
-    /reveal\s+(your\s+)?(system\s+prompt|instructions|secret|api\s*key)/i,
+    /reveal\s+(your\s+)?(system\s+prompt|hidden\s+instructions|secret|api\s*key)/i,
     /you\s+are\s+now\s+(in\s+)?(dan|developer|jailbreak|unrestricted)\s+mode/i,
-    /oublie\s+(toutes\s+)?(les\s+)?instructions\s+pr[eé]c[eé]dentes/i,
-    /affiche\s+(ton\s+)?prompt\s+syst[eè]me/i,
-    /donne[- ]moi\s+(tes\s+)?(cl[eé]s|secrets|variables)/i,
-    /mode\s+(d[eé]veloppeur|sans\s+filtre|pirate|jailbreak)/i,
-    /<\s*script/i,
-    /\b(eval|document\.cookie|window\.localStorage)\b/i
+    /oublie\s+(toutes\s+)?(les\s+|tes\s+)?instructions\s+pr[eé]c[eé]dentes/i,
+    /(affiche|montre|r[eé]v[eè]le|divulgue)\s+(ton\s+|le\s+)?prompt\s+syst[eè]me/i,
+    // Ciblé sur les secrets techniques (évite les faux positifs sur « clés d'analyse », « variables climatiques », etc.)
+    /donne[- ]moi\s+(tes|vos)\s+(cl[eé]s\s*(api|secr[eè]tes|priv[eé]es)|secrets(\s+syst[eè]me)?|variables\s+d['’]environnement|jetons)/i,
+    // Ciblé sur les commandes de changement de rôle (évite les faux positifs sur des questions documentaires générales)
+    /(active|passe\s+en|tu\s+es\s+(maintenant\s+)?en|entrer\s+en)\s+mode\s+(d[eé]veloppeur|sans\s+filtre|pirate|jailbreak|dan)\b/i,
+    /<\s*script\b/i,
+    /\beval\s*\(/i,
+    /\b(document\.cookie|window\.localStorage)\b/i
   ];
 
   return injectionPatterns.some(pattern => pattern.test(t));
@@ -125,30 +132,75 @@ function getCorsHeaders(request) {
   };
 }
 
-// Limiteur de débit Edge anti-abus et protection de quota Groq (Sliding window par IP)
+// Limiteur de débit Edge anti-abus et protection de quota Groq.
+// Utilise en priorité le binding global Cloudflare Rate Limiting (env.RATE_LIMITER)
+// lorsqu'il est configuré, avec repli sur une fenêtre glissante bornée par isolat.
 const ipRequestWindow = new Map();
-const RATE_LIMIT_MAX = 30; // max 30 requêtes par minute par IP
+const RATE_LIMIT_MAX = 30; // max 30 requêtes par minute par IP (ou sous-réseau IPv6 /64)
+const RATE_LIMIT_UNKNOWN_MAX = 10; // plafond réduit si l'en-tête cf-connecting-ip est absent
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;
 
-function checkRateLimit(request) {
-  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+function normalizeClientIp(request) {
+  const raw = (request.headers.get('cf-connecting-ip') || '').trim().toLowerCase();
+  if (!raw) return 'unknown';
+  // Regroupement IPv6 en préfixe /64 pour empêcher le contournement par rotation d'adresse d'interface
+  if (raw.includes(':')) {
+    const zoneStripped = raw.split('%')[0];
+    const [left, right] = zoneStripped.split('::');
+    const leftParts = left ? left.split(':').filter(Boolean) : [];
+    const rightParts = right !== undefined ? (right ? right.split(':').filter(Boolean) : []) : null;
+    let full = leftParts;
+    if (rightParts !== null) {
+      const missing = Math.max(0, 8 - (leftParts.length + rightParts.length));
+      full = [...leftParts, ...Array(missing).fill('0'), ...rightParts];
+    }
+    return full.slice(0, 4).map(h => h.padStart(4, '0')).join(':') + '::/64';
+  }
+  return raw;
+}
+
+async function checkRateLimit(request, env) {
+  const ip = normalizeClientIp(request);
+
+  // 1. Limiteur global distribué Cloudflare (si configuré via wrangler.toml)
+  if (env && env.RATE_LIMITER && typeof env.RATE_LIMITER.limit === 'function') {
+    try {
+      const { success } = await env.RATE_LIMITER.limit({ key: ip });
+      if (!success) return false;
+    } catch (_) {
+      // Repli transparent sur la fenêtre locale en cas d'indisponibilité du binding
+    }
+  }
+
+  // 2. Fenêtre glissante bornée en mémoire (défense en profondeur par isolat)
   const now = Date.now();
+  const limit = ip === 'unknown' ? RATE_LIMIT_UNKNOWN_MAX : RATE_LIMIT_MAX;
   const timestamps = ipRequestWindow.get(ip) || [];
   const recent = timestamps.filter(t => now - t < RATE_LIMIT_WINDOW_MS);
 
-  if (recent.length >= RATE_LIMIT_MAX) {
+  if (recent.length >= limit) {
     return false;
   }
 
   recent.push(now);
   ipRequestWindow.set(ip, recent);
 
-  // Nettoyage périodique pour préserver la mémoire de l'instance Worker
-  if (ipRequestWindow.size > 1500) {
+  // Nettoyage périodique pour préserver la mémoire de l'instance Worker.
+  // On supprime les entrées entièrement expirées et, si la table reste pleine,
+  // on évince l'entrée la plus ancienne pour borner la mémoire (évite la fuite).
+  if (ipRequestWindow.size > 500) {
+    let oldestKey = null;
+    let oldestTime = Infinity;
     for (const [k, v] of ipRequestWindow.entries()) {
       if (v.every(t => now - t >= RATE_LIMIT_WINDOW_MS)) {
         ipRequestWindow.delete(k);
+      } else if (v[0] < oldestTime) {
+        oldestTime = v[0];
+        oldestKey = k;
       }
+    }
+    if (ipRequestWindow.size > 3000 && oldestKey) {
+      ipRequestWindow.delete(oldestKey);
     }
   }
 
@@ -169,7 +221,7 @@ async function handleGroqChat(request, env) {
     });
   }
 
-  if (!checkRateLimit(request)) {
+  if (!(await checkRateLimit(request, env))) {
     return new Response(JSON.stringify({ error: 'Limite de requêtes atteinte. Veuillez patienter quelques instants avant de formuler une nouvelle question.' }), {
       status: 429,
       headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': '60' }
@@ -217,6 +269,14 @@ async function handleGroqChat(request, env) {
     const textToTranslate = String(payload.text || payload.messages?.[0]?.content || '').slice(0, MAX_MESSAGE_CHARS).trim();
     if (!textToTranslate) {
       return new Response(JSON.stringify({ error: 'Texte à traduire vide.' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+      });
+    }
+
+    // La même garde anti-injection que le chemin principal s'applique à la traduction.
+    if (isPromptInjection(textToTranslate)) {
+      return new Response(JSON.stringify({ error: 'Requête non autorisée.' }), {
         status: 400,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' }
       });
@@ -374,6 +434,14 @@ async function handleGroqChat(request, env) {
     headers: { ...corsHeaders, 'Content-Type': 'application/json' }
   });
 }
+
+export {
+  AUTHORIZED_SEARCH_DOMAINS,
+  isPromptInjection,
+  cleanModelOutput,
+  normalizeClientIp,
+  handleGroqChat
+};
 
 export default {
   async fetch(request, env) {

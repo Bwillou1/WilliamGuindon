@@ -9,9 +9,10 @@
  *    et des années d'exploitation de Stablex (1983).
  *
  * Utilisation :
- *   node scripts/update-dynamic-dates.js
- *   node scripts/update-dynamic-dates.js --date 2026-12-25 --dry-run
- *   node scripts/update-dynamic-dates.js --date 2027-08-03
+ *   node scripts/update-dynamic-dates.js                          # Simulation par défaut (dry-run, sécuritaire)
+ *   node scripts/update-dynamic-dates.js --write                  # Applique les modifications sur disque
+ *   node scripts/update-dynamic-dates.js --date 2026-12-25        # Simulation pour une date cible
+ *   node scripts/update-dynamic-dates.js --date 2027-08-03 --write
  */
 
 const fs = require('fs');
@@ -28,18 +29,27 @@ const BIRTH_DAY = 3;   // 3 août
 const CCE_START_YEAR = 1994;
 const STABLEX_START_YEAR = 1983;
 
-function parseArgs() {
-  const args = process.argv.slice(2);
+function parseArgs(argv = process.argv.slice(2)) {
   let targetDate = new Date();
-  let dryRun = false;
+  // Mode simulation (dry-run) activé par défaut afin d'éviter toute réécriture
+  // massive accidentelle sur l'ensemble du dépôt. Utiliser --write (ou --apply)
+  // pour enregistrer réellement les modifications.
+  let dryRun = true;
+  let forceDryRun = false;
 
-  for (let i = 0; i < args.length; i++) {
-    if (args[i] === '--date' && args[i + 1]) {
-      targetDate = new Date(args[i + 1] + 'T12:00:00Z');
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--date' && argv[i + 1]) {
+      targetDate = new Date(argv[i + 1] + 'T12:00:00Z');
       i++;
-    } else if (args[i] === '--dry-run') {
-      dryRun = true;
+    } else if (argv[i] === '--write' || argv[i] === '--apply') {
+      dryRun = false;
+    } else if (argv[i] === '--dry-run') {
+      forceDryRun = true;
     }
+  }
+
+  if (forceDryRun) {
+    dryRun = true;
   }
 
   return { targetDate, dryRun };
@@ -78,6 +88,7 @@ function calculateDates(date) {
 function getFilesToScan() {
   const extensions = ['.html', '.json', '.xml', '.txt', '.md'];
   const excludeDirs = ['node_modules', '.git', 'assets/vendor', 'assets/docs', 'cosmic-space-background'];
+  const excludeFiles = new Set(['AGENT.md', 'AGENTS.md', 'CLAUDE.md', 'GEMINI.md', 'DEVELOPMENT.md', 'THIRD-PARTY-NOTICES.md']);
   const scannedFiles = [];
 
   function walk(dir) {
@@ -87,6 +98,9 @@ function getFilesToScan() {
       const relPath = path.relative(REPO_ROOT, fullPath);
 
       if (excludeDirs.some(ex => relPath === ex || relPath.startsWith(ex + path.sep))) {
+        continue;
+      }
+      if (excludeFiles.has(relPath)) {
         continue;
       }
 
@@ -185,7 +199,7 @@ function run() {
   console.log(`📜 Années CCE (depuis 1994, bascule à Noël) : ${metrics.cceYears} ans`);
   console.log(`🏭 Années Stablex (depuis 1983) : ${metrics.stablexYears} ans`);
   if (dryRun) {
-    console.log("🔍 MODE SIMULATION (dry-run) : aucun fichier ne sera modifié sur disque.\n");
+    console.log("🔍 MODE SIMULATION par défaut (dry-run) : aucun fichier ne sera modifié sur disque. Passez --write pour appliquer.\n");
   }
 
   const files = getFilesToScan();
@@ -221,6 +235,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  parseArgs,
   calculateDates,
   updateFileContent
 };

@@ -15,10 +15,81 @@
  * 10. Transfert immédiat vers guindonwilliam2@gmail.com avec en-têtes certifiés
  */
 
+/**
+ * Échappe une valeur pour insertion sécurisée dans du HTML (certificat généré).
+ * Les en-têtes de courriel sont contrôlés par l'expéditeur et ne doivent jamais
+ * être injectés tels quels dans le balisage.
+ */
+function escapeHtml(value) {
+  if (value === undefined || value === null) return '';
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
+ * Comparaison en temps constant de deux secrets afin d'éviter les fuites
+ * temporelles (timing side-channel) sur l'endpoint /repair.
+ */
+function timingSafeEqualStr(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length === 0 || b.length === 0) {
+    return false;
+  }
+  const enc = new TextEncoder();
+  const bytesA = enc.encode(a);
+  const bytesB = enc.encode(b);
+  if (bytesA.length !== bytesB.length) {
+    let diff = bytesA.length ^ bytesB.length;
+    for (let i = 0; i < bytesA.length; i++) {
+      diff |= bytesA[i] ^ bytesB[i % bytesB.length];
+    }
+    return diff === 0 && false;
+  }
+  let diff = 0;
+  for (let i = 0; i < bytesA.length; i++) {
+    diff |= bytesA[i] ^ bytesB[i];
+  }
+  return diff === 0;
+}
+
+/**
+ * Extrait l'adresse courriel normalisée (ex. "Nom <user@domaine.tld>" -> "user@domaine.tld")
+ */
+function extractBareEmail(rawAddress) {
+  if (!rawAddress || typeof rawAddress !== 'string') return '';
+  const angleMatch = rawAddress.match(/<([^<>]+)>/);
+  const candidate = (angleMatch ? angleMatch[1] : rawAddress).trim().toLowerCase();
+  return candidate;
+}
+
+export { escapeHtml, timingSafeEqualStr, extractBareEmail, generateProbatoryCertificate };
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/repair") {
+      if (request.method !== "POST") {
+        return new Response(JSON.stringify({ ok: false, error: "Méthode non autorisée. Utilisez POST avec l'en-tête X-Repair-Token." }, null, 2), {
+          status: 405,
+          headers: { "Content-Type": "application/json", "Allow": "POST" }
+        });
+      }
+      // Endpoint sensible : protégé par un secret (REPAIR_SECRET) transmis uniquement par en-tête
+      // (jamais en paramètre d'URL afin d'éviter la journalisation en clair). En l'absence de
+      // REPAIR_SECRET, l'accès est refusé (fail-closed).
+      const repairSecret = env && env.REPAIR_SECRET;
+      const authHeader = request.headers.get("Authorization") || "";
+      const bearerToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+      const providedToken = request.headers.get("X-Repair-Token") || bearerToken;
+      if (!repairSecret || !timingSafeEqualStr(providedToken, repairSecret)) {
+        return new Response(JSON.stringify({ ok: false, error: "Non autorisé. Définissez REPAIR_SECRET et fournissez l'en-tête X-Repair-Token." }, null, 2), {
+          status: 401,
+          headers: { "Content-Type": "application/json" }
+        });
+      }
       try {
         const logs = await repairHistoricalArchives(env);
         return new Response(JSON.stringify({ ok: true, logs }, null, 2), {
@@ -51,16 +122,34 @@ export default {
       const messageId = message.headers.get("message-id") || "";
       const dateHeader = message.headers.get("date") || "";
 
-      // Déclencheur sécurisé de maintenance pour William Guindon (depuis guindonwilliam2@gmail.com)
-      if (message.from && message.from.includes("guindonwilliam2@gmail.com") && decodedSubject.toUpperCase().includes("REPARER-ARCHIVES")) {
-        ctx.waitUntil((async () => {
-          try {
-            await repairHistoricalArchives(env);
-          } catch (rErr) {
-            console.error("[Maintenance] Erreur réparation :", rErr);
-          }
-        })());
-        await message.forward(SAFE_DESTINATION);
+      // Déclencheur de maintenance. L'en-tête SMTP From étant usurpable, on exige :
+      // 1) correspondance stricte de l'adresse d'expédition normalisée,
+      // 2) validation SPF/DKIM dans Authentication-Results (injecté par Cloudflare Email Routing),
+      // 3) présence du jeton REPAIR_SECRET (en-tête X-Repair-Token ou objet).
+      // Si un courriel contient la commande REPARER-ARCHIVES ou le secret, il n'est jamais
+      // versé au dépôt GitHub d'archives afin de ne jamais exposer le secret.
+      const repairSecret = env && env.REPAIR_SECRET;
+      const wantsRepair = decodedSubject.toUpperCase().includes("REPARER-ARCHIVES");
+      const headerRepairToken = message.headers.get("x-repair-token") || "";
+      const hasSecretInHeader = !!(repairSecret && timingSafeEqualStr(headerRepairToken, repairSecret));
+      const hasSecretInSubject = !!(repairSecret && decodedSubject.includes(repairSecret));
+      const authResults = message.headers.get("authentication-results") || "";
+      const dkimOrSpfPass = /\b(dkim|spf)=pass\b/i.test(authResults);
+      const senderExact = extractBareEmail(message.from) === SAFE_DESTINATION;
+
+      if (wantsRepair || hasSecretInSubject || hasSecretInHeader) {
+        if (senderExact && dkimOrSpfPass && (hasSecretInHeader || hasSecretInSubject)) {
+          ctx.waitUntil((async () => {
+            try {
+              await repairHistoricalArchives(env);
+            } catch (rErr) {
+              console.error("[Maintenance] Erreur réparation :", rErr);
+            }
+          })());
+          await message.forward(SAFE_DESTINATION);
+        } else {
+          console.warn("[Maintenance] Tentative REPARER-ARCHIVES rejetée (expéditeur, DKIM/SPF ou secret invalide).");
+        }
         return;
       }
 
@@ -246,7 +335,7 @@ function extractAllAttachments(rawEmlText) {
         if (filename.includes("%")) {
           try { filename = decodeURIComponent(filename); } catch (_) {}
         }
-        filename = filename.normalize("NFC").replace(/[\/\\?%*:|"<>]/g, "_").trim();
+        filename = filename.normalize("NFC").replace(/[/\\?%*:|"<>]/g, "_").trim();
 
         // Correction de sécurité si l'extension a été tronquée lors d'un découpage MIME
         if (/\.pd$/i.test(filename) && /application\/pdf/i.test(unfoldedHeaders)) {
@@ -480,12 +569,13 @@ Chaque entrée conserve le fichier brut \`.eml\` (RFC 822 / MIME), toutes les pi
       return;
     }
 
-    const cleanTitle = (meta.subject || "(Sans objet)").replace(/\|/g, "-");
-    const cleanFrom = (meta.from || "").replace(/\|/g, "-");
+    const sanitizeCell = (s) => String(s || "").replace(/[\r\n]+/g, " ").replace(/\|/g, "-").replace(/</g, "&lt;").replace(/>/g, "&gt;").trim();
+    const cleanTitle = sanitizeCell(meta.subject || "(Sans objet)");
+    const cleanFrom = sanitizeCell(meta.from || "");
     
     let pjCol = "0";
     if (attachments && attachments.length > 0) {
-      pjCol = `📎 **${attachments.length}** (${attachments.map(a => a.filename).join(", ").slice(0, 30)})`;
+      pjCol = `📎 **${attachments.length}** (${sanitizeCell(attachments.map(a => a.filename).join(", ")).slice(0, 30)})`;
     }
 
     const newRow = `| ${year}-${month}-${day} ${hours}:${minutes} | **${cleanTitle}** | \`${cleanFrom}\` | ${pjCol} | \`${shortHash}...\` | [📂 Pièces](./${pathPrefix}) · [📜 Certificat](./${pathPrefix}/certificat-probatoire.html) |\n`;
@@ -588,14 +678,14 @@ async function putGitHubFile(token, repo, path, base64Content, commitMessage) {
  */
 function generateProbatoryCertificate(meta, pathPrefix, attachments) {
   const attList = (attachments && attachments.length > 0)
-    ? attachments.map(a => `<li>📎 <strong>${a.filename}</strong></li>`).join("")
+    ? attachments.map(a => `<li>📎 <strong>${escapeHtml(a.filename)}</strong></li>`).join("")
     : "<li><em>Aucune pièce jointe externe (courriel brut textuel scellé)</em></li>";
 
   return `<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <title>Certificat de Scellement Probatoire — ${meta.subject || ""}</title>
+  <title>Certificat de Scellement Probatoire — ${escapeHtml(meta.subject || "")}</title>
   <style>
     :root { --p: #10b981; --bg: #090d16; --card: #111827; --text: #f3f4f6; --muted: #9ca3af; --border: #1f2937; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 40px 20px; line-height: 1.5; }
@@ -633,35 +723,35 @@ function generateProbatoryCertificate(meta, pathPrefix, attachments) {
 
     <div class="grid">
       <div class="label">Objet / Sujet :</div>
-      <div class="val"><strong>${meta.subject || "(Sans objet)"}</strong></div>
+        <div class="val"><strong>${escapeHtml(meta.subject || "(Sans objet)")}</strong></div>
 
       <div class="label">Expéditeur :</div>
-      <div class="val">${meta.from || ""}</div>
+      <div class="val">${escapeHtml(meta.from || "")}</div>
 
       <div class="label">Destinataire :</div>
-      <div class="val">${meta.to || "archive@williamguindon.me"}</div>
+      <div class="val">${escapeHtml(meta.to || "archive@williamguindon.me")}</div>
 
       <div class="label">Date d'origine :</div>
-      <div class="val">${meta.dateHeader || "N/A"}</div>
+      <div class="val">${escapeHtml(meta.dateHeader || "N/A")}</div>
 
       <div class="label">Scellement UTC :</div>
-      <div class="val">${meta.receivedAt || ""}</div>
+      <div class="val">${escapeHtml(meta.receivedAt || "")}</div>
 
       <div class="label">Identifiant unique :</div>
-      <div class="val"><code>${meta.messageId || "N/A"}</code></div>
+      <div class="val"><code>${escapeHtml(meta.messageId || "N/A")}</code></div>
     </div>
 
     <div class="hash-box">
       <div class="hash-row">
         <strong>EMPREINTE UNILATÉRALE SHA-256 (Courriel brut .eml) :</strong><br>
-        <span class="hash-val">${meta.sha256 || ""}</span>
+        <span class="hash-val">${escapeHtml(meta.sha256 || "")}</span>
       </div>
       <div class="hash-row">
         <strong>EMPREINTE ÉTENDUE SHA-512 :</strong><br>
-        <span class="hash-val">${meta.sha512 || ""}</span>
+        <span class="hash-val">${escapeHtml(meta.sha512 || "")}</span>
       </div>
       <div>
-        <strong>TAILLE DU FICHIER :</strong> ${meta.rawSizeBytes || 0} octets &nbsp;|&nbsp; 
+        <strong>TAILLE DU FICHIER :</strong> ${escapeHtml(meta.rawSizeBytes || 0)} octets &nbsp;|&nbsp; 
         <strong>PIÈCES JOINTES :</strong> ${attachments ? attachments.length : 0}
       </div>
     </div>

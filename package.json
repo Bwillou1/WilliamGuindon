@@ -6,8 +6,10 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node scripts/validate-assets.js",
+    "test": "node scripts/validate-assets.js && node --test scripts/*.test.js",
+    "test:unit": "node --test scripts/*.test.js",
     "validate": "node scripts/validate-assets.js",
+    "lint": "npx eslint . --config .eslintrc.js --ext .js,.jsx,.ts,.tsx",
     "build:nostr": "esbuild node_modules/nostr-tools/lib/cjs/index.js --bundle --minify --format=iife --global-name=NostrTools --outfile=assets/js/nostr-bundle.js",
     "sync:cec": "node scripts/sync-cec.js",
     "sync:navbar": "node scripts/sync-navbar.js",
@@ -21,7 +23,10 @@
     "mirror:tor": "bash scripts/tor-service.sh",
     "deploy:pinata": "node scripts/deploy-pinata.js",
     "deploy:worker": "wrangler deploy",
+    "deploy:worker:archive": "wrangler deploy --env archive-probatoire",
+    "deploy:worker:og": "wrangler deploy --env og-card",
     "update:dates": "node scripts/update-dynamic-dates.js",
+    "update:dates:write": "node scripts/update-dynamic-dates.js --write",
     "build:search": "npx -y pagefind --site . --output-path pagefind"
   },
   "repository": {
