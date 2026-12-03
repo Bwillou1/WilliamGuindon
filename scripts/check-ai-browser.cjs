@@ -10,6 +10,14 @@ const binary = chromiumPackage.default;
 const root = process.cwd();
 const types = {'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.txt':'text/plain'};
 const server = http.createServer((req,res) => {
+  if (req.url === '/__test-ai-stream') {
+    const event = (delta, finish_reason = null) => 'data: ' + JSON.stringify({choices:[{delta, finish_reason}]}) + '\n\n';
+    res.writeHead(200, {'Content-Type':'text/event-stream','Cache-Control':'no-store'});
+    res.write(event({reasoning_content:'Première étape.'}));
+    setTimeout(() => res.write(event({reasoning_content:' Deuxième étape. <img src=x onerror="window.__streamXss=1">'})), 900);
+    setTimeout(() => {res.write(event({content:'Réponse finale du flux.'},'stop')); res.end('data: [DONE]\n\n');}, 1800);
+    return;
+  }
   let file = path.join(root, decodeURIComponent(req.url.split('?')[0]));
   if (req.url.split('?')[0].endsWith('/')) file=path.join(file,'index.html');
   if (!file.startsWith(root + path.sep)) {res.writeHead(403);return res.end();}
@@ -27,15 +35,18 @@ const server = http.createServer((req,res) => {
     for (const [width, height, language] of [[1440,900,'fr'],[1024,768,'fr'],[800,720,'fr'],[390,844,'fr'],[320,568,'fr'],[390,844,'en'],[390,844,'es']]) {
       const page=await browser.newPage({viewport:{width,height},locale:language,deviceScaleFactor:1});
       const errors=[];page.on('pageerror',e=>errors.push(e.message));
-      await page.route('**/*',route => {
+      await page.route('**/*',async route => {
         const url = new URL(route.request().url());
         if (url.hostname === 'oai.endpoints.kepler.ai.cloud.ovh.net') {
-          return route.fulfill({json:{choices:[{finish_reason:'stop',message:{content:'Réponse de test — vérifier les sources primaires.',reasoning_content:'Vérification documentaire de test.'}}]}});
+          await new Promise(resolve => setTimeout(resolve, 700));
+          const event = (delta, finish_reason = null) => 'data: ' + JSON.stringify({choices:[{delta, finish_reason}]}) + '\n\n';
+          return route.fulfill({contentType:'text/event-stream', body:event({reasoning_content:'Vérification documentaire de test.'}) + event({content:'Réponse de test — vérifier les sources primaires.'}, 'stop') + 'data: [DONE]\n\n'});
         }
         return url.hostname === 'localhost' ? route.continue() : route.abort();
       });
       await page.goto(`http://localhost:${port}/${language === 'fr' ? '' : language + '/'}index.html`,{waitUntil:'domcontentloaded'});
       await page.waitForFunction(()=>typeof window.openAiChat==='function');
+      if (width === 800) await page.evaluate(() => {document.documentElement.dataset.theme = 'dark';});
       await page.evaluate(()=>window.openAiChat());
       await page.locator('#ai-policy-gate').waitFor({state:'visible'});
       await page.waitForTimeout(600);
@@ -57,7 +68,23 @@ const server = http.createServer((req,res) => {
       await page.locator('#ai-user-input').fill('Quels documents consulter ?');
       await page.locator('#ai-send-btn').click();
       await page.locator('.ai-thinking-box').waitFor({state:'visible'});
-      assert.doesNotMatch(await page.locator('.ai-thinking-summary').innerText(), /DeepSeek|gpt-oss|Qwen/);
+      assert.doesNotMatch(await page.locator('.ai-thinking-summary').innerText(), /DeepSeek|gpt-oss|Qwen|llms\.txt/);
+      // Le volet existe avant que la réponse réseau soit livrée, et un choix de
+      // repli effectué pendant l'attente n'est pas annulé au rendu final.
+      assert.equal(await page.locator('.ai-thinking-body').innerText(), {fr:'Réflexion…',en:'Thinking…',es:'Reflexión…'}[language]);
+      assert.equal(await page.locator('#ai-clear-history-btn').isDisabled(), true);
+      const detailsHandle = await page.locator('.ai-thinking-box').elementHandle();
+      await page.locator('.ai-thinking-summary').click();
+      await page.waitForFunction(() => document.querySelector('[aria-busy="false"] .ai-final-answer'));
+      assert.equal(await detailsHandle.evaluate(el => el.isConnected && !el.open), true);
+      assert.equal(await page.locator('#ai-clear-history-btn').isDisabled(), false);
+      assert.equal(await page.locator('.ai-thinking-body').textContent(), 'Vérification documentaire de test.');
+      assert.equal(await page.locator('.ai-final-answer').innerText(), 'Réponse de test — vérifier les sources primaires.');
+      assert.equal(await page.locator('.ai-route-badge').innerText(), {fr:'Prioritaire',en:'Primary',es:'Prioritario'}[language]);
+      await page.locator('.ai-thinking-summary').click();
+      await page.waitForFunction(() => document.querySelector('.ai-thinking-box').open);
+      await page.locator('.ai-thinking-body').waitFor({state:'visible'});
+      await page.screenshot({path:`.cache/ai-browser/stream-${language}-${width}.png`,fullPage:false});
       const inputRect = await page.locator('#ai-user-input').boundingBox();
       assert.ok(inputRect.y >= 0 && inputRect.y + inputRect.height <= height + 1);
       if(width===1440){
@@ -77,6 +104,70 @@ const server = http.createServer((req,res) => {
         console.log('closed',closed);
       }
       await page.close();
+    }
+    // Vrai flux HTTP local en plusieurs écritures : vérifier que le navigateur
+    // peint le raisonnement avant de recevoir la réponse finale, sans HTML actif.
+    {
+      const page = await browser.newPage({viewport:{width:1280,height:900}});
+      await page.addInitScript(() => {
+        const originalFetch = window.fetch.bind(window);
+        window.fetch = (url, options) => originalFetch(String(url).includes('oai.endpoints.kepler.ai.cloud.ovh.net') ? '/__test-ai-stream' : url, options);
+      });
+      await page.route('**/*', route => new URL(route.request().url()).hostname === 'localhost' ? route.continue() : route.abort());
+      await page.goto(`http://localhost:${port}/index.html`, {waitUntil:'domcontentloaded'});
+      await page.waitForFunction(()=>typeof window.openAiChat==='function');
+      await page.evaluate(()=>window.openAiChat());
+      await page.locator('#ai-policy-accept-btn').click();
+      await page.locator('#ai-user-input').fill('Question en flux');
+      await page.locator('#ai-send-btn').click();
+      await page.waitForFunction(()=>document.querySelector('.ai-thinking-body')?.textContent === 'Première étape.');
+      assert.equal(await page.locator('.ai-final-answer').textContent(), '');
+      await page.locator('.ai-thinking-summary').click();
+      await page.waitForFunction(()=>document.querySelector('.ai-thinking-body')?.textContent.includes('Deuxième étape.'));
+      assert.equal(await page.locator('.ai-final-answer').textContent(), '');
+      await page.waitForFunction(()=>document.querySelector('[aria-busy="false"] .ai-final-answer'));
+      assert.equal(await page.locator('.ai-thinking-box').evaluate(el => el.open),false);
+      assert.equal(await page.locator('.ai-final-answer').innerText(),'Réponse finale du flux.');
+      assert.equal(await page.locator('.ai-thinking-body img').count(),0);
+      assert.equal(await page.evaluate(()=>Boolean(window.__streamXss)),false);
+      await page.close();
+      console.log('Flux HTTP progressif, état du volet et échappement HTML : OK');
+    }
+    // Reprise d'une longue conversation : l'ouverture reste envoyée même
+    // lorsqu'elle ne figure plus parmi les 50 messages récents.
+    {
+      const page = await browser.newPage({viewport:{width:1280,height:900}});
+      await page.addInitScript(() => {
+        localStorage.setItem('wg_ai_chat_history_native', JSON.stringify(Array.from({length:50}, (_, i) => ({role:i%2?'bot':'user',text:'Échange récent '+i}))));
+        localStorage.setItem('wg_ai_conversation_origin','Élément essentiel du début');
+      });
+      let requestMessages;
+      await page.route('**/*', route => {
+        const url = new URL(route.request().url());
+        if (url.hostname === 'oai.endpoints.kepler.ai.cloud.ovh.net') {
+          requestMessages = route.request().postDataJSON().messages;
+          return route.fulfill({json:{choices:[{finish_reason:'stop',message:{content:'Réponse de suivi'}}]}});
+        }
+        return url.hostname === 'localhost' ? route.continue() : route.abort();
+      });
+      await page.goto(`http://localhost:${port}/index.html`,{waitUntil:'domcontentloaded'});
+      await page.waitForFunction(()=>typeof window.openAiChat==='function');
+      await page.evaluate(()=>window.openAiChat());
+      await page.locator('#ai-policy-accept-btn').click();
+      await page.locator('#ai-user-input').fill('Question de suivi');
+      await page.locator('#ai-send-btn').click();
+      await page.waitForFunction(()=>document.querySelector('[aria-busy="false"] .ai-final-answer'));
+      assert.equal(requestMessages[1].content, 'Élément essentiel du début');
+      assert.equal(requestMessages.at(-1).content, 'Question de suivi');
+      assert.ok(requestMessages.length > 5 && requestMessages.length <= 25);
+      assert.equal(await page.locator('.ai-thinking-body').textContent(), 'Le service n’a pas transmis de réflexion pour cette réponse.');
+      page.once('dialog', dialog => dialog.accept());
+      await page.locator('#ai-clear-history-btn').click();
+      const saved = await page.evaluate(()=>[localStorage.getItem('wg_ai_chat_history_native'),localStorage.getItem('wg_ai_conversation_origin')]);
+      assert.deepEqual(saved,[null,null]);
+      assert.equal(await page.locator('.ai-thinking-box').count(),0);
+      await page.close();
+      console.log('Mémoire étendue et effacement de l’ouverture : OK');
     }
     for (const file of ['ai.html', 'en/ai.html', 'es/ai.html', 'commentaires.html', 'reciprocite.html', 'transmission-sem26003.html']) {
       const page = await browser.newPage({locale:'fr-CA'});

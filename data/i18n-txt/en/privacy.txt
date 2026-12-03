@@ -139,34 +139,21 @@ technical guarantees:
 - Technical transparency: Encryption keys are managed server-side to enable direct web distribution
 -   without requiring the installation of third-party software at the recipient.
 
-## 5. AI Virtual Assistance Module (Cloudflare Workers & Groq)
+## 5. AI assistance — third-party infrastructure
 
-The site provides a citizen conversational assistant to facilitate access and understanding of
-public environmental documentation (folder CCE SEM-26-003). The processing is governed by the
-following rules:
-- Secure Serverless Proxy (Cloudflare Workers): Requests to the helper are routed through a serverless
--   function (Serverless Edge Worker) running on Cloudflare's edge network. This proxy completely
--   isolates the inference secret key, filters requests, and enforces strict guardrails without ever
--   storing content on a persistent server.
-- Transient and anonymous processing: The questions asked and a contextual extract from the public
--   documentation are transmitted in real time by the Worker to the Groq inference engine. No user
--   account, cookie or personal identifier is required or transmitted.
-- Persistent lack of logging: The site editor does not keep any logs of conversations, any chat
--   history or any log of prompts submitted to the assistant.
-- Non-use for training: The data from your queries is in no way used by the publisher to train or
--   refine artificial intelligence models.
-- Absence of automated decision (Loi 25, art. 12.1): The assistance module is a purely informative and
--   documentary tool. It does not render any automated decision producing legal effects or affecting
--   in any way the persons concerned.
-- Technical retention of the Groq processor: Requests passing through the Groq Inc. API are processed
--   in RAM. In accordance with Groq's corporate policy for its API inference services, data is
--   retained for a maximum technical period of 30 days for security and abuse detection purposes only,
--   with no reuse for model training.
-- No Advice and Disclaimer: AI responses are generated probabilistically and automatically. They do
--   not in any way constitute a promise, legal advice, expert advice or a formal position taken by the
--   publisher.
-- Caution: Users are strongly recommended not to enter any confidential or sensitive personal
--   information into the AI ​​chat interface.
+- Where computation runs: The AI engine is not hosted by William Guindon. By default, your browser sends your question, relevant recent exchanges and public documentary excerpts directly to OVHcloud AI Endpoints. OVHcloud also receives your IP address through this connection. Its official documentation states that it does not store user data. This is the provider’s statement, not a guarantee covering every infrastructure involved in the request.
+
+- Unavailability: If remote services do not respond, the site offers a local documentary answer without sending another request to another provider.
+
+- Local history: Chat saves the conversation in your browser’s localStorage. The history deletion button removes this local copy. Recent exchanges are included in subsequent requests to preserve context. Deleting the local copy does not delete any data already processed or retained by providers. The beginning of the conversation (up to 4,000 characters) and recent exchanges are sent within a limit of 24 messages and 28,000 characters. The browser keeps up to 50 messages and the opening message. Memory is not unlimited.
+
+- Privacy limitations: No site relay is used for conversations. Retention rules and any technical logs depend on the relevant providers; no blanket absence of logging is guaranteed.
+
+- Identification and sensitive data: Chat does not request a visitor account or personal API key. This does not make exchanges anonymous: providers process connection information and anything you enter. Do not submit personal, medical or confidential information. File uploads are disabled.
+
+- Use and verification: Answers may contain errors. You remain responsible for using, checking and sharing them; consult primary sources and original documents before making a decision. The assistant is neither a spokesperson for William Guindon nor a legal advice service.
+
+- No automated decisions (Loi 25, art. 12.1): The module is informational and documentary. It does not make automated decisions producing legal effects or affecting the individuals concerned.
 
 ## 6. Duration of Retention of Personal Information
 
@@ -284,29 +271,22 @@ respective practices.
 
 ## 12. Communication of Personal Information Outside of Quebec (Loi 25, art. 17)
 
-In accordance with article 17 of the Act respecting the protection of personal information in the
-private sector of Quebec (amended by Loi 25), William Guindon informs you that certain personal
-information or technical metadata may be communicated, hosted or processed outside Quebec (notably
-in the United States, Switzerland and the European Union) through its infrastructure providers and
-specialized partners:
-- United States: Cloudflare, Inc. (broadcast network, security and inference workers), GitHub Inc.
--   (hosting public static files), Cal.com, Inc. (appointment scheduling), Short.cm Inc. (technical
--   redirection of wg.s.gy short links), and Groq Inc. (transient inference of AI queries without
--   long-term retention).
-- Switzerland: Infomaniak Network SA (SwissTransfer platform for the optional exchange of large
--   files).
+In accordance with article 17 of the Act respecting the protection of personal information in the private sector of Quebec (amended by Loi 25), William Guindon informs you that certain personal information or technical metadata may be communicated, hosted or processed outside Quebec (notably in the United States, Switzerland and the European Union) through its infrastructure providers and specialized partners:
+
+- United States: Cloudflare, Inc. (broadcast network, security and technical services), GitHub Inc. (hosting public static files), Cal.com, Inc. (appointment scheduling), Short.cm Inc. (technical redirection of wg.s.gy short links).
+
+- Switzerland: Infomaniak Network SA (SwissTransfer platform for the optional exchange of large files).
+
 - European Union: Umami Cloud / hosting of anonymized cookieless statistics.
 
-Privacy Impact Assessment (PIA): In accordance with the strict requirements of section 17 of the Loi
-25, a privacy impact assessment was conducted prior to the communication of information outside
-Quebec. This evaluation concluded that the information benefits from a level of protection
-equivalent to the principles enshrined in Quebec legislation, having regard to:
-- The very limited sensitivity of the information processed (public browsing, ephemeral network
--   metrics, voluntary correspondence);
-- For limited and proportionate technical purposes (anti-DDoS security, rapid web distribution,
--   document integrity);
-- Contractual guarantees and proven cryptographic security measures deployed by service providers
--   (end-to-end TLS 1.3 encryption, SOC 2 / ISO 27001 certifications, no commercial profiling policy);
+Privacy Impact Assessment (PIA): In accordance with the strict requirements of section 17 of the Loi 25, a privacy impact assessment was conducted prior to the communication of information outside Quebec. This evaluation concluded that the information benefits from a level of protection equivalent to the principles enshrined in Quebec legislation, having regard to:
+
+- The very limited sensitivity of the information processed (public browsing, ephemeral network metrics, voluntary correspondence);
+
+- For limited and proportionate technical purposes (anti-DDoS security, rapid web distribution, document integrity);
+
+- Contractual guarantees and proven cryptographic security measures deployed by service providers (end-to-end TLS 1.3 encryption, SOC 2 / ISO 27001 certifications, no commercial profiling policy);
+
 - To the legal protection framework of the jurisdictions concerned.
 
 ## 13. Modification of the Policy

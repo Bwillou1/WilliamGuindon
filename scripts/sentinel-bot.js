@@ -18,7 +18,6 @@ const https = require('https');
 const ROOT_DIR = path.resolve(__dirname, '..');
 const REPORT_PATH = path.join(ROOT_DIR, 'data', 'sentinel-report.json');
 const STATUT_HTML_PATH = path.join(ROOT_DIR, 'statut.html');
-const GROQ_WORKER_PATH = path.join(ROOT_DIR, 'workers', 'groq-chat.js');
 
 console.log('🛡️  Démarrage du Bot Sentinelle williamguindon.me & Audit Ahrefs...\n');
 
@@ -194,13 +193,8 @@ function runLocalAudit() {
     checkedPagesCount: 0
   };
 
-  // Vérification de la configuration Ahrefs dans le worker
-  if (fs.existsSync(GROQ_WORKER_PATH)) {
-    const workerContent = fs.readFileSync(GROQ_WORKER_PATH, 'utf8');
-    if (workerContent.includes('AHREFS_DATA_KEY') && /https:\/\/analytics\.ahrefs\.com\b/.test(workerContent)) {
-      audit.ahrefsConfig = true;
-    }
-  }
+  // Aucun marqueur analytique n'est fourni par l'ancienne route IA neutralisée.
+  // La connexion API Ahrefs est vérifiée séparément par checkAhrefsApi().
 
   // Vérification robots.txt et sitemap.xml
   const robotsPath = path.join(ROOT_DIR, 'robots.txt');
@@ -255,7 +249,7 @@ async function main() {
   const localAudit = runLocalAudit();
 
   console.log(`  - Pages analysées : ${localAudit.checkedPagesCount}`);
-  console.log(`  - Intégration Ahrefs Worker : ${localAudit.ahrefsConfig ? '✔ ACTIVE' : '⚠ Non configurée'}`);
+  console.log(`  - Marqueur analytique Ahrefs : ${localAudit.ahrefsConfig ? '✔ ACTIVE' : '⚠ Non configurée'}`);
   console.log(`  - Fichiers robots.txt / sitemap.xml : ${localAudit.robotsOk && localAudit.sitemapOk ? '✔ CONFORMES' : '⚠ À vérifier'}`);
   console.log(`  - Anomalies de canoniques : ${localAudit.canonicalIssues.length === 0 ? '✔ ZÉRO' : localAudit.canonicalIssues.join(', ')}`);
 

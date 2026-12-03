@@ -145,35 +145,21 @@ siguientes garantías legales y técnicas:
 - Transparencia técnica: las claves de cifrado se administran en el servidor para permitir la
 -   distribución web directa sin necesidad de instalar software de terceros en el destinatario.
 
-## 5. Módulo de asistencia virtual de IA (Cloudflare Workers y Groq)
+## 5. Asistencia de IA — infraestructura de terceros
 
-El sitio proporciona un asistente conversacional ciudadano para facilitar el acceso y comprensión de
-la documentación ambiental pública (carpeta CCE SEM-26-003). El tratamiento se rige por las
-siguientes reglas:
-- Proxy sin servidor seguro (trabajadores de Cloudflare): las solicitudes al asistente se enrutan a
--   través de una función sin servidor (Serverless Edge Worker) que se ejecuta en la red perimetral de
--   Cloudflare. Este proxy aísla completamente la clave secreta de inferencia, filtra las solicitudes
--   y aplica medidas de seguridad estrictas sin tener que almacenar contenido en un servidor
--   persistente.
-- Procesamiento transitorio y anónimo: el trabajador transmite en tiempo real las preguntas formuladas
--   y un extracto contextual de la documentación pública al motor de inferencia de Groq. No se
--   requiere ni se transmite ninguna cuenta de usuario, cookie o identificador personal.
-- Falta persistente de registro: el editor del sitio no mantiene ningún registro de conversaciones,
--   ningún historial de chat ni ningún registro de indicaciones enviadas al asistente.
-- No uso para capacitación: el editor no utiliza de ninguna manera los datos de sus consultas para
--   entrenar o refinar modelos de inteligencia artificial.
-- Ausencia de decisión automatizada (Loi 25, art. 12.1): El módulo de asistencia es una herramienta
--   meramente informativa y documental. No produce ninguna decisión automatizada que produzca efectos
--   jurídicos o afecte de algún modo a las personas interesadas.
-- Retención técnica del procesador Groq: las solicitudes que pasan a través de la API de Groq Inc. se
--   procesan en la RAM. De acuerdo con la política corporativa de Groq para sus servicios de
--   inferencia API, los datos se conservan durante un período técnico máximo de 30 días únicamente con
--   fines de seguridad y detección de abusos, sin reutilización para capacitación de modelos.
-- Sin consejos ni descargo de responsabilidad: las respuestas de IA se generan de forma probabilística
--   y automática. No constituyen de ninguna manera una promesa, asesoramiento legal, asesoramiento de
--   expertos o una posición formal adoptada por el editor.
-- Precaución: Se recomienda encarecidamente a los usuarios que no ingresen ninguna información
--   personal confidencial o sensible en la interfaz de chat de IA.
+- Infraestructura de cálculo: El motor de IA no está alojado por William Guindon. Por defecto, su navegador envía su pregunta, los intercambios recientes pertinentes y extractos documentales públicos directamente a OVHcloud AI Endpoints. OVHcloud también recibe su dirección IP al establecer la conexión. Su documentación oficial declara que no almacena los datos de los usuarios. Esta declaración corresponde al proveedor, no constituye una garantía que abarque todas las infraestructuras implicadas.
+
+- Indisponibilidad: Si los servicios remotos no responden, el sitio ofrece una respuesta documental local sin enviar otra solicitud a otro proveedor.
+
+- Historial local: El chat guarda la conversación en el localStorage de su navegador. El botón para borrar el historial elimina esta copia local. Los intercambios recientes se incluyen en solicitudes posteriores para mantener el contexto. Borrar la copia local no elimina los datos que los proveedores ya hayan tratado o conservado. El inicio de la conversación (hasta 4 000 caracteres) y los intercambios recientes se envían dentro de un límite de 24 mensajes y 28 000 caracteres. El navegador conserva hasta 50 mensajes y el mensaje inicial. La memoria no es ilimitada.
+
+- Límites de privacidad: Las conversaciones no utilizan un relé del sitio. Las normas de conservación y los posibles registros técnicos dependen de los proveedores correspondientes; no se garantiza una ausencia global de registros.
+
+- Identificación y datos sensibles: El chat no solicita una cuenta ni una clave API personal del visitante. Esto no convierte los intercambios en anónimos: los proveedores tratan información de conexión y cualquier dato que usted introduzca. No envíe información personal, médica ni confidencial. La carga de archivos está desactivada.
+
+- Uso y verificación: Las respuestas pueden contener errores. Usted es responsable de su uso, verificación y difusión; consulte las fuentes primarias y los documentos originales antes de tomar decisiones. El asistente no es portavoz de William Guindon ni un servicio de asesoramiento jurídico.
+
+- Ausencia de decisiones automatizadas (Loi 25, art. 12.1): El módulo es informativo y documental. No toma decisiones automatizadas que produzcan efectos jurídicos o afecten a las personas interesadas.
 
 ## 6. Duración de la conservación de la información personal
 
@@ -295,31 +281,22 @@ responsabilidad por sus respectivas prácticas.
 
 ## 12. Comunicación de datos personales fuera de Quebec (Loi 25, art. 17)
 
-De conformidad con el artículo 17 de la Ley relativa a la protección de la información personal en
-el sector privado de Quebec (modificada por Loi 25), William Guindon le informa que determinadas
-informaciones personales o metadatos técnicos pueden comunicarse, alojarse o procesarse fuera de
-Quebec (en particular, en los Estados Unidos, Suiza y la Unión Europea) a través de sus proveedores
-de infraestructura y socios especializados:
-- Estados Unidos: Cloudflare, Inc. (red de transmisión, seguridad e inferencia), GitHub Inc.
--   (alojamiento de archivos estáticos públicos), Cal.com, Inc. (programación de citas), Short.cm Inc.
--   (redireccionamiento técnico de enlaces cortos wg.s.gy) y Groq Inc. (inferencia transitoria de
--   consultas de IA sin retención a largo plazo).
-- Suiza: Infomaniak Network SA (plataforma SwissTransfer para el intercambio opcional de archivos de
--   gran tamaño).
+De conformidad con el artículo 17 de la Ley relativa a la protección de la información personal en el sector privado de Quebec (modificada por Loi 25), William Guindon le informa que determinadas informaciones personales o metadatos técnicos pueden comunicarse, alojarse o procesarse fuera de Quebec (en particular, en los Estados Unidos, Suiza y la Unión Europea) a través de sus proveedores de infraestructura y socios especializados:
+
+- Estados Unidos: Cloudflare, Inc. (red de transmisión, seguridad y servicios técnicos), GitHub Inc. (alojamiento de archivos estáticos públicos), Cal.com, Inc. (programación de citas), Short.cm Inc. (redireccionamiento técnico de enlaces cortos wg.s.gy).
+
+- Suiza: Infomaniak Network SA (plataforma SwissTransfer para el intercambio opcional de archivos de gran tamaño).
+
 - Unión Europea: Umami Cloud / alojamiento de estadísticas anónimas sin cookies.
 
-Evaluación de impacto en la privacidad (PIA): De conformidad con los estrictos requisitos de la
-sección 17 del Loi 25, se llevó a cabo una evaluación del impacto en la privacidad antes de la
-comunicación de información fuera de Quebec. Esta evaluación concluyó que la información se
-beneficia de un nivel de protección equivalente a los principios consagrados en la legislación
-quebequense, teniendo en cuenta:
-- La muy limitada sensibilidad de la información procesada (navegación pública, métricas efímeras de
--   la red, correspondencia voluntaria);
-- Para fines técnicos limitados y proporcionados (seguridad anti-DDoS, distribución web rápida,
--   integridad de documentos);
-- Garantías contractuales y medidas de seguridad criptográfica comprobadas implementadas por los
--   proveedores de servicios (cifrado TLS 1.3 de extremo a extremo, certificaciones SOC 2/ISO 27001,
--   sin política de perfiles comerciales);
+Evaluación de impacto en la privacidad (PIA): De conformidad con los estrictos requisitos de la sección 17 del Loi 25, se llevó a cabo una evaluación del impacto en la privacidad antes de la comunicación de información fuera de Quebec. Esta evaluación concluyó que la información se beneficia de un nivel de protección equivalente a los principios consagrados en la legislación quebequense, teniendo en cuenta:
+
+- La muy limitada sensibilidad de la información procesada (navegación pública, métricas efímeras de la red, correspondencia voluntaria);
+
+- Para fines técnicos limitados y proporcionados (seguridad anti-DDoS, distribución web rápida, integridad de documentos);
+
+- Garantías contractuales y medidas de seguridad criptográfica comprobadas implementadas por los proveedores de servicios (cifrado TLS 1.3 de extremo a extremo, certificaciones SOC 2/ISO 27001, sin política de perfiles comerciales);
+
 - Al marco jurídico de protección de las jurisdicciones de que se trate.
 
 ## 13. Modificación de la Política

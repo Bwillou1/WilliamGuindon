@@ -103,11 +103,9 @@ clone le dépôt. C'est volontaire et protecteur. **N'ajouter aucun hook** (`.cl
 1. **Aucun fait inventé.** Dates, chiffres, articles de loi, citations : uniquement depuis
    `assets/docs/`, `status.json`, `llms-full.txt` ou une source institutionnelle vérifiée.
    Ce qui manque est écrit comme manquant.
-2. **Aucun secret versionné.** `GROQ_API_KEY` = variable d'environnement Netlify, point.
-3. **Ne pas élargir** la CSP (`netlify.toml`, `_headers`, `vercel.json`), la liste blanche
-   `AUTHORIZED_SEARCH_DOMAINS` ni le CORS de `netlify/functions/groq-chat.js`.
-4. **Ne pas augmenter** les garde-fous de la fonction Groq (32 Ko / 12 messages / 7 000 caractères /
-   `max_tokens` 700) sans raison documentée.
+2. **Aucun secret versionné.** Les secrets des Workers restent uniquement chez le prestataire.
+3. **Ne pas élargir** la CSP (`netlify.toml`, `_headers`, `vercel.json`) ni affaiblir les protections des Workers actifs.
+4. **Ne pas réactiver** l’ancienne route IA (HTTP 410) ; suivre la migration de retrait dans DEVELOPMENT.md.
 5. **Ne pas toucher** à `assets/js/security-guard.js`, `data/site-state.json` ni au mécanisme
    d'authentification des consoles sans instruction explicite.
 6. **`status.json` est généré** par `sync-cec.js` : ne pas l'éditer à la main.

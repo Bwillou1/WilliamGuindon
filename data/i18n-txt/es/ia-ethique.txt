@@ -164,28 +164,15 @@ las siguientes disposiciones:
 -   aproximaciones, alucinaciones algorítmicas o conclusiones erróneas generadas por AI Documentary
 -   Assistant, así como por cualquier decisión o acción tomada en base a sus respuestas.
 
-## 8. Absoluta confidencialidad y no consulta de claves API personales (BYO-API)
+## 8. Tratamiento del asistente por proveedores externos
 
-### Compromiso formal: sus claves API siguen siendo 100% locales y privadas
-William Guindon no tiene acceso, no almacena en ningún servidor y nunca ve sus claves API o tokens
-de acceso personal (Google Gemini, OpenAI, Anthropic Claude, Mistral AI, OpenRouter, Hugging Face,
-etc.).
-- Almacenamiento limitado exclusivamente al terminal del usuario: sus claves API y direcciones de
--   instancia local (Ollama, LM Studio) se guardan exclusivamente dentro del entorno limitado local de
--   su propio navegador (localStorage multinivel, IndexedDB y CacheStorage para resistir los volcados
--   de cookies de sesión sin tener que salir de su máquina).
-- Conexión cliente-proveedor directa y cifrada: Las solicitudes realizadas pasan directamente y sin
--   intermediarios desde su navegador a las puertas de enlace oficiales de los proveedores de IA (por
--   ejemplo, generativelanguage.googleapis.com, api.openai.com, api.anthropic.com, api.mistral.ai,
--   openrouter.ai). Ningún proxy, servidor espejo o registro administrado por William Guindon
--   intercepta, ve o registra sus identificadores o el contenido de sus intercambios.
-- Control y derecho al olvido inmediato: Podrás visualizar tu clave en texto plano en cualquier
--   momento mediante el botón de visualización (), modificarla o eliminarla irrevocablemente de tu
--   navegador mediante el botón “Olvidar”.
+El chat no solicita una clave API personal ni conexión a una instancia local. El cálculo de IA lo realiza directamente OVHcloud AI Endpoints. Si no está disponible, se ofrece una respuesta documental local.
 
-Esta política es una política independiente de williamguindon.me, publicada para transparencia
-pública. No se requiere firma.
+El historial se guarda en el navegador; los intercambios recientes pertinentes se envían al proveedor en solicitudes posteriores. Borrar este historial no elimina los datos que estos terceros ya hayan tratado o conservado.
 
-══════════════════════════════════════════════════════════════════════════
+Las declaraciones de los proveedores, las excepciones de retención y los límites del registro técnico se detallan en la política de privacidad, sección 5. No se garantiza una confidencialidad absoluta ni una retención nula de extremo a extremo.
+
+Esta política es una política independiente de williamguindon.me, publicada para transparencia pública. No se requiere firma.
+
 FIN DU DOCUMENT — https://williamguindon.me/ia-ethique.html
 ══════════════════════════════════════════════════════════════════════════

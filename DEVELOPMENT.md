@@ -32,9 +32,6 @@ Ils sont injectés via GitHub Secrets (CI) ou `wrangler secret put` (Cloudflare 
 
 | Variable | Composant | Requis ? | Usage |
 | --- | --- | --- | --- |
-| `GROQ_API_KEY` | Worker `groq-chat` | Oui | Clé API Groq pour l'assistant documentaire et la traduction de secours. |
-| `GROQ_MODEL`, `GROQ_MODEL_FAST`, `GROQ_MODEL_LOW`, `GROQ_MODEL_NORMAL`, `GROQ_MODEL_MEDIUM`, `GROQ_MODEL_EXPERT` | Worker `groq-chat` (`wrangler.toml [vars]`) | Non (défauts définis) | Sélection des modèles primaires et de repli. |
-| `RATE_LIMITER` | Worker `groq-chat` (binding Cloudflare optionnel) | Non | Binding Cloudflare Rate Limiting distribué ; repli automatique sur la fenêtre glissante bornée par isolat (regroupement IPv6 `/64`). |
 | `GITHUB_ARCHIVE_TOKEN` | Worker `archive-probatoire` | Oui | Jeton GitHub ayant droit d'écriture vers le dépôt d'archivage privé. |
 | `GITHUB_ARCHIVE_REPO` | Worker `archive-probatoire` | Oui | Cible `owner/repo` du coffre d'archivage probatoire. |
 | `REPAIR_SECRET` | Worker `archive-probatoire` | Oui | Secret requis en temps constant sur `POST /repair` (en-tête `X-Repair-Token` ou `Authorization: Bearer`) et sur le déclencheur courriel `REPARER-ARCHIVES` (avec vérification stricte de l'expéditeur + SPF/DKIM). En son absence, toute action de réparation est refusée (*fail-closed*). |
@@ -45,11 +42,15 @@ Ils sont injectés via GitHub Secrets (CI) ou `wrangler secret put` (Cloudflare 
 
 ## Déploiement des Workers Cloudflare
 
-1. **`workers/groq-chat.js`** — Assistant documentaire SEM-26-003 (`/api/groq-chat*`).
+1. **`workers/groq-chat.js`** — ancienne route IA neutralisée (`/api/groq-chat*`, réponse HTTP 410, aucun appel sortant).
+   Le chat utilise désormais OVHcloud directement ; les lecteurs utilisent les services de traduction Google déjà intégrés (ou leurs liens externes si indisponibles).
+   **Migration de production à effectuer par l’exploitant Cloudflare :**
    ```bash
-   wrangler secret put GROQ_API_KEY
    npm run deploy:worker
+   wrangler secret delete GROQ_API_KEY
    ```
+   Vérifier ensuite que POST et OPTIONS sur les anciennes routes (domaines apex et www, ainsi que l’URL workers.dev éventuelle) répondent 410. Révoquer également la clé chez le fournisseur. Ne pas supprimer simplement le fichier : cela laisserait l’ancien déploiement actif. Ces opérations nécessitent les droits Cloudflare et ne sont pas exécutées par les tests locaux. Les autres environnements Worker ne sont pas modifiés.
+
 2. **`workers/archive-probatoire.js`** — Scellement probatoire des courriels (`[env.archive-probatoire]`, `workers_dev = false`).
    ```bash
    wrangler secret put GITHUB_ARCHIVE_TOKEN --env archive-probatoire
@@ -86,3 +87,9 @@ Les tailles vont de 320 × 568 à 1 440 × 900 ; les écrans FR, EN et ES sont c
 Les connexions externes sont bloquées et la réponse IA est simulée : **ce n'est pas un test de
 disponibilité des fournisseurs IA**. Les captures et binaires restent dans `.cache/` (ignoré par Git).
 Les bibliothèques Linux nécessaires au navigateur de test sont extraites de son paquet npm.
+
+## Assistant : flux, disponibilité et mémoire
+
+- Le modèle prioritaire est essayé avant les relais OVHcloud. Un HTTP 429 suspend le modèle concerné pour `Retry-After` (secondes ou date HTTP), sinon 60 secondes. Ce délai est une estimation locale ; ce n’est ni une mesure du quota ni une garantie de disponibilité. Le prioritaire est réessayé à la prochaine question après expiration. Les modèles encore suspendus ne sont pas appelés.
+- Le volet Réflexion existe dès l’envoi et reçoit les seuls éléments effectivement transmis par le fournisseur (SSE). Aucun raisonnement non transmis n’est reconstitué. Un endpoint JSON ne permet pas l’affichage progressif. Une réponse interrompue n’est pas présentée comme complète.
+- Jusqu’à 50 messages sont conservés localement, ainsi que le message d’ouverture (4 000 caractères maximum). Le contexte envoyé est borné à 24 messages et 28 000 caractères, avec priorité au début et aux échanges récents. Les échanges intermédiaires peuvent être omis ; il n’existe pas de résumé automatique ni de mémoire illimitée. Le bouton d’effacement supprime aussi l’ouverture.
