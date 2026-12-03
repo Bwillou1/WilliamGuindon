@@ -111,7 +111,7 @@ const server = http.createServer((req,res) => {
       const page = await browser.newPage({viewport:{width:1280,height:900}});
       await page.addInitScript(() => {
         const originalFetch = window.fetch.bind(window);
-        window.fetch = (url, options) => originalFetch(String(url).includes('oai.endpoints.kepler.ai.cloud.ovh.net') ? '/__test-ai-stream' : url, options);
+        window.fetch = (url, options) => originalFetch(new URL(typeof url === 'string' ? url : url.url || String(url), window.location.href).hostname === 'oai.endpoints.kepler.ai.cloud.ovh.net' ? '/__test-ai-stream' : url, options);
       });
       await page.route('**/*', route => new URL(route.request().url()).hostname === 'localhost' ? route.continue() : route.abort());
       await page.goto(`http://localhost:${port}/index.html`, {waitUntil:'domcontentloaded'});

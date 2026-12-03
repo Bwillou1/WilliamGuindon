@@ -397,7 +397,8 @@ test('confidentialité : distingue les prestataires tiers, l’historique local 
     assert.doesNotMatch(bullets, /Groq|Cloudflare/);
     const prefix = lang === 'fr' ? '' : lang + '/';
     const privacy = fs.readFileSync(path.resolve(__dirname, '..', prefix + 'privacy.html'), 'utf8');
-    assert.ok(privacy.includes('https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-getting-started'));
+    const links = Array.from(privacy.matchAll(/href="([^"]+)"/g), match => match[1]);
+    assert.ok(links.some(href => href === 'https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-getting-started'));
     assert.ok(privacy.includes('localStorage'));
     const charter = fs.readFileSync(path.resolve(__dirname, '..', prefix + 'ia-ethique.html'), 'utf8');
     assert.doesNotMatch(charter, /<h2>8\.[^<]*BYO-API/);
