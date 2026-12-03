@@ -924,11 +924,8 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
         .replace(/<details[^>]*class=["'][^"']*ai-thinking-box[^"']*["'][^>]*>[\s\S]*?<\/details>/gi, '')
         .replace(/<think>[\s\S]*?(?:<\/think>|$)/gi, '')
         .replace(/<thought>[\s\S]*?(?:<\/thought>|$)/gi, '');
-      // Extraction de texte uniquement : ce résultat ne doit jamais servir de HTML.
-      if (typeof DOMParser !== 'undefined') {
-        const parsed = new DOMParser().parseFromString(withoutThinking, 'text/html');
-        return (parsed.body.textContent || '').trim();
-      }
+      // L'historique est du texte destiné au modèle : ne pas le réinterpréter comme HTML,
+      // ni décoder ses entités (même dans un document DOM détaché).
       return withoutThinking.trim();
     }
 
