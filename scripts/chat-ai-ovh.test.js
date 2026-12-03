@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-function loadChatAiWithMockFetch(fetchImpl, customNowFn, withoutPurifier = false) {
+function loadChatAiWithMockFetch(fetchImpl, customNowFn, withoutPurifier = false, primaryFixtures = false) {
   const code = fs.readFileSync(path.resolve(__dirname, '..', 'assets', 'js', 'chat-ai.js'), 'utf8');
   const timers = [];
 
@@ -57,6 +57,10 @@ function loadChatAiWithMockFetch(fetchImpl, customNowFn, withoutPurifier = false
     TextDecoder,
     ReadableStream,
     fetch: (url, opts) => {
+      if (String(url).startsWith('/data/ai-documents/')) {
+        if (!primaryFixtures) return Promise.resolve({ok:false,status:404});
+        return Promise.resolve({ok:true,json:async () => JSON.parse(fs.readFileSync(path.resolve(__dirname,'..',String(url).slice(1)),'utf8'))});
+      }
       if (String(url).includes('/data/site-state.json')) {
         return Promise.resolve({ ok: true, json: async () => ({ disableAI: false }) });
       }
@@ -565,4 +569,131 @@ test('lecteur PDF : traduction Google disponible, ou erreur explicite (jamais un
   available = false;
   await assert.rejects(translate('Texte documentaire','en'), /Services de traduction indisponibles/);
   assert.ok(urls.every(url => new URL(url).hostname === 'translate.googleapis.com'));
+});
+
+test('preuve primaire : les 13 pages de 89/PP sont envoyées ensemble, et non six fragments', async () => {
+  const requests = [];
+  const api = loadChatAiWithMockFetch(async (_url, options) => {
+    requests.push(JSON.parse(options.body));
+    return {ok:true,json:async () => ({choices:[{finish_reason:'stop',message:{content:'La LCPE est la loi sur l’évaluation environnementale, article 2(1).'}}]})};
+  }, undefined, false, true);
+  const question = 'Quels sont les articles précis de lois environnementales évoqués dans la décision CCE du 25 novembre 2026 (89/PP) ? Cite les paragraphes exacts.';
+  const answer = await api.callAiDetailed([{role:'user',content:question}]);
+  assert.equal(requests[0].model, 'DeepSeek-V4.1-Flash-1017');
+  const system = requests[0].messages[0].content;
+  for (let page = 1; page <= 13; page++) assert.ok(system.includes(`[PRIMARY SOURCE 89-pp-fr | PDF page ${page}]`));
+  assert.match(system,/ALL PAGES SUPPLIED/);
+  assert.match(system,/STRICT_PROOF_MODE/);
+  assert.match(answer.answer,/5\.1\(1\)/);
+  assert.match(answer.answer,/2\(1\)\(a\.2\), 2\(1\)\(a\.3\)/);
+  assert.match(answer.answer,/90\(1\.1\), 90\(1\.2\), 90\(3\)/);
+  assert.match(answer.answer,/§ 22, p\. 6/);
+  assert.match(answer.answer,/§ 26, p\. 12/);
+  assert.match(answer.answer,/§ 28, p\. 13/);
+  assert.doesNotMatch(answer.answer,/loi sur l’évaluation environnementale|article 2\(1\)\./);
+});
+
+test('preuve primaire : seules les citations réellement présentes sur la page sont rendues', async () => {
+  const api = loadChatAiWithMockFetch(async () => ({}), undefined, false, true);
+  const evidence = await api.preparePrimaryEvidence('72-rsp');
+  assert.equal(evidence.documents[0].id, '72-rsp-fr');
+  const page = evidence.pages[0];
+  const quote = page.text.replace(/\s+/g,' ').trim().slice(0,250);
+  const valid = JSON.stringify({citations:[{source_id:page.id,page:page.page,quote,paragraph:999,commentary:'Fausse loi inventée'}]});
+  const answer = api.validateEvidenceAnswer(valid,evidence,'Cite exactement');
+  assert.ok(answer.includes(quote));
+  assert.doesNotMatch(answer,/999|Fausse loi inventée/);
+  for (const citations of [
+    [{source_id:page.id,page:page.page,quote:'Une citation totalement inventée et sans aucun rapport avec le texte source.'}],
+    [{source_id:page.id,page:999,quote}],
+    [{source_id:'other',page:page.page,quote}],
+    []
+  ]) assert.match(api.validateEvidenceAnswer(JSON.stringify({citations}),evidence,'Cite exactement'), /Je ne peux pas fournir/);
+});
+
+test('précision sans document primaire : ne reprend jamais les articles inventés par le modèle', async () => {
+  const api = loadChatAiWithMockFetch(async () => ({ok:true,json:async () => ({choices:[{finish_reason:'stop',message:{content:'Article 587 de la loi imaginaire, paragraphe 999.'}}]})}));
+  const response = await api.callAiDetailed([{role:'user',content:'Cite les paragraphes exacts du rapport BAPE 371.'}]);
+  assert.match(response.answer,/Je ne peux pas fournir/);
+  assert.doesNotMatch(response.answer,/587|999/);
+});
+
+test('preuve primaire : repli documentaire exact si le réseau IA est indisponible', async () => {
+  const api = loadChatAiWithMockFetch(async () => { throw new Error('offline'); }, undefined, false, true);
+  const response = await api.callAiDetailed([{role:'user',content:'89/PP : articles précis des lois et paragraphes exacts ?'}]);
+  assert.equal(response.profile,'sources');
+  assert.match(response.answer,/5\.1\(1\)/);
+  assert.match(response.answer,/#page=9/);
+});
+
+test('preuve primaire : couverture partielle signalée, pages entières, budget borné', async () => {
+  const api = loadChatAiWithMockFetch(async () => ({}), undefined, false, true);
+  const evidence = await api.preparePrimaryEvidence('62/DET articles environnementaux habitat espèces');
+  const document = evidence.documents[0];
+  assert.equal(document.pageCount,28);
+  assert.ok(document.selectedPages.length < document.pageCount);
+  assert.match(evidence.context,/PARTIAL COVERAGE/);
+  assert.ok(evidence.pages.reduce((sum,page) => sum+page.text.length+250,0) <= 70000);
+  const original = JSON.parse(fs.readFileSync(path.resolve(__dirname,'..','data/ai-documents/62-det-fr.json'),'utf8'));
+  for (const page of evidence.pages) assert.equal(page.text,original.pages.find(candidate => candidate.page === page.page).text);
+});
+
+test('fichiers primaires : empreintes PDF, pages et fiche éditoriale traçables', () => {
+  const crypto = require('node:crypto');
+  const root = path.resolve(__dirname,'..');
+  const manifest = JSON.parse(fs.readFileSync(path.join(root,'data/ai-documents/manifest.json'),'utf8'));
+  for (const entry of manifest.documents) {
+    const pdf = fs.readFileSync(path.join(root,entry.pdf));
+    assert.equal(crypto.createHash('sha256').update(pdf).digest('hex'),entry.sha256);
+    const doc = JSON.parse(fs.readFileSync(path.join(root,entry.path),'utf8'));
+    assert.equal(doc.pages.length,entry.pageCount);
+    assert.deepEqual(doc.pages.map(page => page.page),Array.from({length:entry.pageCount},(_,i) => i+1));
+  }
+  const guide = JSON.parse(fs.readFileSync(path.join(root,'data/ai-documents/89-pp-reference.json'),'utf8'));
+  const doc = JSON.parse(fs.readFileSync(path.join(root,'data/ai-documents/89-pp-fr.json'),'utf8'));
+  assert.equal(guide.sourceSha256,doc.sha256);
+  assert.equal(guide.entries.length,17);
+  for (const item of [...guide.entries,...guide.anchors]) {
+    const text = doc.pages.find(page => page.page === item.page).text.replace(/\s+/g,' ').trim();
+    assert.ok(text.includes(item.quote));
+  }
+});
+
+test('429 : délais décimaux, dates serveur et en-têtes invalides traités sans confusion', () => {
+  const now = Date.parse('2026-12-03T10:00:00Z');
+  const api = loadChatAiWithMockFetch(async () => ({}), () => now);
+  assert.equal(api.parseRetryDelay({headers:new Headers({'Retry-After':'120.5'})},now),120500);
+  assert.equal(api.parseRetryDelay({headers:new Headers({'Retry-After':'Thu, 31 Dec 2026 10:01:00 GMT','Date':'Thu, 31 Dec 2026 10:00:00 GMT'})},now),60000);
+  assert.equal(api.parseRetryDelay({headers:new Headers({'Retry-After':'nonsense'})},now),60000);
+  const delay = api.parseRetryDelay({headers:new Headers({'Retry-After':'2426099'})},now);
+  assert.equal(delay,2426099000);
+  const status = api.formatPriorityRetry(now+delay);
+  assert.match(status,/délai prolongé/);
+  assert.doesNotMatch(status,/2426099|2426099000/);
+  assert.match(api.formatPriorityRetry(now+60000),/60 s/);
+});
+
+test('mode citations : le JSON et les références non vérifiées ne sont jamais affichés pendant le flux', async () => {
+  const updates = [];
+  const api = loadChatAiWithMockFetch(async () => streamedResponse([
+    sse({reasoning_content:'Texte généré, non vérifié.'}),
+    sse({content:'{"citations":[{"source_id":"inventé","page":999,'}),
+    sse({content:'"quote":"Une fausse citation légale et un article totalement imaginaires."}]}'},'stop')
+  ]),undefined,false,true);
+  const response = await api.callAiDetailed([{role:'user',content:'Cite les paragraphes exacts de 72-RSP.'}], partial => updates.push(partial));
+  assert.ok(updates.length >= 3);
+  assert.ok(updates.every(partial => partial.answer === ''));
+  assert.match(response.answer,/Je ne peux pas fournir/);
+  assert.doesNotMatch(response.answer,/999|fausse citation/);
+});
+
+test('preuve documentaire : langue de la demande EN/ES conservée, titres français non réinventés', async () => {
+  const api = loadChatAiWithMockFetch(async () => ({}),undefined,false,true);
+  const evidence = await api.preparePrimaryEvidence('89/PP');
+  const english = api.buildDecisionReferenceAnswer('Which exact articles of environmental laws appear in 89/PP?',evidence);
+  assert.match(english,/Verified references/);
+  assert.match(english,/Loi de 1994 sur la convention concernant les oiseaux migrateurs/);
+  const spanish = api.buildDecisionReferenceAnswer('¿Cuáles son los artículos exactos de las leyes en 89/PP?',evidence);
+  assert.match(spanish,/Referencias verificadas/);
+  assert.match(spanish,/Loi canadienne sur la protection de l’environnement/);
 });

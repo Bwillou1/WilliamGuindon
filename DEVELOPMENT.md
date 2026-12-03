@@ -93,3 +93,26 @@ Les bibliothèques Linux nécessaires au navigateur de test sont extraites de so
 - Le modèle prioritaire est essayé avant les relais OVHcloud. Un HTTP 429 suspend le modèle concerné pour `Retry-After` (secondes ou date HTTP), sinon 60 secondes. Ce délai est une estimation locale ; ce n’est ni une mesure du quota ni une garantie de disponibilité. Le prioritaire est réessayé à la prochaine question après expiration. Les modèles encore suspendus ne sont pas appelés.
 - Le volet Réflexion existe dès l’envoi et reçoit les seuls éléments effectivement transmis par le fournisseur (SSE). Aucun raisonnement non transmis n’est reconstitué. Un endpoint JSON ne permet pas l’affichage progressif. Une réponse interrompue n’est pas présentée comme complète.
 - Jusqu’à 50 messages sont conservés localement, ainsi que le message d’ouverture (4 000 caractères maximum). Le contexte envoyé est borné à 24 messages et 28 000 caractères, avec priorité au début et aux échanges récents. Les échanges intermédiaires peuvent être omis ; il n’existe pas de résumé automatique ni de mémoire illimitée. Le bouton d’effacement supprime aussi l’ouverture.
+
+## Sources primaires de l’assistant et citations exactes
+
+Le répertoire `data/ai-documents/` contient le texte extrait **page par page** de sept PDF publics explicitement sélectionnés (72 pages : notifications/décisions CCE et réponses ECCC/MPO à la pétition 0546). Ce n’est pas une copie de toutes les pièces du dossier et, notamment, aucun rapport BAPE complet n’y est ajouté sans son original local. Les PDF originaux ne sont jamais modifiés.
+
+Régénération reproductible :
+```bash
+python3 -m pip install -r scripts/requirements-ai-documents.txt
+python3 scripts/build-ai-documents.py
+npm test
+```
+
+L’extracteur emploie la couche texte embarquée, **pas un OCR**. Les pages trop pauvres en texte sont signalées comme indisponibles ; les éléments uniquement graphiques, signatures et mise en page des tableaux doivent toujours être contrôlés dans le PDF. Les SHA-256 et numéros de pages sont conservés. L’outil n’est pas exécuté automatiquement dans le navigateur ; seuls les JSON publics pertinents sont chargés depuis le site.
+
+La notification 89/PP française tient entièrement dans le budget de contexte primaire (13 pages envoyées ensemble). Pour une pièce trop longue ou plusieurs documents, le budget de 70 000 caractères conserve des pages entières, avec des voisines lorsque possible. Les pages transmises/omises et la couverture partielle sont annoncées explicitement dans le contexte. Une question de suivi courte peut réutiliser le sujet de la question précédente. Cela ne crée pas une mémoire illimitée.
+
+Pour les demandes de citations/articles/paragraphes **exacts**, la sortie du modèle est contrainte à des sélections de citations : identifiant de document, page PDF et texte. L’application vérifie que chaque citation existe sur la page fournie, puis construit elle-même les liens ; les titres, commentaires ou numéros de paragraphes inventés ne sont pas repris. Si la preuve manque ou que la sortie est invalide, une réponse de limite remplace le texte non justifié. Cela vérifie la présence littérale des citations, **pas automatiquement toute leur pertinence ni toute interprétation juridique**. Les questions générales restent génératives et doivent être vérifiées.
+
+La fiche éditoriale `89-pp-reference.json` reprend les **17 lignes du tableau 1** (regroupements du PDF conservés) et des ancrages aux paragraphes 22, 26 et 28. Elle distingue la notification procédurale du 25 novembre de l’admissibilité du 17 août. Chaque citation de la fiche est testée contre le texte source et son empreinte ; si l’original change, contrôler manuellement la fiche avant de mettre à jour son empreinte. Pour la question ciblée sur les dispositions de 89/PP, cette fiche vérifiée remplace toute liste improvisée par le modèle.
+
+Le volet Réflexion reste du texte généré par le prestataire, **non vérifié**, ce qui est indiqué à l’écran. En mode citations exactes, la sortie finale brute n’est pas affichée pendant le flux : elle est contrôlée avant rendu. Le modèle OVH prioritaire reste inchangé.
+
+Les délais HTTP `Retry-After` numériques (y compris décimaux) et les dates HTTP sont interprétés séparément. Une date utilise l’horloge `Date` du serveur si l’en-tête est accessible au navigateur, sinon l’horloge locale. Au-delà de cinq minutes, l’interface affiche une échéance lisible au lieu de millions de secondes. Le délai n’est pas raccourci artificiellement : disponibilité et quota relèvent du fournisseur. Sans en-tête exploitable, le délai local reste de 60 secondes.
