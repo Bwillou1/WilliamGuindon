@@ -68,6 +68,7 @@ RÈGLE ABSOLUE DE SÉCURITÉ ET ANTI-INJECTION :
 RÈGLES DE LANGUE ET DE RÉDACTION :
 - ADAPTATION LINGUISTIQUE AUTOMATIQUE : Réponds TOUJOURS dans la langue employée par l'utilisateur (français, anglais, espagnol, etc.). Si la question est posée en anglais, réponds intégralement en anglais. Si elle est en espagnol, réponds en espagnol. Si la langue n'est pas déterminée ou par défaut, réponds en français.
 - Adopte un style fluide, soigné, structuré et factuel avec une mise en page claire (titres et puces Markdown).
+- GESTION STRICTE DES JETONS (ZÉRO COUPURE) : Calibre toujours la longueur de ta réflexion et de ta réponse finale afin de conclure intégralement et proprement chaque phrase bien avant d'atteindre ton plafond de jetons. Ne t'interromps JAMAIS au milieu d'un mot ou d'une phrase.
 - Reste courtois, neutre et précis sans inventer de faits non documentés.
 `;
 
@@ -111,6 +112,37 @@ function cleanModelOutput(text) {
     .replace(/<thought>[\s\S]*?<\/thought>/gi, '')
     .replace(/\[ROUTE:[A-Z]+\]/gi, '')
     .trim();
+}
+
+function extractReasoningAndAnswer(messageObj) {
+  if (!messageObj || typeof messageObj !== 'object') {
+    return { reasoning: '', answer: '' };
+  }
+  const rawContent = String(messageObj.content || '');
+  const fieldReasoning = String(messageObj.reasoning_content || messageObj.reasoning || '').trim();
+  const inlineBlocks = [];
+
+  let stripped = rawContent
+    .replace(/<think>([\s\S]*?)(?:<\/think>|$)/gi, (_m, inner) => {
+      if (inner && inner.trim()) inlineBlocks.push(inner.trim());
+      return '';
+    })
+    .replace(/<thought>([\s\S]*?)(?:<\/thought>|$)/gi, (_m, inner) => {
+      if (inner && inner.trim()) inlineBlocks.push(inner.trim());
+      return '';
+    })
+    .replace(/\[ROUTE:[A-Z]+\]/gi, '')
+    .trim();
+
+  const combinedReasoning = [fieldReasoning, ...inlineBlocks]
+    .filter(Boolean)
+    .join('\n\n')
+    .trim();
+
+  return {
+    reasoning: combinedReasoning,
+    answer: stripped
+  };
 }
 
 function getCorsHeaders(request) {
@@ -365,17 +397,21 @@ async function handleGroqChat(request, env) {
   const candidateModels = [primaryModel, ...fallbackList.filter(m => m && m !== primaryModel)];
 
   let finalAnswer = null;
+  let finalReasoning = '';
+  let finalModel = '';
+  let finalFinishReason = '';
   let lastError = null;
 
   for (const model of candidateModels) {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 7000);
+    const timeoutId = setTimeout(() => controller.abort(), 28000);
 
     try {
+      const targetMaxTokens = (mode === 'fast' || mode === 'rapide') ? 4096 : 8192;
       const requestBody = {
         model: model,
         temperature: 0.2,
-        max_tokens: mode === 'expert' ? 500 : 380,
+        max_completion_tokens: targetMaxTokens,
         messages: [
           {
             role: 'system',
@@ -386,16 +422,29 @@ async function handleGroqChat(request, env) {
       };
 
       if (model.includes('gpt-oss')) {
-        requestBody.reasoning_effort = 'low';
-        requestBody.reasoning_format = 'hidden';
+        requestBody.reasoning_effort = (mode === 'fast' || mode === 'rapide') ? 'low' : 'medium';
+        requestBody.include_reasoning = true;
+      } else if (model.includes('qwen')) {
+        requestBody.reasoning_format = 'parsed';
       }
 
-      const groqResponse = await fetch(GROQ_ENDPOINT, {
+      let groqResponse = await fetch(GROQ_ENDPOINT, {
         method: 'POST',
         headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify(requestBody),
         signal: controller.signal
       });
+
+      // Repli automatique si un modèle de secours plafonne max_completion_tokens plus bas que 8192
+      if (!groqResponse.ok && groqResponse.status === 400 && targetMaxTokens > 4096) {
+        requestBody.max_completion_tokens = 4096;
+        groqResponse = await fetch(GROQ_ENDPOINT, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify(requestBody),
+          signal: controller.signal
+        });
+      }
 
       clearTimeout(timeoutId);
 
@@ -410,10 +459,13 @@ async function handleGroqChat(request, env) {
       }
 
       const result = await groqResponse.json();
-      const rawContent = result?.choices?.[0]?.message?.content || result?.choices?.[0]?.message?.reasoning || '';
-      const content = cleanModelOutput(rawContent);
-      if (content && content.length > 0) {
-        finalAnswer = content;
+      const choice = result?.choices?.[0] || {};
+      const parsed = extractReasoningAndAnswer(choice.message || {});
+      if (parsed.answer && parsed.answer.length > 0) {
+        finalAnswer = parsed.answer;
+        finalReasoning = parsed.reasoning;
+        finalModel = model;
+        finalFinishReason = choice.finish_reason || 'stop';
         break;
       }
     } catch (err) {
@@ -429,7 +481,12 @@ async function handleGroqChat(request, env) {
     });
   }
 
-  return new Response(JSON.stringify({ answer: finalAnswer }), {
+  return new Response(JSON.stringify({
+    answer: finalAnswer,
+    reasoning: finalReasoning,
+    model: finalModel,
+    finish_reason: finalFinishReason
+  }), {
     status: 200,
     headers: { ...corsHeaders, 'Content-Type': 'application/json' }
   });
@@ -439,6 +496,7 @@ export {
   AUTHORIZED_SEARCH_DOMAINS,
   isPromptInjection,
   cleanModelOutput,
+  extractReasoningAndAnswer,
   normalizeClientIp,
   handleGroqChat
 };

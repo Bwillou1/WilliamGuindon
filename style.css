@@ -8018,8 +8018,22 @@ body.dark-theme .carousel-dot {
   box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
 }
 
-body.ai-sidebar-active {
-  margin-right: 0 !important;
+:root {
+  --ai-sidebar-width: clamp(460px, 42vw, 660px);
+}
+
+body.ai-sidebar-active.ai-sidebar-expanded {
+  --ai-sidebar-width: clamp(580px, 56vw, 880px);
+}
+
+@media (min-width: 769px) {
+  body.ai-sidebar-active {
+    width: calc(100% - var(--ai-sidebar-width, 520px)) !important;
+    max-width: calc(100vw - var(--ai-sidebar-width, 520px)) !important;
+    margin-right: var(--ai-sidebar-width, 520px) !important;
+    overflow-y: auto !important;
+    transition: width 0.26s cubic-bezier(0.16, 1, 0.3, 1), max-width 0.26s cubic-bezier(0.16, 1, 0.3, 1), margin-right 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  }
 }
 
 body.ai-sidebar-active .floating-ai-btn,
@@ -8044,14 +8058,15 @@ html.nav-drawer-open .ai-modal-overlay,
 .ai-modal-overlay {
   position: fixed;
   top: 0;
-  left: 0;
   right: 0;
   bottom: 0;
-  width: 100vw;
+  left: auto;
+  width: var(--ai-sidebar-width, clamp(460px, 42vw, 660px));
   height: 100vh;
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  height: 100dvh;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   z-index: var(--z-modal);
   display: flex;
   justify-content: flex-end;
@@ -8059,14 +8074,14 @@ html.nav-drawer-open .ai-modal-overlay,
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s ease;
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s ease, width 0.26s cubic-bezier(0.16, 1, 0.3, 1);
   padding: 0;
   box-sizing: border-box;
 }
 .ai-modal-overlay.active {
   opacity: 1;
   visibility: visible;
-  pointer-events: auto;
+  pointer-events: none;
 }
 .ai-modal-card {
   background: var(--bg-card);
@@ -8076,15 +8091,17 @@ html.nav-drawer-open .ai-modal-overlay,
   border-bottom: none;
   border-radius: 0;
   width: 100%;
-  max-width: 440px;
+  max-width: 100%;
   height: 100vh;
+  height: 100dvh;
   max-height: 100vh;
+  max-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding: 20px;
-  box-shadow: -15px 0 45px rgba(0, 0, 0, 0.4);
+  padding: 10px 12px;
+  box-shadow: -10px 0 32px rgba(0, 0, 0, 0.22);
   transform: translateX(100%);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
   color: var(--text);
   position: relative;
   box-sizing: border-box;
@@ -8093,6 +8110,7 @@ html.nav-drawer-open .ai-modal-overlay,
 }
 .ai-modal-overlay.active .ai-modal-card {
   transform: translateX(0);
+  pointer-events: auto;
 }
 .ai-modal-header {
   display: flex;
@@ -8214,20 +8232,15 @@ html.nav-drawer-open .ai-modal-overlay,
   border: 1px solid var(--line);
   color: var(--text);
   border-bottom-left-radius: 4px;
-  -webkit-user-select: none !important;
-  -moz-user-select: none !important;
-  -ms-user-select: none !important;
-  user-select: none !important;
-  -webkit-touch-callout: none !important;
-  -webkit-user-drag: none !important;
+  max-width: 96%;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  user-select: text !important;
 }
 .ai-chat-bubble.bot * {
-  -webkit-user-select: none !important;
-  -moz-user-select: none !important;
-  -ms-user-select: none !important;
-  user-select: none !important;
-  -webkit-touch-callout: none !important;
-  -webkit-user-drag: none !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  user-select: text !important;
 }
 .ai-chat-bubble.bot strong {
   color: var(--accent);
@@ -8947,6 +8960,11 @@ html.nav-drawer-open .ai-modal-overlay,
   .ai-bubble-chat-icon {
     width: 24px;
     height: 24px;
+  }
+  .ai-modal-overlay {
+    left: 0;
+    right: 0;
+    width: 100vw;
   }
   .ai-modal-card {
     width: 100vw;
@@ -10953,42 +10971,24 @@ body.bio-reading-active .bio-read-block.active-speech-cue {
    MODULE ANTI-CAPTURE & CONFIDENTIALITÉ (Inspiré de react-anticapture)
    ========================================================================== */
 .anticapture-protected {
-  transition: filter 0.08s ease-in-out, opacity 0.08s ease-in-out !important;
-  -webkit-user-select: none !important;
-  user-select: none !important;
+  -webkit-user-select: text !important;
+  user-select: text !important;
 }
 .anticapture-blurred,
 #ai-deepchat-container.anticapture-blurred,
 #ai-deepchat-widget.anticapture-blurred,
 deep-chat.anticapture-blurred {
-  filter: blur(28px) !important;
-  opacity: 0.04 !important;
-  pointer-events: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
 }
 .anticapture-no-select {
-  -webkit-user-select: none !important;
-  user-select: none !important;
-  -webkit-user-drag: none !important;
+  -webkit-user-select: text !important;
+  user-select: text !important;
 }
 
 .anticapture-shield-card {
-  position: absolute;
-  top: 45%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(13, 17, 24, 0.96);
-  border: 1px solid rgba(16, 185, 129, 0.45);
-  border-radius: 12px;
-  padding: 18px 20px;
-  max-width: 90%;
-  width: 360px;
-  text-align: center;
-  color: #ffffff;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  z-index: 999999 !important;
-  pointer-events: auto;
+  display: none !important;
 }
 .anticapture-shield-badge {
   display: inline-flex;

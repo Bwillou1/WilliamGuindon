@@ -1715,15 +1715,9 @@
     // Module IA documentaire global (désactivé sur les pages de politiques et les lecteurs de documents probatoires)
     if (!isPolicyPage && !isDocViewer && !document.querySelector('script[src*="chat-ai.js"]')) {
       const chatScript = document.createElement('script');
-      chatScript.src = (window.location.protocol === 'file:' ? '' : '/') + 'assets/js/chat-ai.js?v=20261203-ovh1';
+      chatScript.src = (window.location.protocol === 'file:' ? '' : '/') + 'assets/js/chat-ai.js?v=20261203-ovh2';
       chatScript.defer = true;
       document.head.appendChild(chatScript);
-    }
-    if (!isDocViewer && !document.querySelector('script[src*="anticapture.js"]')) {
-      const acScript = document.createElement('script');
-      acScript.src = (window.location.protocol === 'file:' ? '' : '/') + 'assets/js/anticapture.js?v=20260925-v5';
-      acScript.defer = true;
-      document.head.appendChild(acScript);
     }
 
     // Visualiseur universel de photographies et médias Viewer.js (Chen Fengyuan - MIT)
