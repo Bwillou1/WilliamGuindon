@@ -146,4 +146,14 @@ test('groq-chat : action translate applique la garde anti-injection et normalize
     }
   );
   assert.equal(limitedRes.status, 429);
+
+  // Vérifie l'extraction complète des réflexions (reasoning + <think>) dans groq-chat.js
+  const { extractReasoningAndAnswer } = await import('../workers/groq-chat.js');
+  const extracted = extractReasoningAndAnswer({
+    reasoning: 'Réflexion structurée du modèle Groq.',
+    content: '<think>Vérification croisée article 24.27.</think>\nSynthèse finale complète sans coupure.'
+  });
+  assert.ok(extracted.reasoning.includes('Réflexion structurée du modèle Groq.'));
+  assert.ok(extracted.reasoning.includes('Vérification croisée article 24.27.'));
+  assert.equal(extracted.answer, 'Synthèse finale complète sans coupure.');
 });

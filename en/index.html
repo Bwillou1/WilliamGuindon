@@ -523,19 +523,6 @@
 <meta property="og:image:alt" content="William Guindon — Militant écologiste">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://williamguindon.me/assets/img/og-image-1200x630.png?v=20261017">
-<script>
-  try {
-    // Version COMPLÈTE par défaut toujours sur toute visite
-    if (window.location.search.includes('mode=simple')) {
-      document.documentElement.classList.add('mode-simple');
-    } else {
-      document.documentElement.classList.remove('mode-simple');
-      document.documentElement.classList.remove('mode-simple-loading');
-      localStorage.removeItem('wg_simple_view_mode');
-      sessionStorage.removeItem('wg_simple_view_mode');
-    }
-  } catch(_) {}
-</script>
 <!-- BRANDKIT:END -->
 </head>
 <body><a href="#main-content" class="skip-link">Skip to main content</a>
@@ -560,10 +547,6 @@
     </a>
     <button class="menu-toggle" aria-label="Open navigation menu" type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg></button><nav aria-label="Main navigation"><div class="mobile-nav-header">
           <span class="mobile-nav-title">Navigation</span>
-          <button type="button" class="mobile-nav-simple-btn js-toggle-simple-mode" aria-label="Enable distraction-free simple mode" title="Toggle between full view and simplified view" style="margin-left: auto; margin-right: 8px;">
-            <svg class="mode-icon-bolt" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span class="mode-status-text">Simple mode</span>
-          </button>
           <button class="mobile-menu-close-btn" type="button" aria-label="Close menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             <span>Close</span>
@@ -780,12 +763,6 @@
         </div>
       </div>
 
-      <!-- Bouton Bascule Mode Simple (Vue épurée sans superflu) -->
-      <button type="button" class="nav-simple-mode-btn js-toggle-simple-mode" aria-label="Enable distraction-free simple mode" title="Toggle between full view and simplified view">
-        <svg class="mode-icon-bolt" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        <span class="mode-status-text">Simple mode</span>
-      </button>
-
       <!-- Panneau des alertes & notifications -->
       <div class="nav-notif-dropdown" data-nosnippet>
         <button class="nav-notif-btn" type="button" aria-label="CEC Notifications and Media Alerts" aria-expanded="false" aria-haspopup="true">
@@ -971,11 +948,6 @@
             <span>Listen to biography (audio)</span>
           </button>
           <span id="audio-status-text" class="audio-status-label" style="display:none;" aria-live="polite"></span>
-
-          <button type="button" class="hero-mini-tool-btn js-toggle-simple-mode" aria-label="Activer la version courte sans superflu" title="Basculer vers la vue épurée">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-            <span>Short version</span>
-          </button>
         </div>
         <script>(function(){var t=new Date('2026-08-17T11:26:00-04:00').getTime(),s=new Date('2026-05-04T00:00:00-04:00').getTime();function u(){var now=Date.now(),d=Math.max(0,now-t);var el=function(i,v){var n=document.getElementById(i);if(n)n.textContent=String(v).padStart(2,'0');};el('hj30-d',Math.floor(d/86400000));el('hj30-h',Math.floor((d%86400000)/3600000));el('hj30-m',Math.floor((d%3600000)/60000));el('hj30-s',Math.floor((d%60000)/1000));var elp=Math.max(0,now-s);el('hj30-el-d',Math.floor(elp/86400000));el('hj30-el-h',Math.floor((elp%86400000)/3600000));el('hj30-el-m',Math.floor((elp%3600000)/60000));el('hj30-el-s',Math.floor((elp%60000)/1000));}u();setInterval(u,1000);})();</script>
       </div>
@@ -983,57 +955,6 @@
     <a href="#tracker" class="scroll-indicator" aria-label="Scroll to CEC tracking dashboard">
       <span>CEC Dashboard ▾</span>
     </a>
-  </section>
-
-  <!-- Synthèse épurée exclusive au Mode Simple (L'essentiel en un coup d'œil) -->
-  <section id="synthese-rapide" class="simple-mode-only wrap" style="padding: 40px 0 20px;">
-    <div class="simple-summary-card" style="background: var(--bg-card); border: 1.5px solid rgba(16, 185, 129, 0.4); border-radius: 20px; padding: 32px 28px; box-shadow: 0 12px 36px rgba(0,0,0,0.4); backdrop-filter: blur(12px);">
-      <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.15); color: var(--accent); padding: 5px 14px; border-radius: 9999px; font-size: 13px; font-weight: 700; margin-bottom: 16px;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        <span>Clean view active · The essentials at a glance</span>
-      </div>
-      <h2 style="font-size: 1.75rem; margin: 0 0 12px 0; color: var(--text);">File CCE SEM-26-003 & William Guindon</h2>
-      <p style="font-size: 1.05rem; line-height: 1.6; color: var(--text); margin: 0 0 24px 0; max-width: 820px;"><strong>William Guindon</strong> (15 years old) is the author of the international citizen communication <strong>SEM-26-003</strong> filed with the Commission de coopération environnementale (CCE / ACEUM (Canada–United States–Mexico Agreement)). This approach aims to enforce environmental protection laws and block the expansion of the Stablex hazardous waste landfill site in the heart of Grande Tourbière de Blainville.</p>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 28px;">
-        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 14px; padding: 18px;">
-          <h4 style="margin: 0 0 8px 0; font-size: 1rem; color: #a5b4fc; display: flex; align-items: center; gap: 6px;">International procedure in progress</h4>
-          <p style="margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--text-muted);">Following the official response from the Government of Canada (Oct. 16, 2026) and the author's comments (Oct. 17, 2026), the CCE (Commission for Environmental Cooperation) Secretariat is considering the recommendation for an independent factual record.</p>
-        </div>
-
-        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 14px; padding: 18px;">
-          <h4 style="margin: 0 0 8px 0; font-size: 1rem; color: #34d399; display: flex; align-items: center; gap: 6px;">Major environmental risk</h4>
-          <p style="margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--text-muted);">Documented alerts of cadmium contamination and leaching reaching up to 320× standards, threatening the peatland and surrounding drinking water sources.</p>
-        </div>
-
-        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 14px; padding: 18px;">
-          <h4 style="margin: 0 0 8px 0; font-size: 1rem; color: #38bdf8; display: flex; align-items: center; gap: 6px;">Policies, Ethics & Anti-SLAPP</h4>
-          <p style="margin: 0 0 10px 0; font-size: 0.92rem; line-height: 1.55; color: var(--text-muted);">100% independent citizen approach, protection against SLAPP lawsuits (anti-SLAPP), zero corporate funding and strict evidentiary rigor.</p>
-          <a href="/en/politiques" style="font-size: 0.88rem; font-weight: 700; color: #0284c7; text-decoration: underline;">View our policies &amp; code of ethics ↗</a>
-        </div>
-      </div>
-
-      <div class="simple-summary-links" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
-        <a href="/en/viewer?file=assets/docs/observations-reponse-canada-sem26003.pdf" class="simple-btn-pill primary" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 800; text-decoration: none; padding: 10px 18px; border-radius: 9999px;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          <span>Submitter Observations (PDF) ↗</span>
-        </a>
-        <a href="/registre-cce-sem26003" class="simple-btn-pill secondary" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #0f172a; border: 2px solid #0284c7; box-shadow: 0 2px 8px rgba(0,0,0,0.08); font-weight: 800; text-decoration: none; padding: 10px 18px; border-radius: 9999px;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" x2="22" y1="22" y2="22"/><line x1="6" x2="6" y1="18"/><line x1="10" x2="10" y1="18"/><line x1="14" x2="14" y1="18"/><line x1="18" x2="18" y1="18"/><polygon points="12 2 20 7 4 7"/></svg>
-          <span style="color: #0f172a; font-weight: 800;">Complete Evidence Docket ↗</span>
-        </a>
-        <a href="/en/portrait" class="simple-btn-pill secondary" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #0f172a; border: 2px solid #0284c7; box-shadow: 0 2px 8px rgba(0,0,0,0.08); font-weight: 800; text-decoration: none; padding: 10px 18px; border-radius: 9999px;">
-          <span style="color: #0f172a; font-weight: 800;">Feature Portrait of William Guindon ↗</span>
-        </a>
-        <a href="/en/politiques" class="simple-btn-pill secondary" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #0f172a; border: 2px solid #0284c7; box-shadow: 0 2px 8px rgba(0,0,0,0.08); font-weight: 800; text-decoration: none; padding: 10px 18px; border-radius: 9999px;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span style="color: #0f172a; font-weight: 800;">Policies &amp; Ethics ↗</span>
-        </a>
-        <a href="/en/agir" class="simple-btn-pill secondary" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #0f172a; border: 2px solid #0284c7; box-shadow: 0 2px 8px rgba(0,0,0,0.08); font-weight: 800; text-decoration: none; padding: 10px 18px; border-radius: 9999px;">
-          <span style="color: #0f172a; font-weight: 800;">How to Act &amp; Support ↗</span>
-        </a>
-      </div>
-    </div>
   </section>
 
   <section class="tracker-section" id="tracker">
@@ -2299,7 +2220,7 @@
 <!-- Scripts complémentaires différés hors du chemin critique -->
 <script src="/assets/vendor/svg-pan-zoom/svg-pan-zoom.min.js" defer></script>
 <script src="/assets/js/chronologie-viewer.js" defer></script>
-<script src="/assets/js/chat-ai.js?v=20261203-ovh1" defer></script>
+<script src="/assets/js/chat-ai.js?v=20261203-ovh3" defer></script>
 
 </body>
 </html>

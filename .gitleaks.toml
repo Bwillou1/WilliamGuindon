@@ -1,0 +1,10 @@
+title = "Gitleaks configuration — williamguindon.me"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Exempt non-secret UI storage preference identifier false positive"
+regexes = [
+  '''wg_ai_policy_accepted_v1'''
+]

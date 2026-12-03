@@ -1715,15 +1715,9 @@
     // Module IA documentaire global (désactivé sur les pages de politiques et les lecteurs de documents probatoires)
     if (!isPolicyPage && !isDocViewer && !document.querySelector('script[src*="chat-ai.js"]')) {
       const chatScript = document.createElement('script');
-      chatScript.src = (window.location.protocol === 'file:' ? '' : '/') + 'assets/js/chat-ai.js?v=20261203-ovh1';
+      chatScript.src = (window.location.protocol === 'file:' ? '' : '/') + 'assets/js/chat-ai.js?v=20261203-ovh3';
       chatScript.defer = true;
       document.head.appendChild(chatScript);
-    }
-    if (!isDocViewer && !document.querySelector('script[src*="anticapture.js"]')) {
-      const acScript = document.createElement('script');
-      acScript.src = (window.location.protocol === 'file:' ? '' : '/') + 'assets/js/anticapture.js?v=20260925-v5';
-      acScript.defer = true;
-      document.head.appendChild(acScript);
     }
 
     // Visualiseur universel de photographies et médias Viewer.js (Chen Fengyuan - MIT)
@@ -2123,29 +2117,8 @@
           headerWrap.appendChild(headerTools);
         }
 
-        // Bouton Mode Simple Global
-        let simpleModeBtn = document.querySelector('.nav-simple-mode-btn');
-        if (!simpleModeBtn) {
-          simpleModeBtn = document.createElement('button');
-          simpleModeBtn.type = 'button';
-          simpleModeBtn.className = 'nav-simple-mode-btn js-toggle-simple-mode';
-          simpleModeBtn.setAttribute('aria-label', 'Activer le mode simple sans superflu');
-          simpleModeBtn.setAttribute('title', 'Basculer entre la vue complète et la vue épurée');
-          simpleModeBtn.innerHTML = `
-            <svg class="mode-icon-bolt" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span class="mode-status-text">Mode simple</span>
-          `;
-        }
-        if (simpleModeBtn && simpleModeBtn.parentElement !== headerTools) {
-          headerTools.appendChild(simpleModeBtn);
-        }
-
-        // Nettoyer tout bouton orphelin qui traînerait encore dans nav
-        if (nav) {
-          nav.querySelectorAll('.nav-simple-mode-btn').forEach(b => {
-            if (b !== simpleModeBtn && b.parentElement !== headerTools) b.remove();
-          });
-        }
+        // Purge de sécurité : retrait de tout ancien bouton Mode Simple éventuel
+        document.querySelectorAll('.nav-simple-mode-btn, .mobile-nav-simple-btn, .js-toggle-simple-mode').forEach(b => b.remove());
 
         const langDrop = document.querySelector('.nav-lang-dropdown');
         if (langDrop && langDrop.parentElement !== headerTools) {

@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-function loadChatAiWithMockFetch(fetchImpl, customNowFn) {
+function loadChatAiWithMockFetch(fetchImpl, customNowFn, withoutPurifier = false) {
   const code = fs.readFileSync(path.resolve(__dirname, '..', 'assets', 'js', 'chat-ai.js'), 'utf8');
   const timers = [];
 
@@ -24,11 +24,12 @@ function loadChatAiWithMockFetch(fetchImpl, customNowFn) {
     __WG_ENABLE_AI_TEST_HOOK: true,
     location: { pathname: '/index.html', hostname: 'williamguindon.me', search: '', hash: '', protocol: 'https:' },
     addEventListener() {},
-    DOMPurify: { sanitize: (s) => s }
+    DOMPurify: withoutPurifier ? undefined : { sanitize: (s) => s }
   };
 
   const documentObj = {
     readyState: 'complete',
+    documentElement: { lang: 'fr', classList: { add() {}, remove() {}, contains() { return false; } }, style: { setProperty() {}, removeProperty() {} } },
     head: dummyElement(),
     body: dummyElement(),
     querySelector() { return dummyElement(); },
@@ -73,7 +74,7 @@ function loadChatAiWithMockFetch(fetchImpl, customNowFn) {
   return windowObj.__WG_TEST_AI;
 }
 
-test('chat-ai.js : appelle DeepSeek-V4.1-Flash-1017 en direct sur OVHcloud avec les paramètres exacts et nettoie <think>', async () => {
+test('chat-ai.js : appelle DeepSeek-V4.1-Flash-1017 avec max_tokens=8192 et affiche le thinking complet en ouvert', async () => {
   const calls = [];
   const api = loadChatAiWithMockFetch(async (url, opts) => {
     calls.push({ url, opts });
@@ -84,8 +85,10 @@ test('chat-ai.js : appelle DeepSeek-V4.1-Flash-1017 en direct sur OVHcloud avec 
         return {
           choices: [
             {
+              finish_reason: 'stop',
               message: {
-                content: '<think>Raisonnement interne à masquer</think>\n### Réponse vérifiée\nLa Notification 89/PP a été signée le 25 novembre 2026.'
+                reasoning_content: 'Étape 1 : Vérification de la Notification 89/PP du 25 nov. 2026.',
+                content: '<think>Étape 2 : Vérification de la signature de Paolo Solano.</think>\n### Réponse vérifiée\nLa Notification 89/PP a été signée le 25 novembre 2026.'
               }
             }
           ]
@@ -94,18 +97,17 @@ test('chat-ai.js : appelle DeepSeek-V4.1-Flash-1017 en direct sur OVHcloud avec 
     };
   });
 
-  const answer = await api.callGroq([
+  const detailed = await api.callGroqDetailed([
     { role: 'user', content: 'Qu’a décidé la CCE le 25 novembre 2026 ?' }
   ]);
 
   assert.equal(calls.length, 1);
   assert.equal(calls[0].url, 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions');
-  // Mode anonyme par IP du visiteur : aucun en-tête Authorization ne doit être envoyé
   assert.equal(calls[0].opts.headers.Authorization, undefined);
 
   const payload = JSON.parse(calls[0].opts.body);
   assert.equal(payload.model, 'DeepSeek-V4.1-Flash-1017');
-  assert.equal(payload.max_tokens, 4096);
+  assert.equal(payload.max_tokens, 8192);
   assert.equal(payload.temperature, 0.2);
   assert.equal(payload.top_p, 0.9);
   assert.equal(payload.frequency_penalty, 0.1);
@@ -114,9 +116,80 @@ test('chat-ai.js : appelle DeepSeek-V4.1-Flash-1017 en direct sur OVHcloud avec 
   assert.equal(payload.messages[0].role, 'system');
   assert.ok(payload.messages[0].content.includes('SEM-26-003'));
 
-  // Le bloc <think> interne est bien nettoyé
-  assert.equal(answer.includes('<think>'), false);
-  assert.ok(answer.includes('La Notification 89/PP a été signée le 25 novembre 2026.'));
+  // Le thinking complet (reasoning_content + <think>) est intégralement préservé et affiché ouvert
+  assert.ok(detailed.reasoning.includes('Étape 1 : Vérification de la Notification 89/PP'));
+  assert.ok(detailed.reasoning.includes('Étape 2 : Vérification de la signature de Paolo Solano.'));
+  assert.ok(detailed.answer.includes('La Notification 89/PP a été signée le 25 novembre 2026.'));
+
+  const html = api.renderReplyWithFullThinking(detailed.answer, detailed.reasoning, detailed.model);
+  assert.ok(html.includes('<details class="ai-thinking-box" open>'));
+  assert.ok(html.includes('Étape 1 : Vérification de la Notification 89/PP'));
+  assert.ok(html.includes('Étape 2 : Vérification de la signature de Paolo Solano.'));
+
+  // L'historique transmis aux tours suivants retire bien le bloc thinking pour préserver les jetons
+  const stripped = api.stripPreviousThinkingFromHistory(html);
+  assert.equal(stripped.includes('Étape 1'), false);
+  assert.ok(stripped.includes('La Notification 89/PP a été signée le 25 novembre 2026.'));
+});
+
+test('chat-ai.js : relance automatiquement une continuation si finish_reason === length pour éviter toute coupure au milieu d’un mot', async () => {
+  let callIndex = 0;
+  const api = loadChatAiWithMockFetch(async (_url, _opts) => {
+    callIndex += 1;
+    if (callIndex === 1) {
+      return {
+        ok: true,
+        status: 200,
+        async json() {
+          return {
+            choices: [
+              {
+                finish_reason: 'length',
+                message: {
+                  reasoning_content: 'Analyse complète de l’article 24.27(4).',
+                  content: 'Le Secrétariat de la CCE demande au Canada de présenter sa réponse dans les meilleurs'
+                }
+              }
+            ]
+          };
+        }
+      };
+    }
+    return {
+      ok: true,
+      status: 200,
+      async json() {
+        return {
+          choices: [
+            {
+              finish_reason: 'stop',
+              message: {
+                content: 'délais conformément à l’article 24.27(4)(b) de l’ACEUM.'
+              }
+            }
+          ]
+        };
+      }
+    };
+  });
+
+  const res = await api.callGroqDetailed([{ role: 'user', content: 'Explique la conclusion de 89/PP.' }]);
+  assert.equal(callIndex, 2);
+  assert.equal(
+    res.answer,
+    'Le Secrétariat de la CCE demande au Canada de présenter sa réponse dans les meilleurs délais conformément à l’article 24.27(4)(b) de l’ACEUM.'
+  );
+  assert.ok(res.reasoning.includes('Analyse complète de l’article 24.27(4).'));
+});
+
+test('anticapture.js : tous les floutages et blocages anti-capture d’écran sont neutralisés', () => {
+  const code = fs.readFileSync(path.resolve(__dirname, '..', 'assets', 'js', 'anticapture.js'), 'utf8');
+  const win = {};
+  vm.runInNewContext(code, { window: win }, { filename: 'anticapture.js' });
+  assert.equal(typeof win.AntiCapture.protect, 'function');
+  assert.equal(typeof win.AntiCapture.blurAll, 'function');
+  assert.equal(code.includes('blur(28px)'), false);
+  assert.equal(code.includes('PrintScreen'), false);
 });
 
 test('chat-ai.js : effectue la rotation de modèle OVH sur HTTP 429 puis bascule sur /api/groq-chat si OVH échoue', async () => {
@@ -211,3 +284,85 @@ test('chat-ai.js : revient automatiquement à DeepSeek-V4.1-Flash-1017 dès que 
   assert.deepEqual(sequence, ['DeepSeek-V4.1-Flash-1017']);
 });
 
+test('chat-ai.js : charge dynamiquement llms.txt et llms-full.txt et injecte les extraits pertinents dans le prompt système anglais', async () => {
+  const ovhPayloads = [];
+  const realLlmsTxt = fs.readFileSync(path.resolve(__dirname, '..', 'llms.txt'), 'utf8');
+  const realLlmsFullTxt = fs.readFileSync(path.resolve(__dirname, '..', 'llms-full.txt'), 'utf8');
+
+  const api = loadChatAiWithMockFetch(async (url, opts) => {
+    if (String(url).endsWith('/llms.txt')) {
+      return { ok: true, status: 200, async text() { return realLlmsTxt; } };
+    }
+    if (String(url).endsWith('/llms-full.txt')) {
+      return { ok: true, status: 200, async text() { return realLlmsFullTxt; } };
+    }
+    ovhPayloads.push(JSON.parse(opts.body));
+    return {
+      ok: true,
+      status: 200,
+      async json() {
+        return { choices: [{ finish_reason: 'stop', message: { content: 'Réponse sourcée depuis llms-full.txt' } }] };
+      }
+    };
+  });
+
+  const loaded = await api.ensureLlmsCorpusLoaded();
+  assert.equal(loaded, true);
+
+  const excerpts = api.retrieveRelevantCorpusExcerpts('Que révèle le rapport 385380-701620 sur Vincent Ngan et le lobbyisme ?', '/lobby.html');
+  assert.ok(excerpts.includes('VERIFIED EXCERPTS FROM OFFICIAL SITE DOCUMENTS'));
+  assert.ok(excerpts.includes('385380-701620') || excerpts.includes('Vincent Ngan'));
+
+  await api.callGroqDetailed([
+    { role: 'user', content: 'Que révèle le rapport 385380-701620 sur Vincent Ngan et le lobbyisme ?' }
+  ]);
+  assert.equal(ovhPayloads.length, 1);
+  assert.equal(ovhPayloads[0].model, 'DeepSeek-V4.1-Flash-1017');
+  assert.ok(ovhPayloads[0].messages[0].content.includes('ROLE & LEGAL DISCLAIMER:'));
+  assert.ok(ovhPayloads[0].messages[0].content.includes('VERIFIED EXCERPTS FROM OFFICIAL SITE DOCUMENTS'));
+});
+
+test('chat-ai.js & site : verrouillage moteur sans clés API perso, politique pré-chat présente, liens expirés et Mode simple retirés', () => {
+  const chatCode = fs.readFileSync(path.resolve(__dirname, '..', 'assets', 'js', 'chat-ai.js'), 'utf8');
+  // Moteur verrouillé sans sélecteur BYO-AI ni formulaire d'import de fichier
+  assert.equal(chatCode.includes('id="ai-provider"'), false);
+  assert.equal(chatCode.includes('unpkg.com/deep-chat'), false);
+  assert.equal(chatCode.includes('type="file"'), false);
+  // Politique avant clavardage + mention d'acceptation à l'envoi
+  assert.equal(chatCode.includes('id="ai-policy-gate"'), true);
+  assert.equal(chatCode.includes('En envoyant, vous acceptez les'), true);
+  assert.equal(chatCode.includes('By sending, you accept the'), true);
+  assert.equal(chatCode.includes('Al enviar, acepta las'), true);
+  // Retrait du Gemini Custom Gem expiré et de la carte ai.html
+  assert.equal(chatCode.includes('1yFZ47fwfqXd-CDL5Cefcue-c7rTXmeIq'), false);
+  assert.equal(chatCode.includes('Registre Documentaire IA (ai.html)'), false);
+
+  // Retrait du Mode simple sur l'ensemble des pages d'accueil et du CSS
+  for (const htmlFile of ['index.html', 'en/index.html', 'es/index.html']) {
+    const html = fs.readFileSync(path.resolve(__dirname, '..', htmlFile), 'utf8');
+    assert.equal(html.includes('js-toggle-simple-mode'), false, `Bouton mode simple résiduel dans ${htmlFile}`);
+    assert.equal(html.includes('id="synthese-rapide"'), false, `Bloc synthese-rapide résiduel dans ${htmlFile}`);
+  }
+  const styleCss = fs.readFileSync(path.resolve(__dirname, '..', 'style.css'), 'utf8');
+  assert.equal(styleCss.includes('body.mode-simple'), false);
+});
+
+
+
+
+test('chat-ai.js : sans DOMPurify, restaure l’historique en texte seulement', () => {
+  const chat = loadChatAiWithMockFetch(async () => ({ ok: false }), undefined, true);
+  const target = { innerHTML: 'inchangé', textContent: '' };
+  const malicious = '<img src=x onerror=alert(1)>';
+  chat.restoreHistoryContent(target, { html: malicious, text: malicious });
+  assert.equal(target.innerHTML, 'inchangé');
+  assert.equal(target.textContent, malicious);
+  chat.restoreHistoryContent(target, { html: '<script>alert(1)</script>' });
+  assert.equal(target.innerHTML, 'inchangé');
+  assert.equal(target.textContent, '<script>alert(1)</script>');
+});
+
+test('chat-ai.js : le nettoyage d’historique ne décode pas récursivement les entités', () => {
+  const chat = loadChatAiWithMockFetch(async () => ({ ok: false }));
+  assert.equal(chat.stripPreviousThinkingFromHistory('&amp;lt;script&amp;gt;'), '&amp;lt;script&amp;gt;');
+});
