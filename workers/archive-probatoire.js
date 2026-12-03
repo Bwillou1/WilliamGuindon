@@ -96,7 +96,11 @@ export default {
           headers: { "Content-Type": "application/json" }
         });
       } catch (err) {
-        return new Response(JSON.stringify({ ok: false, error: String(err) }, null, 2), {
+        // L'erreur détaillée (empilement possible) est consignée côté serveur ;
+        // seule une message générique est renvoyée pour éviter toute diffusion
+        // d'informations techniques sensibles.
+        console.error("[archive-probatoire] Échec de la réparation des archives :", err);
+        return new Response(JSON.stringify({ ok: false, error: "Échec interne de la réparation des archives. Réessayer plus tard." }, null, 2), {
           status: 500,
           headers: { "Content-Type": "application/json" }
         });

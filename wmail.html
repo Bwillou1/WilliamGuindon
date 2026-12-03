@@ -4316,7 +4316,7 @@ header.site {
         var snippetText = hit.raw.substring(s, e);
         
         // Mettre en valeur le mot-clé de façon sécurisée (nœuds texte + balise mark)
-        var escapedQ = q.replace(/[-/\^$*+?.()|[]{}]/g, '\$&');
+        var escapedQ = q.replace(/[-/^$*+?.()|[]{}]/g, '\$&');
         var parts = snippetText.split(new RegExp('(' + escapedQ + ')', 'gi'));
         rsnip.appendChild(document.createTextNode('… '));
         parts.forEach(function(p){

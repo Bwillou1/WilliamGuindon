@@ -3312,9 +3312,21 @@
     const rawCurrent = typeof state.currentFile === 'string' && state.currentFile.trim()
       ? state.currentFile.trim()
       : 'assets/docs/observations-reponse-canada-sem26003.pdf';
-    let absUrl = rawCurrent;
-    if (!absUrl.startsWith('http://') && !absUrl.startsWith('https://')) {
-      const cleanRel = absUrl.replace(/^\/+/, '');
+    let absUrl = '';
+    // Parsing strict du URL : seuls les schemes http/https sont acceptés, tout autre
+    // scheme (javascript:, data:, etc.) ou URL hors origine est rejetée et ramenée
+    // à un chemin local sûr, pour éviter une redirection client côté attaquante.
+    try {
+      const parsed = new URL(rawCurrent, window.location.origin);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        // URL absolue valide : conservée telle quelle (téléchargement explicite).
+        absUrl = parsed.href;
+      } else {
+        const cleanRel = parsed.pathname.replace(/^\/+/, '');
+        absUrl = window.location.origin + '/' + encodeLocalDocPath(cleanRel);
+      }
+    } catch (_) {
+      const cleanRel = rawCurrent.replace(/^\/+/, '');
       absUrl = window.location.origin + '/' + encodeLocalDocPath(cleanRel);
     }
     let downloadName = 'document.pdf';

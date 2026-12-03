@@ -96,10 +96,20 @@
             ? 'Official Evidentiary Docket · Verified source:'
             : (UI_LANG === 'es' ? 'Expediente Oficial Probatorio · Fuente verificada:' : 'Dossier Probatoire Officiel · Source vérifiée :');
           const ctaNotice = UI_LANG === 'en' ? 'Open in dedicated window ↗' : (UI_LANG === 'es' ? 'Abrir en ventana dedicada ↗' : 'Ouvrir en plein écran ↗');
-          banner.innerHTML = `
-            <span>🛡️ ${srcNotice} <strong>${cfg.meta && cfg.meta.name ? cfg.meta.name : 'OpenDocket'}</strong></span>
-            <a href="${window.location.href}" target="_blank" rel="noopener noreferrer" style="color:#ffffff;text-decoration:underline;margin-left:12px;">${ctaNotice}</a>
-          `;
+          // Construction via API DOM (pas de innerHTML) pour éviter toute injection HTML via cfg.meta.name.
+          const labelSpan = document.createElement('span');
+          labelSpan.appendChild(document.createTextNode('🛡️ ' + srcNotice + ' '));
+          const strongEl = document.createElement('strong');
+          strongEl.textContent = cfg.meta && cfg.meta.name ? cfg.meta.name : 'OpenDocket';
+          labelSpan.appendChild(strongEl);
+          const ctaLink = document.createElement('a');
+          ctaLink.href = window.location.href;
+          ctaLink.target = '_blank';
+          ctaLink.rel = 'noopener noreferrer';
+          ctaLink.style.cssText = 'color:#ffffff;text-decoration:underline;margin-left:12px;';
+          ctaLink.textContent = ctaNotice;
+          banner.appendChild(labelSpan);
+          banner.appendChild(ctaLink);
           document.body.prepend(banner);
         }
       }
