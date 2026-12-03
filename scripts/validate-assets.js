@@ -504,17 +504,42 @@ for (const [primaryRel, mirrorRel] of mirroredApiPairs) {
 
 // 9. Vérification du périmètre CSP pour l'assistant IA direct OVHcloud (moindre privilège)
 const OVH_CSP_ORIGIN = 'https://oai.endpoints.kepler.ai.cloud.ovh.net';
+
+// Vérifie la présence de l'origine exacte via le parsing URL (pas de sous-chaîne),
+// pour éviter les contournements de type « origine.ovh.net.evil.com » qu'une
+// vérification par includes() permettrait.
+function contentMentionsOrigin(content, origin) {
+  try {
+    const target = new URL(origin);
+    const urlRegex = /https?:\/\/[^\s"'<>)\]\;]+/gi;
+    let match;
+    while ((match = urlRegex.exec(content)) !== null) {
+      try {
+        const parsed = new URL(match[0]);
+        if (parsed.protocol === target.protocol && parsed.hostname === target.hostname && parsed.port === target.port) {
+          return true;
+        }
+      } catch (_) {
+        // URL malformée : ignorée, ne correspond pas à l'origine ciblée.
+      }
+    }
+  } catch (_) {
+    // Origine invalide : aucune correspondance possible.
+  }
+  return false;
+}
+
 const headersPath = path.join(__dirname, '..', '_headers');
 const indexHtmlPath = path.join(__dirname, '..', 'index.html');
-if (fs.existsSync(headersPath) && !fs.readFileSync(headersPath, 'utf8').includes(OVH_CSP_ORIGIN)) {
+if (fs.existsSync(headersPath) && !contentMentionsOrigin(fs.readFileSync(headersPath, 'utf8'), OVH_CSP_ORIGIN)) {
   errors.push(`[CSP OVH] Origine "${OVH_CSP_ORIGIN}" absente du connect-src de _headers.`);
 }
-if (fs.existsSync(indexHtmlPath) && !fs.readFileSync(indexHtmlPath, 'utf8').includes(OVH_CSP_ORIGIN)) {
+if (fs.existsSync(indexHtmlPath) && !contentMentionsOrigin(fs.readFileSync(indexHtmlPath, 'utf8'), OVH_CSP_ORIGIN)) {
   errors.push(`[CSP OVH] Origine "${OVH_CSP_ORIGIN}" absente du connect-src de index.html.`);
 }
 for (const restrictedFile of ['admin.html', 'console-admin.html', 'viewer.html']) {
   const rPath = path.join(__dirname, '..', restrictedFile);
-  if (fs.existsSync(rPath) && fs.readFileSync(rPath, 'utf8').includes(OVH_CSP_ORIGIN)) {
+  if (fs.existsSync(rPath) && contentMentionsOrigin(fs.readFileSync(rPath, 'utf8'), OVH_CSP_ORIGIN)) {
     errors.push(`[CSP SÉCURITÉ] Origine "${OVH_CSP_ORIGIN}" ne doit pas figurer sur la page restreinte "${restrictedFile}".`);
   }
 }

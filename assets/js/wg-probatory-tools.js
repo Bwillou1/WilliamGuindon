@@ -1695,8 +1695,16 @@
   function openExhibitFromPalette(docPath, queryTerms = '') {
     const pathname = window.location.pathname || '';
     if (pathname.includes('dossier-journalistes')) {
-      const escaped = window.CSS && CSS.escape ? CSS.escape(docPath) : docPath.replace(/"/g, '\\"');
-      const item = document.querySelector(`.drive-item[data-fullpath="${escaped}"]`);
+      // Sélection par comparaison d'attribut (pas de interpolation de chaîne dans un sélecteur CSS),
+      // pour éviter tout risque d'injection via docPath.
+      const candidates = document.querySelectorAll('.drive-item');
+      let item = null;
+      for (const candidate of candidates) {
+        if (candidate.getAttribute('data-fullpath') === docPath) {
+          item = candidate;
+          break;
+        }
+      }
       if (item) {
         const link = item.querySelector('.drive-item-name') || item;
         link.click();

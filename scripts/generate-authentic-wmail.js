@@ -11,6 +11,18 @@ if (fs.existsSync(stbFile)) {
   stbText = fs.readFileSync(stbFile, 'utf8');
 }
 
+// Vérifie si une adresse e-mail appartient exactement au domaine donné
+// (comparaison du domaine par extraction, pas de sous-chaîne, pour éviter les
+// correspondances abusives de type « stablex.com.evil.tld »).
+function emailIsFromDomain(email, domain) {
+  if (!email || !domain) return false;
+  const cleaned = String(email).replace(/[<>()[\]\\,;]/g, ' ').trim();
+  const atIdx = cleaned.lastIndexOf('@');
+  if (atIdx === -1) return false;
+  const emailDomain = cleaned.slice(atIdx + 1).trim().toLowerCase();
+  return emailDomain === String(domain).toLowerCase();
+}
+
 // Nettoyage strict initial des renvois, métadonnées de suivi et brouillons
 function cleanRawText(str) {
   return str
@@ -46,9 +58,9 @@ function cleanPrivacyAndAge(str) {
     .replace(/citoyen canadien de 14 ans/gi, "citoyen canadien")
     .replace(/citoyen canadien de 15 ans/gi, "citoyen canadien")
     .replace(/Un jeune de 14 ans\./gi, "Une démarche citoyenne rigoureuse.")
-    .replace(/(?:comme\s+)?un\s+jeune\s+citoyen\s+de(?:\s+|<br>)+15\s+ans/gi, "comme un citoyen engagé")
-    .replace(/(?:comme\s+)?un\s+jeune\s+citoyen\s+de(?:\s+|<br>)+14\s+ans/gi, "comme un citoyen engagé")
-    .replace(/jeune\s+citoyen\s+de(?:\s+|<br>)+(?:14|15)\s+ans/gi, "citoyen engagé")
+    .replace(/(?:comme\s+)?un\s+jeune\s+citoyen\s+de(?:\s|<br>)+15\s+ans/gi, "comme un citoyen engagé")
+    .replace(/(?:comme\s+)?un\s+jeune\s+citoyen\s+de(?:\s|<br>)+14\s+ans/gi, "comme un citoyen engagé")
+    .replace(/jeune\s+citoyen\s+de(?:\s|<br>)+(?:14|15)\s+ans/gi, "citoyen engagé")
     .replace(/jeune de 14 ans/gi, "citoyen indépendant")
     .replace(/jeune de 15 ans/gi, "citoyen indépendant")
     .replace(/demandeur mineur/gi, "citoyen soumetteur")
@@ -334,7 +346,7 @@ if (stbText) {
     if (existing) {
       existing.isStablex = true;
       existing.stablexNum = sNum;
-      if (aMatch && aMatch[1].includes('stablex.com') && !existing.a.includes('stablex.com')) {
+      if (aMatch && emailIsFromDomain(aMatch[1], 'stablex.com') && !emailIsFromDomain(existing.a, 'stablex.com')) {
         existing.a = aMatch[1].trim();
       }
     } else {
@@ -650,7 +662,7 @@ for (const [filId, msgs] of threadMap.entries()) {
 
   const participantStr = Array.from(senders).join(', ');
   const isKey = msgs.some(m => [2, 8, 12, 35, 45, 46, 47, 57, 59, 75, 86, 88, 89, 91, 94, 102, 104, 105].includes(m.num));
-  const isStablex = msgs.some(m => m.isStablex || (m.a && m.a.includes('stablex.com')) || (m.cc && m.cc.includes('stablex.com')) || (m.objet && m.objet.toLowerCase().includes('stablex')) || filId.includes('stablex'));
+  const isStablex = msgs.some(m => m.isStablex || (m.a && emailIsFromDomain(m.a, 'stablex.com')) || (m.cc && emailIsFromDomain(m.cc, 'stablex.com')) || (m.objet && m.objet.toLowerCase().includes('stablex')) || filId.includes('stablex'));
 
   // Snippet assaini
   let snippet = msgs.map(m => m.body).join(' ')

@@ -2028,29 +2028,61 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
       container.appendChild(barrier);
     }
 
-    barrier.innerHTML =
-      '<div class="wg-cookie-barrier-badge">' +
-        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' +
-        '<span>' + t.badge + '</span>' +
-      '</div>' +
-      '<h4 class="wg-cookie-barrier-title">' + t.title + '</h4>' +
-      '<p class="wg-cookie-barrier-desc">' + t.desc + '</p>' +
-      '<div class="wg-cookie-barrier-actions">' +
-        '<button type="button" class="wg-cookie-btn-unlock">' +
-          '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>' +
-          '<span>' + t.btnUnlock + '</span>' +
-        '</button>' +
-        (youtubeUrl ? '<a href="' + youtubeUrl + '" target="_blank" rel="noopener noreferrer" class="wg-cookie-btn-external">' + t.external + '</a>' : '') +
-      '</div>' +
-      '<div class="wg-cookie-barrier-foot">' +
-        '<label class="wg-cookie-remember-label">' +
-          '<input type="checkbox" class="wg-cookie-remember-input"> ' +
-          '<span>' + t.remember + '</span>' +
-        '</label>' +
-      '</div>';
+    // Construcción mediante API DOM (sin innerHTML) para evitar toda interpretación HTML
+    // de textos traducidos o de youtubeUrl.
+    var badgeDiv = document.createElement('div');
+    badgeDiv.className = 'wg-cookie-barrier-badge';
+    badgeDiv.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+    var badgeSpan = document.createElement('span');
+    badgeSpan.textContent = t.badge;
+    badgeDiv.appendChild(badgeSpan);
+    barrier.appendChild(badgeDiv);
 
-    var unlockBtn = barrier.querySelector('.wg-cookie-btn-unlock');
-    var rememberInput = barrier.querySelector('.wg-cookie-remember-input');
+    var titleEl = document.createElement('h4');
+    titleEl.className = 'wg-cookie-barrier-title';
+    titleEl.textContent = t.title;
+    barrier.appendChild(titleEl);
+
+    var descEl = document.createElement('p');
+    descEl.className = 'wg-cookie-barrier-desc';
+    descEl.textContent = t.desc;
+    barrier.appendChild(descEl);
+
+    var actionsDiv = document.createElement('div');
+    actionsDiv.className = 'wg-cookie-barrier-actions';
+    var unlockBtn = document.createElement('button');
+    unlockBtn.type = 'button';
+    unlockBtn.className = 'wg-cookie-btn-unlock';
+    unlockBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+    var unlockSpan = document.createElement('span');
+    unlockSpan.textContent = t.btnUnlock;
+    unlockBtn.appendChild(unlockSpan);
+    actionsDiv.appendChild(unlockBtn);
+    if (youtubeUrl) {
+      var extLink = document.createElement('a');
+      extLink.href = youtubeUrl;
+      extLink.target = '_blank';
+      extLink.rel = 'noopener noreferrer';
+      extLink.className = 'wg-cookie-btn-external';
+      extLink.textContent = t.external;
+      actionsDiv.appendChild(extLink);
+    }
+    barrier.appendChild(actionsDiv);
+
+    var footDiv = document.createElement('div');
+    footDiv.className = 'wg-cookie-barrier-foot';
+    var rememberLabel = document.createElement('label');
+    rememberLabel.className = 'wg-cookie-remember-label';
+    var rememberInput = document.createElement('input');
+    rememberInput.type = 'checkbox';
+    rememberInput.className = 'wg-cookie-remember-input';
+    rememberLabel.appendChild(rememberInput);
+    rememberLabel.appendChild(document.createTextNode(' '));
+    var rememberSpan = document.createElement('span');
+    rememberSpan.textContent = t.remember;
+    rememberLabel.appendChild(rememberSpan);
+    footDiv.appendChild(rememberLabel);
+    barrier.appendChild(footDiv);
 
     if (unlockBtn) {
       unlockBtn.addEventListener('click', function(e){

@@ -217,7 +217,14 @@ test('chat-ai.js : effectue la rotation de modèle OVH sur HTTP 429 puis bascule
   const endpointsCalled = [];
   const apiFallback = loadChatAiWithMockFetch(async (url, _opts) => {
     endpointsCalled.push(url);
-    if (String(url).includes('ovh.net')) {
+    let isOvhUrl = false;
+    try {
+      const parsed = new URL(String(url), 'https://placeholder.invalid');
+      isOvhUrl = parsed.hostname === 'oai.endpoints.kepler.ai.cloud.ovh.net' || parsed.hostname.endsWith('.ovh.net');
+    } catch (_) {
+      isOvhUrl = false;
+    }
+    if (isOvhUrl) {
       throw new TypeError('Failed to fetch');
     }
     return {
