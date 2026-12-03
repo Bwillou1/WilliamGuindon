@@ -94,17 +94,11 @@ infrastructures du site.
 
 ## 5. Utilisation de l'Assistant Virtuel IA & Décharge de Responsabilité (AI Disclaimer)
 
-Le site intègre un outil d'assistance conversationnelle par intelligence artificielle propulsé par
-une fonction sans serveur Cloudflare Worker et l'API d'inférence Groq. En utilisant ce module,
-l'utilisateur accepte et reconnaît expressément que :
-- Nature exclusivement indicative : Les réponses fournies par l'assistant IA ont une visée purement
--   informative et de vulgarisation. Elles ne constituent en aucun cas une opinion juridique formelle,
--   un avis d'expert environnemental agréé ou une interprétation officielle des traités
--   internationaux.
-- Exclusion totale de responsabilité : L'éditeur décline toute responsabilité pour toute inexactitude,
--   approximation, omission ou « hallucination » générée par l'algorithme d'apprentissage automatique
--   tiers. L'utilisateur demeure seul responsable de confronter toute réponse aux documents originaux
--   déposés au registre public de la CCE (SEM-26-003).
+Le site intègre un outil d’assistance conversationnelle utilisant directement OVHcloud AI Endpoints depuis le navigateur, avec une réponse documentaire locale en cas d’indisponibilité. En utilisant ce module, l’utilisateur accepte et reconnaît expressément que :
+
+- Nature exclusivement indicative : Les réponses fournies par l'assistant IA ont une visée purement informative et de vulgarisation. Elles ne constituent en aucun cas une opinion juridique formelle, un avis d'expert environnemental agréé ou une interprétation officielle des traités internationaux.
+
+- Exclusion totale de responsabilité : L'éditeur décline toute responsabilité pour toute inexactitude, approximation, omission ou « hallucination » générée par l'algorithme d'apprentissage automatique tiers. L'utilisateur demeure seul responsable de confronter toute réponse aux documents originaux déposés au registre public de la CCE (SEM-26-003).
 
 ## 6. Utilisation de la Messagerie Sécurisée Client-Side Nostr
 
@@ -118,28 +112,17 @@ exécutée côté client dans votre navigateur. En l'utilisant :
 
 ## 7. Infrastructure Réseau, Filtrage de Sécurité et Services Cloudflare
 
-La diffusion, l'optimisation, la résilience et la sécurisation du site williamguindon.me sont
-assurées par l'infrastructure mondiale de Cloudflare, Inc. . L'utilisateur reconnaît et accepte les
-modalités suivantes régissant l'infrastructure :
-- Filtrage automatisé du trafic et protection périmétrique (WAF / Anti-DDoS) : L'accès au site fait
--   l'objet d'un filtrage automatisé pour bloquer les cyberattaques, les dénis de service distribués,
--   les injections malveillantes et les comportements abusifs. L'éditeur se réserve le droit
--   d'interdire ou de restreindre automatiquement l'accès à toute adresse IP, plage réseau ou agent
--   utilisateur manifestant un comportement hostile.
-- Interdiction d'attaque et de contournement : Il est formellement interdit de tenter de contourner,
--   saturer, sonder, désactiver ou altérer les mécanismes de protection périmétrique, les pare-feu
--   applicatifs (WAF) ou les règles de sécurité déployées sur le réseau Cloudflare.
-- Cloisonnement Zero Trust (Cloudflare Access) : Les espaces et interfaces d'administration technique
--   sont privés et protégés par une passerelle Cloudflare Zero Trust. Toute tentative d'accès non
--   autorisé, de rétro-ingénierie d'accès ou d'intrusion sur ces zones constitue une violation
--   délibérée des présentes conditions et sera signalée aux autorités compétentes.
-- Services Edge Serverless (Cloudflare Workers) : Les points de terminaison d'API dynamiques
--   (notamment /api/groq-chat ) sont exécutés sur des Workers sans serveur en périphérie de réseau.
--   L'éditeur ne garantit pas une disponibilité ininterrompue ou un temps de latence fixe quant à
--   l'exécution de ces services tiers.
-- Exonération relative aux pannes d'infrastructure : L'éditeur ne peut être tenu responsable des
--   pannes de réseau généralisées, des dégradations de transit Internet ou des indisponibilités
--   temporaires des centres de données opérés par Cloudflare ou GitHub.
+La diffusion, l'optimisation, la résilience et la sécurisation du site williamguindon.me sont assurées par l'infrastructure mondiale de Cloudflare, Inc.. L'utilisateur reconnaît et accepte les modalités suivantes régissant l'infrastructure :
+
+- Filtrage automatisé du trafic et protection périmétrique (WAF / Anti-DDoS) : L'accès au site fait l'objet d'un filtrage automatisé pour bloquer les cyberattaques, les dénis de service distribués, les injections malveillantes et les comportements abusifs. L'éditeur se réserve le droit d'interdire ou de restreindre automatiquement l'accès à toute adresse IP, plage réseau ou agent utilisateur manifestant un comportement hostile.
+
+- Interdiction d'attaque et de contournement : Il est formellement interdit de tenter de contourner, saturer, sonder, désactiver ou altérer les mécanismes de protection périmétrique, les pare-feu applicatifs (WAF) ou les règles de sécurité déployées sur le réseau Cloudflare.
+
+- Cloisonnement Zero Trust (Cloudflare Access) : Les espaces et interfaces d'administration technique sont privés et protégés par une passerelle Cloudflare Zero Trust. Toute tentative d'accès non autorisé, de rétro-ingénierie d'accès ou d'intrusion sur ces zones constitue une violation délibérée des présentes conditions et sera signalée aux autorités compétentes.
+
+- Services Edge Serverless (Cloudflare Workers) : Les points de terminaison d'API dynamiques sont exécutés sur des Workers sans serveur en périphérie de réseau. L'éditeur ne garantit pas une disponibilité ininterrompue ou un temps de latence fixe quant à l'exécution de ces services tiers.
+
+- Exonération relative aux pannes d'infrastructure : L'éditeur ne peut être tenu responsable des pannes de réseau généralisées, des dégradations de transit Internet ou des indisponibilités temporaires des centres de données opérés par Cloudflare ou GitHub.
 
 ## 8. Caractère d'information citoyenne et absence de relation professionnelle
 

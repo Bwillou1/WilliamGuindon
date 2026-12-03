@@ -2628,7 +2628,7 @@
         const data = await res.json();
         if (data && Array.isArray(data[0])) {
           const trans = data[0].map(s => s[0]).join('');
-          if (trans && trans.trim() && trans.trim() !== cleanText) return trans.trim();
+          if (trans && trans.trim()) return trans.trim();
         }
       }
     } catch (_) {}
@@ -2642,34 +2642,12 @@
       clearTimeout(t3);
       if (res2.ok) {
         const data2 = await res2.json();
-        if (typeof data2 === 'string' && data2.trim() && data2.trim() !== cleanText) return data2.trim();
-        if (Array.isArray(data2) && data2[0] && typeof data2[0] === 'string' && data2[0].trim() !== cleanText) return data2[0].trim();
+        if (typeof data2 === 'string' && data2.trim()) return data2.trim();
+        if (Array.isArray(data2) && data2[0] && typeof data2[0] === 'string' && data2[0].trim()) return data2[0].trim();
       }
     } catch (_) {}
 
-    // 3. Secours Cloudflare Worker Edge (/api/groq-chat)
-    try {
-      const c1 = new AbortController();
-      const t1 = setTimeout(() => c1.abort(), 5000);
-      const res1 = await fetch('/api/groq-chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'translate',
-          targetLang: targetLang,
-          text: cleanText
-        }),
-        signal: c1.signal
-      });
-      clearTimeout(t1);
-      if (res1.ok) {
-        const json1 = await res1.json();
-        const t1Val = json1?.translatedText || json1?.answer;
-        if (t1Val && t1Val.trim()) return t1Val.trim();
-      }
-    } catch (_) {}
-
-    return cleanText;
+    throw new Error('Services de traduction indisponibles');
   }
 
   async function translateCurrentPage(targetLang = 'en') {
@@ -2998,7 +2976,7 @@
       // Filtrer les blocs nécessitant une traduction (ignorer numéros purs et codes)
       const toTranslate = paragraphs.filter(b => !b.isNumeric && b.text.trim().length > 0);
 
-      // Traduction parallèle directe avec secours automatique serveur
+      // Traduction parallèle via les services Google déjà intégrés
       await Promise.all(toTranslate.map(async (block) => {
         block.translatedText = await requestRobustTranslation(block.text, targetLang);
       }));

@@ -1,8 +1,7 @@
 /**
  * chat-ai.js — William Guindon (williamguindon.me)
  * Official Documentary AI Assistant (Visitor-IP OVHcloud DeepSeek-V4.1-Flash-1017
- * with dynamic llms.txt / llms-full.txt retrieval, pre-chat policy gate, and
- * Cloudflare/Groq last-resort fallback).
+ * with documentary retrieval, a pre-chat policy gate and local fallback).
  */
 (function () {
   'use strict';
@@ -115,8 +114,14 @@
         sendBtn: 'Envoyer',
         sendingBtn: 'Envoi...',
         waitBtn: (s) => `Attente (${s}s)`,
-        thinkingStatus: '<em>Consultation du corpus documentaire (llms.txt) et réflexion en cours...</em>',
-        thinkingTitle: 'Réflexion complète (Thinking)',
+        thinkingStatus: 'Réflexion…',
+        thinkingTitle: 'Réflexion',
+        profiles: { priority: 'Prioritaire', 'relay-1': 'Relais 1', 'relay-2': 'Relais 2', 'relay-3': 'Relais 3', local: 'Réponse locale' },
+        retryHint: (s) => `Nouvel essai prioritaire possible dans ${s} s, à la prochaine question.`,
+        retryNextHint: 'Le prioritaire sera réessayé à la prochaine question après son délai estimé.',
+        memoryHint: 'Le début et les échanges récents sont conservés dans la limite du contexte.',
+        reasoningUnavailable: 'Le service n’a pas transmis de réflexion pour cette réponse.',
+        partialNotice: 'La limite de génération a été atteinte. Vous pouvez demander de poursuivre.',
         thinkingToggleHint: 'Cliquer pour replier/déplier',
         offlineNotice: 'Connexion directe indisponible — réponse locale de secours active',
         fileBlockedMsg: "Par mesure de sécurité et de protection de la vie privée (Loi 25), l'importation ou le dépôt de fichiers est désactivé dans ce clavardage. Pour transmettre un document confidentiel de façon chiffrée, utilisez Session (ID : 05dc60b62a6ed477b1f0dc5ce1b6a9db7603bf39f1a0efe13c68d63a6cb8a7c072).",
@@ -124,7 +129,8 @@
         policyGateIntro: "Avant d'utiliser le clavardage documentaire, veuillez prendre connaissance des conditions essentielles :",
         policyBullets: [
           '<strong>Outil automatisé indépendant :</strong> Cet assistant IA est un outil informatique de synthèse documentaire distinct de William Guindon. Il ne fournit aucun avis juridique et n’a pas valeur d’engagement officiel.',
-          '<strong>Traitement direct & confidentialité (Loi 25) :</strong> Vos questions sont traitées directement sans sauvegarde sur nos serveurs depuis votre adresse IP via <em>OVHcloud AI Endpoints</em>, avec relais de dernier recours via Cloudflare/Groq en cas de panne.',
+          '<strong>Traitement par des prestataires tiers :</strong> Le calcul IA est effectué sur les infrastructures d’OVHcloud, pas par un moteur hébergé par William Guindon. Votre navigateur envoie votre question, les échanges récents utiles et des extraits documentaires à <em>OVHcloud AI Endpoints</em>, qui reçoit aussi votre adresse IP. OVHcloud indique ne pas stocker les données utilisateur. Cela ne garantit pas une absence de journaux techniques ou une conservation nulle de bout en bout.',
+          '<strong>Historique sur votre appareil :</strong> La conversation est enregistrée dans le stockage local de votre navigateur et peut être effacée avec le bouton d’historique. Des échanges récents sont renvoyés au prestataire pour assurer le contexte des réponses.',
           '<strong>Votre responsabilité et sources primaires :</strong> Vous restez responsable de l’utilisation, de la vérification et de la diffusion des réponses. L’IA peut se tromper : consultez les documents originaux et les sources primaires citées avant toute décision. Une réponse ne constitue ni la position officielle de William Guindon ni un avis professionnel.',
           '<strong>Aucun fichier ni donnée sensible :</strong> L’envoi de fichiers est désactivé. Ne saisissez aucun renseignement personnel, médical ou document confidentiel (utilisez la messagerie chiffrée <em>Session</em> pour toute pièce sensible).'
         ],
@@ -167,8 +173,14 @@
         sendBtn: 'Send',
         sendingBtn: 'Sending...',
         waitBtn: (s) => `Wait (${s}s)`,
-        thinkingStatus: '<em>Consulting official site corpus (llms.txt) and reasoning...</em>',
-        thinkingTitle: 'Full Reasoning (Thinking)',
+        thinkingStatus: 'Thinking…',
+        thinkingTitle: 'Reasoning',
+        profiles: { priority: 'Primary', 'relay-1': 'Relay 1', 'relay-2': 'Relay 2', 'relay-3': 'Relay 3', local: 'Local answer' },
+        retryHint: (s) => `Primary retry eligible in ${s} s, on the next question.`,
+        retryNextHint: 'The primary service will be retried on the next question after its estimated delay.',
+        memoryHint: 'The opening and recent exchanges are kept within the context limit.',
+        reasoningUnavailable: 'The service did not transmit reasoning for this answer.',
+        partialNotice: 'The generation limit was reached. You can ask to continue.',
         thinkingToggleHint: 'Click to collapse/expand',
         offlineNotice: 'Direct AI endpoint unreachable — local fallback active',
         fileBlockedMsg: 'For security and privacy protection (Quebec Law 25), file uploads are disabled in this chat. To transmit confidential documents securely, please use encrypted Session (ID: 05dc60b62a6ed477b1f0dc5ce1b6a9db7603bf39f1a0efe13c68d63a6cb8a7c072).',
@@ -176,7 +188,8 @@
         policyGateIntro: 'Before using the documentary chat, please review these essential conditions:',
         policyBullets: [
           '<strong>Independent automated tool:</strong> This AI assistant is an automated documentary synthesis tool distinct from William Guindon. It does not provide legal advice or official commitments.',
-          '<strong>Direct visitor-IP processing (Law 25):</strong> Queries are processed statelessly from your IP address via <em>OVHcloud AI Endpoints</em>, with Cloudflare/Groq used strictly as a last-resort fallback.',
+          '<strong>Processing by third-party providers:</strong> AI computation runs on OVHcloud infrastructure, not on an AI engine hosted by William Guindon. Your browser sends your question, relevant recent exchanges and documentary excerpts to <em>OVHcloud AI Endpoints</em>, which also receives your IP address. OVHcloud states that it does not store user data. This is not a guarantee of no technical logs or end-to-end zero retention.',
+          '<strong>History on your device:</strong> The conversation is saved in your browser’s local storage and can be deleted using the history button. Recent exchanges are sent again to the provider to give subsequent answers context.',
           '<strong>Your responsibility and primary sources:</strong> You remain responsible for using, checking and sharing the answers. AI can make mistakes: consult the original documents and cited primary sources before making a decision. An answer is neither an official statement by William Guindon nor professional advice.',
           '<strong>No file uploads or sensitive data:</strong> File imports are disabled. Never submit personal, medical, or confidential records here (use encrypted <em>Session</em> for sensitive disclosures).'
         ],
@@ -219,8 +232,14 @@
         sendBtn: 'Enviar',
         sendingBtn: 'Enviando...',
         waitBtn: (s) => `Espera (${s}s)`,
-        thinkingStatus: '<em>Consultando el corpus documental (llms.txt) y razonando...</em>',
-        thinkingTitle: 'Razonamiento completo (Thinking)',
+        thinkingStatus: 'Reflexión…',
+        thinkingTitle: 'Reflexión',
+        profiles: { priority: 'Prioritario', 'relay-1': 'Relevo 1', 'relay-2': 'Relevo 2', 'relay-3': 'Relevo 3', local: 'Respuesta local' },
+        retryHint: (s) => `Nuevo intento prioritario posible en ${s} s, en la próxima pregunta.`,
+        retryNextHint: 'El servicio prioritario se reintentará en la próxima pregunta después de su plazo estimado.',
+        memoryHint: 'El inicio y los intercambios recientes se conservan dentro del límite de contexto.',
+        reasoningUnavailable: 'El servicio no transmitió razonamiento para esta respuesta.',
+        partialNotice: 'Se alcanzó el límite de generación. Puede pedir que continúe.',
         thinkingToggleHint: 'Clic para plegar/desplegar',
         offlineNotice: 'Conexión directa no disponible — modo local de respaldo activo',
         fileBlockedMsg: 'Por seguridad y privacidad (Ley 25 de Quebec), la carga de archivos está desactivada en este chat. Para enviar documentos confidenciales con cifrado, utilice Session (ID: 05dc60b62a6ed477b1f0dc5ce1b6a9db7603bf39f1a0efe13c68d63a6cb8a7c072).',
@@ -228,7 +247,8 @@
         policyGateIntro: 'Antes de utilizar el chat documental, lea las siguientes condiciones esenciales:',
         policyBullets: [
           '<strong>Herramienta automatizada independiente:</strong> Este asistente de IA es una herramienta informática distinta de William Guindon. No constituye asesoramiento jurídico ni compromiso oficial.',
-          '<strong>Procesamiento directo y privacidad (Ley 25):</strong> Sus consultas se procesan sin almacenamiento en nuestros servidores desde su IP mediante <em>OVHcloud AI Endpoints</em>, con respaldo Cloudflare/Groq solo en último recurso.',
+          '<strong>Tratamiento por proveedores externos:</strong> El cálculo de IA se realiza en la infraestructura de OVHcloud, no en un motor alojado por William Guindon. Su navegador envía su pregunta, los intercambios recientes pertinentes y extractos documentales a <em>OVHcloud AI Endpoints</em>, que también recibe su dirección IP. OVHcloud declara que no almacena los datos de los usuarios. Esto no garantiza la ausencia de registros técnicos ni una retención nula de extremo a extremo.',
+          '<strong>Historial en su dispositivo:</strong> La conversación se guarda en el almacenamiento local de su navegador y puede borrarse con el botón del historial. Los intercambios recientes se vuelven a enviar al proveedor para dar contexto a las respuestas.',
           '<strong>Su responsabilidad y las fuentes primarias:</strong> Usted es responsable del uso, la verificación y la difusión de las respuestas. La IA puede equivocarse: consulte los documentos originales y las fuentes primarias citadas antes de tomar decisiones. Una respuesta no constituye una posición oficial de William Guindon ni asesoramiento profesional.',
           '<strong>Sin archivos ni datos sensibles:</strong> La importación de archivos está bloqueada. No envíe datos personales ni documentos confidenciales (use <em>Session</em> cifrado para información sensible).'
         ],
@@ -534,7 +554,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
 
     const siteLang = detectSiteLang();
     const t = getLocalizedStrings(siteLang);
-    const POLICY_STORAGE_SLOT = 'wg_ai_policy_sources_v2';
+    const POLICY_STORAGE_SLOT = 'wg_ai_policy_sources_v4';
 
     function isPolicyAccepted() {
       try {
@@ -670,7 +690,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
           margin: 0 0 10px 0;
           border: 1px solid rgba(56, 189, 248, 0.35);
           border-left: 3px solid #38bdf8;
-          background: rgba(15, 23, 42, 0.55);
+          background: #f0f8ff;
           border-radius: 8px;
           padding: 8px 10px;
           user-select: text !important;
@@ -680,7 +700,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
           cursor: pointer;
           font-size: 12px;
           font-weight: 700;
-          color: #38bdf8;
+          color: #2376a5;
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -693,7 +713,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
           border-top: 1px dashed rgba(56, 189, 248, 0.25);
           font-size: 12.2px;
           line-height: 1.55;
-          color: var(--text-muted, #cbd5e1);
+          color: #526b80;
           white-space: pre-wrap;
           word-break: break-word;
           max-height: none !important;
@@ -758,7 +778,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
           gap: 8px;
           font-size: 12px;
           line-height: 1.5;
-          color: var(--text-muted, #cbd5e1);
+          color: #526b80;
         }
         .ai-policy-links {
           font-size: 11.5px;
@@ -807,6 +827,12 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
         }
 
         .ai-ui-icon { display: inline-block; vertical-align: middle; flex: 0 0 auto; }
+        [data-theme="dark"] .ai-thinking-box { background: #14283b; border-color: #416781; }
+        [data-theme="dark"] .ai-thinking-summary { color: #9bd8fa; }
+        [data-theme="dark"] .ai-thinking-body { color: #d4e4f2; }
+        .ai-route-badge { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #82c9f0; border-radius: 999px; background: #edf8ff; color: #245d80; font-size: 11px; font-weight: 700; padding: 4px 9px; margin: 0 0 8px; }
+        [data-theme="dark"] .ai-route-badge { background: #152f43; color: #c3e7fc; border-color: #456f89; }
+        .ai-route-status, .ai-memory-hint { color: var(--text-muted); font-size: 11px; line-height: 1.5; margin: 4px 0; }
         .ai-thinking-summary > span:first-child { display: inline-flex; align-items: center; gap: 7px; }
         .ai-pills-summary .ai-ui-icon { width: 15px; height: 15px; }
         .ai-header-icon-btn, .ai-modal-close { min-width: 40px; min-height: 40px; border-radius: 12px; }
@@ -1158,213 +1184,159 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
       return patterns.some(p => p.test(cleanText));
     }
 
-    async function callGroqDetailed(messages) {
-      const nonSystem = (messages || []).filter(m => m && m.role !== 'system');
-      const trimmed = nonSystem.slice(-4);
-      const formattedMessages = trimmed.map(m => ({
-        role: m.role === 'assistant' ? 'assistant' : 'user',
-        content: (m.role === 'assistant'
-          ? stripPreviousThinkingFromHistory(m.content || '')
-          : String(m.content || '')
-        ).slice(0, 7000)
-      })).filter(m => m.content.trim().length > 0);
-
-      for (const m of formattedMessages) {
-        if (m.role === 'user' && isClientPromptInjection(m.content)) {
-          return {
-            answer: "Cette requête ne peut pas être traitée car elle tente de modifier les consignes de sécurité ou d'accéder à des paramètres système internes. Je reste disponible pour toute question factuelle sur le dossier SEM-26-003 et la Grande Tourbière de Blainville.",
-            reasoning: '',
-            model: 'security-guard',
-            finishReason: 'stop'
-          };
-        }
+    // Conserver l'ouverture de la conversation et les échanges récents sans envoyer
+    // une quantité non bornée de texte ni les réflexions des réponses précédentes.
+    function selectConversationMessages(messages) {
+      const normalized = (messages || []).filter(m => m && m.role !== 'system').map(m => ({
+        role: m.role === 'assistant' || m.role === 'bot' ? 'assistant' : 'user',
+        content: (m.role === 'assistant' || m.role === 'bot' ? stripPreviousThinkingFromHistory(m.content || m.text || '') : String(m.content || m.text || '')).slice(0, 7000)
+      })).filter(m => m.content.trim());
+      const opening = normalized.find(m => m.role === 'user');
+      const selected = [];
+      let chars = opening ? Math.min(4000, opening.content.length) : 0;
+      for (let i = normalized.length - 1; i >= 0 && selected.length < 23; i--) {
+        const message = normalized[i];
+        if (message === opening) continue;
+        if (chars + message.content.length > 28000) break;
+        selected.unshift(message);
+        chars += message.content.length;
       }
-
-      const latestUserMsgObj = [...formattedMessages].reverse().find(m => m.role === 'user');
-      const latestUserQuery = latestUserMsgObj ? latestUserMsgObj.content : '';
-      const currentPath = (typeof window !== 'undefined' && window.location) ? (window.location.pathname || '') : '';
-      const enrichedSystemPrompt = buildSystemPromptWithCorpus(latestUserQuery, currentPath);
-
-      let lastErrMsg = 'Invalid API payload';
-
-      // 1. PRIORITÉ 1 ABSOLUE : Modèle le plus fort via l'IP du visiteur sur OVHcloud AI Endpoints
-      //    DeepSeek-V4.1-Flash-1017 est TOUJOURS sollicité en n° 1 (aucun bridage Éco/Rapide).
-      //    Rotation temporaire de 60 s uniquement en cas de HTTP 429 par modèle.
-      const baseOvhOrder = [OVH_DEFAULT_MODEL, ...OVH_FALLBACK_MODELS];
-      const nowMs = Date.now();
-      const readyModels = [];
-      const coolingModels = [];
-      for (const mName of baseOvhOrder) {
-        if (ovhModelCooldownUntil[mName] && nowMs < ovhModelCooldownUntil[mName]) {
-          coolingModels.push(mName);
-        } else {
-          delete ovhModelCooldownUntil[mName];
-          readyModels.push(mName);
-        }
-      }
-      const ovhModelsToTry = [...readyModels, ...coolingModels];
-
-      const ovhMessages = [
-        { role: 'system', content: enrichedSystemPrompt },
-        ...formattedMessages
-      ];
-
-      async function postOvhCompletion(modelName, msgs, maxTok) {
-        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timeoutId = controller ? setTimeout(() => controller.abort(), 55000) : null;
-        try {
-          let resp = await fetch(OVH_CHAT_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              model: modelName,
-              messages: msgs,
-              max_tokens: maxTok,
-              temperature: 0.2,
-              top_p: 0.9,
-              frequency_penalty: 0.1
-            }),
-            signal: controller ? controller.signal : undefined
-          });
-          if (!resp.ok && resp.status === 400 && maxTok > 4096) {
-            resp = await fetch(OVH_CHAT_ENDPOINT, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                model: modelName,
-                messages: msgs,
-                max_tokens: 4096,
-                temperature: 0.2,
-                top_p: 0.9,
-                frequency_penalty: 0.1
-              }),
-              signal: controller ? controller.signal : undefined
-            });
-          }
-          if (timeoutId) clearTimeout(timeoutId);
-          return resp;
-        } catch (err) {
-          if (timeoutId) clearTimeout(timeoutId);
-          throw err;
-        }
-      }
-
-      for (const ovhModel of ovhModelsToTry) {
-        try {
-          const ovhResp = await postOvhCompletion(ovhModel, ovhMessages, 8192);
-
-          if (ovhResp.ok) {
-            delete ovhModelCooldownUntil[ovhModel];
-            const ovhJson = await ovhResp.json();
-            const firstChoice = (ovhJson && ovhJson.choices && ovhJson.choices[0]) || {};
-            const parsed = extractReasoningAndAnswer(firstChoice.message || {});
-            let fullAnswer = parsed.answer;
-            let fullReasoning = parsed.reasoning;
-            let finishReason = firstChoice.finish_reason || 'stop';
-
-            if (finishReason === 'length') {
-              try {
-                const contMessages = fullAnswer
-                  ? [
-                      ...ovhMessages,
-                      { role: 'assistant', content: fullAnswer },
-                      { role: 'user', content: 'Continue and finish your current sentence and conclusion cleanly right from where you stopped, without repeating previous text.' }
-                    ]
-                  : [
-                      ...ovhMessages,
-                      { role: 'user', content: 'Now write the complete, clear final answer in the user language within the token budget.' }
-                    ];
-                const contResp = await postOvhCompletion(ovhModel, contMessages, 3072);
-                if (contResp && contResp.ok) {
-                  const contJson = await contResp.json();
-                  const contChoice = (contJson && contJson.choices && contJson.choices[0]) || {};
-                  const contParsed = extractReasoningAndAnswer(contChoice.message || {});
-                  if (contParsed.reasoning) {
-                    fullReasoning = [fullReasoning, contParsed.reasoning].filter(Boolean).join('\n\n---\n\n');
-                  }
-                  if (contParsed.answer) {
-                    const joiner = fullAnswer && !/\s$/.test(fullAnswer) && !/^[,.;:!?)]/.test(contParsed.answer) ? ' ' : '';
-                    fullAnswer = fullAnswer ? (fullAnswer + joiner + contParsed.answer) : contParsed.answer;
-                    finishReason = contChoice.finish_reason || 'stop';
-                  }
-                }
-              } catch (_) {}
-            }
-
-            if (fullAnswer) {
-              return {
-                answer: fullAnswer,
-                reasoning: fullReasoning,
-                model: ovhModel,
-                finishReason
-              };
-            }
-          } else {
-            lastErrMsg = `OVH HTTP ${ovhResp.status}`;
-            if (ovhResp.status === 429) {
-              let waitMs = OVH_RATE_LIMIT_COOLDOWN_MS;
-              if (ovhResp.headers && typeof ovhResp.headers.get === 'function') {
-                const retryHeader = parseInt(ovhResp.headers.get('retry-after') || '', 10);
-                if (Number.isFinite(retryHeader) && retryHeader > 0 && retryHeader <= 300) {
-                  waitMs = retryHeader * 1000;
-                }
-              }
-              ovhModelCooldownUntil[ovhModel] = Date.now() + waitMs;
-            } else if (ovhResp.status < 500) {
-              break;
-            }
-          }
-        } catch (ovhErr) {
-          lastErrMsg = (ovhErr && ovhErr.message) ? ovhErr.message : 'OVHcloud indisponible';
-          break;
-        }
-      }
-
-      // 2. DERNIER RECOURS UNIQUEMENT : Cloudflare Worker (/api/groq-chat)
-      const modesToTry = ['expert', 'fast'];
-      const isLocal = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-      const apiEndpoint = isLocal ? 'https://williamguindon.me/api/groq-chat' : '/api/groq-chat';
-
-      for (const modeToAttempt of modesToTry) {
-        try {
-          const resp = await fetch(apiEndpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              mode: modeToAttempt,
-              messages: formattedMessages
-            })
-          });
-
-          if (resp.ok) {
-            const data = await resp.json();
-            if (data && data.answer && data.answer.trim()) {
-              return {
-                answer: data.answer.trim(),
-                reasoning: String(data.reasoning || '').trim(),
-                model: String(data.model || 'Secours Groq'),
-                finishReason: String(data.finish_reason || 'stop')
-              };
-            }
-          } else {
-            let errMsg = `HTTP ${resp.status}`;
-            try {
-              const errBody = await resp.json();
-              if (errBody && errBody.error) errMsg = errBody.error;
-            } catch (_) {}
-            lastErrMsg = errMsg;
-          }
-        } catch (fetchErr) {
-          lastErrMsg = fetchErr.message || 'Réseau indisponible';
-        }
-      }
-
-      throw new Error(lastErrMsg);
+      if (opening) selected.unshift({ role: 'user', content: opening.content.slice(0, 4000) });
+      return selected;
     }
 
-    async function callGroq(messages) {
-      const res = await callGroqDetailed(messages);
-      return res.answer;
+    async function readAiCompletion(response, onPartial) {
+      const contentType = response.headers && response.headers.get ? response.headers.get('content-type') || '' : '';
+      if (!contentType.includes('text/event-stream') || !response.body || !response.body.getReader) {
+        return response.json();
+      }
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let pending = '';
+      let content = '';
+      let reasoning = '';
+      let finishReason = null;
+      let doneSignal = false;
+      const event = block => {
+        const data = block.split('\n').filter(line => line.startsWith('data:')).map(line => line.slice(5).trimStart()).join('\n').trim();
+        if (!data) return;
+        if (data === '[DONE]') { doneSignal = true; return; }
+        const payload = JSON.parse(data);
+        if (payload.error) throw new Error('AI stream error');
+        const choice = payload.choices && payload.choices[0];
+        if (!choice) return;
+        const delta = choice.delta || choice.message || {};
+        if (typeof delta.content === 'string') content += delta.content;
+        const thought = delta.reasoning_content || delta.reasoning;
+        if (typeof thought === 'string') reasoning += thought;
+        if (choice.finish_reason) finishReason = choice.finish_reason;
+        if (onPartial) onPartial(extractReasoningAndAnswer({ content, reasoning_content: reasoning }));
+      };
+      try {
+        while (!doneSignal) {
+          const chunk = await reader.read();
+          pending += chunk.done ? decoder.decode() : decoder.decode(chunk.value, { stream: true });
+          pending = pending.replace(/\r\n/g, '\n');
+          let boundary;
+          while ((boundary = pending.indexOf('\n\n')) !== -1) {
+            event(pending.slice(0, boundary));
+            pending = pending.slice(boundary + 2);
+          }
+          if (chunk.done) {
+            if (pending.trim()) event(pending);
+            break;
+          }
+        }
+        if (!finishReason) throw new Error('AI stream ended before completion');
+        return { choices: [{ message: { content, reasoning_content: reasoning }, finish_reason: finishReason }] };
+      } finally {
+        try { await reader.cancel(); } catch (_) {}
+        reader.releaseLock();
+      }
+    }
+
+    async function callAiDetailed(messages, onProgress) {
+      const formattedMessages = selectConversationMessages(messages);
+      for (const message of formattedMessages) {
+        if (message.role === 'user' && isClientPromptInjection(message.content)) {
+          return { answer: 'Cette requête ne peut pas être traitée car elle tente de modifier les consignes de sécurité. Posez une question factuelle sur le dossier.', reasoning: '', profile: 'local', finishReason: 'stop' };
+        }
+      }
+      const latest = [...formattedMessages].reverse().find(m => m.role === 'user');
+      const currentPath = window.location.pathname || '';
+      const ovhMessages = [{ role: 'system', content: buildSystemPromptWithCorpus(latest ? latest.content : '', currentPath) }, ...formattedMessages];
+      let lastError = 'AI unavailable';
+      const allModels = [OVH_DEFAULT_MODEL, ...OVH_FALLBACK_MODELS];
+      // Ne jamais réessayer un modèle dont le délai local n'est pas écoulé.
+      const available = allModels.filter(name => !ovhModelCooldownUntil[name] || Date.now() >= ovhModelCooldownUntil[name]);
+      for (const modelName of available) {
+        const profile = modelName === OVH_DEFAULT_MODEL ? 'priority' : 'relay-' + allModels.indexOf(modelName);
+        let fullAnswer = '';
+        let fullReasoning = '';
+        const notify = partial => {
+          if (onProgress) onProgress({ ...partial, profile, retryAt: ovhModelCooldownUntil[OVH_DEFAULT_MODEL] || 0 });
+        };
+        notify({ answer: '', reasoning: '' });
+        try {
+          let requestMessages = ovhMessages;
+          let finishReason = 'stop';
+          for (let continuation = 0; continuation < 3; continuation++) {
+            const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timeout = controller ? setTimeout(() => controller.abort(), 180000) : null;
+            let response;
+            let payload;
+            try {
+              const body = { model: modelName, messages: requestMessages, max_tokens: continuation ? 3072 : 8192, stream: true, temperature: 0.2, top_p: 0.9, frequency_penalty: 0.1 };
+              const post = () => fetch(OVH_CHAT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: controller ? controller.signal : undefined });
+              response = await post();
+              if (!response.ok && response.status === 400) {
+                // Compatibilité pour un endpoint ne prenant pas le streaming en charge.
+                body.stream = false;
+                body.max_tokens = Math.min(body.max_tokens, 4096);
+                response = await post();
+              }
+              if (response.ok) {
+                const previousAnswer = fullAnswer;
+                const previousReasoning = fullReasoning;
+                payload = await readAiCompletion(response, partial => notify({
+                  answer: [previousAnswer, partial.answer].filter(Boolean).join(' '),
+                  reasoning: [previousReasoning, partial.reasoning].filter(Boolean).join('\n\n')
+                }));
+              }
+            } finally {
+              if (timeout) clearTimeout(timeout);
+            }
+            if (!response.ok) {
+              lastError = 'AI HTTP ' + response.status;
+              if (response.status === 429) {
+                const retry = response.headers && response.headers.get ? response.headers.get('retry-after') : '';
+                const seconds = Number(retry);
+                const date = retry ? Date.parse(retry) : NaN;
+                const delay = /^\d+$/.test(retry || '') && Number.isFinite(seconds) ? seconds * 1000 : Number.isFinite(date) ? Math.max(0, date - Date.now()) : OVH_RATE_LIMIT_COOLDOWN_MS;
+                ovhModelCooldownUntil[modelName] = Date.now() + delay;
+              }
+              break;
+            }
+            delete ovhModelCooldownUntil[modelName];
+            const choice = payload && payload.choices && payload.choices[0] || {};
+            const parsed = extractReasoningAndAnswer(choice.message || {});
+            fullReasoning = [fullReasoning, parsed.reasoning].filter(Boolean).join('\n\n');
+            fullAnswer = [fullAnswer, parsed.answer].filter(Boolean).join(' ');
+            finishReason = choice.finish_reason || 'stop';
+            notify({ answer: fullAnswer, reasoning: fullReasoning });
+            if (finishReason !== 'length') break;
+            requestMessages = [...ovhMessages, ...(fullAnswer ? [{ role: 'assistant', content: fullAnswer }] : []), { role: 'user', content: 'Continue the final answer exactly where it stopped, without repetition. Finish in the user language.' }];
+          }
+          if (fullAnswer) return { answer: fullAnswer, reasoning: fullReasoning, model: modelName, profile, finishReason };
+        } catch (error) {
+          lastError = error && error.message || 'AI unavailable';
+        }
+      }
+      throw new Error(lastError);
+    }
+
+    async function callAi(messages) {
+      return (await callAiDetailed(messages)).answer;
     }
 
     function showOfflineBanner() {
@@ -1460,6 +1432,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
                 <button type="submit" class="ai-chat-send-btn" id="ai-send-btn" aria-label="${escapeHtmlPlain(t.sendBtn)}">${escapeHtmlPlain(t.sendBtn)}</button>
               </form>
 
+              <p class="ai-memory-hint">${escapeHtmlPlain(t.memoryHint)}</p>
               <p class="ai-send-consent" id="ai-send-consent">${t.sendConsentHtml}</p>
             </div>
           </div>
@@ -1692,6 +1665,10 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
       let isBusy = false;
       let cooldownInterval = null;
       const NATIVE_STORAGE_KEY = 'wg_ai_chat_history_native';
+      const ORIGIN_STORAGE_SLOT = 'wg_ai_conversation_origin';
+      let nativeHistory = [];
+      let conversationOrigin = '';
+      try { conversationOrigin = (localStorage.getItem(ORIGIN_STORAGE_SLOT) || '').slice(0, 4000); } catch (_) {}
 
       function scrollChatToBottom() {
         if (!chatBox) return;
@@ -1705,11 +1682,13 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
           const raw = localStorage.getItem(NATIVE_STORAGE_KEY);
           if (!raw) return;
           const history = JSON.parse(raw);
-          if (Array.isArray(history) && history.length > 0 && chatBox) {
+          nativeHistory = Array.isArray(history) ? history.filter(item => item && (item.role === 'user' || item.role === 'bot') && typeof item.text === 'string').slice(-50) : [];
+          if (!conversationOrigin) conversationOrigin = ((nativeHistory.find(item => item.role === 'user') || {}).text || '').slice(0, 4000);
+          if (nativeHistory.length > 0 && chatBox) {
             const pillsDetailsEl = aiModal.querySelector('#ai-pills-details');
             if (pillsDetailsEl) pillsDetailsEl.removeAttribute('open');
             chatBox.innerHTML = '';
-            history.forEach(item => {
+            nativeHistory.forEach(item => {
               const bubble = document.createElement('div');
               bubble.className = item.role === 'user' ? 'ai-chat-bubble user' : 'ai-chat-bubble bot';
               if (item.role === 'bot') {
@@ -1741,12 +1720,12 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
       }
 
       function saveNativeChatMessage(role, text, html) {
+        nativeHistory.push({ role, text, html: html || '', time: Date.now() });
+        if (!conversationOrigin && role === 'user') conversationOrigin = text.slice(0, 4000);
+        if (nativeHistory.length > 50) nativeHistory.splice(0, nativeHistory.length - 50);
         try {
-          const raw = localStorage.getItem(NATIVE_STORAGE_KEY);
-          const history = raw ? JSON.parse(raw) : [];
-          history.push({ role, text, html: html || '', time: Date.now() });
-          if (history.length > 50) history.splice(0, history.length - 50);
-          localStorage.setItem(NATIVE_STORAGE_KEY, JSON.stringify(history));
+          localStorage.setItem(NATIVE_STORAGE_KEY, JSON.stringify(nativeHistory));
+          localStorage.setItem(ORIGIN_STORAGE_SLOT, conversationOrigin);
         } catch (_) {}
       }
 
@@ -1755,7 +1734,9 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
       if (clearHistoryBtn) {
         clearHistoryBtn.addEventListener('click', () => {
           if (confirm(t.clearConfirm)) {
-            try { localStorage.removeItem(NATIVE_STORAGE_KEY); } catch (_) {}
+            nativeHistory = [];
+            conversationOrigin = '';
+            try { localStorage.removeItem(NATIVE_STORAGE_KEY); localStorage.removeItem(ORIGIN_STORAGE_SLOT); } catch (_) {}
             if (chatBox) {
               chatBox.innerHTML = `
                 <div class="ai-chat-bubble bot">
@@ -1830,16 +1811,11 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
           userInput.disabled = true;
         }
 
-        let priorHistory = [];
-        try {
-          const parsedHist = JSON.parse(localStorage.getItem(NATIVE_STORAGE_KEY) || '[]');
-          if (Array.isArray(parsedHist)) {
-            priorHistory = parsedHist.slice(-4).map(h => ({
-              role: h.role === 'bot' ? 'assistant' : 'user',
-              content: h.role === 'bot' ? stripPreviousThinkingFromHistory(h.text || '') : String(h.text || '')
-            })).filter(h => h.content.trim().length > 0);
-          }
-        } catch (_) {}
+        if (clearHistoryBtn) clearHistoryBtn.disabled = true;
+        const priorHistory = nativeHistory.map(item => ({ role: item.role === 'bot' ? 'assistant' : 'user', content: item.text || '' }));
+        if (conversationOrigin && (!priorHistory[0] || priorHistory[0].content !== conversationOrigin)) {
+          priorHistory.unshift({ role: 'user', content: conversationOrigin });
+        }
 
         const userBubble = document.createElement('div');
         userBubble.className = 'ai-chat-bubble user';
@@ -1850,7 +1826,27 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
 
         const botBubble = document.createElement('div');
         botBubble.className = 'ai-chat-bubble bot';
-        botBubble.innerHTML = t.thinkingStatus;
+        botBubble.setAttribute('aria-busy', 'true');
+        botBubble.innerHTML = `<span class="ai-route-badge"></span><p class="ai-route-status" role="status"></p><details class="ai-thinking-box" open><summary class="ai-thinking-summary"><span>${aiIcon('reasoning')} ${escapeHtmlPlain(t.thinkingTitle)}</span><span>${escapeHtmlPlain(t.thinkingToggleHint)}</span></summary><div class="ai-thinking-body"></div></details><div class="ai-final-answer"></div>`;
+
+        const reasoningBody = botBubble.querySelector('.ai-thinking-body');
+        const answerBody = botBubble.querySelector('.ai-final-answer');
+        const routeBadge = botBubble.querySelector('.ai-route-badge');
+        const routeStatus = botBubble.querySelector('.ai-route-status');
+        reasoningBody.textContent = t.thinkingStatus;
+        let retryAt = 0;
+        const refreshRetry = () => {
+          routeStatus.textContent = retryAt > Date.now() ? t.retryHint(Math.ceil((retryAt - Date.now()) / 1000)) : '';
+        };
+        const routeTimer = setInterval(refreshRetry, 1000);
+        const updateProgress = partial => {
+          reasoningBody.textContent = partial.reasoning || t.thinkingStatus;
+          routeBadge.textContent = t.profiles[partial.profile] || t.profiles.priority;
+          retryAt = partial.retryAt || 0;
+          refreshRetry();
+          // Texte brut pendant le flux : aucun HTML non fiable n'est interprété.
+          answerBody.textContent = partial.answer || '';
+        };
         chatBox.appendChild(botBubble);
         scrollChatToBottom();
 
@@ -1874,17 +1870,25 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
           let htmlRendered = '';
           let plainAnswer = '';
           try {
-            const res = await callGroqDetailed(messages);
+            const res = await callAiDetailed(messages, updateProgress);
             hideOfflineBanner();
             plainAnswer = res.answer;
-            htmlRendered = renderReplyWithFullThinking(res.answer, res.reasoning);
+            routeBadge.textContent = t.profiles[res.profile] || t.profiles.priority;
+            reasoningBody.textContent = res.reasoning || t.reasoningUnavailable;
+            answerBody.innerHTML = formatAiResponse(res.answer);
+            if (res.finishReason === 'length') {
+              const notice = document.createElement('p');
+              notice.textContent = t.partialNotice;
+              answerBody.appendChild(notice);
+            }
+            htmlRendered = `<span class="ai-route-badge">${escapeHtmlPlain(t.profiles[res.profile] || t.profiles.priority)}</span>` + renderReplyWithFullThinking(res.answer, res.reasoning);
           } catch (_) {
             showOfflineBanner();
             plainAnswer = generateLocalAnswer(question);
-            htmlRendered = formatAiResponse(plainAnswer);
+            htmlRendered = `<span class="ai-route-badge">${escapeHtmlPlain(t.profiles.local)}</span>` + formatAiResponse(plainAnswer);
+            botBubble.innerHTML = htmlRendered;
           }
 
-          botBubble.innerHTML = htmlRendered;
           saveNativeChatMessage('bot', plainAnswer, htmlRendered);
           scrollChatToBottom();
         } catch (_) {
@@ -1895,6 +1899,10 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
           saveNativeChatMessage('bot', fallbackReply, formattedFallback);
           scrollChatToBottom();
         } finally {
+          clearInterval(routeTimer);
+          routeStatus.textContent = retryAt > Date.now() ? t.retryNextHint : '';
+          if (clearHistoryBtn) clearHistoryBtn.disabled = false;
+          botBubble.setAttribute('aria-busy', 'false');
           if (userInput) userInput.disabled = false;
           startCooldown(3);
         }
@@ -2078,8 +2086,10 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
     window.toggleAiChat = toggleChat;
     if (window.__WG_ENABLE_AI_TEST_HOOK === true) {
       window.__WG_TEST_AI = {
-        callGroq,
-        callGroqDetailed,
+        callAi,
+        callAiDetailed,
+        readAiCompletion,
+        selectConversationMessages,
         extractReasoningAndAnswer,
         renderReplyWithFullThinking,
         shiftWidthMediaQuery,

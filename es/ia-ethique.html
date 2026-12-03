@@ -566,18 +566,10 @@
       </ul>
 
       <div id="confidentialite-cles-api"></div>
-      <h2>8. Protección estricta y no consulta de claves API personales (BYO-API)</h2>
-      <div class="legal-callout" style="border-left-color: #10b981; background: rgba(16, 185, 129, 0.08);">
-        <h3 class="legal-callout-title" style="color: #10b981;">Compromiso de integridad: Cero intermediarios, cero registros por el editor</h3>
-        <p class="legal-callout-desc"><strong>William Guindon</strong> no tiene acceso, no almacena en ningún servidor y nunca consulta sus claves API o tokens de acceso personal (Google Gemini, OpenAI, Anthropic Claude, Mistral AI, OpenRouter, Hugging Face, etc.).</p>
-      </div>
-
-      <ul>
-        <li><strong>Almacenamiento confinado al terminal local:</strong> Sus claves API personales y direcciones de instancias locales (Ollama, LM Studio) se almacenan exclusivamente en el almacenamiento seguro de su propio navegador (<code>localStorage</code>, <code>IndexedDB</code> y <code>CacheStorage</code>). Nunca se transmiten a ningún servidor propiedad de William Guindon.</li>
-        <li><strong>Tránsito en la nube directo a proveedores externos (Cloud):</strong> Conforme a las leyes de protección de datos (Ley 25 de Quebec, RGPD), la privacidad no puede calificarse de «absoluta» ya que las consultas y claves transitan necesariamente a través de Internet hacia las infraestructuras en la nube de los proveedores seleccionados (ej. <code>generativelanguage.googleapis.com</code>, <code>api.openai.com</code>, <code>api.anthropic.com</code>, <code>api.mistral.ai</code>, <code>openrouter.ai</code>, <code>api.groq.com</code>). Estos intercambios están cifrados mediante HTTPS/TLS sin intermediarios del editor, pero siguen sujetos a las condiciones de procesamiento de datos de dichos proveedores en la nube.</li>
-        <li><strong>Opción de aislamiento 100 % local (sin nube):</strong> Para una privacidad total sin conexión a servidores remotos, el asistente permite conectarse a modelos locales autohospedados (Ollama, LM Studio en <code>localhost</code> o <code>127.0.0.1</code>), garantizando que ningún paquete de datos salga de su equipo.</li>
-        <li><strong>Control y derecho al olvido inmediato:</strong> Puede ver su clave sin máscara en cualquier momento utilizando el botón de visualización (<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.12em;" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>), modificarla o eliminarla permanentemente de su navegador con el botón <em>«Olvidar»</em>.</li>
-      </ul>
+      <h2>8. Tratamiento del asistente por proveedores externos</h2>
+      <p>El chat no solicita una clave API personal ni conexión a una instancia local. El cálculo de IA lo realiza directamente OVHcloud AI Endpoints. Si no está disponible, se ofrece una respuesta documental local.</p>
+      <p>El historial se guarda en el navegador; los intercambios recientes pertinentes se envían al proveedor en solicitudes posteriores. Borrar este historial no elimina los datos que estos terceros ya hayan tratado o conservado.</p>
+      <p>Las declaraciones de los proveedores, las excepciones de retención y los límites del registro técnico se detallan en la <a href="/es/privacy.html">política de privacidad, sección 5</a>. No se garantiza una confidencialidad absoluta ni una retención nula de extremo a extremo.</p>
 
       <p class="legal-no-log">Esta política es una política independiente de williamguindon.me, publicada para transparencia pública. No se requiere firma.</p>
 

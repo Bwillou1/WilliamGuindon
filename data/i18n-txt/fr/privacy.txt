@@ -147,36 +147,21 @@ juridiques et techniques suivantes :
 - Transparence technique : Les clés de chiffrement sont gérées côté serveur pour permettre la
 -   distribution web directe sans exiger l'installation d'un logiciel tiers chez le destinataire.
 
-## 5. Module d'Assistance Virtuelle IA (Cloudflare Workers & Groq)
+## 5. Module d’assistance IA — infrastructures tierces
 
-Le site met à disposition un assistant conversationnel citoyen pour faciliter l'accès et la
-compréhension de la documentation environnementale publique (dossier CCE SEM-26-003). Le traitement
-est encadré selon les règles suivantes :
-- Proxy sans serveur sécurisé (Cloudflare Workers) : Les requêtes formulées à l'assistant sont
--   acheminées via une fonction sans serveur ( Serverless Edge Worker ) exécutée sur le réseau
--   périphérique de Cloudflare . Ce proxy isole complètement la clé secrète d'inférence, filtre les
--   requêtes et applique des garde-fous stricts sans jamais stocker le contenu sur un serveur
--   persistant.
-- Traitement transitoire et anonyme : Les questions posées et un extrait contextuel de la
--   documentation publique sont transmis en temps réel par le Worker vers le moteur d'inférence Groq .
--   Aucun compte utilisateur, cookie ou identifiant nominatif n'est exigé ou transmis.
-- Absence de journalisation persistante : L'éditeur du site ne conserve aucun registre des
--   conversations, aucun historique de clavardage ni aucun journal des prompts soumis à l'assistant.
-- Non-utilisation pour l'entraînement : Les données de vos requêtes ne sont en aucun cas utilisées par
--   l'éditeur pour entraîner ou affiner des modèles d'intelligence artificielle.
-- Absence de décision automatisée (Loi 25, art. 12.1) : Le module d'assistance est un outil purement
--   informatif et documentaire. Il ne rend aucune décision automatisée produisant des effets
--   juridiques ou affectant de quelque manière que ce soit les personnes concernées.
-- Rétention technique du processeur Groq : Les requêtes transitant par l'API de Groq Inc. sont
--   traitées en mémoire vive. Conformément à la politique d'entreprise de Groq pour ses services
--   d'inférence API, les données sont conservées pour une durée technique maximale de 30 jours à des
--   fins exclusives de sécurité et de détection d'abus, sans réutilisation pour l'entraînement de
--   modèles.
-- Absence de conseil et décharge de responsabilité : Les réponses de l'IA sont générées de façon
--   probabiliste et automatisée. Elles ne constituent en aucun cas une promesse, un avis juridique, un
--   conseil d'expert ou une prise de position formelle de l'éditeur.
-- Mise en garde : Il est formellement recommandé aux utilisateurs de ne saisir aucun renseignement
--   personnel confidentiel ou sensible dans l'interface de clavardage IA.
+- Hébergement du calcul : Le moteur d’IA n’est pas hébergé par William Guindon. Par défaut, votre navigateur transmet directement votre question, des échanges récents utiles au contexte et des extraits documentaires publics à OVHcloud AI Endpoints. OVHcloud reçoit également votre adresse IP lors de cette connexion. Sa documentation officielle indique ne pas stocker les données utilisateur ; cet engagement est celui du fournisseur et ne doit pas être présenté comme une garantie portant sur toutes les infrastructures du parcours.
+
+- Indisponibilité : Si les services distants ne répondent pas, le site propose une réponse documentaire locale, sans envoyer une nouvelle requête à un autre fournisseur.
+
+- Historique local : Le clavardage enregistre la conversation dans le localStorage de votre navigateur. Le bouton d’effacement de l’historique permet de supprimer cette copie locale. Des échanges récents sont inclus dans les requêtes suivantes pour maintenir le contexte. Effacer la copie locale ne supprime pas les éventuelles données déjà traitées ou conservées par les prestataires. Le début de la conversation (jusqu’à 4 000 caractères) et des échanges récents sont transmis dans une limite de 24 messages et de 28 000 caractères. Le navigateur conserve jusqu’à 50 messages et le début de la conversation. Il n’y a pas de mémoire illimitée.
+
+- Limites de confidentialité : Aucun relais du site n’est utilisé pour les conversations. Les règles de conservation et les journaux techniques éventuels dépendent des prestataires concernés ; aucune absence globale de journalisation n’est garantie.
+
+- Identification et données sensibles : Aucun compte personnel ni clé API du visiteur n’est demandé par le clavardage. Cela ne rend pas les échanges anonymes : les prestataires traitent des informations de connexion et tout renseignement que vous saisissez. N’envoyez aucun renseignement personnel, médical ou confidentiel. L’importation de fichiers est désactivée.
+
+- Utilisation et vérification : Les réponses peuvent comporter des erreurs. Vous restez responsable de leur utilisation, de leur vérification et de leur diffusion ; consultez les sources primaires et documents originaux avant toute décision. L’assistant n’est ni un porte-parole de William Guindon ni un service de conseil juridique.
+
+- Absence de décision automatisée (Loi 25, art. 12.1) : Le module est informatif et documentaire. Il ne rend pas de décision automatisée produisant des effets juridiques ou affectant les personnes concernées.
 
 ## 6. Durée de Conservation des Renseignements Personnels
 
@@ -299,31 +284,23 @@ responsabilité quant à leurs pratiques respectives.
 
 ## 12. Communication de Renseignements Personnels à l'Extérieur du Québec (Loi 25, art. 17)
 
-Conformément à l'article 17 de la Loi sur la protection des renseignements personnels dans le
-secteur privé du Québec (modifiée par la Loi 25), William Guindon vous informe que certains
-renseignements personnels ou métadonnées techniques peuvent être communiqués, hébergés ou traités à
-l'extérieur du Québec (notamment aux États-Unis, en Suisse et dans l'Union européenne) par le
-truchement de ses fournisseurs d'infrastructure et partenaires spécialisés :
-- États-Unis : Cloudflare, Inc. (réseau de diffusion, sécurité et Workers d'inférence), GitHub Inc.
--   (hébergement des fichiers statiques publics), Cal.com, Inc. (planification de rendez-vous),
--   Short.cm Inc. (redirection technique des liens courts wg.s.gy ) et Groq Inc. (inférence
--   transitoire de requêtes IA sans conservation durable).
-- Suisse : Infomaniak Network SA (plateforme SwissTransfer pour l'échange optionnel de dossiers
--   volumineux).
+Conformément à l'article 17 de la Loi sur la protection des renseignements personnels dans le secteur privé du Québec (modifiée par la Loi 25), William Guindon vous informe que certains renseignements personnels ou métadonnées techniques peuvent être communiqués, hébergés ou traités à l'extérieur du Québec (notamment aux États-Unis, en Suisse et dans l'Union européenne) par le truchement de ses fournisseurs d'infrastructure et partenaires spécialisés :
+
+- États-Unis : Cloudflare, Inc. (réseau de diffusion, sécurité et services techniques), GitHub Inc. (hébergement des fichiers statiques publics), Cal.com, Inc. (planification de rendez-vous), Short.cm Inc. (redirection technique des liens courts wg.s.gy).
+
+- Suisse : Infomaniak Network SA (plateforme SwissTransfer pour l'échange optionnel de dossiers volumineux).
+
 - Union européenne : Umami Cloud / hébergement des statistiques cookieless anonymisées.
 
-Évaluation des facteurs relatifs à la vie privée (ÉFVP) : Conformément aux exigences strictes de
-l'article 17 de la Loi 25, une évaluation des facteurs relatifs à la vie privée a été menée
-préalablement à la communication de renseignements hors Québec. Cette évaluation a conclu que les
-renseignements bénéficient d'un niveau de protection équivalent aux principes consacrés par la
-législation québécoise, eu égard :
-- À la sensibilité très circonscrite des renseignements traités (navigation publique, métriques réseau
--   éphémères, correspondance volontaire) ;
-- Aux finalités techniques limitées et proportionnées (sécurité anti-DDoS, distribution web rapide,
--   intégrité documentaire) ;
-- Aux garanties contractuelles et mesures de sécurité cryptographiques éprouvées déployées par les
--   prestataires (chiffrement TLS 1.3 de bout en bout, certifications SOC 2 / ISO 27001, politique
--   d'absence de profilage commercial) ;
+Évaluation des facteurs relatifs à la vie privée (ÉFVP) :
+Conformément aux exigences strictes de l'article 17 de la Loi 25, une évaluation des facteurs relatifs à la vie privée a été menée préalablement à la communication de renseignements hors Québec. Cette évaluation a conclu que les renseignements bénéficient d'un niveau de protection équivalent aux principes consacrés par la législation québécoise, eu égard :
+
+- À la sensibilité très circonscrite des renseignements traités (navigation publique, métriques réseau éphémères, correspondance volontaire) ;
+
+- Aux finalités techniques limitées et proportionnées (sécurité anti-DDoS, distribution web rapide, intégrité documentaire) ;
+
+- Aux garanties contractuelles et mesures de sécurité cryptographiques éprouvées déployées par les prestataires (chiffrement TLS 1.3 de bout en bout, certifications SOC 2 / ISO 27001, politique d'absence de profilage commercial) ;
+
 - Au cadre légal de protection des juridictions concernées.
 
 ## 13. Modification de la Politique

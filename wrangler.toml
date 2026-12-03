@@ -8,13 +8,7 @@ routes = [
   { pattern = "www.williamguindon.me/api/groq-chat*", zone_name = "williamguindon.me" }
 ]
 
-[vars]
-GROQ_MODEL = "openai/gpt-oss-120b"
-GROQ_MODEL_FAST = "openai/gpt-oss-20b"
-GROQ_MODEL_LOW = "openai/gpt-oss-20b"
-GROQ_MODEL_NORMAL = "openai/gpt-oss-20b"
-GROQ_MODEL_MEDIUM = "qwen/qwen3.8-27b"
-GROQ_MODEL_EXPERT = "openai/gpt-oss-120b"
+# La route historique ci-dessus répond uniquement HTTP 410 (aucune inférence).
 
 # Worker Email d'archivage probatoire (archive@williamguindon.me)
 # Déploiement : npm run deploy:worker:archive (wrangler deploy --env archive-probatoire)

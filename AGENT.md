@@ -139,8 +139,8 @@ protection de la Grande Tourbière de Blainville. Licence CC BY-NC-ND 4.0.
 **Conséquence directe :** aucune date, aucun chiffre, aucun article de loi, aucune citation ne peut
 être inventé, arrondi ou « amélioré ». Ce qui manque est écrit comme manquant.
 
-**Stack :** HTML/CSS/JS statique, sans framework ni build. Une seule fonction serveur
-(`netlify/functions/groq-chat.js`). Données dans `status.json` et `data/*.json`.
+**Stack :** HTML/CSS/JS statique, sans framework ni build. Chat OVHcloud direct et Workers Cloudflare
+spécialisés (archives probatoires et cartes OpenGraph). Données dans `status.json` et `data/*.json`.
 GitHub Actions pour la CI et la synchronisation.
 
 **Avant de travailler, lire :** `AGENTS.md` — architecture réelle, commandes de validation,
@@ -150,8 +150,8 @@ règles propres au dépôt, bugs connus.
 fait la CI), puis existence réelle de tout chemin référencé dans `sw.js` et `sitemap.xml`.
 
 **Conventions :** commits en Conventional Commits **français** ; données bilingues `_fr` / `_en` ;
-commentaires et messages utilisateur en français ; ne jamais affaiblir la CSP ni la liste blanche
-de domaines de la fonction Groq ; **pages dédiées traduites :** répercuter systématiquement les créations
+commentaires et messages utilisateur en français ; ne jamais affaiblir la CSP ni les protections
+des Workers actifs ; **pages dédiées traduites :** répercuter systématiquement les créations
 et modifications substantielles de pages dans les pages dédiées traduites dans la langue (`/en/` pour l'anglais,
 `/es/` pour l'espagnol) avec une terminologie juridique et environnementale exacte et rigoureuse (non issue
 d'une simple traduction automatique approximative).
