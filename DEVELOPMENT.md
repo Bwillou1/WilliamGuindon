@@ -1,0 +1,71 @@
+# Développement & déploiement — williamguindon.me
+
+Ce document complète `README.md`, `AGENT.md` et `AGENTS.md` pour l'installation en local,
+l'exécution des contrôles d'intégrité / tests unitaires et le déploiement des Workers Cloudflare.
+
+## Prérequis
+
+- Node.js >= 20 (`package.json` déclare `engines.node >= 20`)
+- `wrangler` (CLI Cloudflare) pour déployer les Workers
+- Python 3.x (validation JSON/XML en CI et scripts d'internationalisation)
+
+## Scripts npm principaux
+
+| Commande | Rôle |
+| --- | --- |
+| `npm test` | Exécute `scripts/validate-assets.js` (assets critiques, `sw.js`, licences tierces, CVE-2024-4367, liens internes, SEO, parité `openapi.json`) puis la suite unitaire `node --test scripts/*.test.js`. |
+| `npm run test:unit` | Exécute uniquement les tests unitaires Node (`scripts/*.test.js`). |
+| `npm run validate` | Exécute uniquement `node scripts/validate-assets.js`. |
+| `npm run lint` | Exécute ESLint avec `.eslintrc.js` (identique au job `.github/workflows/eslint.yml`). |
+| `npm run sync:cec` | `node scripts/sync-cec.js` — met à jour `status.json` (exécuté par CI). |
+| `npm run generate:api` | `node scripts/generate-corpus-api.js` — régénère le corpus public et resynchronise `openapi.json` ↔ `api/openapi.json` ainsi que `apis.json` ↔ `.well-known/apis.json`. |
+| `npm run update:dates` | Simulation sans écriture (`dry-run` par défaut) des dates dynamiques (âge au 3 août, millésime CCE à Noël). |
+| `npm run update:dates:write` | Applique sur disque les remplacements de dates dynamiques (`--write`). |
+| `npm run deploy:worker` | `wrangler deploy` — déploie `workers/groq-chat.js` (environnement par défaut de `wrangler.toml`). |
+| `npm run deploy:worker:archive` | `wrangler deploy --env archive-probatoire` — déploie `workers/archive-probatoire.js`. |
+| `npm run deploy:worker:og` | `wrangler deploy --env og-card` — déploie `workers/og-card.ts`. |
+
+## Variables d'environnement et secrets
+
+Aucun secret n'est commité dans le dépôt (vérifié par Gitleaks dans `.github/workflows/ci.yml`).
+Ils sont injectés via GitHub Secrets (CI) ou `wrangler secret put` (Cloudflare Workers).
+
+| Variable | Composant | Requis ? | Usage |
+| --- | --- | --- | --- |
+| `GROQ_API_KEY` | Worker `groq-chat` | Oui | Clé API Groq pour l'assistant documentaire et la traduction de secours. |
+| `GROQ_MODEL`, `GROQ_MODEL_FAST`, `GROQ_MODEL_LOW`, `GROQ_MODEL_NORMAL`, `GROQ_MODEL_MEDIUM`, `GROQ_MODEL_EXPERT` | Worker `groq-chat` (`wrangler.toml [vars]`) | Non (défauts définis) | Sélection des modèles primaires et de repli. |
+| `RATE_LIMITER` | Worker `groq-chat` (binding Cloudflare optionnel) | Non | Binding Cloudflare Rate Limiting distribué ; repli automatique sur la fenêtre glissante bornée par isolat (regroupement IPv6 `/64`). |
+| `GITHUB_ARCHIVE_TOKEN` | Worker `archive-probatoire` | Oui | Jeton GitHub ayant droit d'écriture vers le dépôt d'archivage privé. |
+| `GITHUB_ARCHIVE_REPO` | Worker `archive-probatoire` | Oui | Cible `owner/repo` du coffre d'archivage probatoire. |
+| `REPAIR_SECRET` | Worker `archive-probatoire` | Oui | Secret requis en temps constant sur `POST /repair` (en-tête `X-Repair-Token` ou `Authorization: Bearer`) et sur le déclencheur courriel `REPARER-ARCHIVES` (avec vérification stricte de l'expéditeur + SPF/DKIM). En son absence, toute action de réparation est refusée (*fail-closed*). |
+| `SITE_TITLE` | Worker `og-card` (`[env.og-card.vars]`) | Non | Titre par défaut des cartes OpenGraph SVG dynamiques. |
+| `AHREFS_API_TOKEN` | `scripts/sentinel-bot.js` | Non | Jeton d'audit Ahrefs (bascule en audit structurel local s'il est absent). |
+| `CDSE_CLIENT_ID`, `CDSE_CLIENT_SECRET` | `update_image.py` (`update.yml`) | Oui (CI satellite) | Identifiants Copernicus Data Space Ecosystem (Sentinel-2). |
+| `RELEASE_CCE_DECISION` | `scripts/sync-cec.js` | Non | Positionner à `true` pour lever l'embargo éditorial au-delà du 6e jalon CCE. |
+
+## Déploiement des Workers Cloudflare
+
+1. **`workers/groq-chat.js`** — Assistant documentaire SEM-26-003 (`/api/groq-chat*`).
+   ```bash
+   wrangler secret put GROQ_API_KEY
+   npm run deploy:worker
+   ```
+2. **`workers/archive-probatoire.js`** — Scellement probatoire des courriels (`[env.archive-probatoire]`, `workers_dev = false`).
+   ```bash
+   wrangler secret put GITHUB_ARCHIVE_TOKEN --env archive-probatoire
+   wrangler secret put GITHUB_ARCHIVE_REPO --env archive-probatoire
+   wrangler secret put REPAIR_SECRET --env archive-probatoire
+   npm run deploy:worker:archive
+   ```
+   Puis associer l'adresse `archive@williamguindon.me` à `williamguindon-archive-probatoire` dans *Cloudflare Dashboard → Email → Email Routing → Email Workers*.
+3. **`workers/og-card.ts`** — Générateur SVG OpenGraph (`/api/og-card*`, `[env.og-card]`).
+   ```bash
+   npm run deploy:worker:og
+   ```
+
+## Qualité de code & vérifications avant commit
+
+```bash
+npm test
+npm run lint
+```

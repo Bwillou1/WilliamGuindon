@@ -8,6 +8,26 @@ const PETITION_URL = "https://www.change.org/p/environnement-canada-levez-le-blo
 const PETITION_GOAL = 1500; // Objectif de 1500 signatures fixé par William Guindon
 const FB_PAGE_URL = "https://www.facebook.com/williamguindon.officiel";
 const STATUS_FILE_PATH = path.join(__dirname, '..', 'status.json');
+// Échéance légale de 60 jours prévue à l'art. 24.27(4) ACEUM (16 octobre 2026).
+// Constatée écoulée par la Notification 89/PP du 25 nov. 2026, qui somme le Canada
+// de répondre « dans les meilleurs délais » sans fixer de nouvelle date calendaire.
+const STATUTORY_60D_DEADLINE = "2026-10-16T23:59:59-04:00";
+
+/**
+ * Calcule de façon cohérente la progression des étapes CCE (évite toute divergence
+ * arithmétique comme 4/5 = 85 % et s'aligne sur etapes_completees / etapes_total).
+ */
+function computeProgression(stepsDone, stepsTotal) {
+  const actuelle = Number.isFinite(stepsDone) && stepsDone >= 0 ? stepsDone : 4;
+  const total = Number.isFinite(stepsTotal) && stepsTotal > 0 ? stepsTotal : 10;
+  const clamped = Math.min(actuelle, total);
+  const pourcentage = Math.round((clamped / total) * 100);
+  return {
+    actuelle: clamped,
+    total,
+    pourcentage
+  };
+}
 
 /**
  * Extrait la chronologie et les documents depuis le HTML officiel de la CCE
@@ -68,7 +88,8 @@ async function syncDossierStatus() {
     titre_en: "Hazardous Waste Disposal in Blainville",
     etat_fr: "Notification CCE du 25 nov. 2026 (89/PP) : Rejet de l'exception procédurale du Canada (art. 24.27(4)(a)) · Sommation de déposer la réponse sur le fond (délai de 60 jours écoulé)",
     etat_en: "CEC Notification of Nov 25, 2026 (89/PP): Canada's procedural objection rejected (Art. 24.27(4)(a)) · Party ordered to submit merits response (60-day deadline expired)",
-    prochaine_echeance: "2026-10-16T23:59:59-04:00",
+    prochaine_echeance: STATUTORY_60D_DEADLINE,
+    echeance_depassee: Date.now() > new Date(STATUTORY_60D_DEADLINE).getTime(),
     echeance_libelle_fr: "Délai légal de 60 jours écoulé (art. 24.27(4) ACEUM) · Le Canada est sommé par la CCE (25 nov. 2026, 89/PP) de déposer sa réponse sur le fond dans les meilleurs délais",
     echeance_libelle_en: "60-day statutory deadline expired (Art. 24.27(4) CUSMA) · Canada ordered by the CEC (Nov 25, 2026, 89/PP) to submit its merits response without delay",
     derniere_mise_a_jour: "25 novembre 2026",
@@ -88,11 +109,7 @@ async function syncDossierStatus() {
       reponse_canada_fr: "https://williamguindon.me/viewer.html?file=assets/docs/72-rsp_fr.pdf",
       accuse_reception_cce_fr: "https://williamguindon.me/viewer.html?file=assets/docs/73-rec_fr.pdf"
     },
-    progression: {
-      actuelle: 4,
-      total: 5,
-      pourcentage: 85
-    },
+    progression: computeProgression(4, 10),
     registre_url_fr: REGISTRY_URL_FR,
     registre_url_en: REGISTRY_URL_EN,
     legislation_fr: [
@@ -279,6 +296,12 @@ async function syncDossierStatus() {
     });
   }
 
+  // Aligne systématiquement `progression` sur les étapes officielles de la CCE
+  data.progression = computeProgression(
+    data.cce_officiel?.etapes_completees,
+    data.cce_officiel?.etapes_total
+  );
+
   // 4. Synchronisation en direct du compteur de la pétition Change.org
   try {
     const petitionRes = await fetch(PETITION_URL, {
@@ -346,9 +369,11 @@ async function syncDossierStatus() {
     existingData.cce_officiel?.derniere_modif_wp !== data.cce_officiel?.derniere_modif_wp ||
     existingData.cce_officiel?.etapes_completees !== data.cce_officiel?.etapes_completees ||
     existingData.cce_officiel?.total_pieces_officielles !== data.cce_officiel?.total_pieces_officielles ||
+    existingData.progression?.pourcentage !== data.progression?.pourcentage ||
     JSON.stringify(existingData.cce_officiel?.timeline_fr) !== JSON.stringify(data.cce_officiel?.timeline_fr) ||
     existingData.etat_fr !== data.etat_fr ||
-    existingData.prochaine_echeance !== data.prochaine_echeance;
+    existingData.prochaine_echeance !== data.prochaine_echeance ||
+    existingData.echeance_depassee !== data.echeance_depassee;
 
   if (hasChanged) {
     data.timestamp_sync = new Date().toISOString();
@@ -357,13 +382,14 @@ async function syncDossierStatus() {
   } else {
     console.log(`[${new Date().toISOString()}] Aucun changement détecté depuis la CCE. status.json inchangé (évite les commits fantômes).`);
   }
-
-  // Synchronisation des dates dynamiques (âge au 3 août, accords CCE à Noël)
-  try {
-    require('./update-dynamic-dates');
-  } catch (e) {
-    console.warn("Notice : Échec synchronisation dates dynamiques :", e.message);
-  }
 }
 
-syncDossierStatus();
+if (require.main === module) {
+  syncDossierStatus();
+}
+
+module.exports = {
+  parseCECTimeline,
+  computeProgression,
+  syncDossierStatus
+};

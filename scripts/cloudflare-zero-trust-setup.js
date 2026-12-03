@@ -29,7 +29,7 @@
 'use strict';
 
 const https = require('https');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 
 // Configuration
 const CF_API_BASE = 'https://api.cloudflare.com/client/v4';
@@ -381,7 +381,7 @@ async function main() {
     const testUrl = `https://${DOMAIN_NAME}${route.path}`;
     console.log(`${c.bright}Test : ${testUrl}${c.reset}`);
     try {
-      const curlOutput = execSync(`curl -sI -m 10 "${testUrl}"`, { encoding: 'utf-8' });
+      const curlOutput = execFileSync('curl', ['-sI', '-m', '10', testUrl], { encoding: 'utf-8' });
       const firstLine = curlOutput.split('\n')[0].trim();
       const locationHeader = curlOutput.split('\n').find(l => l.toLowerCase().startsWith('location:'));
       
