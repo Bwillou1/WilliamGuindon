@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-function loadChatAiWithMockFetch(fetchImpl, customNowFn) {
+function loadChatAiWithMockFetch(fetchImpl, customNowFn, withoutPurifier = false) {
   const code = fs.readFileSync(path.resolve(__dirname, '..', 'assets', 'js', 'chat-ai.js'), 'utf8');
   const timers = [];
 
@@ -24,7 +24,7 @@ function loadChatAiWithMockFetch(fetchImpl, customNowFn) {
     __WG_ENABLE_AI_TEST_HOOK: true,
     location: { pathname: '/index.html', hostname: 'williamguindon.me', search: '', hash: '', protocol: 'https:' },
     addEventListener() {},
-    DOMPurify: { sanitize: (s) => s }
+    DOMPurify: withoutPurifier ? undefined : { sanitize: (s) => s }
   };
 
   const documentObj = {
@@ -348,3 +348,21 @@ test('chat-ai.js & site : verrouillage moteur sans clés API perso, politique pr
 });
 
 
+
+
+test('chat-ai.js : sans DOMPurify, restaure l’historique en texte seulement', () => {
+  const chat = loadChatAiWithMockFetch(async () => ({ ok: false }), undefined, true);
+  const target = { innerHTML: 'inchangé', textContent: '' };
+  const malicious = '<img src=x onerror=alert(1)>';
+  chat.restoreHistoryContent(target, { html: malicious, text: malicious });
+  assert.equal(target.innerHTML, 'inchangé');
+  assert.equal(target.textContent, malicious);
+  chat.restoreHistoryContent(target, { html: '<script>alert(1)</script>' });
+  assert.equal(target.innerHTML, 'inchangé');
+  assert.equal(target.textContent, '<script>alert(1)</script>');
+});
+
+test('chat-ai.js : le nettoyage d’historique ne décode pas récursivement les entités', () => {
+  const chat = loadChatAiWithMockFetch(async () => ({ ok: false }));
+  assert.equal(chat.stripPreviousThinkingFromHistory('&amp;lt;script&amp;gt;'), '&amp;lt;script&amp;gt;');
+});

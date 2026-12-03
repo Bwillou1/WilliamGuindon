@@ -920,20 +920,27 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
 
     function stripPreviousThinkingFromHistory(rawTextOrHtml) {
       if (!rawTextOrHtml) return '';
-      return String(rawTextOrHtml)
+      const withoutThinking = String(rawTextOrHtml)
         .replace(/<details[^>]*class=["'][^"']*ai-thinking-box[^"']*["'][^>]*>[\s\S]*?<\/details>/gi, '')
         .replace(/<think>[\s\S]*?(?:<\/think>|$)/gi, '')
-        .replace(/<thought>[\s\S]*?(?:<\/thought>|$)/gi, '')
-        .replace(/<br\s*\/?>/gi, '\n')
-        .replace(/<\/p>/gi, '\n\n')
-        .replace(/<[^>]+>/g, '')
-        .replace(/&nbsp;/g, ' ')
-        .replace(/&amp;/g, '&')
-        .replace(/&lt;/g, '<')
-        .replace(/&gt;/g, '>')
-        .replace(/&quot;/g, '"')
-        .replace(/&#39;/g, "'")
-        .trim();
+        .replace(/<thought>[\s\S]*?(?:<\/thought>|$)/gi, '');
+      // Extraction de texte uniquement : ce résultat ne doit jamais servir de HTML.
+      if (typeof DOMParser !== 'undefined') {
+        const parsed = new DOMParser().parseFromString(withoutThinking, 'text/html');
+        return (parsed.body.textContent || '').trim();
+      }
+      return withoutThinking.trim();
+    }
+
+    function restoreHistoryContent(target, item) {
+      if (typeof window.DOMPurify !== 'undefined' && typeof window.DOMPurify.sanitize === 'function') {
+        target.innerHTML = window.DOMPurify.sanitize(item.html, {
+          ADD_TAGS: ['details', 'summary'], ADD_ATTR: ['target', 'rel', 'style', 'open', 'class']
+        });
+      } else {
+        // Sans assainisseur, ne jamais réinterpréter l'historique stocké comme HTML.
+        target.textContent = typeof item.text === 'string' ? item.text : item.html;
+      }
     }
 
     function renderReplyWithFullThinking(answerMarkdown, reasoningText, modelLabel) {
@@ -1573,9 +1580,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
 
                 const textDiv = document.createElement('div');
                 if (typeof item.html === 'string' && item.html.trim()) {
-                  textDiv.innerHTML = typeof window.DOMPurify !== 'undefined' && typeof window.DOMPurify.sanitize === 'function'
-                    ? window.DOMPurify.sanitize(item.html, { ADD_TAGS: ['details', 'summary'], ADD_ATTR: ['target', 'rel', 'style', 'open', 'class'] })
-                    : item.html;
+                  restoreHistoryContent(textDiv, item);
                 } else {
                   const rawText = typeof item.text === 'string' ? item.text : '';
                   textDiv.innerHTML = formatAiResponse(rawText);
@@ -1921,6 +1926,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
         extractReasoningAndAnswer,
         renderReplyWithFullThinking,
         stripPreviousThinkingFromHistory,
+        restoreHistoryContent,
         cleanReasoningTags,
         isClientPromptInjection,
         ensureLlmsCorpusLoaded,

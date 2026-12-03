@@ -367,12 +367,19 @@ if (stbText) {
 
 console.log('Parsed authentic sent/received messages (sans brouillons ni traceurs):', rawMessages.length);
 
+// Échapper les données textuelles avant toute insertion de balisage de présentation.
+function escapeHtmlText(value) {
+  return String(value || '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[ch]);
+}
+
 // Fonction d'assainissement et de protection des données (Loi 25 et protection de la vie privée)
 function sanitizeText(str) {
   if (!str) return '';
   let s = cleanAddressAndNames(str);
   s = cleanPrivacyAndAge(s);
-  return s
+  return escapeHtmlText(s)
     .replace(/\+1\s*\(?514\)?\s*808-3727/g, '<span class="cx" title="Donnée protégée : Ligne téléphonique privée">[Téléphone personnel non publié]</span>')
     .replace(/514-808-3727/g, '<span class="cx" title="Donnée protégée : Ligne téléphonique privée">[Téléphone personnel non publié]</span>')
     .replace(/marianne\s+d[eé]pelteau[^\s,.<>)]*/gi, '<span class="cx" title="Donnée protégée : Renseignement personnel">[Nom protégé]</span>')
@@ -685,7 +692,7 @@ function renderRow(t) {
     <div class="row" data-tid="${t.tid}" data-cat="${t.category}" data-key="${t.isKey ? '1' : '0'}" data-stablex="${t.isStablex ? '1' : '0'}" role="button" tabindex="0">
       <div class="cb" title="Sélectionner" aria-label="Sélectionner la conversation"></div>
       <div class="st ${t.isKey ? 'on' : ''}" title="${t.isKey ? 'Élément clé du dossier probatoire' : 'Ajouter une étoile'}">${SVG_ICONS.star}</div>
-      <div class="who" title="${t.participants}">
+      <div class="who" title="${escapeHtmlText(t.participants)}">
         <span class="who-name">${t.participants}</span>
         ${t.messagesCount > 1 ? `<span class="count-tag">${t.messagesCount}</span>` : ''}
       </div>
@@ -700,7 +707,7 @@ function renderRow(t) {
           <span class="pill-dot"></span>
           <span>${t.catLabel}</span>
         </span>
-        <span class="subj-text" title="${t.subject}">${t.subject}</span>
+        <span class="subj-text" title="${escapeHtmlText(t.subject)}">${t.subject}</span>
         <span class="snip"> — ${t.snippet}…</span>
       </div>
       <div class="date">${t.shortDate}</div>
