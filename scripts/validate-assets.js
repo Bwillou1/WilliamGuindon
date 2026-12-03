@@ -5,6 +5,10 @@ console.log('=== Vérification de l\'intégrité des assets et du Service Worker
 
 // 1. Vérification des fichiers de base
 const CORE_FILES = [
+  'assets/js/liam-cards.js',
+  'assets/js/liam-cards-gallery.js',
+  'assets/css/liam-cards.css',
+  'liam-cartes.html',
   'index.html',
   'agir.html',
   'partager.html',
@@ -415,6 +419,7 @@ if (fs.existsSync(robotsPath)) {
 
 // 7.2 Vérification de l'absence de noindex accidentel sur les pages publiques
 const PRIVATE_NOINDEX_PAGES = new Set([
+  'liam-cartes.html', // Galerie publique non indexée, volontairement hors navigation.
   'admin.html',
   'console-admin.html',
   'editeur.html',

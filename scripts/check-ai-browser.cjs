@@ -161,7 +161,8 @@ const server = http.createServer((req,res) => {
         const bubble=page.locator('.ai-chat-bubble.bot').last();
         await bubble.locator(`[data-liam-card="${ids[index]}"]`).waitFor({state:'attached'});
         assert.equal(await bubble.getAttribute('aria-busy'),'false');
-        assert.match(await bubble.locator('.ai-route-badge').innerText(),/sans appel IA|no AI request|sin consulta de IA/,queries[index]);
+        assert.equal(await bubble.locator('.ai-route-badge').count(),0,queries[index]);
+        assert.doesNotMatch(await bubble.innerText(),/sans appel IA|no AI request|sin consulta de IA/);
         assert.equal(providerRequests.length,0,queries[index]);
         assert.equal(await page.locator('.ai-modal-card').evaluate(el=>el.scrollWidth>el.clientWidth),false,ids[index]+' overflow '+width);
       }
@@ -227,6 +228,97 @@ const server = http.createServer((req,res) => {
       if(errors.length) console.log('Recherche Pagefind : compilation WASM bloquée par la CSP existante (hors cartes).');
       await page.close();
       console.log(`Cartes Liam ${language} ${width}px : 12 intentions locales sans fournisseur, actions, variantes, historique, analyse IA et complément : OK`);
+    }
+
+    // Clavier iOS : simulation du visualViewport rétréci/panné. Ce test ne
+    // remplace pas une validation matérielle Safari, mais garde la géométrie.
+    for (const [width,height] of [[390,844],[320,740]]) {
+      const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true});
+      const requests=[];
+      await page.addInitScript(()=>{
+        const viewport=new EventTarget();
+        Object.assign(viewport,{height:window.innerHeight,offsetTop:0,offsetLeft:0,scale:1});
+        Object.defineProperty(window,'visualViewport',{configurable:true,value:viewport});
+        window.__liamViewport=viewport;
+      });
+      await page.route('**/*',async route=>{
+        const url=new URL(route.request().url());
+        if(url.hostname==='oai.endpoints.kepler.ai.cloud.ovh.net') {
+          requests.push(route.request().postDataJSON());
+          const event=(content,finish_reason=null)=>'data: '+JSON.stringify({choices:[{delta:{content},finish_reason}]})+'\n\n';
+          return route.fulfill({contentType:'text/event-stream',body:event('*con')+event('tact*','stop')+'data: [DONE]\n\n'});
+        }
+        return url.hostname==='localhost'?route.continue():route.abort();
+      });
+      await page.goto(`http://localhost:${port}/index.html`,{waitUntil:'domcontentloaded'});
+      await page.waitForFunction(()=>typeof window.openAiChat==='function');
+      await page.evaluate(()=>window.openAiChat());
+      await page.locator('#ai-policy-accept-btn').click();
+      assert.equal(await page.locator('#ai-modal-title').innerText(),'Liam Assistant');
+      for(const [height,offsetTop] of [[420,32],[340,0],[300,48]]) {
+        await page.locator('#ai-user-input').focus();
+        await page.evaluate(({height,offsetTop})=>{
+          Object.assign(window.__liamViewport,{height,offsetTop});
+          window.__liamViewport.dispatchEvent(new Event('resize'));
+          window.__liamViewport.dispatchEvent(new Event('scroll'));
+        },{height,offsetTop});
+        await page.waitForFunction(()=>document.querySelector('.ai-modal-overlay').classList.contains('ai-keyboard-open'));
+        await page.waitForFunction(height=>Math.abs(document.querySelector('.ai-modal-overlay').getBoundingClientRect().height-height)<2,height);
+        const metrics=await page.evaluate(()=>{
+          const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height};};
+          return {overlay:rect('.ai-modal-overlay'),card:rect('.ai-modal-card'),messages:rect('#ai-chat-box'),input:rect('#ai-chat-form'),backdrop:rect('.ai-mobile-backdrop'),
+            bg:getComputedStyle(document.querySelector('.ai-modal-overlay')).backgroundColor,
+            cardBg:getComputedStyle(document.querySelector('.ai-modal-card')).backgroundColor,
+            backdropBg:getComputedStyle(document.querySelector('.ai-mobile-backdrop')).backgroundColor,
+            questionsOpen:document.querySelector('#ai-pills-details').open,
+            consent:getComputedStyle(document.querySelector('.ai-send-consent-compact')).display,
+            overflow:document.querySelector('.ai-modal-card').scrollWidth>document.querySelector('.ai-modal-card').clientWidth};
+        });
+        assert.ok(Math.abs(metrics.overlay.top-offsetTop)<2,JSON.stringify(metrics));
+        assert.ok(metrics.messages.height>=140,JSON.stringify(metrics));
+        assert.ok(metrics.input.bottom<=offsetTop+height+1,JSON.stringify(metrics));
+        assert.ok(metrics.messages.bottom<=metrics.input.top+1,JSON.stringify(metrics));
+        assert.equal(metrics.questionsOpen,false);
+        assert.equal(metrics.consent,'block');
+        assert.equal(metrics.overflow,false);
+        for(const color of [metrics.bg,metrics.cardBg,metrics.backdropBg]) {assert.match(color,/^rgb\(/);assert.notEqual(color,'rgba(0, 0, 0, 0)');}
+      }
+      await page.screenshot({path:`.cache/ai-browser/liam-keyboard-${width}.png`});
+      // Le clavier ne doit pas faire réapparaître les panneaux au clic Envoyer.
+      await page.locator('#ai-user-input').fill('Je souhaite échanger avec le jeune auteur de cette démarche.');
+      await page.locator('#ai-send-btn').click();
+      await page.locator('.ai-chat-bubble.bot').last().locator('[data-liam-card="contact"]').waitFor({state:'attached'});
+      assert.equal(requests.length,1);
+      const answer=page.locator('.ai-chat-bubble.bot').last();
+      assert.doesNotMatch(await answer.innerText(),/\*contact\*|sans appel|no AI request/);
+      assert.equal(await answer.locator('[data-liam-card]').count(),1);
+      const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('wg_ai_chat_history_native')).at(-1));
+      assert.equal(saved.cardOnly,true);
+      assert.equal(saved.cards[0].id,'contact');
+      assert.equal(saved.html,'');
+      await page.evaluate(()=>{
+        Object.assign(window.__liamViewport,{height:window.innerHeight,offsetTop:0});
+        window.__liamViewport.dispatchEvent(new Event('resize'));
+      });
+      await page.waitForFunction(()=>!document.querySelector('.ai-modal-overlay').classList.contains('ai-keyboard-open'));
+      await page.locator('.ai-modal-close').click();
+      await page.waitForFunction(()=>document.body.style.position!=='fixed');
+      assert.equal(await page.locator('.ai-mobile-backdrop').isVisible(),false);
+      await page.close();
+      console.log(`Clavier simulé ${width}px : viewport 420/340/300px et décalage, fond opaque, historique ≥140px, consentement compact, commande *contact* validée : OK`);
+    }
+    {
+      const page=await browser.newPage({viewport:{width:1100,height:900}});
+      await page.route('**/*',route=>new URL(route.request().url()).hostname==='localhost'?route.continue():route.abort());
+      await page.goto(`http://localhost:${port}/liam-cartes.html`,{waitUntil:'domcontentloaded'});
+      assert.equal(await page.locator('[data-liam-card]').count(),12);
+      assert.match(await page.locator('meta[name="robots"]').getAttribute('content'),/noindex/);
+      await page.locator('#gallery-mode').selectOption('contact');
+      assert.equal(await page.locator('[data-liam-card="contact"]').count(),10);
+      await page.locator('#gallery-language').selectOption('en');
+      assert.equal(await page.locator('[data-liam-card="contact"]').count(),10);
+      await page.close();
+      console.log('Galerie non indexée : catalogue commun, 12 cartes et 10 variantes contact : OK');
     }
 
     // Régression signalée : délai énorme et fausses références juridiques.
