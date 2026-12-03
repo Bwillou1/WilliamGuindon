@@ -697,3 +697,86 @@ test('preuve documentaire : langue de la demande EN/ES conservée, titres franç
   assert.match(spanish,/Referencias verificadas/);
   assert.match(spanish,/Loi canadienne sur la protection de l’environnement/);
 });
+
+test('bibliothèque texte : TXT individuels et fichier regroupé contiennent les mêmes pages que les JSON', () => {
+  const root = path.resolve(__dirname,'..');
+  const manifest = JSON.parse(fs.readFileSync(path.join(root,'data/ai-documents/manifest.json'),'utf8'));
+  const bundle = fs.readFileSync(path.join(root,manifest.bundle),'utf8');
+  const catalogue = fs.readFileSync(path.join(root,manifest.catalogue),'utf8');
+  assert.equal(manifest.version,2);
+  assert.equal(manifest.documents.length,10);
+  for (const entry of manifest.documents) {
+    const doc = JSON.parse(fs.readFileSync(path.join(root,entry.path),'utf8'));
+    const txt = fs.readFileSync(path.join(root,entry.txt),'utf8');
+    assert.ok(catalogue.includes(entry.txt));
+    assert.ok(txt.includes(entry.sha256));
+    assert.ok(bundle.includes(txt.trim()));
+    for (const page of doc.pages) {
+      assert.ok(txt.includes(`[DOCUMENT ${entry.id} | PAGE PDF ${page.page}/${doc.pages.length} |`));
+      if (page.available) assert.ok(txt.includes(page.text));
+      else assert.ok(txt.includes(page.unavailableReason));
+    }
+  }
+});
+
+test('bibliothèque texte : page de garde SEM exclue et coordonnées non reprises dans les transcriptions', () => {
+  const root = path.resolve(__dirname,'..','data/ai-documents');
+  const sem = JSON.parse(fs.readFileSync(path.join(root,'sem-revisee-fr.json'),'utf8'));
+  assert.equal(sem.pages.length,15);
+  assert.equal(sem.pages[0].available,false);
+  assert.equal(sem.pages[0].text,'');
+  assert.match(sem.pages[0].unavailableReason,/caviardage/);
+  assert.ok(sem.pages.slice(1).every(page=>page.available));
+  const petition = JSON.parse(fs.readFileSync(path.join(root,'0546-petition-fr.json'),'utf8'));
+  assert.equal(petition.pages[0].available,false);
+  assert.equal(petition.pages[1].available,false);
+  for (const file of fs.readdirSync(root).filter(name=>/\.(txt|json)$/.test(name))) {
+    const text = fs.readFileSync(path.join(root,file),'utf8');
+    assert.doesNotMatch(text,/[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}/,file);
+    assert.doesNotMatch(text,/\b[A-Z]\d[A-Z][ \t]?\d[A-Z]\d\b/,file);
+  }
+});
+
+test('recherche documentaire : SEM, déterminations, Canada, BVG et faute BGV sont reconnus', async () => {
+  const api = loadChatAiWithMockFetch(async () => ({}),undefined,false,true);
+  for (const [query,expected] of [
+    ['Ma SEM','sem-revisee-fr'],
+    ['Ma communication révisée','sem-revisee-fr'],
+    ['La détermination du Secrétariat','62-det-fr'],
+    ['La première détermination du 3 juin','premiere-det-fr'],
+    ['La réponse du Canada','72-rsp-fr'],
+    ['Les réponses BGV','0546-eccc-fr'],
+    ['Le texte de la pétition BVG','0546-petition-fr']
+  ]) {
+    const evidence = await api.preparePrimaryEvidence(query);
+    assert.ok(evidence.documents.some(doc=>doc.id===expected),query);
+  }
+});
+
+test('comparaison : les cinq pièces demandées restent représentées dans le budget de contexte', async () => {
+  const api = loadChatAiWithMockFetch(async () => ({}),undefined,false,true);
+  const evidence = await api.preparePrimaryEvidence('Compare ma SEM, la détermination, la réponse du Canada et les réponses BVG.');
+  for (const id of ['sem-revisee-fr','62-det-fr','72-rsp-fr','0546-eccc-fr','0546-mpo-fr']) {
+    assert.ok(evidence.documents.some(doc=>doc.id===id),id);
+    assert.ok(evidence.pages.some(page=>page.id===id),id);
+  }
+  assert.ok(evidence.pages.reduce((sum,page)=>sum+page.text.length+250,0)<=70000);
+  assert.match(evidence.context,/PARTIAL COVERAGE/);
+  assert.ok(!evidence.pages.some(page=>page.id==='sem-revisee-fr' && page.page===1));
+});
+
+test('identifiant de dossier : SEM-26-003 ne remplace pas la décision explicitement demandée', async () => {
+  const api = loadChatAiWithMockFetch(async () => ({}),undefined,false,true);
+  const evidence = await api.preparePrimaryEvidence('Quels articles précis dans la décision 89/PP concernant la communication SEM-26-003 ?');
+  assert.equal(evidence.documents.length,1);
+  assert.equal(evidence.documents[0].id,'89-pp-fr');
+  assert.equal(evidence.documents[0].selectedPages.length,13);
+});
+
+test('citation exacte : un marqueur de coordonnées omises ne devient pas une citation du PDF', () => {
+  const api = loadChatAiWithMockFetch(async () => ({}));
+  const quote='Cette phrase suffisamment longue contient [COORDONNEES_OMISES] et ne doit pas être citée comme le texte original.';
+  const evidence={pages:[{id:'x',page:1,text:quote,pdf:'/assets/docs/example.pdf',title:'Exemple'}],documents:[],reference:null};
+  const answer=api.validateEvidenceAnswer(JSON.stringify({citations:[{source_id:'x',page:1,quote}]}),evidence,'Cite exactement');
+  assert.match(answer,/Je ne peux pas fournir/);
+});

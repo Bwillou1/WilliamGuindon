@@ -96,7 +96,7 @@ Les bibliothèques Linux nécessaires au navigateur de test sont extraites de so
 
 ## Sources primaires de l’assistant et citations exactes
 
-Le répertoire `data/ai-documents/` contient le texte extrait **page par page** de sept PDF publics explicitement sélectionnés (72 pages : notifications/décisions CCE et réponses ECCC/MPO à la pétition 0546). Ce n’est pas une copie de toutes les pièces du dossier et, notamment, aucun rapport BAPE complet n’y est ajouté sans son original local. Les PDF originaux ne sont jamais modifiés.
+Le répertoire `data/ai-documents/` contient le texte extrait **page par page** de dix PDF publics explicitement sélectionnés (111 pages repérées, dont 108 transcrites : communication SEM révisée, décisions/notifications CCE, pétition 0546 et réponses ECCC/MPO). Ce n’est pas une copie de toutes les pièces du dossier et, notamment, aucun rapport BAPE complet n’y est ajouté sans son original local. Les PDF originaux ne sont jamais modifiés.
 
 Régénération reproductible :
 ```bash
@@ -105,7 +105,7 @@ python3 scripts/build-ai-documents.py
 npm test
 ```
 
-L’extracteur emploie la couche texte embarquée, **pas un OCR**. Les pages trop pauvres en texte sont signalées comme indisponibles ; les éléments uniquement graphiques, signatures et mise en page des tableaux doivent toujours être contrôlés dans le PDF. Les SHA-256 et numéros de pages sont conservés. L’outil n’est pas exécuté automatiquement dans le navigateur ; seuls les JSON publics pertinents sont chargés depuis le site.
+L’extracteur emploie la couche texte embarquée, **pas un OCR**. Les pages trop pauvres en texte sont signalées comme indisponibles ; les éléments uniquement graphiques, signatures et mise en page des tableaux doivent toujours être contrôlés dans le PDF. Les SHA-256 et numéros de pages sont conservés. L’outil n’est pas exécuté automatiquement dans le navigateur ; seuls les JSON publics pertinents sont chargés depuis le site. Les TXT individuels et le fichier regroupé proviennent exactement de ces mêmes pages préparées, sans lecture de PDF à la demande.
 
 La notification 89/PP française tient entièrement dans le budget de contexte primaire (13 pages envoyées ensemble). Pour une pièce trop longue ou plusieurs documents, le budget de 70 000 caractères conserve des pages entières, avec des voisines lorsque possible. Les pages transmises/omises et la couverture partielle sont annoncées explicitement dans le contexte. Une question de suivi courte peut réutiliser le sujet de la question précédente. Cela ne crée pas une mémoire illimitée.
 
@@ -116,3 +116,13 @@ La fiche éditoriale `89-pp-reference.json` reprend les **17 lignes du tableau 1
 Le volet Réflexion reste du texte généré par le prestataire, **non vérifié**, ce qui est indiqué à l’écran. En mode citations exactes, la sortie finale brute n’est pas affichée pendant le flux : elle est contrôlée avant rendu. Le modèle OVH prioritaire reste inchangé.
 
 Les délais HTTP `Retry-After` numériques (y compris décimaux) et les dates HTTP sont interprétés séparément. Une date utilise l’horloge `Date` du serveur si l’en-tête est accessible au navigateur, sinon l’horloge locale. Au-delà de cinq minutes, l’interface affiche une échéance lisible au lieu de millions de secondes. Le délai n’est pas raccourci artificiellement : disponibilité et quota relèvent du fournisseur. Sans en-tête exploitable, le délai local reste de 60 secondes.
+
+### Bibliothèque TXT et protection des coordonnées
+
+- `data/ai-documents/catalogue.txt` : liste des pièces, liens TXT/PDF et pages disponibles/manquantes.
+- `data/ai-documents/dossier-principal.txt` : tous les textes préparés réunis, avec sommaire, identifiants, pages et empreintes des PDF.
+- Un TXT par pièce, référencé par `manifest.json` (`txt`, `availablePageCount`). Les exports sont accessibles dans l’onglet Liens IA et dans les index LLM.
+- La communication révisée est extraite uniquement du PDF public caviardé, jamais de la version `clean`. Sa page de garde n’est pas extraite : un caviardage visuel peut laisser des coordonnées lisibles dans la couche texte. La page reste signalée comme absente ; ses renseignements ne sont pas reconstitués.
+- Les motifs de courriels, codes postaux et téléphones sont omis dans les transcriptions, y compris pour les pièces déjà préparées. Le marqueur `[COORDONNEES_OMISES]` ne peut pas être présenté comme une citation exacte du PDF. Ce filtre par motifs n’est pas une certification d’anonymisation exhaustive. Les mêmes coordonnées repérées sur la couverture ont aussi été omises du corpus historique `llms-full.txt` consulté par le clavardage. Il ne s’agit pas d’un audit ou d’une suppression globale des coordonnées publiques du site. Les originaux restent inchangés et l’historique Git n’est pas réécrit ; ces changements ne prouvent pas la purge des anciennes copies ou caches déjà diffusés.
+- Les pages 1–2 de la pétition BVG n’ont pas de texte extractible ; elles sont signalées sans OCR ni restitution inventée. Les annexes extérieures ne sont pas implicitement incluses.
+- Jusqu’à cinq pièces explicitement reconnues peuvent alimenter une comparaison. Sous le plafond de 70 000 caractères, les petites pièces sont réservées et le budget restant partagé entre les longues. Une SEM volumineuse n’évince donc plus toutes les réponses ministérielles. Le simple identifiant SEM-26-003 dans une question sur 89/PP n’évince pas non plus les treize pages de cette décision.

@@ -68,6 +68,15 @@ const server = http.createServer((req,res) => {
       await page.screenshot({path:`.cache/ai-browser/mobile-${language}-${width}.png`,fullPage:false});
       await page.locator('#ai-policy-accept-btn').click();
       await page.locator('#ai-user-input').waitFor({state:'visible'});
+      await page.locator('.ai-tab-btn[data-tab="models"]').click();
+      for (const file of ['catalogue.txt','dossier-principal.txt']) {
+        const link = page.locator(`#ai-tab-models a[href="/data/ai-documents/${file}"]`);
+        assert.equal(await link.isVisible(),true);
+        const response = await page.request.get(`http://localhost:${port}/data/ai-documents/${file}`);
+        assert.equal(response.status(),200);
+        assert.match(await response.text(),/PAGE|Pages|pages/);
+      }
+      await page.locator('.ai-tab-btn[data-tab="chat"]').click();
       const shortcuts = await page.evaluate(() => ['F12', 'PrintScreen'].map(key => document.dispatchEvent(new KeyboardEvent('keydown', {key, bubbles:true, cancelable:true}))));
       assert.deepEqual(shortcuts, [true, true]);
       await page.locator('#ai-user-input').fill('Quels documents consulter ?');

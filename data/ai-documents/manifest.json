@@ -1,6 +1,8 @@
 {
-  "version": 1,
-  "scope": "Selected public primary PDFs only; not the entire dossier. Original files remain authoritative.",
+  "version": 2,
+  "scope": "Transcription de la couche texte des PDF publics sélectionnés, pas un résumé et pas un OCR. Les motifs de courriels, téléphones et codes postaux sont omis ; ce filtre ne garantit pas une anonymisation exhaustive. La page de garde de la SEM n’est pas transcrite pour préserver le caviardage. Les pages non extractibles sont signalées. La pagination est celle des fichiers PDF. Les originaux font foi ; vérifier leur mise en page et les tableaux. Les annexes externes et tous les autres documents du dossier ne sont pas inclus.",
+  "catalogue": "/data/ai-documents/catalogue.txt",
+  "bundle": "/data/ai-documents/dossier-principal.txt",
   "documents": [
     {
       "id": "89-pp-fr",
@@ -8,6 +10,7 @@
       "pdf": "/assets/docs/89-pp_fr.pdf",
       "sha256": "4e28047af518df575a53890c09d68d5f5715a341576f5d7a401ae5de063f9b50",
       "path": "/data/ai-documents/89-pp-fr.json",
+      "txt": "/data/ai-documents/89-pp-fr.txt",
       "aliases": [
         "89/pp",
         "89-pp",
@@ -16,6 +19,7 @@
         "25 de noviembre"
       ],
       "pageCount": 13,
+      "availablePageCount": 13,
       "unavailablePages": []
     },
     {
@@ -24,11 +28,13 @@
       "pdf": "/assets/docs/89-pp_en.pdf",
       "sha256": "e79ebd5b680019e72c20f363cd1e48a2e3f41c580ad2df3723ab232d9e5e5456",
       "path": "/data/ai-documents/89-pp-en.json",
+      "txt": "/data/ai-documents/89-pp-en.txt",
       "aliases": [
         "89-pp_en",
         "english original"
       ],
       "pageCount": 12,
+      "availablePageCount": 12,
       "unavailablePages": []
     },
     {
@@ -37,15 +43,19 @@
       "pdf": "/assets/docs/26-2-det2_fr.pdf",
       "sha256": "33dc8c088e6b9d24b8c8f2ca45b279a7ac4dd2ab15e83c19b3af76e93715e59c",
       "path": "/data/ai-documents/62-det-fr.json",
+      "txt": "/data/ai-documents/62-det-fr.txt",
       "aliases": [
         "62/det",
         "26-2-det2",
         "17 août",
         "august 17",
         "17 de agosto",
-        "admissibilité"
+        "admissibilité",
+        "détermination",
+        "détermination du secrétariat"
       ],
       "pageCount": 28,
+      "availablePageCount": 28,
       "unavailablePages": []
     },
     {
@@ -54,12 +64,19 @@
       "pdf": "/assets/docs/72-rsp_fr.pdf",
       "sha256": "31ce88255e51b47118532da9e121f52d550ca421f583ebfa20a57cd8b6f0f5e2",
       "path": "/data/ai-documents/72-rsp-fr.json",
+      "txt": "/data/ai-documents/72-rsp-fr.txt",
       "aliases": [
         "72-rsp",
         "16 octobre",
-        "october 16"
+        "october 16",
+        "réponse du canada",
+        "réponse canada",
+        "canada response",
+        "canada s response",
+        "respuesta de canada"
       ],
       "pageCount": 2,
+      "availablePageCount": 2,
       "unavailablePages": []
     },
     {
@@ -68,10 +85,12 @@
       "pdf": "/assets/docs/73-rec_fr.pdf",
       "sha256": "c7a7498caab9176aa8b80367dedf4b6471dfff26236f4f76ff0d89209f2a7432",
       "path": "/data/ai-documents/73-rec-fr.json",
+      "txt": "/data/ai-documents/73-rec-fr.txt",
       "aliases": [
         "73-rec"
       ],
       "pageCount": 1,
+      "availablePageCount": 1,
       "unavailablePages": []
     },
     {
@@ -80,14 +99,19 @@
       "pdf": "/assets/docs/petition-546/reponse-eccc-petition-0546-min-334658.pdf",
       "sha256": "d1144562b27f7e9701bf799650c8f6cf70fb8a8dfe9f55bb48a86a892ff7b6e6",
       "path": "/data/ai-documents/0546-eccc-fr.json",
+      "txt": "/data/ai-documents/0546-eccc-fr.txt",
       "aliases": [
         "0546",
         "546",
         "eccc",
         "bvg",
-        "oag"
+        "bgv",
+        "oag",
+        "réponses bvg",
+        "réponses bgv"
       ],
       "pageCount": 6,
+      "availablePageCount": 6,
       "unavailablePages": []
     },
     {
@@ -96,16 +120,86 @@
       "pdf": "/assets/docs/petition-546/reponse-mpo-petition-0546-10nov2026.pdf",
       "sha256": "3c7f3b326b6430d3ffae23d999347be063ff65813422cf641577fd1ca93c8e8f",
       "path": "/data/ai-documents/0546-mpo-fr.json",
+      "txt": "/data/ai-documents/0546-mpo-fr.txt",
       "aliases": [
         "0546",
         "546",
         "mpo",
         "dfo",
         "bvg",
-        "oag"
+        "bgv",
+        "oag",
+        "réponses bvg",
+        "réponses bgv"
       ],
       "pageCount": 10,
+      "availablePageCount": 10,
       "unavailablePages": []
+    },
+    {
+      "id": "sem-revisee-fr",
+      "title": "Communication révisée SEM-26-003 — 16 juillet 2026 (hors page de garde)",
+      "pdf": "/assets/docs/26-3-rsub_fr_redacted.pdf",
+      "sha256": "d8aade13059b957f7bc6dde13a73b4e996871d95907af1ee42b4f7137b773710",
+      "path": "/data/ai-documents/sem-revisee-fr.json",
+      "txt": "/data/ai-documents/sem-revisee-fr.txt",
+      "aliases": [
+        "sem-26-003",
+        "sem",
+        "ma sem",
+        "ma communication",
+        "communication révisée",
+        "soumission révisée",
+        "26-3-rsub",
+        "revised submission",
+        "comunicación revisada"
+      ],
+      "pageCount": 15,
+      "availablePageCount": 14,
+      "unavailablePages": [
+        1
+      ]
+    },
+    {
+      "id": "premiere-det-fr",
+      "title": "Première décision CCE — 3 juin 2026",
+      "pdf": "/assets/docs/26-3-det_fr.pdf",
+      "sha256": "8f8998becc91e8398852a048a5472d498dd888e79874265fe86aa387422aad5b",
+      "path": "/data/ai-documents/premiere-det-fr.json",
+      "txt": "/data/ai-documents/premiere-det-fr.txt",
+      "aliases": [
+        "26-3-det",
+        "première décision",
+        "première détermination",
+        "3 juin",
+        "june 3",
+        "3 de junio"
+      ],
+      "pageCount": 17,
+      "availablePageCount": 17,
+      "unavailablePages": []
+    },
+    {
+      "id": "0546-petition-fr",
+      "title": "Pétition environnementale 0546 au BVG",
+      "pdf": "/assets/docs/petition-546-cedd-bvg.pdf",
+      "sha256": "4f84c0e44495257dbe3b0756bbc8c224b6952cb2ef343b1b53d44051da9dd243",
+      "path": "/data/ai-documents/0546-petition-fr.json",
+      "txt": "/data/ai-documents/0546-petition-fr.txt",
+      "aliases": [
+        "pétition bvg",
+        "pétition bgv",
+        "texte de la pétition",
+        "petition 0546",
+        "pétition 0546",
+        "oag petition"
+      ],
+      "pageCount": 7,
+      "availablePageCount": 5,
+      "unavailablePages": [
+        1,
+        2
+      ]
     }
   ]
 }

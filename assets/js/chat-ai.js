@@ -146,6 +146,10 @@
         copiedToast: 'Prompt IA copié dans le presse-papier !',
         sectionSearch: 'Clavardage & Recherche Externe',
         sectionExports: 'Exports RAG & Données Ouvertes',
+        textLibraryTitle: 'Dossier principal en texte',
+        textLibraryDesc: 'SEM, déterminations, réponse du Canada, pétition BVG et réponses ministérielles : textes préparés, pages repérées et limites signalées.',
+        textCatalogueTitle: 'Catalogue des transcriptions',
+        textCatalogueDesc: 'Ouvrir chaque pièce en TXT, consulter sa source PDF et voir les pages non transcrites.',
         archiveDisabledBtn: 'Désactivé sur archive',
         archiveDisabledPlaceholder: "L'envoi de requêtes est bloqué sur les copies et archives du web.",
         adminLockedAlert: "Le clavardage est actuellement verrouillé par l'administration."
@@ -207,6 +211,10 @@
         copiedToast: 'AI prompt copied to clipboard!',
         sectionSearch: 'External Search & Chat',
         sectionExports: 'Open RAG Corpus Exports',
+        textLibraryTitle: 'Main dossier in plain text',
+        textLibraryDesc: 'Submission, determinations, Canada’s response, OAG petition and ministerial replies: prepared text with page references and explicit limitations.',
+        textCatalogueTitle: 'Transcription catalogue',
+        textCatalogueDesc: 'Open each TXT document, check its PDF source and see which pages were not transcribed.',
         archiveDisabledBtn: 'Disabled on archive',
         archiveDisabledPlaceholder: 'Queries are disabled on web archive mirrors.',
         adminLockedAlert: 'Chat is currently locked by site administration.'
@@ -268,6 +276,10 @@
         copiedToast: '¡Prompt de IA copiado al portapapeles!',
         sectionSearch: 'Búsqueda y Chat Externo',
         sectionExports: 'Exportaciones RAG y Datos Abiertos',
+        textLibraryTitle: 'Expediente principal en texto',
+        textLibraryDesc: 'Petición SEM, determinaciones, respuesta de Canadá, petición al BVG y respuestas ministeriales: textos preparados, páginas y límites explícitos.',
+        textCatalogueTitle: 'Catálogo de transcripciones',
+        textCatalogueDesc: 'Abrir cada documento TXT, consultar su PDF y ver las páginas no transcritas.',
         archiveDisabledBtn: 'Desactivado en archivo',
         archiveDisabledPlaceholder: 'El envío de consultas está bloqueado en espejos de archivo web.',
         adminLockedAlert: 'El chat está bloqueado actualmente por la administración.'
@@ -584,6 +596,23 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
     return /\b(exact|exacte|exacts|exactes|precis|precise|precises|precisos|precisas|paragraph|paragraphs|paragraphe|paragraphes|parrafo|parrafos|cite|citez|citation|citations)\b/.test(normalizeForSearch(query)) || /\b(articles?|sections?|dispositions?|articulos?)\b.*\b(lois?|law|acts?|decision|ley|leyes|cce|cec)\b/.test(normalizeForSearch(query));
   }
 
+  function selectPrimaryDocumentEntries(manifest, query) {
+    const norm = normalizeForSearch(query);
+    let entries = (manifest.documents || []).map(doc => {
+      const matches = (doc.aliases || []).filter(alias => {
+        const phrase = normalizeForSearch(alias).replace(/[^a-z0-9 ]/g, character => '\\' + character);
+        return phrase && new RegExp('(?:^|[^a-z0-9-])' + phrase + '(?=$|[^a-z0-9-])').test(norm);
+      });
+      return {doc, matches, score:matches.length};
+    }).filter(entry => entry.score > 0);
+    // Un numéro de dossier mentionné dans une question sur une décision ne
+    // signifie pas nécessairement que la communication doit remplacer celle-ci.
+    if (entries.some(entry => entry.doc.id !== 'sem-revisee-fr') && !/compar|crois|ensemble|versus|between|\bentre\b/.test(norm)) {
+      entries = entries.filter(entry => entry.doc.id !== 'sem-revisee-fr' || entry.matches.some(alias => normalizeForSearch(alias) !== 'sem-26-003'));
+    }
+    return entries.sort((a,b) => b.score-a.score).slice(0,5).map(entry => entry.doc);
+  }
+
   async function preparePrimaryEvidence(query) {
     const empty = { pages: [], documents: [], context: '', reference: null };
     try {
@@ -595,46 +624,50 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
         }
         await primaryDocumentState.manifestPromise;
       }
-      const norm = normalizeForSearch(query);
-      const entries = (primaryDocumentState.manifest.documents || []).map(doc => ({ doc, score: (doc.aliases || []).reduce((score, alias) => score + (norm.includes(normalizeForSearch(alias)) ? 1 : 0), 0) }))
-        .filter(entry => entry.score > 0).sort((a, b) => b.score - a.score).slice(0, 2);
-      const selected = [];
-      const documents = [];
-      let chars = 0;
-      const tokens = tokenizeSearchQuery(query);
-      for (const { doc } of entries) {
+      const entries = selectPrimaryDocumentEntries(primaryDocumentState.manifest, query);
+      const loaded = (await Promise.all(entries.map(async doc => {
         try {
           let content = primaryDocumentState.documents[doc.id];
           if (!content) {
             content = await fetchPrimaryJson(doc.path);
-            if (content.id !== doc.id || content.sha256 !== doc.sha256 || content.pdf !== doc.pdf) throw new Error('Primary metadata mismatch');
+            if (content.id !== doc.id || content.sha256 !== doc.sha256 || content.pdf !== doc.pdf || !Array.isArray(content.pages)) throw new Error('Primary metadata mismatch');
             primaryDocumentState.documents[doc.id] = content;
           }
           const available = content.pages.filter(page => page.available && typeof page.text === 'string');
-          let chosen;
-          const allChars = available.reduce((sum, page) => sum + page.text.length + 250, 0);
-          if (chars + allChars <= 70000) {
-            chosen = available;
-          } else {
-            const ranked = available.map(page => ({page,score:tokens.reduce((sum, token) => sum + (normalizeForSearch(page.text).includes(token) ? 1 : 0), 0)})).sort((a,b) => b.score-a.score);
-            const numbers = new Set();
-            for (const {page} of ranked) {
-              // Garder des pages entières et, lorsque possible, la page voisine :
-              // un tableau ou un paragraphe peut se poursuivre au verso.
-              for (const number of [page.page, page.page + 1, page.page - 1]) {
-                const next = available.find(candidate => candidate.page === number);
-                if (!next || numbers.has(number) || chars + next.text.length + 250 > 70000) continue;
-                numbers.add(number);
-                chars += next.text.length + 250;
-              }
+          return {doc,content,available,cost:available.reduce((sum,page) => sum+page.text.length+250,0)};
+        } catch (_) { return null; }
+      }))).filter(Boolean);
+      const selected = [];
+      const documents = [];
+      const totalCost = loaded.reduce((sum,item) => sum+item.cost,0);
+      const smallCost = loaded.filter(item => item.cost <= 12000).reduce((sum,item) => sum+item.cost,0);
+      const largeCount = loaded.filter(item => item.cost > 12000).length;
+      const sharedBudget = Math.floor((70000-smallCost)/Math.max(1,largeCount));
+      const tokens = tokenizeSearchQuery(query);
+      for (const {doc,content,available,cost} of loaded) {
+        // Réserver les petites pièces complètes ; partager le reste entre les
+        // longues afin qu'une SEM volumineuse n'évince pas les réponses BVG.
+        const allowance = totalCost <= 70000 || cost <= 12000 ? cost : sharedBudget;
+        let chosen;
+        if (cost <= allowance) {
+          chosen = available;
+        } else {
+          const ranked = available.map(page => ({page,score:tokens.reduce((sum,token) => sum+(normalizeForSearch(page.text).includes(token)?1:0),0)})).sort((a,b) => b.score-a.score);
+          const numbers = new Set();
+          let used = 0;
+          for (const {page} of ranked) {
+            for (const number of [page.page,page.page+1,page.page-1]) {
+              const next = available.find(candidate => candidate.page === number);
+              if (!next || numbers.has(number) || used+next.text.length+250 > allowance) continue;
+              numbers.add(number);
+              used += next.text.length+250;
             }
-            chosen = available.filter(page => numbers.has(page.page));
           }
-          if (!chosen.length) continue;
-          if (chars + allChars <= 70000) chars += chosen.reduce((sum,page) => sum + page.text.length + 250, 0);
-          documents.push({id:doc.id,title:doc.title,pdf:doc.pdf,sha256:doc.sha256,pageCount:content.pages.length,selectedPages:chosen.map(page => page.page),missingPages:content.pages.filter(page => !page.available).map(page => page.page)});
-          selected.push(...chosen.map(page => ({...page,id:doc.id,title:doc.title,pdf:doc.pdf})));
-        } catch (_) { /* Conserver les autres pièces qui ont pu être chargées. */ }
+          chosen = available.filter(page => numbers.has(page.page));
+        }
+        if (!chosen.length) continue;
+        documents.push({id:doc.id,title:doc.title,pdf:doc.pdf,txt:doc.txt,sha256:doc.sha256,pageCount:content.pages.length,selectedPages:chosen.map(page => page.page),missingPages:content.pages.filter(page => !page.available).map(page => page.page)});
+        selected.push(...chosen.map(page => ({...page,id:doc.id,title:doc.title,pdf:doc.pdf})));
       }
       const decision = documents.find(doc => doc.id === '89-pp-fr');
       let reference = null;
@@ -698,7 +731,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
         const quote = normalizeEvidenceText(citation.quote);
         // Le modèle ne choisit que des citations ; aucun commentaire, titre de loi,
         // numéro de paragraphe ou URL qu'il aurait inventé n'est repris.
-        if (!page || quote.length < 50 || quote.length > 2200 || !normalizeEvidenceText(page.text).includes(quote)) return evidenceRefusal(query);
+        if (!page || quote.length < 50 || quote.length > 2200 || quote.includes('[COORDONNEES_OMISES]') || !normalizeEvidenceText(page.text).includes(quote)) return evidenceRefusal(query);
         quotes.push(`> ${quote}\n\n[${page.title} — PDF p. ${page.page}](https://williamguindon.me${page.pdf}#page=${page.page})`);
       }
       const heading = {fr:'### Passages vérifiés dans les sources primaires',en:'### Verified passages from primary sources',es:'### Pasajes verificados en fuentes primarias'}[evidenceLanguage(query)];
@@ -1682,12 +1715,18 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
 
               <div class="ai-section-title">${escapeHtmlPlain(t.sectionExports)}</div>
               <div class="ai-models-grid">
+                <a href="/data/ai-documents/dossier-principal.txt" class="ai-model-card" target="_blank" rel="noopener noreferrer">
+                  <div class="ai-model-header"><div class="ai-model-icon">${aiIcon('file')}</div><div class="ai-model-info"><div class="ai-model-name">${escapeHtmlPlain(t.textLibraryTitle)} ↗</div><div class="ai-model-desc">${escapeHtmlPlain(t.textLibraryDesc)}</div></div></div>
+                </a>
+                <a href="/data/ai-documents/catalogue.txt" class="ai-model-card" target="_blank" rel="noopener noreferrer">
+                  <div class="ai-model-header"><div class="ai-model-icon">${aiIcon('file')}</div><div class="ai-model-info"><div class="ai-model-name">${escapeHtmlPlain(t.textCatalogueTitle)} ↗</div><div class="ai-model-desc">${escapeHtmlPlain(t.textCatalogueDesc)}</div></div></div>
+                </a>
                 <a href="/llms-full.txt" class="ai-model-card" target="_blank" rel="noopener noreferrer">
                   <div class="ai-model-header">
                     <div class="ai-model-icon">${aiIcon('file')}</div>
                     <div class="ai-model-info">
                       <div class="ai-model-name">Fichier Source llms-full.txt ↗</div>
-                      <div class="ai-model-desc">Corpus intégral vérifié (décision 89/PP, soumission et chronologie complète).</div>
+                      <div class="ai-model-desc">Corpus de référence élargi : textes, chronologie et synthèses à vérifier dans les sources.</div>
                     </div>
                   </div>
                 </a>
@@ -2297,6 +2336,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
         chunkCorpusText,
         buildSystemPromptWithCorpus,
         preparePrimaryEvidence,
+        selectPrimaryDocumentEntries,
         needsExactEvidence,
         validateEvidenceAnswer,
         buildDecisionReferenceAnswer,
