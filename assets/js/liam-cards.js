@@ -23,13 +23,18 @@
       .toLowerCase()
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\bstablec?k+s?\b/g, 'stablex')
+      .replace(/\bblainvile+\b/g, 'blainville')
+      .replace(/\bbgv\b/g, 'bvg')
+      .replace(/\bsem\s*26\s*003\b/g, 'sem-26-003')
+      .replace(/\btourbier+e?\b/g, 'tourbiere')
       .replace(/[^a-z0-9/.-]+/g, ' ')
       .trim();
   }
 
   // Cartes éditoriales : aucune URL, coordonnée ou balise n'est fournie par le
   // modèle. Les variantes ne changent que la présentation, jamais les faits.
-  const LIAM_CARD_IDS = ['contact','press','act','share','profile','glossary','discover','timeline','capabilities','privacy','laws','petition','live','evidence','peatland','e7834'];
+  const LIAM_CARD_IDS = ['contact','press','act','share','profile','glossary','discover','timeline','capabilities','privacy','laws','petition','live','evidence','peatland','e7834','law_glossary','social'];
   const LIAM_PUBLIC_CONTACT = Object.freeze({
     email: 'contact@williamguindon.me', parents: 'parents@williamguindon.me',
     phone: '+15145651108', phoneLabel: '+1 514-565-1108',
@@ -152,6 +157,18 @@
         intro:tr('Pétition électronique déposée à la Chambre des communes du Canada concernant Blainville.','Electronic petition to the House of Commons of Canada regarding Blainville.','Petición electrónica ante la Cámara de los Comunes de Canadá sobre Blainville.'),
         rows:[source(tr('Signer sur noscommunes.ca','Sign on ourcommons.ca','Firmar en ourcommons.ca'),tr('https://www.noscommunes.ca/petitions/fr/Petition/Sign/e-7834','https://www.ourcommons.ca/petitions/en/Petition/Sign/e-7834','https://www.noscommunes.ca/petitions/fr/Petition/Sign/e-7834')),source(tr('Fiche explicative e-7834','e-7834 information page','Ficha informativa e-7834'),localPage('e7834.html')),row(tr('Pétition environnementale BVG 0546','OAG environmental petition 0546','Petición ambiental BVG 0546'),tr('Voir les pièces BVG 0546 (démarche distincte)','View OAG 0546 documents (separate process)','Ver documentos BVG 0546 (trámite distinto)'),null,'card','petition')],
         note:tr('La pétition parlementaire e-7834 est distincte de la pétition environnementale BVG 0546.','Parliamentary petition e-7834 is separate from OAG environmental petition 0546.','La petición parlamentaria e-7834 es distinta de la petición ambiental BVG 0546.')
+      },
+      law_glossary: {
+        icon:'file',titles:[tr('Glossaire des lois du dossier','Glossary of dossier laws','Glosario de leyes del expediente'),tr('Sigles juridiques : LQE, LEP, LCPE, LCOM','Legal acronyms: LQE, SARA, CEPA, MBCA','Siglas jurídicas: LQE, SARA, CEPA, MBCA')],
+        intro:tr('Repères rapides sur les lois fédérales, québécoises et l’ACEUM cités dans SEM-26-003.','Quick reference for federal, Quebec and CUSMA provisions cited in SEM-26-003.','Referencia rápida sobre las leyes federales, de Quebec y el T-MEC citadas en SEM-26-003.'),
+        rows:[row('LQE (Qc)',tr('Loi sur la qualité de l’environnement (Q-2) — encadrement provincial des milieux humides et autorisations.','Environment Quality Act (Q-2) — Quebec wetland and authorization framework.','Ley de Calidad Ambiental (Q-2) — marco provincial de humedales.')),row('LEP / SARA',tr('Loi sur les espèces en péril (2002) — protection des espèces menacées et de leur habitat essentiel.','Species at Risk Act (2002) — protection of listed species and critical habitat.','Ley de Especies en Riesgo (2002) — protección de especies y hábitat crítico.')),row('LCPE / CEPA',tr('Loi canadienne sur la protection de l’environnement (1999) — substances toxiques (dont cadmium).','Canadian Environmental Protection Act (1999) — toxic substances (including cadmium).','Ley Canadiense de Protección Ambiental (1999) — sustancias tóxicas.')),row('LCOM / MBCA & Pêches',tr('Loi sur la convention concernant les oiseaux migrateurs (1994) et Loi sur les pêches (F-14).','Migratory Birds Convention Act (1994) and Fisheries Act (F-14).','Ley de Aves Migratorias (1994) y Ley de Pesca (F-14).')),row('ACEUM art. 24.27/24.28',tr('Mécanisme des communications citoyennes devant la CCE sur l’application effective des lois.','CEC citizen submissions mechanism on effective environmental law enforcement.','Mecanismo de peticiones ciudadanas ante la CCA sobre aplicación de la ley.')),source(tr('Voir toutes les dispositions','View all legal sources','Ver todas las fuentes'),localPage('registre-cce-sem26003.html'))],
+        note:tr('Ces résumés ne constituent pas un avis juridique ; référez-vous aux textes officiels.','These summaries are not legal advice; consult official statutory texts.','Estos resúmenes no son asesoría jurídica; consulte los textos oficiales.')
+      },
+      social: {
+        icon:'link',titles:[tr('Réseaux officiels & rappel iCal','Official socials & iCal reminder','Redes oficiales y recordatorio iCal'),tr('Suivre le dossier et l’agenda','Follow the dossier and calendar','Seguir el expediente y la agenda')],
+        intro:tr('Canaux publics officiels de William Guindon et rappel de calendrier (.ics).','Official public channels of William Guindon and calendar reminder (.ics).','Canales públicos oficiales de William Guindon y recordatorio de calendario (.ics).'),
+        rows:[source('Facebook', 'https://www.facebook.com/williamguindon.officiel'),source('YouTube', 'https://www.youtube.com/@william-guindon'),source('LinkedIn', 'https://www.linkedin.com/in/william-guindon/'),source(tr('Tous les liens officiels','All official links','Todos los enlaces oficiales'),'/liens.html'),row(tr('Rappel calendrier (.ics)','Calendar reminder (.ics)','Recordatorio calendario (.ics)'),tr('Télécharger le rappel de suivi SEM-26-003','Download SEM-26-003 follow-up reminder','Descargar recordatorio SEM-26-003'),null,'ical','sem26003')],
+        note:tr('Aucun autre compte social n’est officiellement rattaché au dossier sur ce site.','No other social account is officially linked to the dossier on this site.','Ninguna otra cuenta social está vinculada oficialmente al expediente en este sitio.')
       }
     };
     if (id==='contact') {
@@ -210,6 +227,8 @@
       ['glossary',/dictionnaire|lexique|sigles|glossary|acronyms|diccionario|siglas|que (?:signifie|veut dire) (?:sem|cce|aceum|bvg|eccc|mpo)\b|what does.*stand for/],
       ['discover',/decouvr|decouvrir|debut|commencer|c est quoi (?:le |ce )?dossier|presente.*dossier|resume.*dossier|discover|getting started|what is (?:this |the )?(?:dossier|case)|descubr|que es (?:el )?expediente/],
       ['timeline',/chronolog|frise|grandes dates|timeline|key dates|cronolog/],
+      ['law_glossary',/\b(glossaire lois|lqe|lep|lcpe|lcom|sara|cepa|mbca|lois du dossier)\b/],
+      ['social',/\b(reseaux|social|facebook|youtube|linkedin|ical|ics|calendrier)\b/],
       ['laws',/\b(lois|loi|laws|law|leyes|ley|dispositions)\b/],
       ['e7834',/\b(e-?7834|noscommunes|ourcommons)\b/],
       ['live',/\b(direct|live|statut|status|decompte|compte a rebours|countdown|ou en est)\b/],
@@ -227,7 +246,7 @@
     // affirmatives. Une analyse, une citation ou un message sensible reste IA.
     const complex = /pourquoi|why|porque|por que|compar(?!t)|analys|comprendre|understand|expliqu|explain|explica|jurid|legal|article|paragrap|cite|citation|exact|violation|viole|violat|infraction|preuve|evidence|secret|confidentiel|confidential information|confidencial|\b(?:ne|pas|non|not|don t|no)\b/.test(q);
     const direct = /^(?:(?:bonjour|salut|hello|hola)[ ,!.]*)?(?:(?:comment|ou|quel|quels|quelle|quelles|je|j |qui|c est|peux|peut|puis|montre|affiche|donne|voir|lire|les|la|le|un|une|mes|tes|ton|ta|son|sa|ses|confidentialite|privacy|privacidad|dictionnaire|lexique|chronologie|frise|ce|discover|descubrir|soy|chat|how|where|what|who|i |show|can|contact|email|phone|share|help|como|donde|que|quien|quiero|mostrar|ver)\b)/.test(q);
-    const topicOnly = /^(?:contact|coordonnees|telephone|messenger|journaliste|presse|partager|agir|aider|dictionnaire|lexique|chronologie|frise chronologique|confidentialite|privacy|lois|les lois|bvg|bgv|petition bvg|direct|statut|pieces|registre|tourbiere|contamination|e-?7834)[ ?!.]*$/.test(q);
+    const topicOnly = /^(?:contact|coordonnees|telephone|messenger|journaliste|presse|partager|agir|aider|dictionnaire|lexique|chronologie|frise chronologique|confidentialite|privacy|lois|les lois|bvg|bgv|petition bvg|direct|statut|pieces|registre|tourbiere|contamination|e-?7834|glossaire lois|reseaux)[ ?!.]*$/.test(q);
     return {ids:ids.slice(0,2),local:q.length<=200 && !complex && (direct || topicOnly)};
   }
 
