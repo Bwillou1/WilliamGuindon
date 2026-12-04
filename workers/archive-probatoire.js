@@ -95,6 +95,22 @@ async function loadArchiveAllowlist(env, safeDestination) {
   if (env && env.ALLOWED_ARCHIVE_SENDERS) {
     for (const item of parseAllowlist(env.ALLOWED_ARCHIVE_SENDERS)) entries.add(item);
   }
+  if (env && env.GITHUB_ARCHIVE_REPO && env.GITHUB_ARCHIVE_TOKEN) {
+    try {
+      const privRes = await fetch(`https://api.github.com/repos/${env.GITHUB_ARCHIVE_REPO}/contents/allowlist.txt`, {
+        headers: {
+          "Authorization": `Bearer ${env.GITHUB_ARCHIVE_TOKEN}`,
+          "Accept": "application/vnd.github.raw+json",
+          "User-Agent": "WilliamGuindonArchiveGuard/1.0"
+        }
+      });
+      if (privRes.ok) {
+        for (const item of parseAllowlist(await privRes.text())) entries.add(item);
+      }
+    } catch (err) {
+      console.warn("[Sécurité] Impossible de charger allowlist.txt du dépôt privé :", err && err.message ? err.message : err);
+    }
+  }
   const allowlistUrl = (env && env.ARCHIVE_ALLOWLIST_URL) || "https://raw.githubusercontent.com/Bwillou1/WilliamGuindon/main/data/archive-allowlist.txt";
   try {
     const res = await fetch(allowlistUrl, {
