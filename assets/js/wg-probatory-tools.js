@@ -955,11 +955,22 @@
       banner.textContent = bannerText;
       body.appendChild(banner);
 
+      const sha512ComputedLabel =
+        LANG === 'en' ? 'Live computed SHA-512 (crypto.subtle)' :
+        LANG === 'es' ? 'SHA-512 calculado en vivo (crypto.subtle)' :
+        'SHA-512 calculé en direct (crypto.subtle)';
+      const sha512ExpectedLabel =
+        LANG === 'en' ? 'Reference SHA-512 (Official Registry)' :
+        LANG === 'es' ? 'SHA-512 de referencia (Registro oficial)' :
+        'SHA-512 de référence (Registre officiel)';
+
       const fields = [
         [I18N.shaFileLabel, res.file || String(filePathOrUrl || '')],
         [I18N.shaSizeLabel, formatBytes(res.byteLength)],
         [I18N.shaComputedLabel, res.computedHash || '—', true],
         [I18N.shaExpectedLabel, res.expectedHash || '—', true],
+        [sha512ComputedLabel, res.computedSha512 || '—', true],
+        [sha512ExpectedLabel, res.expectedSha512 || '—', true],
         [I18N.shaSourceLabel, res.source || '—'],
         [I18N.shaTimeLabel, res.verifiedAt || new Date().toISOString()]
       ];
@@ -980,14 +991,16 @@
       const copyBtn = dlg.querySelector('#wg-sha256-copy-cert-btn');
       copyBtn.onclick = () => {
         const cert = [
-          '=== WG SHA-256 LIVE VERIFICATION ===',
-          `File       : ${res.file}`,
-          `Bytes      : ${res.byteLength}`,
-          `Status     : ${res.status.toUpperCase()}`,
-          `Computed   : ${res.computedHash || 'N/A'}`,
-          `Reference  : ${res.expectedHash || 'N/A'} (${res.source || 'local'})`,
-          `VerifiedAt : ${res.verifiedAt}`,
-          `Origin     : ${window.location.href}`
+          '=== WG SHA-256 / SHA-512 LIVE VERIFICATION ===',
+          `File          : ${res.file}`,
+          `Bytes         : ${res.byteLength}`,
+          `Status        : ${res.status.toUpperCase()}`,
+          `SHA-256 Live  : ${res.computedHash || 'N/A'}`,
+          `SHA-256 Ref   : ${res.expectedHash || 'N/A'} (${res.source || 'local'})`,
+          `SHA-512 Live  : ${res.computedSha512 || 'N/A'}`,
+          `SHA-512 Ref   : ${res.expectedSha512 || 'N/A'}`,
+          `VerifiedAt    : ${res.verifiedAt}`,
+          `Origin        : ${window.location.href}`
         ].join('\n');
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(cert).then(() => showQuickToast(I18N.shaCertCopied)).catch(() => {});
