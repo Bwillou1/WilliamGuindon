@@ -1335,20 +1335,31 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
     currentTargetFile = getSafeDocUrl(fileUrl);
     syncDocSelect(currentTargetFile);
 
-    // Vague 3 : Vérification SHA-256 WebCrypto en direct dès l'ouverture de la pièce
-    if (window.WGProbatoryTools && typeof window.WGProbatoryTools.verifyLiveSha256 === 'function') {
-      const catDoc = getDocMeta(currentTargetFile);
-      const refHash = (catDoc && /^[a-f0-9]{64}$/i.test(catDoc.sha256 || '')) ? catDoc.sha256 : null;
-      window.WGProbatoryTools.verifyLiveSha256(currentTargetFile, { expectedSha256: refHash })
-        .then((res) => {
-          if (currentTargetFile === getSafeDocUrl(fileUrl)) {
-            window.WGProbatoryTools.updateIntegrityBadges(res);
-          }
-        })
-        .catch(() => {});
-    }
+    // Vérification SHA-256 / SHA-512 non bloquante différée après l'initialisation du rendu
+    const scheduleIntegrityCheck = () => {
+      if (!window.WGProbatoryTools || typeof window.WGProbatoryTools.verifyLiveSha256 !== 'function') return;
+      const runVerify = () => {
+        const catDoc = getDocMeta(currentTargetFile);
+        const refHash = (catDoc && /^[a-f0-9]{64}$/i.test(catDoc.sha256 || '')) ? catDoc.sha256 : null;
+        window.WGProbatoryTools.verifyLiveSha256(currentTargetFile, { expectedSha256: refHash })
+          .then((res) => {
+            if (currentTargetFile === getSafeDocUrl(fileUrl)) {
+              window.WGProbatoryTools.updateIntegrityBadges(res);
+            }
+          })
+          .catch(() => {});
+      };
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(runVerify, { timeout: 600 });
+      } else {
+        setTimeout(runVerify, 80);
+      }
+    };
 
-    if (!dom.container) return;
+    if (!dom.container) {
+      scheduleIntegrityCheck();
+      return;
+    }
     dom.container.innerHTML = '';
 
     const themePref = getCurrentTheme() === 'dark' ? 'dark' : 'light';
@@ -1361,6 +1372,7 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
     // Si le document est un format image (JPG, PNG, WEBP, TIFF, SVG, etc.)
     if (IMAGE_EXTENSIONS.test(currentTargetFile)) {
       initImageViewer(currentTargetFile, fullDocUrl);
+      scheduleIntegrityCheck();
       return;
     }
 
@@ -2392,6 +2404,8 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
       fallbackIframe.src = getSafeLocalDocUrl(fullDocUrl);
       dom.container.appendChild(fallbackIframe);
     }
+
+    scheduleIntegrityCheck();
   }
 
   // Empêcher l'importation de fichiers PDF externes par glisser-déposer

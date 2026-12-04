@@ -57,6 +57,7 @@
   <link rel="stylesheet" href="/style.css?v=20261018-v87">
   <link rel="stylesheet" href="/assets/css/pdf-viewer.css?v=20261129-v2">
   <link rel="preload" as="fetch" crossorigin href="/assets/vendor/embedpdf/pdfium.wasm">
+  <script>(function(){try{var p=new URLSearchParams(window.location.search).get("file")||new URLSearchParams(window.location.search).get("doc");if(p){p=p.trim().replace(/^(\.\/|\/)+/,"");if(p.startsWith("assets/docs/")&&/\.pdf$/i.test(p)&&!p.includes("..")&&!p.includes("://")){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="/"+p.split("/").map(encodeURIComponent).join("/");document.head.appendChild(l);}}}catch(_){}})();</script>
 
   <!-- Speculation Rules API : Préchargement instantané de l'expérience immersive et du registre -->
   <script type="speculationrules">
@@ -493,8 +494,8 @@
 
   <script src="/assets/js/annotations-idb.js?v=20261114-v4"></script>
   <script src="/assets/js/wg-pdf-watermark.js?v=20261129-v2" defer></script>
-  <script src="/assets/js/wg-probatory-tools.js?v=20261204-v5"></script>
-  <script type="module" src="/assets/js/viewer-embedpdf.js?v=20261204-v5"></script>
+  <script src="/assets/js/wg-probatory-tools.js?v=20261204-v6"></script>
+  <script type="module" src="/assets/js/viewer-embedpdf.js?v=20261204-v6"></script>
   <script>
     (function() {
       const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;

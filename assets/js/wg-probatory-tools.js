@@ -736,7 +736,7 @@
       const fetchUrl = resolveLocalFetchUrl(normKey);
       if (fetchUrl) {
         try {
-          const resp = await fetch(fetchUrl, options.force ? { cache: 'reload' } : undefined);
+          const resp = await fetch(fetchUrl, { cache: options.force ? 'reload' : 'force-cache' });
           if (resp.ok) {
             buffer = await resp.arrayBuffer();
           }
