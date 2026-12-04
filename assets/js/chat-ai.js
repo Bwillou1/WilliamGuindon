@@ -2152,13 +2152,20 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
       }
 
       const SLASH_CARD_SHORTCUTS = [
+        { cmd: '/direct', card: 'live', label: 'Statut en direct & décompte CCE' },
+        { cmd: '/statut', card: 'live', label: 'Suivi en temps réel (live.html)' },
+        { cmd: '/pieces', card: 'evidence', label: 'Registre & dossier journalistes' },
+        { cmd: '/registre', card: 'evidence', label: 'Pièces probatoires & archives' },
+        { cmd: '/tourbiere', card: 'peatland', label: 'Tourbière, Stablex & eau' },
+        { cmd: '/contamination', card: 'peatland', label: 'Impacts environnementaux' },
+        { cmd: '/e7834', card: 'e7834', label: 'Pétition parlementaire e-7834' },
         { cmd: '/contact', card: 'contact', label: 'Contact & coordonnées' },
         { cmd: '/presse', card: 'press', label: 'Journalistes & entrevues' },
         { cmd: '/journalistes', card: 'press', label: 'Espace journalistes' },
         { cmd: '/agir', card: 'act', label: 'Comment agir' },
         { cmd: '/partager', card: 'share', label: 'Partager le dossier' },
         { cmd: '/lois', card: 'laws', label: 'Lois et sources officielles' },
-        { cmd: '/petition', card: 'petition', label: 'Pétition 0546 (BVG)' },
+        { cmd: '/petition', card: 'petition', label: 'Pétition BVG 0546 (distincte de e-7834)' },
         { cmd: '/chronologie', card: 'timeline', label: 'Chronologie & dates' },
         { cmd: '/profil', card: 'profile', label: 'Profil de William Guindon' },
         { cmd: '/glossaire', card: 'glossary', label: 'Glossaire CCE / ACEUM' },

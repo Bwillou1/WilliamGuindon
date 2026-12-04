@@ -29,7 +29,7 @@
 
   // Cartes éditoriales : aucune URL, coordonnée ou balise n'est fournie par le
   // modèle. Les variantes ne changent que la présentation, jamais les faits.
-  const LIAM_CARD_IDS = ['contact','press','act','share','profile','glossary','discover','timeline','capabilities','privacy','laws','petition'];
+  const LIAM_CARD_IDS = ['contact','press','act','share','profile','glossary','discover','timeline','capabilities','privacy','laws','petition','live','evidence','peatland','e7834'];
   const LIAM_PUBLIC_CONTACT = Object.freeze({
     email: 'contact@williamguindon.me', parents: 'parents@williamguindon.me',
     phone: '+15145651108', phoneLabel: '+1 514-565-1108',
@@ -116,6 +116,30 @@
       petition: {
         icon:'file',titles:[tr('BVG 0546 : pétition et réponses','OAG 0546: petition and replies','BVG 0546: petición y respuestas'),tr('Les pièces de la démarche BVG','Documents in the OAG process','Documentos del proceso BVG')],intro:tr('La pétition environnementale 0546 est une démarche distincte de la pétition parlementaire e-7834.','Environmental petition 0546 is separate from parliamentary petition e-7834.','La petición ambiental 0546 es distinta de la petición parlamentaria e-7834.'),
         rows:[doc(tr('Pétition environnementale 0546','Environmental petition 0546','Petición ambiental 0546'),'0546-petition-fr'),doc(tr('Réponse ECCC','ECCC reply','Respuesta ECCC'),'0546-eccc-fr'),doc(tr('Réponse MPO','DFO reply','Respuesta MPO'),'0546-mpo-fr'),source(tr('Catalogue et PDF originaux','Catalogue and original PDFs','Catálogo y PDF originales'),'/data/ai-documents/catalogue.txt')],note:tr('Les pages 1–2 de la pétition ne sont pas transcrites : aucun texte extractible, aucun OCR effectué.','Petition pages 1–2 are not transcribed: no extractable text and no OCR performed.','Las páginas 1–2 no están transcritas: no hay texto extraíble y no se realizó OCR.')
+      },
+      live: {
+        icon:'light',titles:[tr('Statut en direct : SEM-26-003','Live status: SEM-26-003','Estado en vivo: SEM-26-003'),tr('Suivi en temps réel et décompte CCE','Real-time CEC tracking & countdown','Seguimiento en tiempo real y cuenta regresiva')],
+        intro:tr('Accédez au suivi en direct de la procédure et à la fiche de synthèse publique.','Access live procedural tracking and the public summary sheet.','Acceda al seguimiento en vivo del procedimiento y a la ficha de síntesis pública.'),
+        rows:[source(tr('Compte à rebours & statut en direct','Live countdown & status','Cuenta regresiva y estado en vivo'),localPage('live.html')),source(tr('Fiche technique (aperçu rapide)','Technical brief (quick overview)','Ficha técnica (resumen rápido)'),localPage('apercu.html')),source(tr('Notification CCE 89/PP (25 nov. 2026)','CEC notification 89/PP (Nov 25, 2026)','Notificación CCA 89/PP (25 nov. 2026)'),'/assets/docs/89-pp_fr.pdf'),row(tr('Frise des pièces','Document timeline','Cronología de documentos'),tr('Afficher les grandes dates','Show key dates','Mostrar fechas clave'),null,'card','timeline')],
+        note:tr('Consultez live.html pour l’état actualisé et les documents officiels de la CCE.','Check live.html for current status and official CEC documents.','Consulte live.html para el estado actualizado y los documentos oficiales de la CCA.')
+      },
+      evidence: {
+        icon:'file',titles:[tr('Registre et pièces probatoires','Registry and supporting evidence','Registro y pruebas documentales'),tr('Accès au dossier journalistes et aux archives','Access the press dossier and archives','Acceso al expediente de prensa y archivos')],
+        intro:tr('Points d’entrée directs vers le dossier journalistes, le registre CCE et les archives publiques.','Direct entry points to the journalist dossier, CEC registry and public archives.','Puntos de entrada directos al expediente de prensa, al registro CCA y a los archivos públicos.'),
+        rows:[source(tr('Dossier journalistes','Journalist dossier','Expediente para periodistas'),localPage('dossier-journalistes.html')),source(tr('Registre CCE SEM-26-003','CEC SEM-26-003 registry','Registro CCA SEM-26-003'),localPage('registre-cce-sem26003.html')),source(tr('Télécharger l’archive publique','Download public archive','Descargar archivo público'),localPage('telechargement-archive.html')),source(tr('Catalogue des textes préparés','Prepared plain-text catalogue','Catálogo de textos preparados'),'/data/ai-documents/catalogue.txt')],
+        note:tr('Les pièces PDF originales déposées dans assets/docs/ font foi.','Original PDF exhibits in assets/docs/ are authoritative.','Los PDF originales depositados en assets/docs/ prevalecen.')
+      },
+      peatland: {
+        icon:'tree',titles:[tr('Grande Tourbière de Blainville et eau','Grande Tourbière de Blainville & water','Grande Tourbière de Blainville y agua'),tr('Impacts environnementaux documentés','Documented environmental impacts','Impactos ambientales documentados')],
+        intro:tr('Dossiers thématiques sur le milieu humide, la cellule 6 de Stablex et la qualité de l’eau.','Thematic pages on the wetland, Stablex cell 6 and water quality.','Páginas temáticas sobre el humedal, la celda 6 de Stablex y la calidad del agua.'),
+        rows:[source(tr('Dossier Stablex & tourbière','Stablex & peatland dossier','Expediente Stablex y turbera'),localPage('stablex.html')),source(tr('Contamination & risques hydriques','Contamination & water risks','Contaminación y riesgos hídricos'),localPage('contamination.html')),source(tr('Projet de loi 93 (dossier du site)','Bill 93 (site dossier)','Proyecto de ley 93 (expediente del sitio)'),'/loi-93.html'),row(tr('Lois applicables','Applicable laws','Leyes aplicables'),tr('Voir les références juridiques','View legal references','Ver referencias jurídicas'),null,'card','laws')],
+        note:tr('Pour les données techniques précises, référez-vous aux pièces du BAPE 371 et aux documents cités.','For exact technical data, refer to BAPE 371 exhibits and cited documents.','Para datos técnicos exactos, consulte las piezas del BAPE 371 y los documentos citados.')
+      },
+      e7834: {
+        icon:'light',titles:[tr('Pétition parlementaire e-7834','Parliamentary petition e-7834','Petición parlamentaria e-7834'),tr('Signer ou vérifier la pétition e-7834','Sign or check petition e-7834','Firmar o consultar la petición e-7834')],
+        intro:tr('Pétition électronique déposée à la Chambre des communes du Canada concernant Blainville.','Electronic petition to the House of Commons of Canada regarding Blainville.','Petición electrónica ante la Cámara de los Comunes de Canadá sobre Blainville.'),
+        rows:[source(tr('Signer sur noscommunes.ca','Sign on ourcommons.ca','Firmar en ourcommons.ca'),tr('https://www.noscommunes.ca/petitions/fr/Petition/Sign/e-7834','https://www.ourcommons.ca/petitions/en/Petition/Sign/e-7834','https://www.noscommunes.ca/petitions/fr/Petition/Sign/e-7834')),source(tr('Fiche explicative e-7834','e-7834 information page','Ficha informativa e-7834'),localPage('e7834.html')),row(tr('Pétition environnementale BVG 0546','OAG environmental petition 0546','Petición ambiental BVG 0546'),tr('Voir les pièces BVG 0546 (démarche distincte)','View OAG 0546 documents (separate process)','Ver documentos BVG 0546 (trámite distinto)'),null,'card','petition')],
+        note:tr('La pétition parlementaire e-7834 est distincte de la pétition environnementale BVG 0546.','Parliamentary petition e-7834 is separate from OAG environmental petition 0546.','La petición parlamentaria e-7834 es distinta de la petición ambiental BVG 0546.')
       }
     };
     if (id==='contact') {
@@ -175,6 +199,10 @@
       ['discover',/decouvr|decouvrir|debut|commencer|c est quoi (?:le |ce )?dossier|presente.*dossier|resume.*dossier|discover|getting started|what is (?:this |the )?(?:dossier|case)|descubr|que es (?:el )?expediente/],
       ['timeline',/chronolog|frise|grandes dates|timeline|key dates|cronolog/],
       ['laws',/\b(lois|loi|laws|law|leyes|ley|dispositions)\b/],
+      ['e7834',/\b(e-?7834|noscommunes|ourcommons)\b/],
+      ['live',/\b(direct|live|statut|status|decompte|compte a rebours|countdown|ou en est)\b/],
+      ['evidence',/\b(pieces|registre|registry|dossier journalistes|archives?)\b/],
+      ['peatland',/\b(tourbiere|peatland|turbera|contamination|lixiviat|leachate|cellule 6|stablex)\b/],
       ['petition',/\b(bvg|bgv|oag|0546|petition|peticion)\b/]
     ];
     let ids = rules.filter(([,pattern])=>pattern.test(q)).map(([id])=>id);
@@ -187,7 +215,7 @@
     // affirmatives. Une analyse, une citation ou un message sensible reste IA.
     const complex = /pourquoi|why|porque|por que|compar(?!t)|analys|comprendre|understand|expliqu|explain|explica|jurid|legal|article|paragrap|cite|citation|exact|violation|viole|violat|infraction|preuve|evidence|secret|confidentiel|confidential information|confidencial|\b(?:ne|pas|non|not|don t|no)\b/.test(q);
     const direct = /^(?:(?:bonjour|salut|hello|hola)[ ,!.]*)?(?:(?:comment|ou|quel|quels|quelle|quelles|je|j |qui|c est|peux|peut|puis|montre|affiche|donne|voir|lire|les|la|le|un|une|mes|tes|ton|ta|son|sa|ses|confidentialite|privacy|privacidad|dictionnaire|lexique|chronologie|frise|ce|discover|descubrir|soy|chat|how|where|what|who|i |show|can|contact|email|phone|share|help|como|donde|que|quien|quiero|mostrar|ver)\b)/.test(q);
-    const topicOnly = /^(?:contact|coordonnees|telephone|messenger|journaliste|presse|partager|agir|aider|dictionnaire|lexique|chronologie|frise chronologique|confidentialite|privacy|lois|les lois|bvg|bgv|petition bvg)[ ?!.]*$/.test(q);
+    const topicOnly = /^(?:contact|coordonnees|telephone|messenger|journaliste|presse|partager|agir|aider|dictionnaire|lexique|chronologie|frise chronologique|confidentialite|privacy|lois|les lois|bvg|bgv|petition bvg|direct|statut|pieces|registre|tourbiere|contamination|e-?7834)[ ?!.]*$/.test(q);
     return {ids:ids.slice(0,2),local:q.length<=200 && !complex && (direct || topicOnly)};
   }
 
