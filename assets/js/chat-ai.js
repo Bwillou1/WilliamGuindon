@@ -2320,6 +2320,51 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
       let conversationOrigin = '';
       try { conversationOrigin = (localStorage.getItem(ORIGIN_STORAGE_SLOT) || '').slice(0, 4000); } catch (_) {}
 
+      let e7834Cache = null;
+      let e7834CacheAt = 0;
+      async function hydrateE7834Widgets(scope) {
+        const widgets = (scope || chatBox) ? (scope || chatBox).querySelectorAll('[data-e7834-widget]') : [];
+        if (!widgets.length) return;
+        const lang = detectSiteLang();
+        let data = e7834Cache && (Date.now() - e7834CacheAt < 120000) ? e7834Cache : null;
+        if (!data) {
+          try {
+            const r = await fetch('/api/e7834-stats', { cache: 'default' });
+            if (r.ok) {
+              const j = await r.json();
+              if (j && j.ok) { data = j; e7834Cache = j; e7834CacheAt = Date.now(); }
+            }
+          } catch (_) {}
+        }
+        if (!data) {
+          data = { count: 528, history: [{ ts: Date.parse('2026-12-01T18:52:00Z'), count: 0 }, { ts: Date.now(), count: 528 }] };
+        }
+        widgets.forEach(w => {
+          const cEl = w.querySelector('[data-e7834-count]');
+          if (cEl && typeof data.count === 'number') {
+            cEl.textContent = `${data.count} ${liamText(lang, 'signatures validées', 'validated signatures', 'firmas validadas')}`;
+          }
+          const svg = w.querySelector('[data-e7834-svg]');
+          if (svg && Array.isArray(data.history) && data.history.length) {
+            const pts = data.history;
+            const W = 320, H = 74, PL = 6, PR = 6, PT = 8, PB = 8;
+            const minT = pts[0].ts, maxT = Math.max(pts[pts.length - 1].ts, minT + 600000);
+            const maxY = Math.max(550, ...pts.map(p => p.count)) * 1.1;
+            const x = t => PL + ((t - minT) / (maxT - minT)) * (W - PL - PR);
+            const y = v => H - PB - (v / maxY) * (H - PT - PB);
+            const coords = pts.map(p => ({ x: x(p.ts), y: y(p.count) }));
+            let path = `M ${coords[0].x.toFixed(1)},${coords[0].y.toFixed(1)}`;
+            for (let i = 1; i < coords.length; i++) {
+              const p0 = coords[i - 1], p1 = coords[i], cx = ((p0.x + p1.x) / 2).toFixed(1);
+              path += ` C ${cx},${p0.y.toFixed(1)} ${cx},${p1.y.toFixed(1)} ${p1.x.toFixed(1)},${p1.y.toFixed(1)}`;
+            }
+            const area = `${path} L ${coords[coords.length - 1].x.toFixed(1)},${H - PB} L ${coords[0].x.toFixed(1)},${H - PB} Z`;
+            const y500 = y(500), last = coords[coords.length - 1];
+            svg.innerHTML = `<line x1="${PL}" y1="${y500.toFixed(1)}" x2="${W - PR}" y2="${y500.toFixed(1)}" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4 3"/><path d="${area}" fill="rgba(16,185,129,0.22)"/><path d="${path}" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round"/><circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="3.5" fill="#166534" stroke="#ffffff" stroke-width="1.5"/>`;
+          }
+        });
+      }
+
       function scrollChatToBottom() {
         if (!chatBox) return;
         requestAnimationFrame(() => {
@@ -2618,6 +2663,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
           localBubble.setAttribute('aria-busy','false');
           localBubble.innerHTML=cardMarkup+renderLiamTools(cardLang);
           chatBox.appendChild(localBubble);
+          hydrateE7834Widgets(localBubble);
           saveNativeChatMessage('bot',cardPlain,'',cardDescriptors,true);
           isBusy=false;
           if (sendBtn) {sendBtn.disabled=false;sendBtn.textContent=t.sendBtn;}
@@ -2730,6 +2776,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
           }
 
           botBubble.insertAdjacentHTML('beforeend',cardMarkup+renderLiamTools(cardLang));
+          hydrateE7834Widgets(botBubble);
           saveNativeChatMessage('bot',plainAnswer+(cardPlain?'\n\n'+cardPlain:''),htmlRendered,cardDescriptors,cardOnly);
           scrollChatToBottom();
         } catch (_) {

@@ -777,6 +777,55 @@
         </div>
       </section>
 
+      <section id="live-e7834-panel" aria-label="Pétition parlementaire e-7834 en direct" style="max-width: 860px; margin: 0 auto 28px; background: rgba(11, 15, 25, 0.94); border: 1.5px solid rgba(16, 185, 129, 0.55); border-radius: 16px; padding: 20px; color: #f8fafc; text-align: left;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+          <div>
+            <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:#34d399;">Pétition parlementaire e-7834 · Direct (10 min)</div>
+            <h2 style="margin:4px 0 0; font-size:1.25rem; font-weight:900; color:#ffffff;">
+              <span id="live-e7834-count">528</span> signatures validées
+              <span style="display:inline-block; margin-left:8px; font-size:11px; font-weight:800; padding:3px 10px; border-radius:9999px; background:rgba(16,185,129,0.2); color:#6ee7b7; border:1px solid rgba(16,185,129,0.4);">Seuil 500 dépassé ✓</span>
+            </h2>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <a href="https://www.noscommunes.ca/petitions/fr/Petition/Sign/e-7834" target="_blank" rel="noopener noreferrer" style="padding:7px 14px; border-radius:9999px; background:#059669; color:#ffffff; font-size:12px; font-weight:800; text-decoration:none;">Signer e-7834 ↗</a>
+            <a href="e7834.html#e7834-live-chart-box" style="padding:7px 14px; border-radius:9999px; background:rgba(255,255,255,0.08); color:#a7f3d0; border:1px solid rgba(16,185,129,0.35); font-size:12px; font-weight:700; text-decoration:none;">Voir les détails ↗</a>
+          </div>
+        </div>
+        <svg id="live-e7834-svg" viewBox="0 0 640 130" style="width:100%; height:130px; display:block; background:rgba(255,255,255,0.03); border-radius:10px; border:1px solid rgba(148,163,184,0.18);" role="img" aria-label="Courbe des signatures e-7834"></svg>
+        <div id="live-e7834-meta" style="margin-top:8px; font-size:11.5px; color:#94a3b8;">Source : noscommunes.ca · Actualisation automatique toutes les 10 minutes</div>
+      </section>
+      <script>
+      (function(){
+        var cEl=document.getElementById('live-e7834-count'), sEl=document.getElementById('live-e7834-svg'), mEl=document.getElementById('live-e7834-meta');
+        function draw(d){
+          if(!d||typeof d.count!=='number')return;
+          if(cEl)cEl.textContent=String(d.count);
+          if(mEl&&d.updatedAt)mEl.textContent='Mis à jour : '+new Date(d.updatedAt).toLocaleString('fr-CA',{dateStyle:'medium',timeStyle:'short'})+' · noscommunes.ca';
+          if(sEl&&Array.isArray(d.history)&&d.history.length){
+            var pts=d.history, W=640, H=130, PL=38, PR=14, PT=14, PB=22;
+            var minT=pts[0].ts, maxT=Math.max(pts[pts.length-1].ts, minT+600000);
+            var maxY=Math.ceil(Math.max(550, Math.max.apply(null, pts.map(function(p){return p.count;})))/100)*100;
+            var x=function(t){return PL+((t-minT)/(maxT-minT))*(W-PL-PR);};
+            var y=function(v){return H-PB-(v/maxY)*(H-PT-PB);};
+            var coords=pts.map(function(p){return {x:x(p.ts),y:y(p.count),count:p.count};});
+            var path='M '+coords[0].x.toFixed(1)+','+coords[0].y.toFixed(1);
+            for(var i=1;i<coords.length;i++){var p0=coords[i-1],p1=coords[i],cx=((p0.x+p1.x)/2).toFixed(1);path+=' C '+cx+','+p0.y.toFixed(1)+' '+cx+','+p1.y.toFixed(1)+' '+p1.x.toFixed(1)+','+p1.y.toFixed(1);}
+            var area=path+' L '+coords[coords.length-1].x.toFixed(1)+','+(H-PB).toFixed(1)+' L '+coords[0].x.toFixed(1)+','+(H-PB).toFixed(1)+' Z';
+            var y500=y(500), last=coords[coords.length-1];
+            sEl.innerHTML='<defs><linearGradient id="liveE7Grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/><stop offset="100%" stop-color="#10b981" stop-opacity="0.02"/></linearGradient></defs>'
+              +'<line x1="'+PL+'" y1="'+y500.toFixed(1)+'" x2="'+(W-PR)+'" y2="'+y500.toFixed(1)+'" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5 4"/>'
+              +'<text x="'+(PL+4)+'" y="'+(y500-4).toFixed(1)+'" fill="#fbbf24" font-size="10" font-weight="700">Seuil 500</text>'
+              +'<path d="'+area+'" fill="url(#liveE7Grad)"/>'
+              +'<path d="'+path+'" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>'
+              +'<circle cx="'+last.x.toFixed(1)+'" cy="'+last.y.toFixed(1)+'" r="4.5" fill="#34d399" stroke="#0f172a" stroke-width="2"/>'
+              +'<text x="'+(last.x-8).toFixed(1)+'" y="'+Math.max(12,last.y-8).toFixed(1)+'" text-anchor="end" fill="#6ee7b7" font-size="11" font-weight="800">'+last.count+'</text>';
+          }
+        }
+        draw({count:528,history:[{ts:Date.parse('2026-12-01T18:52:00Z'),count:0},{ts:Date.now(),count:528}]});
+        fetch('/api/e7834-stats',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.ok)draw(d);}).catch(function(){});
+      })();
+      </script>
+
       <script>
       (function() {
         fetch('/status.json?_t=' + Date.now())

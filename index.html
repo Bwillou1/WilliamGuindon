@@ -1070,11 +1070,15 @@
                 </div>
                 <h4>Pétition officielle e-7834 (Chambre des communes)</h4>
                 <p>Prenez 1 minute pour signer la pétition fédérale officielle qui donne une voix citoyenne directe et oblige le gouvernement à répondre au Parlement.</p>
+                <div style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;background:rgba(5,150,105,0.1);border:1px solid rgba(5,150,105,0.28);font-size:12px;font-weight:700;color:#047857;">
+                  <span id="home-e7834-count">528</span> signatures validées · Seuil 500 dépassé ✓
+                </div>
               </div>
               <div class="cce-grid-card-footer">
                 <a href="https://www.noscommunes.ca/petitions/fr/Petition/Sign/e-7834" target="_blank" rel="noopener noreferrer" class="cce-grid-link" style="color:#059669; font-weight:800;">Signer e-7834 (noscommunes.ca) ↗</a>
-                <a href="agir.html#petition-e7834" class="cce-grid-link link-muted">En savoir plus ↗</a>
+                <a href="e7834.html#e7834-live-chart-box" class="cce-grid-link link-muted">Courbe en direct ↗</a>
               </div>
+              <script>(function(){var el=document.getElementById('home-e7834-count');if(!el)return;fetch('/api/e7834-stats',{cache:'default'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&typeof d.count==='number')el.textContent=String(d.count);}).catch(function(){});})();</script>
             </div>
           </div>
 
