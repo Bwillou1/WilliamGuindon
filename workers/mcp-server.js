@@ -1,0 +1,358 @@
+const BASE_URL = "https://williamguindon.me";
+const PROTOCOL_VERSION = "2025-03-26";
+const SERVER_INFO = {
+  name: "william-guindon-mcp",
+  version: "1.0.0"
+};
+
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version",
+  "Access-Control-Expose-Headers": "Mcp-Session-Id"
+};
+
+const TOOLS = [
+  {
+    name: "get_cec_status",
+    description: "Fetch the live status, procedural timeline, and countdown for CEC/USMCA citizen submission SEM-26-003 (Blainville / Stablex).",
+    inputSchema: {
+      type: "object",
+      properties: {},
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_e7834_live",
+    description: "Fetch live validated signature count, provincial breakdown, and historical growth curve for Canadian House of Commons e-petition e-7834.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        include_history: {
+          type: "boolean",
+          description: "Include historical timestamped signature counts (default: true)."
+        }
+      },
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "search_documents",
+    description: "Search the public evidentiary archive of SEM-26-003 (140+ official PDFs, BAPE, CEC determinations, petitions) by keyword.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: {
+          type: "string",
+          description: "Keyword(s) to match against document title, category, filename, or type."
+        },
+        limit: {
+          type: "integer",
+          minimum: 1,
+          maximum: 25,
+          description: "Maximum number of matching documents to return (default: 10)."
+        }
+      },
+      required: ["query"],
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_blog_updates",
+    description: "Fetch the latest public blog posts and press updates from williamguindon.me.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        lang: {
+          type: "string",
+          enum: ["fr", "en", "es"],
+          description: "Language for post title and summary (default: fr)."
+        },
+        limit: {
+          type: "integer",
+          minimum: 1,
+          maximum: 15,
+          description: "Maximum number of posts to return (default: 5)."
+        }
+      },
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_dossier_summary",
+    description: "Fetch the verified machine-readable dossier summary (llms.txt) for William Guindon, SEM-26-003, and e-7834.",
+    inputSchema: {
+      type: "object",
+      properties: {},
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  }
+];
+
+const RESOURCES = [
+  {
+    uri: "williamguindon://status",
+    name: "SEM-26-003 Status",
+    description: "Live JSON status of CEC citizen submission SEM-26-003",
+    mimeType: "application/json"
+  },
+  {
+    uri: "williamguindon://e7834",
+    name: "Petition e-7834 Live Stats",
+    description: "Live validated signatures and provincial breakdown for e-7834",
+    mimeType: "application/json"
+  },
+  {
+    uri: "williamguindon://llms",
+    name: "Dossier Summary (llms.txt)",
+    description: "Verified summary of the documentary archive",
+    mimeType: "text/plain"
+  }
+];
+
+async function fetchJson(path) {
+  const res = await fetch(`${BASE_URL}${path}`, {
+    headers: { "User-Agent": "WilliamGuindonMCP/1.0 (+https://williamguindon.me/mcp)" }
+  });
+  if (!res.ok) throw new Error(`Upstream HTTP ${res.status} for ${path}`);
+  return res.json();
+}
+
+async function fetchText(path) {
+  const res = await fetch(`${BASE_URL}${path}`, {
+    headers: { "User-Agent": "WilliamGuindonMCP/1.0 (+https://williamguindon.me/mcp)" }
+  });
+  if (!res.ok) throw new Error(`Upstream HTTP ${res.status} for ${path}`);
+  return res.text();
+}
+
+function normalize(str) {
+  return String(str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+async function callTool(name, args = {}, env = {}) {
+  switch (name) {
+    case "get_cec_status": {
+      const data = await fetchJson("/status.json");
+      return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
+    }
+    case "get_e7834_live": {
+      let data;
+      if (env && env.E7834_STATS) {
+        const res = await env.E7834_STATS.fetch("https://williamguindon.me/api/e7834-stats");
+        if (!res.ok) throw new Error(`Upstream e7834-stats HTTP ${res.status}`);
+        data = await res.json();
+      } else {
+        data = await fetchJson("/api/e7834-stats");
+      }
+      const includeHistory = args.include_history !== false;
+      const out = includeHistory ? data : { ...data, history: undefined, history_count: Array.isArray(data.history) ? data.history.length : 0 };
+      return { content: [{ type: "text", text: JSON.stringify(out, null, 2) }] };
+    }
+    case "search_documents": {
+      const q = normalize(args.query || "").trim();
+      if (!q) {
+        return { isError: true, content: [{ type: "text", text: "Parameter 'query' must be a non-empty string." }] };
+      }
+      const limit = Math.min(25, Math.max(1, Number(args.limit) || 10));
+      const index = await fetchJson("/api/v1/documents.json");
+      const docs = Array.isArray(index.documents) ? index.documents : [];
+      const terms = q.split(/\s+/).filter(Boolean);
+      const matches = docs.filter(d => {
+        const hay = normalize(`${d.id} ${d.title} ${d.category} ${d.type} ${d.filename}`);
+        return terms.every(t => hay.includes(t));
+      }).slice(0, limit).map(d => ({
+        id: d.id,
+        title: d.title,
+        category: d.category,
+        type: d.type,
+        sha256: d.sha256,
+        archive_url: d.archive_url,
+        viewer_url: d.viewer_url
+      }));
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({ query: args.query, total_indexed: docs.length, matched: matches.length, results: matches }, null, 2)
+        }]
+      };
+    }
+    case "get_blog_updates": {
+      const lang = ["fr", "en", "es"].includes(args.lang) ? args.lang : "fr";
+      const limit = Math.min(15, Math.max(1, Number(args.limit) || 5));
+      const raw = await fetchJson("/data/blog.json");
+      const posts = (Array.isArray(raw) ? raw : (raw.posts || [])).slice(0, limit).map(p => ({
+        id: p.id,
+        date: p.date,
+        category: p[`category_${lang}`] || p.category_fr || p.category,
+        title: p[`title_${lang}`] || p.title_fr || p.title,
+        excerpt: p[`excerpt_${lang}`] || p.excerpt_fr || p.excerpt,
+        url: p.url || `${BASE_URL}/blog.html#${encodeURIComponent(p.id || "")}`
+      }));
+      return { content: [{ type: "text", text: JSON.stringify({ lang, count: posts.length, posts }, null, 2) }] };
+    }
+    case "get_dossier_summary": {
+      const txt = await fetchText("/llms.txt");
+      return { content: [{ type: "text", text: txt }] };
+    }
+    default:
+      return { isError: true, content: [{ type: "text", text: `Unknown tool: ${name}` }] };
+  }
+}
+
+async function readResource(uri, env = {}) {
+  switch (uri) {
+    case "williamguindon://status":
+      return { contents: [{ uri, mimeType: "application/json", text: await fetchText("/status.json") }] };
+    case "williamguindon://e7834": {
+      if (env && env.E7834_STATS) {
+        const res = await env.E7834_STATS.fetch("https://williamguindon.me/api/e7834-stats");
+        if (!res.ok) throw new Error(`Upstream e7834-stats HTTP ${res.status}`);
+        return { contents: [{ uri, mimeType: "application/json", text: await res.text() }] };
+      }
+      return { contents: [{ uri, mimeType: "application/json", text: await fetchText("/api/e7834-stats") }] };
+    }
+    case "williamguindon://llms":
+      return { contents: [{ uri, mimeType: "text/plain", text: await fetchText("/llms.txt") }] };
+    default:
+      return null;
+  }
+}
+
+async function handleJsonRpc(msg, env = {}) {
+  if (!msg || typeof msg !== "object" || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") {
+    return { jsonrpc: "2.0", id: msg && msg.id !== undefined ? msg.id : null, error: { code: -32600, message: "Invalid Request" } };
+  }
+  const hasId = Object.prototype.hasOwnProperty.call(msg, "id") && msg.id !== null && msg.id !== undefined;
+  const { id, method, params = {} } = msg;
+
+  if (!hasId) {
+    // Notification (e.g., notifications/initialized) — no JSON-RPC response body
+    return null;
+  }
+
+  try {
+    switch (method) {
+      case "initialize":
+        return {
+          jsonrpc: "2.0",
+          id,
+          result: {
+            protocolVersion: PROTOCOL_VERSION,
+            capabilities: {
+              tools: { listChanged: false },
+              resources: { subscribe: false, listChanged: false },
+              prompts: { listChanged: false }
+            },
+            serverInfo: SERVER_INFO,
+            instructions: "Read-only public MCP server for William Guindon's documentary archive (CEC SEM-26-003, Stablex, Grande Tourbiere de Blainville) and e-petition e-7834."
+          }
+        };
+      case "ping":
+        return { jsonrpc: "2.0", id, result: {} };
+      case "tools/list":
+        return { jsonrpc: "2.0", id, result: { tools: TOOLS } };
+      case "tools/call": {
+        if (!params || typeof params.name !== "string") {
+          return { jsonrpc: "2.0", id, error: { code: -32602, message: "Missing tool name" } };
+        }
+        const result = await callTool(params.name, params.arguments || {}, env);
+        return { jsonrpc: "2.0", id, result };
+      }
+      case "resources/list":
+        return { jsonrpc: "2.0", id, result: { resources: RESOURCES } };
+      case "resources/read": {
+        if (!params || typeof params.uri !== "string") {
+          return { jsonrpc: "2.0", id, error: { code: -32602, message: "Missing resource uri" } };
+        }
+        const res = await readResource(params.uri, env);
+        if (!res) {
+          return { jsonrpc: "2.0", id, error: { code: -32002, message: `Resource not found: ${params.uri}` } };
+        }
+        return { jsonrpc: "2.0", id, result: res };
+      }
+      case "prompts/list":
+        return { jsonrpc: "2.0", id, result: { prompts: [] } };
+      default:
+        return { jsonrpc: "2.0", id, error: { code: -32601, message: `Method not found: ${method}` } };
+    }
+  } catch (err) {
+    return {
+      jsonrpc: "2.0",
+      id,
+      error: { code: -32603, message: String(err && err.message || err) }
+    };
+  }
+}
+
+export default {
+  async fetch(request, env) {
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+    if (request.method === "DELETE") {
+      return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+    if (request.method === "GET") {
+      const accept = request.headers.get("Accept") || "";
+      if (accept.includes("text/event-stream") && !accept.includes("application/json")) {
+        return new Response("SSE push stream not required for stateless MCP server; use POST /mcp.", {
+          status: 405,
+          headers: { "Allow": "POST, GET, DELETE, OPTIONS", ...CORS_HEADERS }
+        });
+      }
+      return new Response(JSON.stringify({
+        name: SERVER_INFO.name,
+        version: SERVER_INFO.version,
+        protocol: "MCP Streamable HTTP",
+        protocolVersion: PROTOCOL_VERSION,
+        endpoint: `${BASE_URL}/mcp`,
+        tools: TOOLS.map(t => t.name),
+        resources: RESOURCES.map(r => r.uri)
+      }, null, 2), {
+        status: 200,
+        headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS }
+      });
+    }
+    if (request.method !== "POST") {
+      return new Response(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Method not allowed" } }), {
+        status: 405,
+        headers: { "Content-Type": "application/json", ...CORS_HEADERS }
+      });
+    }
+
+    let body;
+    try {
+      body = await request.json();
+    } catch (_) {
+      return new Response(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }), {
+        status: 400,
+        headers: { "Content-Type": "application/json", ...CORS_HEADERS }
+      });
+    }
+
+    if (Array.isArray(body)) {
+      const responses = (await Promise.all(body.map(item => handleJsonRpc(item, env)))).filter(Boolean);
+      if (!responses.length) return new Response(null, { status: 202, headers: CORS_HEADERS });
+      return new Response(JSON.stringify(responses), {
+        status: 200,
+        headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS }
+      });
+    }
+
+    const reply = await handleJsonRpc(body, env);
+    if (!reply) return new Response(null, { status: 202, headers: CORS_HEADERS });
+    return new Response(JSON.stringify(reply), {
+      status: 200,
+      headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS }
+    });
+  }
+};

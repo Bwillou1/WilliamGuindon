@@ -1,0 +1,12 @@
+name = "william-guindon-mcp"
+main = "mcp-server.js"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "williamguindon.me/mcp*", zone_name = "williamguindon.me" },
+  { pattern = "www.williamguindon.me/mcp*", zone_name = "williamguindon.me" }
+]
+
+[[services]]
+binding = "E7834_STATS"
+service = "e7834-stats"
