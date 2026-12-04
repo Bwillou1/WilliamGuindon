@@ -2,6 +2,19 @@ import { DurableObject } from "cloudflare:workers";
 
 const PETITION_URL = "https://www.ourcommons.ca/petitions/en/Petition/Details?Petition=e-7834";
 const CACHE_TTL_MS = 10 * 60 * 1000;
+const HISTORICAL_SEED = [
+  ["2026-12-01T18:52:00Z", 0],
+  ["2026-12-01T19:56:57.846Z", 6],
+  ["2026-12-02T03:37:13.839Z", 7],
+  ["2026-12-02T11:11:05.321Z", 8],
+  ["2026-12-02T19:13:29.839Z", 19],
+  ["2026-12-03T02:38:27.600Z", 25],
+  ["2026-12-03T10:05:42.523Z", 26],
+  ["2026-12-03T17:32:23.122Z", 27],
+  ["2026-12-04T00:01:48.476Z", 29],
+  ["2026-12-04T07:22:47.222Z", 179],
+  ["2026-12-04T14:50:03.721Z", 497]
+];
 const ALLOWED_ORIGINS = new Set([
   "https://williamguindon.me",
   "https://www.williamguindon.me",
@@ -63,6 +76,13 @@ export class E7834Ledger extends DurableObject {
         v TEXT NOT NULL
       );
     `);
+    const seeded = this.sql.exec("SELECT v FROM meta WHERE k = 'pt_seed_v1'").toArray();
+    if (!seeded.length) {
+      for (const [iso, count] of HISTORICAL_SEED) {
+        this.sql.exec("INSERT OR IGNORE INTO history (ts, count) VALUES (?, ?)", Date.parse(iso), count);
+      }
+      this.sql.exec("INSERT OR REPLACE INTO meta (k, v) VALUES ('pt_seed_v1', '1')");
+    }
   }
 
   async refresh(force = false) {
