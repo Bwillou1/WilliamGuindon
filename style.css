@@ -15673,3 +15673,92 @@ html.is-leaving .transition-fade {
   border-left: 1px solid var(--stitch-outline);
   border-right: 1px solid var(--stitch-outline);
 }
+
+/* === LIAM PHOTO, UMAP CONSENT & NAV ACTION PILLS === */
+.liam-photo-card {
+  margin: 12px 0 0;
+  border: 1px solid var(--stitch-outline, #e2e8f0);
+  background: var(--stitch-surface, #f7f9f7);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.liam-photo-card img {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+}
+.liam-photo-card figcaption {
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--stitch-muted, #3c4940);
+}
+.liam-photo-card figcaption strong {
+  color: var(--stitch-text, #131715);
+  font-size: 12.5px;
+}
+.liam-map-consent {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--stitch-outline-strong, #cbd5e1);
+  background: var(--stitch-wash, #f0fdf4);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.liam-map-consent-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--stitch-muted, #3c4940);
+}
+.liam-map-consent-head strong {
+  color: var(--stitch-primary, #166534);
+  font-size: 13px;
+}
+.liam-map-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.liam-map-load-btn {
+  background: var(--stitch-primary, #166534);
+  color: var(--stitch-on-primary, #ffffff);
+  border: none;
+  border-radius: 9999px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.liam-map-consent-actions a {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--stitch-primary, #166534);
+  text-decoration: underline;
+}
+.liam-nav-actions {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.liam-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--stitch-primary, #166534);
+  background: var(--stitch-wash, #f0fdf4);
+  color: var(--stitch-primary, #166534) !important;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none !important;
+}

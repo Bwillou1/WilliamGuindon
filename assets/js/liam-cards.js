@@ -240,14 +240,22 @@
   }
 
   function renderLiamTools(lang) {
-    return `<div role="group" class="liam-tools" aria-label="${escapeLiamText(liamText(lang,'Outils Liam','Liam tools','Herramientas Liam'))}"><button type="button" data-liam-action="card" data-liam-value="capabilities">${escapeLiamText(liamText(lang,'Ce que Liam peut faire','What Liam can do','Qué puede hacer Liam'))}</button><button type="button" data-liam-action="card" data-liam-value="privacy">${escapeLiamText(liamText(lang,'Confidentialité du chat','Chat privacy','Privacidad del chat'))}</button><span class="liam-action-status" role="status"></span></div>`;
+    return `<div role="group" class="liam-tools" aria-label="${escapeLiamText(liamText(lang,'Outils Liam','Liam tools','Herramientas Liam'))}"><button type="button" data-liam-action="speak">${escapeLiamText(liamText(lang,'Écouter','Listen','Escuchar'))}</button><button type="button" data-liam-action="copy-reply">${escapeLiamText(liamText(lang,'Copier','Copy','Copiar'))}</button><button type="button" data-liam-action="card" data-liam-value="capabilities">${escapeLiamText(liamText(lang,'Ce que Liam peut faire','What Liam can do','Qué puede hacer Liam'))}</button><button type="button" data-liam-action="card" data-liam-value="privacy">${escapeLiamText(liamText(lang,'Confidentialité du chat','Chat privacy','Privacidad del chat'))}</button><span class="liam-action-status" role="status"></span></div>`;
   }
 
 
   function parseCardRequest(text) {
     const raw=String(text || '').trim();
-    const bare=raw.match(/^\*([a-z-]+)\*$/);
-    if (bare) return LIAM_CARD_IDS.includes(bare[1]) ? bare[1] : null;
+    const bare=raw.match(/^\*([a-z0-9-]+)\*$/i);
+    if (bare) {
+      const id = bare[1].toLowerCase();
+      return LIAM_CARD_IDS.includes(id) ? id : null;
+    }
+    const bracket=raw.match(/\[CARD:([A-Z0-9_-]+)\]/i);
+    if (bracket) {
+      const id = bracket[1].toLowerCase();
+      if (LIAM_CARD_IDS.includes(id)) return id;
+    }
     try {
       const value=JSON.parse(raw);
       if (value && !Array.isArray(value) && Object.keys(value).length===1 && LIAM_CARD_IDS.includes(value.card)) return value.card;
@@ -259,7 +267,8 @@
     const raw=String(text || '').trim();
     if (raw==='*' || (raw.startsWith('*') && LIAM_CARD_IDS.some(id=>('*'+id+'*').startsWith(raw)))) return '';
     if (/^\{\s*(?:"(?:c(?:a(?:r(?:d)?)?)?)?"?\s*(?::[\s\S]*)?)?$/.test(raw)) return '';
-    return parseCardRequest(raw) ? '' : text;
+    const cleaned = String(text || '').replace(/\s*\[CARD:[A-Z0-9_-]+\]/gi, '');
+    return parseCardRequest(raw) && !cleaned.trim() ? '' : cleaned;
   }
 
   window.WGLiamCards=Object.freeze({ids:Object.freeze(LIAM_CARD_IDS),contact:LIAM_PUBLIC_CONTACT,get:getLiamCard,select:selectLiamCards,render:renderLiamCard,text:liamCardPlainText,tools:renderLiamTools,tr:liamText,parse:parseCardRequest,mask:maskCardRequest});
