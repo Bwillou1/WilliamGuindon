@@ -2761,7 +2761,8 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
           if (window.speechSynthesis.speaking && button.dataset.speaking==='1') {
             window.speechSynthesis.cancel();
             button.dataset.speaking='0';
-            button.textContent=liamText(lang,'Écouter','Listen','Escuchar');
+            button.classList.remove('is-speaking');
+            button.setAttribute('aria-pressed','false');
             return;
           }
           window.speechSynthesis.cancel();
@@ -2771,8 +2772,9 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
           const utter=new SpeechSynthesisUtterance(speechText.slice(0,3000));
           utter.lang=lang==='en'?'en-CA':lang==='es'?'es-ES':'fr-CA';
           button.dataset.speaking='1';
-          button.textContent=liamText(lang,'Arrêter','Stop','Detener');
-          utter.onend=utter.onerror=()=>{button.dataset.speaking='0';button.textContent=liamText(lang,'Écouter','Listen','Escuchar');};
+          button.classList.add('is-speaking');
+          button.setAttribute('aria-pressed','true');
+          utter.onend=utter.onerror=()=>{button.dataset.speaking='0';button.classList.remove('is-speaking');button.setAttribute('aria-pressed','false');};
           window.speechSynthesis.speak(utter);
           return;
         }
@@ -3062,6 +3064,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
     const assistantRoot = document.getElementById('assistant-page-root');
     if (assistantRoot) {
       openChat();
+      document.body.classList.remove('ai-sidebar-active');
       window.WGLiamSendCard = (cmd, cardId) => {
         if (!isBusy && LIAM_CARD_IDS.includes(cardId)) sendChatMessage(cmd, cardId);
       };

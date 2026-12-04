@@ -15997,3 +15997,26 @@ html.is-leaving .transition-fade {
   font-size: 13px;
   font-weight: 600;
 }
+
+/* === FULLSCREEN ASSISTANT BODY & COMPACT ICON TOOLS === */
+body.assistant-body,
+body.assistant-body.ai-sidebar-active {
+  width: 100% !important;
+  max-width: 100vw !important;
+  margin-right: 0 !important;
+}
+.liam-tools button.liam-tool-icon {
+  width: 28px;
+  height: 28px;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.liam-tools button.liam-tool-icon.is-speaking {
+  background: var(--stitch-primary, #166534) !important;
+  color: var(--stitch-on-primary, #ffffff) !important;
+  border-color: var(--stitch-primary, #166534) !important;
+}
