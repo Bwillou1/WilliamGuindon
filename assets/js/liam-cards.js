@@ -44,6 +44,18 @@
 
   function liamText(lang, fr, en, es) { return lang === 'en' ? en : lang === 'es' ? es : fr; }
 
+  function formatLiveElapsed(lang) {
+    const deadlineMs = Date.parse('2026-10-16T23:59:59-04:00');
+    const diff = Math.max(0, Date.now() - deadlineMs);
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const pad = n => String(n).padStart(2, '0');
+    if (lang === 'en') return `+${days}d ${pad(hours)}h ${pad(mins)}m overdue (since Oct 16, 2026)`;
+    if (lang === 'es') return `+${days}d ${pad(hours)}h ${pad(mins)}m de retraso (desde 16 oct. 2026)`;
+    return `+${days} j ${pad(hours)} h ${pad(mins)} min hors délai (depuis le 16 oct. 2026)`;
+  }
+
   function getLiamCard(id, lang = 'fr', variant = 0) {
     if (!LIAM_CARD_IDS.includes(id)) return null;
     const tr = (fr,en,es) => liamText(lang,fr,en,es);
@@ -119,9 +131,9 @@
       },
       live: {
         icon:'light',titles:[tr('Statut en direct : SEM-26-003','Live status: SEM-26-003','Estado en vivo: SEM-26-003'),tr('Suivi en temps réel et décompte CCE','Real-time CEC tracking & countdown','Seguimiento en tiempo real y cuenta regresiva')],
-        intro:tr('Accédez au suivi en direct de la procédure et à la fiche de synthèse publique.','Access live procedural tracking and the public summary sheet.','Acceda al seguimiento en vivo del procedimiento y a la ficha de síntesis pública.'),
-        rows:[source(tr('Compte à rebours & statut en direct','Live countdown & status','Cuenta regresiva y estado en vivo'),localPage('live.html')),source(tr('Fiche technique (aperçu rapide)','Technical brief (quick overview)','Ficha técnica (resumen rápido)'),localPage('apercu.html')),source(tr('Notification CCE 89/PP (25 nov. 2026)','CEC notification 89/PP (Nov 25, 2026)','Notificación CCA 89/PP (25 nov. 2026)'),'/assets/docs/89-pp_fr.pdf'),row(tr('Frise des pièces','Document timeline','Cronología de documentos'),tr('Afficher les grandes dates','Show key dates','Mostrar fechas clave'),null,'card','timeline')],
-        note:tr('Consultez live.html pour l’état actualisé et les documents officiels de la CCE.','Check live.html for current status and official CEC documents.','Consulte live.html para el estado actualizado y los documentos oficiales de la CCA.')
+        intro:tr('Données calculées en direct (délai légal art. 24.27(4) ACEUM) et état officiel de la procédure.','Live calculated data (CUSMA Art. 24.27(4) deadline) and official procedural status.','Datos calculados en vivo (plazo art. 24.27(4) T-MEC) y estado procesal oficial.'),
+        rows:[row(tr('Décompte fédéral en direct','Live federal countdown','Conteo federal en vivo'),formatLiveElapsed(lang)),row(tr('Progression officielle','Official progress','Progreso oficial'),tr('Étape 4 / 10 (40 %) · Exception du Canada rejetée (89/PP, 25 nov. 2026)','Step 4 / 10 (40%) · Canada objection rejected (89/PP, Nov 25, 2026)','Paso 4 / 10 (40 %) · Objeción de Canadá rechazada (89/PP, 25 nov. 2026)')),source(tr('Moniteur complet en direct','Full live monitor','Monitor completo en vivo'),localPage('live.html')),source(tr('Fiche technique (aperçu rapide)','Technical brief (quick overview)','Ficha técnica (resumen rápido)'),localPage('apercu.html'))],
+        note:tr('Le délai de 60 jours est expiré depuis le 16 octobre 2026 ; le Secrétariat de la CCE somme le Canada de répondre sur le fond sans délai.','The 60-day deadline expired on October 16, 2026; the CEC Secretariat ordered Canada to respond on the merits without delay.','El plazo de 60 días venció el 16 de octubre de 2026; el Secretariado de la CCA ordenó a Canadá responder sobre el fondo sin demora.')
       },
       evidence: {
         icon:'file',titles:[tr('Registre et pièces probatoires','Registry and supporting evidence','Registro y pruebas documentales'),tr('Accès au dossier journalistes et aux archives','Access the press dossier and archives','Acceso al expediente de prensa y archivos')],

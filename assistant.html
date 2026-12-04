@@ -24,8 +24,82 @@
   }
   </script>
 </head>
-<body>
-  <main id="assistant-page-root" class="assistant-page-main" aria-label="Liam Assistant"></main>
-  <script src="assets/js/chat-ai.js?v=20261204-stitch" defer></script>
+<body class="assistant-body">
+  <div class="assistant-workspace">
+    <main id="assistant-page-root" class="assistant-page-main" aria-label="Liam Assistant"></main>
+
+    <aside class="assistant-desktop-rail" aria-label="Repères et sources du dossier">
+      <section class="assistant-rail-card">
+        <div class="assistant-rail-eyebrow">Suivi en direct · CCE</div>
+        <h2 class="assistant-rail-title">Dossier SEM-26-003</h2>
+        <div id="rail-live-timer" class="assistant-rail-timer">Calcul du délai fédéral…</div>
+        <p id="rail-live-status" class="assistant-rail-desc">Notification CCE 89/PP (25 nov. 2026) : exception du Canada rejetée · étape 4 / 10 (40 %).</p>
+        <div class="assistant-rail-links">
+          <a href="/live.html">Moniteur en direct ↗</a>
+          <a href="/apercu.html">Fiche technique ↗</a>
+        </div>
+      </section>
+
+      <section class="assistant-rail-card">
+        <div class="assistant-rail-eyebrow">Cartes sans IA (instantané)</div>
+        <div class="assistant-rail-chips">
+          <button type="button" data-rail-card="live" data-rail-cmd="/direct">/direct</button>
+          <button type="button" data-rail-card="evidence" data-rail-cmd="/pieces">/pieces</button>
+          <button type="button" data-rail-card="peatland" data-rail-cmd="/tourbiere">/tourbiere</button>
+          <button type="button" data-rail-card="e7834" data-rail-cmd="/e7834">/e7834</button>
+          <button type="button" data-rail-card="contact" data-rail-cmd="/contact">/contact</button>
+          <button type="button" data-rail-card="press" data-rail-cmd="/presse">/presse</button>
+          <button type="button" data-rail-card="laws" data-rail-cmd="/lois">/lois</button>
+          <button type="button" data-rail-card="timeline" data-rail-cmd="/chronologie">/chronologie</button>
+        </div>
+      </section>
+
+      <section class="assistant-rail-card">
+        <div class="assistant-rail-eyebrow">Sources primaires</div>
+        <ul class="assistant-rail-list">
+          <li><a href="/dossier-journalistes.html">Dossier journalistes (222 pièces) ↗</a></li>
+          <li><a href="/registre-cce-sem26003.html">Registre officiel SEM-26-003 ↗</a></li>
+          <li><a href="/llms.txt">Index documentaire llms.txt ↗</a></li>
+          <li><a href="/llms-full.txt">Corpus intégral llms-full.txt ↗</a></li>
+          <li><a href="/assistant-parametres.html">Paramètres &amp; confidentialité ↗</a></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <script src="assets/js/chat-ai.js?v=20261204-stitch2" defer></script>
+  <script>
+    (function () {
+      const timerEl = document.getElementById('rail-live-timer');
+      const statusEl = document.getElementById('rail-live-status');
+      const deadlineMs = Date.parse('2026-10-16T23:59:59-04:00');
+      function tick() {
+        if (!timerEl) return;
+        const diff = Math.max(0, Date.now() - deadlineMs);
+        const days = Math.floor(diff / 86400000);
+        const hours = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        timerEl.textContent = `+${days} j ${hours} h ${mins} m ${secs} s hors délai`;
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      fetch('/status.json', { cache: 'default' })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (data && data.etat_fr && statusEl) statusEl.textContent = data.etat_fr;
+        })
+        .catch(() => {});
+
+      document.querySelectorAll('[data-rail-card]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (typeof window.WGLiamSendCard === 'function') {
+            window.WGLiamSendCard(btn.getAttribute('data-rail-cmd'), btn.getAttribute('data-rail-card'));
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

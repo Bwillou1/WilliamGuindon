@@ -1309,7 +1309,14 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
         .replace(/\b[A-Z0-9._%+-]+@(?!williamguindon\.me\b)[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, '[COURRIEL_MASQUÉ]')
         .replace(/\b(?:\+?1[-.\s]?)?(?!514[-.\s]?565[-.\s]?1108\b)\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b/g, '[TÉLÉPHONE_MASQUÉ]')
         .replace(/\b\d{3}[-\s]\d{3}[-\s]\d{3}\b/g, '[NAS_MASQUÉ]')
-        .replace(/\b(?:\d[ -]*?){13,19}\b/g, '[CARTE_MASQUÉE]');
+        .replace(/\b[A-Z]{4}\s?\d{4}\s?\d{4}\b/gi, '[RAMQ_MASQUÉ]')
+        .replace(/\b[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z][ -]?\d[ABCEGHJ-NPRSTV-Z]\d\b/gi, '[CODE_POSTAL_MASQUÉ]')
+        .replace(/\b\d{1,5}\s+(?:rue|avenue|ave\.?|boulevard|boul\.?|chemin|ch\.?|rang|place|croissant|impasse|all[ée]e|route|app\.?)\b[^\n,;]{2,45}/gi, '[ADRESSE_MASQUÉE]')
+        .replace(/\b(?:[A-Z]{2}\d{2}[A-Z0-9]{11,30}|(?:\d[ -]*?){13,19})\b/gi, '[COMPTE_OU_CARTE_MASQUÉ]')
+        .replace(/\b(?:n[ée]e?\s+le|date\s+de\s+naissance\s*:?)\s*[^\n,;]{4,24}/gi, '[DATE_NAISSANCE_MASQUÉE]')
+        .replace(/\b(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9-]{20,}|AIza[0-9A-Za-z_-]{20,})\b/g, '[JETON_MASQUÉ]')
+        .replace(/\b(?:mot\s+de\s+passe|password|nip|code\s+pin)\s*[:=]\s*\S+/gi, '[SECRET_MASQUÉ]')
+        .replace(/\b(?:je\s+m['’]appelle|mon\s+nom\s+est|my\s+name\s+is)\s+(?!William\s+Guindon\b)[A-ZÀ-Ÿ][a-zà-ÿ'-]+(?:\s+[A-ZÀ-Ÿ][a-zà-ÿ'-]+)?/g, '[IDENTITÉ_MASQUÉE]');
     }
 
     let photosIndexCache = null;
@@ -2837,15 +2844,18 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
     const assistantRoot = document.getElementById('assistant-page-root');
     if (assistantRoot) {
       openChat();
+      window.WGLiamSendCard = (cmd, cardId) => {
+        if (!isBusy && LIAM_CARD_IDS.includes(cardId)) sendChatMessage(cmd, cardId);
+      };
       const card = aiModal && aiModal.querySelector('.ai-modal-card');
       if (card) {
         card.classList.add('assistant-page-shell');
         card.style.position = 'relative';
         card.style.transform = 'none';
         card.style.width = '100%';
-        card.style.maxWidth = '820px';
+        card.style.maxWidth = 'none';
         card.style.height = '100%';
-        card.style.minHeight = '100dvh';
+        card.style.minHeight = '0';
         card.style.boxShadow = 'none';
         assistantRoot.appendChild(card);
         if (aiModal) aiModal.style.display = 'none';
