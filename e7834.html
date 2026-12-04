@@ -274,8 +274,9 @@
           </div>
           <div id="e7834-live-updated" style="font-size:0.78rem; color:var(--text-muted);">Source : noscommunes.ca · Ouverte jusqu’au 31 mars 2027</div>
         </div>
-        <div id="e7834-svg-wrap" style="width:100%; overflow:hidden; border-radius:10px; background:rgba(16,185,129,0.04); border:1px solid rgba(16,185,129,0.16); padding:10px; box-sizing:border-box;">
-          <svg id="e7834-curve-svg" viewBox="0 0 640 180" style="width:100%; height:180px; display:block;" role="img" aria-label="Courbe de progression des signatures e-7834"></svg>
+        <div id="e7834-svg-wrap" style="position:relative; width:100%; overflow:hidden; border-radius:12px; background:var(--bg, #f8fafc); border:1px solid var(--line, #e2e8f0); padding:14px 12px 10px; box-sizing:border-box;">
+          <svg id="e7834-curve-svg" viewBox="0 0 680 230" style="width:100%; height:230px; display:block; overflow:visible;" role="img" aria-label="Courbe de progression des signatures e-7834"></svg>
+          <div id="e7834-chart-tip" style="display:none; position:absolute; pointer-events:none; background:#0f172a; color:#f8fafc; font-size:11.5px; font-weight:700; padding:5px 9px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.2); white-space:nowrap; z-index:5;"></div>
         </div>
         <div id="e7834-prov-grid" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; font-size:0.82rem;"></div>
       </section>
@@ -284,6 +285,8 @@
           const countEl = document.getElementById('e7834-live-count');
           const updEl = document.getElementById('e7834-live-updated');
           const svgEl = document.getElementById('e7834-curve-svg');
+          const tipEl = document.getElementById('e7834-chart-tip');
+          const wrapEl = document.getElementById('e7834-svg-wrap');
           const provEl = document.getElementById('e7834-prov-grid');
           const PROV_FR = {
             'Quebec': 'Québec', 'Ontario': 'Ontario', 'New Brunswick': 'Nouveau-Brunswick',
@@ -315,23 +318,67 @@
             }
             if (svgEl && Array.isArray(data.history) && data.history.length) {
               const pts = data.history;
-              const W = 640, H = 180, P = 24;
+              const W = 680, H = 230, PL = 46, PR = 18, PT = 18, PB = 32;
               const minTs = pts[0].ts;
               const maxTs = Math.max(pts[pts.length - 1].ts, minTs + 600000);
-              const maxY = Math.max(550, ...pts.map(p => p.count)) * 1.08;
-              const x = ts => P + ((ts - minTs) / (maxTs - minTs)) * (W - P * 2);
-              const y = c => H - P - (c / maxY) * (H - P * 2);
+              const rawMax = Math.max(550, ...pts.map(p => p.count));
+              const maxY = Math.ceil(rawMax / 100) * 100;
+              const x = ts => PL + ((ts - minTs) / (maxTs - minTs)) * (W - PL - PR);
+              const y = c => H - PB - (c / maxY) * (H - PT - PB);
+
+              const yTicks = [0, Math.round(maxY * 0.25), Math.round(maxY * 0.5), Math.round(maxY * 0.75), maxY];
+              const gridSvg = yTicks.map(v => {
+                const yy = y(v).toFixed(1);
+                return `<line x1="${PL}" y1="${yy}" x2="${W - PR}" y2="${yy}" stroke="rgba(148,163,184,0.28)" stroke-width="1" />` +
+                       `<text x="${PL - 8}" y="${(Number(yy) + 4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="11" font-weight="600">${v}</text>`;
+              }).join('');
+
+              const xTicks = [minTs, minTs + (maxTs - minTs) * 0.5, maxTs].map((ts, idx) => {
+                const xx = x(ts).toFixed(1);
+                const label = new Date(ts).toLocaleDateString('fr-CA', { month: 'short', day: 'numeric' });
+                const anchor = idx === 0 ? 'start' : idx === 2 ? 'end' : 'middle';
+                return `<text x="${xx}" y="${H - 8}" text-anchor="${anchor}" fill="#64748b" font-size="11" font-weight="600">${label}</text>`;
+              }).join('');
+
               const y500 = y(500);
-              const poly = pts.map(p => `${x(p.ts).toFixed(1)},${y(p.count).toFixed(1)}`).join(' ');
-              const area = `${x(pts[0].ts).toFixed(1)},${(H - P).toFixed(1)} ${poly} ${x(pts[pts.length - 1].ts).toFixed(1)},${(H - P).toFixed(1)}`;
-              const last = pts[pts.length - 1];
+              const coords = pts.map(p => ({ x: x(p.ts), y: y(p.count), ts: p.ts, count: p.count }));
+              const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+              const area = `${coords[0].x.toFixed(1)},${(H - PB).toFixed(1)} ${poly} ${coords[coords.length - 1].x.toFixed(1)},${(H - PB).toFixed(1)}`;
+              const dots = coords.map((c, idx) => {
+                const isLast = idx === coords.length - 1;
+                return `<circle class="e7834-pt" data-idx="${idx}" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isLast ? 5.5 : 3.5}" fill="${isLast ? '#059669' : '#10b981'}" stroke="#ffffff" stroke-width="2" style="cursor:pointer;" />`;
+              }).join('');
+
               svgEl.innerHTML = `
-                <line x1="${P}" y1="${y500.toFixed(1)}" x2="${W - P}" y2="${y500.toFixed(1)}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4" />
-                <text x="${W - P}" y="${(y500 - 5).toFixed(1)}" text-anchor="end" fill="#b45309" font-size="11" font-weight="700">Seuil 500 signatures</text>
-                <polygon points="${area}" fill="rgba(16,185,129,0.16)" />
-                <polyline points="${poly}" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="${x(last.ts).toFixed(1)}" cy="${y(last.count).toFixed(1)}" r="5" fill="#059669" stroke="#ffffff" stroke-width="2" />
+                <defs>
+                  <linearGradient id="e7834Grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#10b981" stop-opacity="0.02" />
+                  </linearGradient>
+                </defs>
+                ${gridSvg}
+                ${xTicks}
+                <line x1="${PL}" y1="${y500.toFixed(1)}" x2="${W - PR}" y2="${y500.toFixed(1)}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 4" />
+                <text x="${W - PR}" y="${(y500 - 6).toFixed(1)}" text-anchor="end" fill="#b45309" font-size="11" font-weight="700">Seuil 500</text>
+                <polygon points="${area}" fill="url(#e7834Grad)" />
+                <polyline points="${poly}" fill="none" stroke="#059669" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+                ${dots}
               `;
+
+              svgEl.querySelectorAll('.e7834-pt').forEach(dot => {
+                dot.addEventListener('mouseenter', () => {
+                  const pt = coords[Number(dot.getAttribute('data-idx'))];
+                  if (!pt || !tipEl || !wrapEl) return;
+                  const dt = new Date(pt.ts).toLocaleString('fr-CA', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+                  tipEl.textContent = `${pt.count} signatures · ${dt}`;
+                  tipEl.style.display = 'block';
+                  const rect = wrapEl.getBoundingClientRect();
+                  const dotRect = dot.getBoundingClientRect();
+                  tipEl.style.left = Math.min(rect.width - 170, Math.max(8, dotRect.left - rect.left - 50)) + 'px';
+                  tipEl.style.top = Math.max(6, dotRect.top - rect.top - 34) + 'px';
+                });
+                dot.addEventListener('mouseleave', () => { if (tipEl) tipEl.style.display = 'none'; });
+              });
             }
           }
           render(fallbackData);
