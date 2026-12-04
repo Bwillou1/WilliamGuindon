@@ -1616,7 +1616,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
         return formattedAnswer;
       }
       const safeThinkingHtml = escapeHtmlPlain(cleanThinking);
-      const htmlBlock = `<details class="ai-thinking-box" open><summary class="ai-thinking-summary"><span>${aiIcon('reasoning')} ${escapeHtmlPlain(t.thinkingTitle)}</span><span style="font-size:10.5px;opacity:0.8;">${escapeHtmlPlain(t.thinkingToggleHint)}</span></summary><p class="ai-thinking-caution">${escapeHtmlPlain(t.reasoningCaution)}</p><div class="ai-thinking-body">${safeThinkingHtml}</div></details><div class="ai-final-answer">${formattedAnswer}</div>`;
+      const htmlBlock = `<details class="ai-thinking-box"><summary class="ai-thinking-summary"><span>${aiIcon('reasoning')} ${escapeHtmlPlain(t.thinkingTitle)}</span><span style="font-size:10.5px;opacity:0.8;">${escapeHtmlPlain(t.thinkingToggleHint)}</span></summary><p class="ai-thinking-caution">${escapeHtmlPlain(t.reasoningCaution)}</p><div class="ai-thinking-body">${safeThinkingHtml}</div></details><div class="ai-final-answer">${formattedAnswer}</div>`;
       if (typeof window.DOMPurify !== 'undefined' && typeof window.DOMPurify.sanitize === 'function') {
         return window.DOMPurify.sanitize(htmlBlock, {
           ADD_TAGS: ['details', 'summary'],
@@ -2609,13 +2609,15 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
         const botBubble = document.createElement('div');
         botBubble.className = 'ai-chat-bubble bot';
         botBubble.setAttribute('aria-busy', 'true');
-        botBubble.innerHTML = `<span class="ai-route-badge"></span><p class="ai-route-status" role="status"></p><details class="ai-thinking-box" open><summary class="ai-thinking-summary"><span>${aiIcon('reasoning')} ${escapeHtmlPlain(t.thinkingTitle)}</span><span>${escapeHtmlPlain(t.thinkingToggleHint)}</span></summary><p class="ai-thinking-caution">${escapeHtmlPlain(t.reasoningCaution)}</p><div class="ai-thinking-body"></div></details><div class="ai-final-answer"></div>`;
+        botBubble.innerHTML = `<span class="ai-route-badge"></span><p class="ai-route-status" role="status"></p><details class="ai-thinking-box"><summary class="ai-thinking-summary"><span>${aiIcon('reasoning')} ${escapeHtmlPlain(t.thinkingTitle)}</span><span>${escapeHtmlPlain(t.thinkingToggleHint)}</span></summary><p class="ai-thinking-caution">${escapeHtmlPlain(t.reasoningCaution)}</p><div class="ai-thinking-body"></div></details><div class="ai-final-answer"></div>`;
 
         const reasoningBody = botBubble.querySelector('.ai-thinking-body');
         const answerBody = botBubble.querySelector('.ai-final-answer');
         const routeBadge = botBubble.querySelector('.ai-route-badge');
         const routeStatus = botBubble.querySelector('.ai-route-status');
+        const pendingReplyHint = liamText(cardLang, 'Réflexion en cours… la réponse s’affichera ici dans un instant.', 'Thinking… the reply will appear here shortly.', 'Procesando… la respuesta aparecerá aquí en un momento.');
         reasoningBody.textContent = t.thinkingStatus;
+        answerBody.textContent = pendingReplyHint;
         let retryAt = 0;
         const refreshRetry = () => {
           routeStatus.textContent = formatPriorityRetry(retryAt);
@@ -2627,7 +2629,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
           retryAt = partial.retryAt || 0;
           refreshRetry();
           // Texte brut pendant le flux : aucun HTML non fiable n'est interprété.
-          answerBody.textContent = partial.answer || '';
+          answerBody.textContent = partial.answer || pendingReplyHint;
         };
         chatBox.appendChild(botBubble);
         scrollChatToBottom();

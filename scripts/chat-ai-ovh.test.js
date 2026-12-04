@@ -81,7 +81,7 @@ function loadChatAiWithMockFetch(fetchImpl, customNowFn, withoutPurifier = false
   return windowObj.__WG_TEST_AI;
 }
 
-test('chat-ai.js : appelle DeepSeek-V4.1-Flash-1017 avec max_tokens=8192 et affiche le thinking complet en ouvert', async () => {
+test('chat-ai.js : appelle DeepSeek-V4.1-Flash-1017 avec max_tokens=8192 et affiche le thinking complet replié par défaut', async () => {
   const calls = [];
   const api = loadChatAiWithMockFetch(async (url, opts) => {
     calls.push({ url, opts });
@@ -129,7 +129,7 @@ test('chat-ai.js : appelle DeepSeek-V4.1-Flash-1017 avec max_tokens=8192 et affi
   assert.ok(detailed.answer.includes('La Notification 89/PP a été signée le 25 novembre 2026.'));
 
   const html = api.renderReplyWithFullThinking(detailed.answer, detailed.reasoning, detailed.model);
-  assert.ok(html.includes('<details class="ai-thinking-box" open>'));
+  assert.ok(html.includes('<details class="ai-thinking-box">'));
   assert.ok(html.includes('Étape 1 : Vérification de la Notification 89/PP'));
   assert.ok(html.includes('Étape 2 : Vérification de la signature de Paolo Solano.'));
 
