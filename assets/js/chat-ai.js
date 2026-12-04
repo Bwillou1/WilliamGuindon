@@ -2050,6 +2050,10 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
 
             <!-- Espace de clavardage actif une fois la politique acceptée -->
             <div class="ai-chat-workspace" id="ai-chat-workspace" style="${alreadyAccepted ? 'display:flex;' : 'display:none;'}">
+              <div class="ai-ovh-limit-banner" id="ai-ovh-limit-banner" role="status">
+                <span>${escapeHtmlPlain(liamText(siteLang, 'Vous êtes temporairement limité à 1 message par modèle en raison d’un problème côté serveurs OVHcloud. Les cartes (/direct, /pieces, /tourbiere, /e7834…) restent illimitées. Merci de votre patience.', 'You are temporarily limited to 1 message per model due to an OVHcloud server-side issue. Cards (/direct, /pieces, /tourbiere, /e7834…) remain unlimited. Thank you for your patience.', 'Está temporalmente limitado a 1 mensaje por modelo debido a un problema en los servidores de OVHcloud. Las tarjetas (/direct, /pieces, /tourbiere, /e7834…) siguen ilimitadas. Gracias por su paciencia.'))}</span>
+                <button type="button" class="ai-ovh-limit-close" aria-label="${escapeHtmlPlain(liamText(siteLang, 'Fermer cet avis', 'Dismiss notice', 'Cerrar aviso'))}">×</button>
+              </div>
               <div class="ai-chat-messages" id="ai-chat-box">
                 <div class="ai-chat-bubble bot">
                   <span class="ai-nano-badge" id="ai-engine-badge"><span class="ai-live-dot"></span> ${escapeHtmlPlain(t.badgeText)}</span>
@@ -2390,6 +2394,13 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
         if (ev.key === NATIVE_STORAGE_KEY && !isBusy) loadNativeChatHistory();
       });
 
+      const ovhLimitClose = aiModal.querySelector('.ai-ovh-limit-close');
+      if (ovhLimitClose) {
+        ovhLimitClose.addEventListener('click', () => {
+          const b = aiModal.querySelector('#ai-ovh-limit-banner');
+          if (b) b.style.display = 'none';
+        });
+      }
       const newChatBtn = aiModal.querySelector('#ai-new-chat-btn');
       if (newChatBtn) {
         newChatBtn.addEventListener('click', () => {

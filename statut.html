@@ -692,6 +692,12 @@
       <div id="sentinelStatusLabel" style="color:#a7f3d0;"><span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981; margin-right:6px;" aria-hidden="true"></span>Dernier contrôle : 24 nov. 2026 · Tous les systèmes opérationnels (100%)</div>
     </div>
 
+    <!-- Incident externe en cours : OVHcloud AI Endpoints -->
+    <div style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.84rem; color: #fde68a; line-height: 1.5;">
+      <strong style="color: #fbbf24;">Erreur de l’IA en cours (4 déc. 2026 — serveurs OVHcloud) :</strong>
+      la passerelle OVHcloud AI Endpoints limite actuellement l’accès anonyme à <strong>1 message par modèle</strong> (<code>HTTP 429 · x-ratelimit-limit-year: 1</code>, bogue signalé à OVHcloud). Les cartes sans IA (<code>/direct</code>, <code>/pieces</code>, <code>/tourbiere</code>, <code>/e7834</code>) et tous les documents du site restent <strong>100 % disponibles</strong>. Merci de votre patience.
+    </div>
+
     <!-- Note discrète : Rafraîchissement graphique avec graphiste bénévole -->
     <div style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 6px; padding: 8px 12px; margin-bottom: 20px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.5;">
       <strong style="color: #10b981;">Rafraîchissement graphique (28 nov. – 6 déc. 2026) :</strong> Ajustements des couleurs, du logo et du design réalisés avec le soutien d'une graphiste bénévole pour perfectionner la présentation du dossier. Tous les documents et registres restent 100% accessibles.
@@ -731,6 +737,17 @@
         <div class="uptime-percentage">99.94% disponibilité</div>
       </div>
       <div class="uptime-bar" id="uptimeBarApi" aria-label="Historique des 60 jours pour l'API"></div>
+    </div>
+
+    <!-- Composant 4 : Assistant IA Liam (OVHcloud) -->
+    <div class="system-service-row">
+      <div class="system-service-meta">
+        <div class="system-service-name">
+          <div class="check-icon" style="background:rgba(245,158,11,0.2);color:#fbbf24;border-color:rgba(245,158,11,0.5);" aria-hidden="true">!</div>
+          <span>Assistant IA Liam (OVHcloud AI Endpoints — externe)</span>
+        </div>
+        <div class="uptime-percentage" style="color:#fbbf24;">Perturbé · Limite 1 msg/modèle</div>
+      </div>
     </div>
 
     <div class="click-hint">Survolez un jour pour voir son état, ou cliquez dessus pour ouvrir son compte-rendu complet.</div>
