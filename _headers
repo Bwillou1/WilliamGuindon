@@ -26,6 +26,10 @@
 /blainville_capture_*.png
   Cache-Control: public, max-age=60, stale-while-revalidate=300
 
+# Moteurs PDFium / PDF.js / Video.js figés par version (cache immuable 1 an)
+/assets/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /dossier-journalistes.html
   Cache-Control: public, max-age=0, must-revalidate
   X-Frame-Options: ALLOWALL
