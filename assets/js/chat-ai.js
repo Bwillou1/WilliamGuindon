@@ -634,7 +634,12 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
         }
         await primaryDocumentState.manifestPromise;
       }
-      const entries = selectPrimaryDocumentEntries(primaryDocumentState.manifest, query);
+      let entries = selectPrimaryDocumentEntries(primaryDocumentState.manifest, query);
+      if (!entries.length && Array.isArray(primaryDocumentState.manifest && primaryDocumentState.manifest.documents)) {
+        const lang = evidenceLanguage(query);
+        const fallbackIds = lang === 'en' ? ['sem-revisee-fr', '89-pp-en'] : ['sem-revisee-fr', '89-pp-fr'];
+        entries = primaryDocumentState.manifest.documents.filter(d => fallbackIds.includes(d.id));
+      }
       const loaded = (await Promise.all(entries.map(async doc => {
         try {
           let content = primaryDocumentState.documents[doc.id];
