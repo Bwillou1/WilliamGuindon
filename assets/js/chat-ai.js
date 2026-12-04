@@ -1313,10 +1313,8 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
         .replace(/\b[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z][ -]?\d[ABCEGHJ-NPRSTV-Z]\d\b/gi, '[CODE_POSTAL_MASQUÉ]')
         .replace(/\b\d{1,5}\s+(?:rue|avenue|ave\.?|boulevard|boul\.?|chemin|ch\.?|rang|place|croissant|impasse|all[ée]e|route|app\.?)\b[^\n,;]{2,45}/gi, '[ADRESSE_MASQUÉE]')
         .replace(/\b(?:[A-Z]{2}\d{2}[A-Z0-9]{11,30}|(?:\d[ -]*?){13,19})\b/gi, '[COMPTE_OU_CARTE_MASQUÉ]')
-        .replace(/\b(?:n[ée]e?\s+le|date\s+de\s+naissance\s*:?)\s*[^\n,;]{4,24}/gi, '[DATE_NAISSANCE_MASQUÉE]')
         .replace(/\b(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9-]{20,}|AIza[0-9A-Za-z_-]{20,})\b/g, '[JETON_MASQUÉ]')
-        .replace(/\b(?:mot\s+de\s+passe|password|nip|code\s+pin)\s*[:=]\s*\S+/gi, '[SECRET_MASQUÉ]')
-        .replace(/\b(?:je\s+m['’]appelle|mon\s+nom\s+est|my\s+name\s+is)\s+(?!William\s+Guindon\b)[A-ZÀ-Ÿ][a-zà-ÿ'-]+(?:\s+[A-ZÀ-Ÿ][a-zà-ÿ'-]+)?/g, '[IDENTITÉ_MASQUÉE]');
+        .replace(/\b(?:mot\s+de\s+passe|password|nip|code\s+pin)\s*[:=]\s*\S+/gi, '[SECRET_MASQUÉ]');
     }
 
     let photosIndexCache = null;
@@ -2251,6 +2249,9 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
       }
 
       loadNativeChatHistory();
+      window.addEventListener('storage', (ev) => {
+        if (ev.key === NATIVE_STORAGE_KEY && !isBusy) loadNativeChatHistory();
+      });
 
       if (clearHistoryBtn) {
         clearHistoryBtn.addEventListener('click', () => {
@@ -2697,6 +2698,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
       if (!aiModal.classList.contains('active')) {
         aiModal.classList.add('active');
         document.body.classList.add('ai-sidebar-active');
+        try { sessionStorage.setItem('wg_ai_drawer_open', '1'); } catch (_) {}
         scheduleSiteViewport();
       }
       if (query && typeof query === 'string' && query.trim()) {
@@ -2726,6 +2728,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
       if (aiModal && aiModal.classList.contains('active')) {
         aiModal.classList.remove('active');
         document.body.classList.remove('ai-sidebar-active');
+        try { sessionStorage.setItem('wg_ai_drawer_open', '0'); } catch (_) {}
         scheduleSiteViewport();
         const restore = focusBeforeChat && focusBeforeChat.isConnected && !aiModal.contains(focusBeforeChat) ? focusBeforeChat : floatingBtn;
         if (restore && typeof restore.focus === 'function') restore.focus({ preventScroll: true });
@@ -2839,6 +2842,10 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
 
     if (window.location.hash === '#ai-chat' || window.location.hash === '#chat-ai') {
       setTimeout(openChat, 200);
+    } else if (!document.getElementById('assistant-page-root')) {
+      try {
+        if (sessionStorage.getItem('wg_ai_drawer_open') === '1') setTimeout(() => openChat(), 150);
+      } catch (_) {}
     }
 
     const assistantRoot = document.getElementById('assistant-page-root');
