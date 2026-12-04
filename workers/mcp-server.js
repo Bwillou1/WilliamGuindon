@@ -127,6 +127,73 @@ const TOOLS = [
       additionalProperties: false
     },
     annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "search_pdf_text",
+    description: "Full-text search inside all verbatim transcribed primary PDFs (89/PP, 62/DET, 72/RSP, SEM-26-003, BVG 0546). Returns exact snippets with document ID, page number, and SHA-256.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: {
+          type: "string",
+          description: "Word or phrase to search inside the PDF pages (e.g. '24.27(4)', 'Loi sur les pêches', 'cadmium', 'pétition BVG')."
+        },
+        document: {
+          type: "string",
+          description: "Optional document ID or alias to restrict the search (e.g. '89-pp-fr')."
+        },
+        limit: {
+          type: "integer",
+          minimum: 1,
+          maximum: 20,
+          description: "Maximum number of page matches to return (default: 8)."
+        }
+      },
+      required: ["query"],
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "verify_document_hash",
+    description: "Verify the official SHA-256 probatory hash of a document in the archive (by SHA-256 hex or document name/ID).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        sha256: {
+          type: "string",
+          description: "64-character SHA-256 hex digest to verify."
+        },
+        document: {
+          type: "string",
+          description: "Document ID, filename, or title keyword if searching by name instead of hash."
+        }
+      },
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "search_site_corpus",
+    description: "Search across all 88 public pages of williamguindon.me (laws, Blainville peatland, Stablex, FAQ, legal framework) in api/v1/corpus.json.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: {
+          type: "string",
+          description: "Keyword(s) to search across site pages."
+        },
+        limit: {
+          type: "integer",
+          minimum: 1,
+          maximum: 15,
+          description: "Maximum number of matching pages to return (default: 6)."
+        }
+      },
+      required: ["query"],
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
   }
 ];
 
@@ -281,6 +348,100 @@ async function callTool(name, args = {}, env = {}) {
             returned_range: `${startPage}-${endPage}`,
             pages: selected
           }, null, 2)
+        }]
+      };
+    }
+    case "search_pdf_text": {
+      const q = normalize(args.query || "").trim();
+      if (!q) return { isError: true, content: [{ type: "text", text: "Parameter 'query' must be non-empty." }] };
+      const limit = Math.min(20, Math.max(1, Number(args.limit) || 8));
+      const manifest = await fetchJson("/data/ai-documents/manifest.json");
+      let docs = manifest.documents || [];
+      if (args.document) {
+        const dq = normalize(args.document).trim();
+        docs = docs.filter(d => normalize(d.id).includes(dq) || normalize(d.title).includes(dq) || (d.aliases || []).some(a => normalize(a).includes(dq)));
+      }
+      const payloads = await Promise.all(docs.map(d => fetchJson(d.path).catch(() => null)));
+      const terms = q.split(/\s+/).filter(Boolean);
+      const hits = [];
+      for (const p of payloads) {
+        if (!p || !Array.isArray(p.pages)) continue;
+        for (const pg of p.pages) {
+          if (!pg || !pg.text) continue;
+          const normText = normalize(pg.text);
+          if (!terms.every(t => normText.includes(t))) continue;
+          const idx = normText.indexOf(terms[0]);
+          const start = Math.max(0, idx - 120);
+          const end = Math.min(pg.text.length, idx + 380);
+          hits.push({
+            id: p.id,
+            title: p.title,
+            page: pg.page,
+            sha256: p.sha256,
+            pdf_url: `${BASE_URL}${p.pdf}`,
+            excerpt: (start > 0 ? "…" : "") + pg.text.slice(start, end).replace(/\s+/g, " ").trim() + (end < pg.text.length ? "…" : "")
+          });
+          if (hits.length >= limit) break;
+        }
+        if (hits.length >= limit) break;
+      }
+      return { content: [{ type: "text", text: JSON.stringify({ query: args.query, matched: hits.length, results: hits }, null, 2) }] };
+    }
+    case "verify_document_hash": {
+      const hashQ = String(args.sha256 || "").trim().toLowerCase();
+      const docQ = normalize(args.document || "").trim();
+      if (!hashQ && !docQ) {
+        return { isError: true, content: [{ type: "text", text: "Provide either 'sha256' or 'document'." }] };
+      }
+      const index = await fetchJson("/api/v1/documents.json");
+      const docs = Array.isArray(index.documents) ? index.documents : [];
+      const matches = docs.filter(d => {
+        if (hashQ && String(d.sha256 || "").toLowerCase() === hashQ) return true;
+        if (docQ && normalize(`${d.id} ${d.filename} ${d.title}`).includes(docQ)) return true;
+        return false;
+      }).slice(0, 10).map(d => ({
+        verified: true,
+        id: d.id,
+        title: d.title,
+        filename: d.filename,
+        sha256: d.sha256,
+        archive_url: d.archive_url
+      }));
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({ verified: matches.length > 0, query: hashQ || args.document, matches }, null, 2)
+        }]
+      };
+    }
+    case "search_site_corpus": {
+      const q = normalize(args.query || "").trim();
+      if (!q) return { isError: true, content: [{ type: "text", text: "Parameter 'query' must be non-empty." }] };
+      const limit = Math.min(15, Math.max(1, Number(args.limit) || 6));
+      const corpus = await fetchJson("/api/v1/corpus.json");
+      const pages = Array.isArray(corpus.site_pages) ? corpus.site_pages : [];
+      const terms = q.split(/\s+/).filter(Boolean);
+      const matches = [];
+      for (const pg of pages) {
+        const hay = normalize(`${pg.title || ""} ${pg.description || ""} ${pg.full_text || ""}`);
+        if (!terms.every(t => hay.includes(t))) continue;
+        const txt = String(pg.full_text || pg.description || "");
+        const idx = normalize(txt).indexOf(terms[0]);
+        const start = Math.max(0, idx - 100);
+        const end = Math.min(txt.length, Math.max(0, idx) + 360);
+        matches.push({
+          id: pg.id,
+          title: pg.title,
+          url: pg.url,
+          category: pg.category,
+          excerpt: (start > 0 ? "…" : "") + txt.slice(start, end).replace(/\s+/g, " ").trim() + (end < txt.length ? "…" : "")
+        });
+        if (matches.length >= limit) break;
+      }
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({ query: args.query, total_pages: pages.length, matched: matches.length, results: matches }, null, 2)
         }]
       };
     }
