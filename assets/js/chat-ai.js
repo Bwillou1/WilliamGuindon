@@ -741,9 +741,10 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
         const quote = normalizeEvidenceText(citation.quote);
         // Le modèle ne choisit que des citations ; aucun commentaire, titre de loi,
         // numéro de paragraphe ou URL qu'il aurait inventé n'est repris.
-        if (!page || quote.length < 50 || quote.length > 2200 || quote.includes('[COORDONNEES_OMISES]') || !normalizeEvidenceText(page.text).includes(quote)) return evidenceRefusal(query);
+        if (!page || quote.length < 25 || quote.length > 2200 || quote.includes('[COORDONNEES_OMISES]') || !normalizeEvidenceText(page.text).includes(quote)) continue;
         quotes.push(`> ${quote}\n\n[${page.title} — PDF p. ${page.page}](https://williamguindon.me${page.pdf}#page=${page.page})`);
       }
+      if (!quotes.length) return evidenceRefusal(query);
       const heading = {fr:'### Passages vérifiés dans les sources primaires',en:'### Verified passages from primary sources',es:'### Pasajes verificados en fuentes primarias'}[evidenceLanguage(query)];
       return heading + '\n\n' + quotes.join('\n\n---\n\n');
     } catch (_) { return evidenceRefusal(query); }
@@ -2768,7 +2769,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
             return;
           }
           window.speechSynthesis.cancel();
-          const answerNode=bubble && bubble.querySelector('.ai-answer-body');
+          const answerNode=bubble && (bubble.querySelector('.ai-final-answer') || bubble.querySelector('.ai-answer-body'));
           const speechText=(answerNode ? answerNode.textContent : (bubble ? bubble.textContent : '')).trim();
           if (!speechText) return;
           const utter=new SpeechSynthesisUtterance(speechText.slice(0,3000));
@@ -2781,8 +2782,8 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
           return;
         }
         if (action==='copy-reply') {
-          const answerNode=bubble && bubble.querySelector('.ai-answer-body');
-          const copyText=(answerNode ? answerNode.textContent : (bubble ? bubble.textContent : '')).trim();
+          const answerNode=bubble && (bubble.querySelector('.ai-final-answer') || bubble.querySelector('.ai-answer-body'));
+          const copyText=(answerNode ? answerNode.innerText || answerNode.textContent : (bubble ? bubble.textContent : '')).trim();
           if (copyText && navigator.clipboard && typeof navigator.clipboard.writeText==='function') {
             try { await navigator.clipboard.writeText(copyText); setStatus(liamText(lang,'Réponse copiée.','Reply copied.','Respuesta copiada.')); } catch (_) {}
           }
