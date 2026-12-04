@@ -342,12 +342,18 @@
 
               const y500 = y(500);
               const coords = pts.map(p => ({ x: x(p.ts), y: y(p.count), ts: p.ts, count: p.count }));
-              const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
-              const area = `${coords[0].x.toFixed(1)},${(H - PB).toFixed(1)} ${poly} ${coords[coords.length - 1].x.toFixed(1)},${(H - PB).toFixed(1)}`;
+              let linePath = `M ${coords[0].x.toFixed(1)},${coords[0].y.toFixed(1)}`;
+              for (let i = 1; i < coords.length; i++) {
+                const prev = coords[i - 1], cur = coords[i];
+                const cx = ((prev.x + cur.x) / 2).toFixed(1);
+                linePath += ` C ${cx},${prev.y.toFixed(1)} ${cx},${cur.y.toFixed(1)} ${cur.x.toFixed(1)},${cur.y.toFixed(1)}`;
+              }
+              const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)},${(H - PB).toFixed(1)} L ${coords[0].x.toFixed(1)},${(H - PB).toFixed(1)} Z`;
               const dots = coords.map((c, idx) => {
                 const isLast = idx === coords.length - 1;
                 return `<circle class="e7834-pt" data-idx="${idx}" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isLast ? 5.5 : 3.5}" fill="${isLast ? '#059669' : '#10b981'}" stroke="#ffffff" stroke-width="2" style="cursor:pointer;" />`;
               }).join('');
+              const lastPt = coords[coords.length - 1];
 
               svgEl.innerHTML = `
                 <defs>
@@ -359,10 +365,11 @@
                 ${gridSvg}
                 ${xTicks}
                 <line x1="${PL}" y1="${y500.toFixed(1)}" x2="${W - PR}" y2="${y500.toFixed(1)}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 4" />
-                <text x="${W - PR}" y="${(y500 - 6).toFixed(1)}" text-anchor="end" fill="#b45309" font-size="11" font-weight="700">Seuil 500</text>
-                <polygon points="${area}" fill="url(#e7834Grad)" />
-                <polyline points="${poly}" fill="none" stroke="#059669" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="${PL + 6}" y="${(y500 - 6).toFixed(1)}" text-anchor="start" fill="#b45309" font-size="11" font-weight="700">Seuil 500</text>
+                <path d="${areaPath}" fill="url(#e7834Grad)" />
+                <path d="${linePath}" fill="none" stroke="#059669" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
                 ${dots}
+                <text x="${(lastPt.x - 10).toFixed(1)}" y="${Math.max(14, lastPt.y - 10).toFixed(1)}" text-anchor="end" fill="#047857" font-size="12" font-weight="800">${lastPt.count}</text>
               `;
 
               svgEl.querySelectorAll('.e7834-pt').forEach(dot => {
