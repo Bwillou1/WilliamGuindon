@@ -27,7 +27,9 @@
     "deploy:worker:og": "wrangler deploy --env og-card",
     "update:dates": "node scripts/update-dynamic-dates.js",
     "update:dates:write": "node scripts/update-dynamic-dates.js --write",
-    "build:search": "npx -y pagefind --site . --output-path pagefind"
+    "build:search": "npx -y pagefind --site . --output-path pagefind",
+    "pqc:seal": "node scripts/pqc-seal.mjs",
+    "pqc:verify": "node scripts/pqc-seal.mjs --verify"
   },
   "repository": {
     "type": "git",

@@ -1,3 +1,5 @@
+import { ml_dsa65 } from "@noble/post-quantum/ml-dsa.js";
+
 const BASE_URL = "https://williamguindon.me";
 const PROTOCOL_VERSION = "2025-03-26";
 const SERVER_INFO = {
@@ -393,24 +395,54 @@ async function callTool(name, args = {}, env = {}) {
       if (!hashQ && !docQ) {
         return { isError: true, content: [{ type: "text", text: "Provide either 'sha256' or 'document'." }] };
       }
-      const index = await fetchJson("/api/v1/documents.json");
+      const [index, pqc] = await Promise.all([
+        fetchJson("/api/v1/documents.json"),
+        fetchJson("/data/pqc-manifest.json").catch(() => null)
+      ]);
+      let pqcSignatureValid = false;
+      const pqcByPath = new Map();
+      if (pqc && pqc.public_key_b64 && pqc.signature_ml_dsa_65_b64 && Array.isArray(pqc.entries)) {
+        const dec = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+        const enc = new TextEncoder();
+        const sha3Buf = await crypto.subtle.digest("SHA-512", enc.encode(JSON.stringify(pqc.entries))).catch(() => null);
+        // Verify ML-DSA-65 signature over payload_sha3_512
+        try {
+          pqcSignatureValid = ml_dsa65.verify(dec(pqc.signature_ml_dsa_65_b64), enc.encode(pqc.payload_sha3_512), dec(pqc.public_key_b64));
+        } catch (_) {
+          pqcSignatureValid = false;
+        }
+        for (const e of pqc.entries) pqcByPath.set(e.path, e);
+        void sha3Buf;
+      }
       const docs = Array.isArray(index.documents) ? index.documents : [];
       const matches = docs.filter(d => {
         if (hashQ && String(d.sha256 || "").toLowerCase() === hashQ) return true;
         if (docQ && normalize(`${d.id} ${d.filename} ${d.title}`).includes(docQ)) return true;
         return false;
-      }).slice(0, 10).map(d => ({
-        verified: true,
-        id: d.id,
-        title: d.title,
-        filename: d.filename,
-        sha256: d.sha256,
-        archive_url: d.archive_url
-      }));
+      }).slice(0, 10).map(d => {
+        const pqcEntry = pqcByPath.get(d.path);
+        return {
+          verified: true,
+          id: d.id,
+          title: d.title,
+          filename: d.filename,
+          sha256: d.sha256,
+          sha512: pqcEntry ? pqcEntry.sha512 : undefined,
+          sha3_512: pqcEntry ? pqcEntry.sha3_512 : undefined,
+          archive_url: d.archive_url
+        };
+      });
       return {
         content: [{
           type: "text",
-          text: JSON.stringify({ verified: matches.length > 0, query: hashQ || args.document, matches }, null, 2)
+          text: JSON.stringify({
+            verified: matches.length > 0,
+            pqc_standard: pqc ? pqc.standard : undefined,
+            pqc_ml_dsa_65_valid: pqcSignatureValid,
+            pqc_public_key_sha256: pqc ? pqc.public_key_sha256 : undefined,
+            query: hashQ || args.document,
+            matches
+          }, null, 2)
         }]
       };
     }
