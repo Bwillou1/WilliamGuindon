@@ -65,7 +65,51 @@ function extractBareEmail(rawAddress) {
   return candidate;
 }
 
-export { escapeHtml, timingSafeEqualStr, extractBareEmail, generateProbatoryCertificate };
+function parseAllowlist(text) {
+  if (!text || typeof text !== 'string') return [];
+  return text
+    .split(/[\r\n,]+/)
+    .map(line => line.replace(/#.*$/, '').trim().toLowerCase())
+    .filter(Boolean);
+}
+
+function isSenderAllowed(senderEmail, allowlistEntries) {
+  const bare = extractBareEmail(senderEmail);
+  if (!bare || !bare.includes('@')) return false;
+  const domain = bare.slice(bare.lastIndexOf('@') + 1);
+  for (const entry of allowlistEntries || []) {
+    const clean = String(entry || '').trim().toLowerCase();
+    if (!clean) continue;
+    if (clean.includes('@') && !clean.startsWith('@')) {
+      if (bare === clean) return true;
+    } else {
+      const allowedDomain = clean.startsWith('@') ? clean.slice(1) : clean;
+      if (allowedDomain && (domain === allowedDomain || domain.endsWith('.' + allowedDomain))) return true;
+    }
+  }
+  return false;
+}
+
+async function loadArchiveAllowlist(env, safeDestination) {
+  const entries = new Set([safeDestination.toLowerCase()]);
+  if (env && env.ALLOWED_ARCHIVE_SENDERS) {
+    for (const item of parseAllowlist(env.ALLOWED_ARCHIVE_SENDERS)) entries.add(item);
+  }
+  const allowlistUrl = (env && env.ARCHIVE_ALLOWLIST_URL) || "https://raw.githubusercontent.com/Bwillou1/WilliamGuindon/main/data/archive-allowlist.txt";
+  try {
+    const res = await fetch(allowlistUrl, {
+      headers: { "User-Agent": "WilliamGuindonArchiveGuard/1.0" }
+    });
+    if (res.ok) {
+      for (const item of parseAllowlist(await res.text())) entries.add(item);
+    }
+  } catch (err) {
+    console.warn("[Sécurité] Impossible de charger la liste blanche distante :", err && err.message ? err.message : err);
+  }
+  return Array.from(entries);
+}
+
+export { escapeHtml, timingSafeEqualStr, extractBareEmail, parseAllowlist, isSenderAllowed, generateProbatoryCertificate };
 
 export default {
   async fetch(request, env, ctx) {
@@ -153,6 +197,19 @@ export default {
           await message.forward(SAFE_DESTINATION);
         } else {
           console.warn("[Maintenance] Tentative REPARER-ARCHIVES rejetée (expéditeur, DKIM/SPF ou secret invalide).");
+        }
+        return;
+      }
+
+      // Verrouillage anti-spam / anti-usurpation : seuls les expéditeurs inscrits dans la liste
+      // blanche (variable ALLOWED_ARCHIVE_SENDERS + data/archive-allowlist.txt) avec DKIM/SPF valide
+      // peuvent archiver sur archive@williamguindon.me.
+      const senderBare = extractBareEmail(message.from);
+      const allowedEntries = await loadArchiveAllowlist(env, SAFE_DESTINATION);
+      if (!senderBare || !dkimOrSpfPass || !isSenderAllowed(senderBare, allowedEntries)) {
+        console.warn(`[Sécurité] Courriel rejeté vers archive@williamguindon.me (from=${senderBare || 'inconnu'}, dkimOrSpf=${dkimOrSpfPass}).`);
+        if (typeof message.setReject === "function") {
+          message.setReject("Expéditeur non autorisé ou authentification DKIM/SPF manquante.");
         }
         return;
       }

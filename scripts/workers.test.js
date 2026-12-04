@@ -96,3 +96,51 @@ test('route IA historique : HTTP 410 pour toute requête, sans aucun appel rése
     assert.equal(calls, 0);
   } finally { global.fetch = originalFetch; }
 });
+
+test('archive-probatoire : parseAllowlist et isSenderAllowed filtrent domaines et adresses exactes', async () => {
+  const { parseAllowlist, isSenderAllowed } = await import(archiveWorkerUrl);
+  const list = parseAllowlist('# Commentaire\nguindonwilliam2@gmail.com\n@cec.org # CCE\nparl.gc.ca');
+  assert.deepEqual(list, ['guindonwilliam2@gmail.com', '@cec.org', 'parl.gc.ca']);
+  assert.equal(isSenderAllowed('William <guindonwilliam2@gmail.com>', list), true);
+  assert.equal(isSenderAllowed('sem@cec.org', list), true);
+  assert.equal(isSenderAllowed('depute@parl.gc.ca', list), true);
+  assert.equal(isSenderAllowed('fake@notcec.org', list), false);
+  assert.equal(isSenderAllowed('bot@spam.example', list), false);
+});
+
+test('archive-probatoire : email() rejette tout expéditeur non autorisé ou sans DKIM/SPF=pass', async () => {
+  const { default: worker } = await import(archiveWorkerUrl);
+  const originalFetch = global.fetch;
+  let githubCalled = false;
+  global.fetch = async (url) => {
+    if (String(url).includes('archive-allowlist.txt')) {
+      return new Response('guindonwilliam2@gmail.com\n@cec.org\n', { status: 200 });
+    }
+    githubCalled = true;
+    return new Response('{}', { status: 200 });
+  };
+  try {
+    for (const [from, auth] of [
+      ['bot@spam.example', 'dkim=pass'],
+      ['guindonwilliam2@gmail.com', 'dkim=fail spf=fail'],
+      ['sem@cec.org', '']
+    ]) {
+      let rejectedReason = '';
+      let forwarded = false;
+      const msg = {
+        from,
+        to: 'archive@williamguindon.me',
+        raw: new TextEncoder().encode('Subject: Test\r\n\r\nBody').buffer,
+        headers: new Headers({ subject: 'Test', 'authentication-results': auth }),
+        setReject(r) { rejectedReason = r; },
+        async forward() { forwarded = true; }
+      };
+      await worker.email(msg, { ALLOWED_ARCHIVE_SENDERS: 'guindonwilliam2@gmail.com' }, { waitUntil() {} });
+      assert.ok(rejectedReason.length > 0, `Doit rejeter ${from} (${auth})`);
+      assert.equal(forwarded, false);
+    }
+    assert.equal(githubCalled, false);
+  } finally {
+    global.fetch = originalFetch;
+  }
+});

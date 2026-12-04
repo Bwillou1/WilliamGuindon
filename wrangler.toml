@@ -22,10 +22,14 @@ routes = [
 name = "williamguindon-archive-probatoire"
 main = "workers/archive-probatoire.js"
 workers_dev = false
+routes = []
 
 [[env.archive-probatoire.send_email]]
 name = "SEND_EMAIL"
 destination_address = "guindonwilliam2@gmail.com"
+
+[env.archive-probatoire.vars]
+ARCHIVE_ALLOWLIST_URL = "https://raw.githubusercontent.com/Bwillou1/WilliamGuindon/main/data/archive-allowlist.txt"
 
 # Worker de génération dynamique de cartes OpenGraph SVG (/api/og-card*)
 # Déploiement : npm run deploy:worker:og (wrangler deploy --env og-card)
