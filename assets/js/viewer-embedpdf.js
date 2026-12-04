@@ -316,7 +316,9 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
     'assets/docs/26-3-formal-deposition-and-urgent-appeal.pdf',
     'assets/docs/26-1-sub_fr.pdf',
     'assets/docs/avis-juridique-protection-tourbiere.pdf',
-    'assets/docs/recours-cour-superieure-blainville.pdf'
+    'assets/docs/recours-cour-superieure-blainville.pdf',
+    'assets/docs/demo/demo-piece-intacte.pdf',
+    'assets/docs/demo/demo-piece-alteree.pdf'
   ];
 
   function encodeLocalDocPath(relPath) {

@@ -595,21 +595,58 @@
       const byPath = new Map();
       const byFilename = new Map();
 
-      const registerEntry = (relPath, hash, source) => {
-        if (!relPath || !hash || !/^[a-f0-9]{64}$/i.test(hash)) return;
+      const registerEntry = (relPath, hash256, source, extra = {}) => {
+        if (!relPath || !hash256 || !/^[a-f0-9]{64}$/i.test(hash256)) return;
         const norm = normalizeDocLookupKey(relPath);
-        const lowerHash = hash.toLowerCase();
-        byPath.set(norm, { sha256: lowerHash, source });
+        const lower256 = hash256.toLowerCase();
+        const lower512 = extra.sha512 && /^[a-f0-9]{128}$/i.test(extra.sha512) ? extra.sha512.toLowerCase() : null;
+        const merge = (prev) => ({
+          sha256: prev && prev.locked ? prev.sha256 : lower256,
+          sha512: (prev && prev.sha512) || lower512,
+          sealedAt: (prev && prev.sealedAt) || extra.sealedAt || null,
+          source: (prev && prev.locked) ? prev.source : source,
+          locked: Boolean((prev && prev.locked) || extra.locked)
+        });
+        byPath.set(norm, merge(byPath.get(norm)));
         if (!norm.startsWith('assets/docs/')) {
-          byPath.set('assets/docs/' + norm, { sha256: lowerHash, source });
+          byPath.set('assets/docs/' + norm, merge(byPath.get('assets/docs/' + norm)));
         }
         const fname = norm.split('/').pop();
-        if (fname && !byFilename.has(fname)) {
-          byFilename.set(fname, { sha256: lowerHash, source });
+        if (fname) {
+          byFilename.set(fname, merge(byFilename.get(fname)));
         }
       };
 
       await Promise.allSettled([
+        fetch('/data/immutable-hashes.json').then(async (r) => {
+          if (!r.ok) return;
+          const json = await r.json();
+          if (json && json.entries && typeof json.entries === 'object') {
+            for (const [k, val] of Object.entries(json.entries)) {
+              if (val && val.sha256) {
+                registerEntry(k, val.sha256, 'data/immutable-hashes.json', {
+                  sha512: val.sha512,
+                  sealedAt: val.sealed_at || json.generated_at,
+                  locked: true
+                });
+              }
+            }
+          }
+        }),
+        fetch('/data/pqc-manifest.json').then(async (r) => {
+          if (!r.ok) return;
+          const json = await r.json();
+          if (json && Array.isArray(json.entries)) {
+            for (const entry of json.entries) {
+              if (entry && entry.path && entry.sha256) {
+                registerEntry(entry.path, entry.sha256, 'data/pqc-manifest.json', {
+                  sha512: entry.sha512,
+                  sealedAt: json.generated_at
+                });
+              }
+            }
+          }
+        }),
         fetch('/data/docs-sha256.txt').then(async (r) => {
           if (!r.ok) return;
           const txt = await r.text();
@@ -658,17 +695,21 @@
     return '/' + rel.split('/').map(seg => encodeURIComponent(seg)).join('/');
   }
 
-  async function computeBufferSha256Hex(arrayBuffer) {
+  async function computeBufferDigestHex(algo, arrayBuffer) {
     if (!window.crypto || !window.crypto.subtle) {
       throw new Error('WebCrypto API unavailable');
     }
-    const digest = await window.crypto.subtle.digest('SHA-256', arrayBuffer);
+    const digest = await window.crypto.subtle.digest(algo, arrayBuffer);
     const bytes = new Uint8Array(digest);
     let hex = '';
     for (let i = 0; i < bytes.length; i++) {
       hex += bytes[i].toString(16).padStart(2, '0');
     }
     return hex;
+  }
+
+  async function computeBufferSha256Hex(arrayBuffer) {
+    return computeBufferDigestHex('SHA-256', arrayBuffer);
   }
 
   async function verifyLiveSha256(filePathOrUrl, options = {}) {
@@ -711,10 +752,16 @@
         throw new Error('Binary unavailable');
       }
 
-      const computedHash = await computeBufferSha256Hex(buffer);
+      const [computedHash, computedSha512] = await Promise.all([
+        computeBufferDigestHex('SHA-256', buffer),
+        computeBufferDigestHex('SHA-512', buffer)
+      ]);
       const expectedHash = refEntry ? refEntry.sha256 : null;
-      const status = expectedHash
-        ? (computedHash === expectedHash ? 'verified' : 'mismatch')
+      const expectedSha512 = refEntry && refEntry.sha512 ? refEntry.sha512 : null;
+      const sha256Match = expectedHash ? computedHash === expectedHash : true;
+      const sha512Match = expectedSha512 ? computedSha512 === expectedSha512 : true;
+      const status = (expectedHash || expectedSha512)
+        ? ((sha256Match && sha512Match) ? 'verified' : 'mismatch')
         : 'computed';
 
       const result = {
@@ -723,6 +770,9 @@
         file: normKey,
         computedHash,
         expectedHash,
+        computedSha512,
+        expectedSha512,
+        sealedAt: refEntry && refEntry.sealedAt ? refEntry.sealedAt : null,
         source: refEntry ? refEntry.source : 'WebCrypto (local)',
         byteLength: buffer.byteLength || 0,
         verifiedAt: new Date().toISOString()
@@ -744,6 +794,76 @@
     }
   }
 
+  function removeTamperLockOverlay() {
+    const existing = document.getElementById('wg-tamper-lock-overlay');
+    if (existing) existing.remove();
+  }
+
+  function showTamperLockOverlay(result) {
+    removeTamperLockOverlay();
+    const copy = LANG === 'en' ? {
+      title: 'EXHIBIT INACCESSIBLE — INTEGRITY CHECK FAILED',
+      lead: 'The SHA-256 / SHA-512 hash does not match the engraved registry. This exhibit may have been altered, modified, or is no longer validated.',
+      explain: 'In accordance with the append-only chain-of-custody protocol, any modified file is automatically blocked and rendered inaccessible. A new hash and timestamp are required for any new version.',
+      fileLabel: 'Blocked exhibit',
+      sealedLabel: 'Reference timestamp',
+      exp256: 'Expected SHA-256 (engraved)',
+      got256: 'Computed SHA-256 (live)',
+      exp512: 'Expected SHA-512 (engraved)',
+      got512: 'Computed SHA-512 (live)',
+      backBtn: 'Return to official registry'
+    } : LANG === 'es' ? {
+      title: 'PIEZA INACCESIBLE — INTEGRIDAD COMPROMETIDA',
+      lead: 'El hash SHA-256 / SHA-512 no coincide con el registro grabado. Esta pieza pudo haber sido alterada, modificada o ya no está validada.',
+      explain: 'Según el protocolo inmutable de cadena de custodia, cualquier archivo modificado queda bloqueado e inaccesible. Toda nueva versión exige un nuevo hash y una nueva marca de tiempo.',
+      fileLabel: 'Pieza bloqueada',
+      sealedLabel: 'Marca de tiempo de referencia',
+      exp256: 'SHA-256 esperado (grabado)',
+      got256: 'SHA-256 calculado (en vivo)',
+      exp512: 'SHA-512 esperado (grabado)',
+      got512: 'SHA-512 calculado (en vivo)',
+      backBtn: 'Volver al registro oficial'
+    } : {
+      title: 'PIÈCE INACCESSIBLE — INTÉGRITÉ COMPROMISE',
+      lead: 'Le hash SHA-256 / SHA-512 ne semble pas identique au registre gravé. Cette pièce a possiblement été altérée, modifiée ou n’est plus validée.',
+      explain: 'Conformément au protocole immuable (append-only) de chaîne de garde, tout document modifié après scellement est automatiquement bloqué et rendu inaccessible. Toute nouvelle version exige un nouveau hash et un nouvel horodatage.',
+      fileLabel: 'Pièce bloquée',
+      sealedLabel: 'Horodatage de référence',
+      exp256: 'SHA-256 attendu (gravé en dur)',
+      got256: 'SHA-256 calculé en direct',
+      exp512: 'SHA-512 attendu (gravé en dur)',
+      got512: 'SHA-512 calculé en direct',
+      backBtn: 'Retourner au registre officiel'
+    };
+
+    const overlay = document.createElement('div');
+    overlay.id = 'wg-tamper-lock-overlay';
+    overlay.setAttribute('role', 'alertdialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483640;background:rgba(15,23,42,0.97);color:#f8fafc;display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto;font-family:system-ui,-apple-system,sans-serif;';
+
+    const box = document.createElement('div');
+    box.style.cssText = 'max-width:780px;width:100%;background:#111827;border:2px solid #ef4444;border-radius:14px;padding:28px;box-shadow:0 25px 60px rgba(0,0,0,0.65);';
+
+    const rowHtml = (label, val, color) =>
+      `<div style="margin-bottom:10px;"><div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;margin-bottom:3px;">${label}</div><code style="display:block;word-break:break-all;background:#020617;border:1px solid #334155;border-radius:6px;padding:8px 10px;font-size:12px;color:${color};">${escapeHtml(val || '—')}</code></div>`;
+
+    box.innerHTML =
+      `<div style="display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(239,68,68,0.18);border:1px solid #ef4444;color:#fca5a5;font-weight:700;font-size:12px;margin-bottom:14px;">⛔ ${escapeHtml(copy.title)}</div>` +
+      `<p style="font-size:17px;font-weight:700;line-height:1.45;margin:0 0 10px;color:#ffffff;">${escapeHtml(copy.lead)}</p>` +
+      `<p style="font-size:14px;line-height:1.55;margin:0 0 18px;color:#cbd5e1;">${escapeHtml(copy.explain)}</p>` +
+      rowHtml(copy.fileLabel, result.file, '#e2e8f0') +
+      (result.sealedAt ? rowHtml(copy.sealedLabel, result.sealedAt + (result.source ? ' · ' + result.source : ''), '#e2e8f0') : '') +
+      rowHtml(copy.exp256, result.expectedHash, '#86efac') +
+      rowHtml(copy.got256, result.computedHash, '#fca5a5') +
+      (result.expectedSha512 ? rowHtml(copy.exp512, result.expectedSha512, '#86efac') : '') +
+      (result.computedSha512 ? rowHtml(copy.got512, result.computedSha512, '#fca5a5') : '') +
+      `<div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;"><a href="${escapeHtml(window.location.pathname)}" style="display:inline-flex;align-items:center;padding:10px 16px;border-radius:8px;background:#ef4444;color:#fff;font-weight:700;text-decoration:none;font-size:14px;">${escapeHtml(copy.backBtn)}</a></div>`;
+
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+  }
+
   function updateIntegrityBadges(result) {
     const badges = document.querySelectorAll('.viewer-integrity-badge');
     badges.forEach((b) => {
@@ -753,7 +873,7 @@
       if (result.status === 'verified') {
         b.classList.add('is-verified');
         labelSpan.textContent = `${I18N.shaVerifiedShort} · ${result.computedHash.slice(0, 10)}…`;
-        b.title = `${I18N.shaStatusVerified}\nSHA-256: ${result.computedHash}`;
+        b.title = `${I18N.shaStatusVerified}\nSHA-256: ${result.computedHash}` + (result.computedSha512 ? `\nSHA-512: ${result.computedSha512.slice(0, 24)}…` : '');
       } else if (result.status === 'computed' && result.computedHash) {
         b.classList.add('is-verified');
         labelSpan.textContent = `${I18N.shaComputedShort} · ${result.computedHash.slice(0, 10)}…`;
@@ -763,6 +883,12 @@
         labelSpan.textContent = I18N.shaMismatchShort;
       }
     });
+
+    if (result && result.status === 'mismatch') {
+      showTamperLockOverlay(result);
+    } else if (result && (result.status === 'verified' || result.status === 'computed')) {
+      removeTamperLockOverlay();
+    }
 
     const licenseHashEl = document.getElementById('license-doc-hash');
     if (licenseHashEl && result && result.computedHash) {
