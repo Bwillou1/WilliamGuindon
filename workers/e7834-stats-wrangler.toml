@@ -1,0 +1,19 @@
+name = "e7834-stats"
+main = "e7834-stats.js"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "williamguindon.me/api/e7834-stats*", zone_name = "williamguindon.me" },
+  { pattern = "www.williamguindon.me/api/e7834-stats*", zone_name = "williamguindon.me" }
+]
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[[durable_objects.bindings]]
+name = "E7834_DO"
+class_name = "E7834Ledger"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["E7834Ledger"]

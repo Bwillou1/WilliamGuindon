@@ -5181,7 +5181,7 @@
       modal.innerHTML = `<div style="width:min(94vw,720px);max-height:calc(100dvh - 44px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;background:#ffffff;color:#0f172a;border:2px solid #059669;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,0.4);padding:clamp(14px,3vw,28px);display:flex;flex-direction:column;gap:12px;box-sizing:border-box;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
           <span style="display:inline-flex;align-items:center;gap:6px;background:#065f46;color:#ffffff;padding:4px 10px;border-radius:999px;font-size:0.7rem;font-weight:800;letter-spacing:0.03em;text-transform:uppercase;">${badge}</span>
-          <button type="button" id="wg-pet-close-btn" disabled style="padding:6px 12px;border-radius:9px;border:1.5px solid #64748b;background:#f1f5f9;color:#0f172a;font-size:0.82rem;font-weight:700;cursor:not-allowed;opacity:0.78;-webkit-appearance:none;appearance:none;">${closeLabel} (5s)</button>
+          <button type="button" id="wg-pet-close-btn" style="padding:6px 12px;border-radius:9px;border:1.5px solid #64748b;background:#f1f5f9;color:#0f172a;font-size:0.82rem;font-weight:700;cursor:pointer;opacity:1;-webkit-appearance:none;appearance:none;">✕ ${closeLabel}</button>
         </div>
         <div style="display:flex;gap:14px;align-items:center;">
           <div style="width:clamp(56px,14vw,84px);height:clamp(56px,14vw,84px);border-radius:14px;overflow:hidden;border:2px solid #059669;flex-shrink:0;">
@@ -5201,25 +5201,12 @@
 
       const closeBtn = document.getElementById('wg-pet-close-btn');
       const signLink = document.getElementById('wg-pet-sign-link');
-      let sec = 5;
-      const timer = setInterval(() => {
-        sec--;
-        if (sec > 0) {
-          closeBtn.textContent = `${closeLabel} (${sec}s)`;
-        } else {
-          clearInterval(timer);
-          closeBtn.disabled = false;
-          closeBtn.style.cursor = 'pointer';
-          closeBtn.style.opacity = '1';
-          closeBtn.textContent = `✕ ${closeLabel}`;
-        }
-      }, 1000);
       function dismiss() {
         try { localStorage.setItem('wg_petition_e7834_dismissed', '1'); } catch (_) {}
         try { document.cookie = 'wg_pet_e7834_ok=1; path=/; max-age=31536000; SameSite=Lax'; } catch (_) {}
         modal.remove();
       }
-      closeBtn.addEventListener('click', () => { if (!closeBtn.disabled) dismiss(); });
+      closeBtn.addEventListener('click', dismiss);
       if (signLink) signLink.addEventListener('click', dismiss);
     } catch (_) {}
   }

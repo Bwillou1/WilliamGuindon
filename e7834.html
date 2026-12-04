@@ -262,6 +262,91 @@
         </div>
       </div>
 
+      <!-- Courbe en direct & statistiques officielles e-7834 (actualisées toutes les 10 min) -->
+      <section id="e7834-live-chart-box" aria-label="Statistiques en direct de la pétition e-7834" style="background: var(--bg-card, #ffffff); border: 1.5px solid rgba(5, 150, 105, 0.35); border-radius: 14px; padding: 20px 22px; margin: 0 0 24px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+          <div>
+            <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#059669;">Suivi en direct · Actualisation toutes les 10 minutes</div>
+            <h2 style="margin:4px 0 0; font-size:1.3rem; font-weight:900; color:var(--text);">
+              <span id="e7834-live-count">519</span> signatures validées
+              <span style="display:inline-block; margin-left:8px; font-size:0.75rem; font-weight:800; padding:3px 10px; border-radius:9999px; background:#dcfce7; color:#166534;">Seuil de 500 dépassé ✓</span>
+            </h2>
+          </div>
+          <div id="e7834-live-updated" style="font-size:0.78rem; color:var(--text-muted);">Source : noscommunes.ca · Ouverte jusqu’au 31 mars 2027</div>
+        </div>
+        <div id="e7834-svg-wrap" style="width:100%; overflow:hidden; border-radius:10px; background:rgba(16,185,129,0.04); border:1px solid rgba(16,185,129,0.16); padding:10px; box-sizing:border-box;">
+          <svg id="e7834-curve-svg" viewBox="0 0 640 180" style="width:100%; height:180px; display:block;" role="img" aria-label="Courbe de progression des signatures e-7834"></svg>
+        </div>
+        <div id="e7834-prov-grid" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; font-size:0.82rem;"></div>
+      </section>
+      <script>
+        (function () {
+          const countEl = document.getElementById('e7834-live-count');
+          const updEl = document.getElementById('e7834-live-updated');
+          const svgEl = document.getElementById('e7834-curve-svg');
+          const provEl = document.getElementById('e7834-prov-grid');
+          const PROV_FR = {
+            'Quebec': 'Québec', 'Ontario': 'Ontario', 'New Brunswick': 'Nouveau-Brunswick',
+            'Alberta': 'Alberta', 'British Columbia': 'Colombie-Britannique', 'Manitoba': 'Manitoba',
+            'Saskatchewan': 'Saskatchewan', 'Nova Scotia': 'Nouvelle-Écosse',
+            'Newfoundland and Labrador': 'Terre-Neuve-et-Labrador', 'Prince Edward Island': 'Île-du-Prince-Édouard'
+          };
+          const fallbackData = {
+            count: 519,
+            provinces: { Quebec: 499, Ontario: 8, 'New Brunswick': 4, Alberta: 3, 'British Columbia': 2, Manitoba: 1 },
+            updatedAt: '2026-12-04T15:08:00Z',
+            history: [
+              { ts: Date.parse('2026-12-01T18:52:00Z'), count: 0 },
+              { ts: Date.parse('2026-12-04T15:08:00Z'), count: 519 }
+            ]
+          };
+          function render(data) {
+            if (!data || typeof data.count !== 'number') return;
+            if (countEl) countEl.textContent = String(data.count);
+            if (updEl && data.updatedAt) {
+              const dt = new Date(data.updatedAt);
+              updEl.textContent = 'Mis à jour : ' + dt.toLocaleString('fr-CA', { dateStyle: 'medium', timeStyle: 'short' }) + ' · noscommunes.ca';
+            }
+            if (provEl && data.provinces) {
+              provEl.innerHTML = Object.entries(data.provinces)
+                .sort((a, b) => b[1] - a[1])
+                .map(([k, v]) => `<span style="padding:4px 10px;border-radius:9999px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);font-weight:700;">${PROV_FR[k] || k} : ${v}</span>`)
+                .join('');
+            }
+            if (svgEl && Array.isArray(data.history) && data.history.length) {
+              const pts = data.history;
+              const W = 640, H = 180, P = 24;
+              const minTs = pts[0].ts;
+              const maxTs = Math.max(pts[pts.length - 1].ts, minTs + 600000);
+              const maxY = Math.max(550, ...pts.map(p => p.count)) * 1.08;
+              const x = ts => P + ((ts - minTs) / (maxTs - minTs)) * (W - P * 2);
+              const y = c => H - P - (c / maxY) * (H - P * 2);
+              const y500 = y(500);
+              const poly = pts.map(p => `${x(p.ts).toFixed(1)},${y(p.count).toFixed(1)}`).join(' ');
+              const area = `${x(pts[0].ts).toFixed(1)},${(H - P).toFixed(1)} ${poly} ${x(pts[pts.length - 1].ts).toFixed(1)},${(H - P).toFixed(1)}`;
+              const last = pts[pts.length - 1];
+              svgEl.innerHTML = `
+                <line x1="${P}" y1="${y500.toFixed(1)}" x2="${W - P}" y2="${y500.toFixed(1)}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4" />
+                <text x="${W - P}" y="${(y500 - 5).toFixed(1)}" text-anchor="end" fill="#b45309" font-size="11" font-weight="700">Seuil 500 signatures</text>
+                <polygon points="${area}" fill="rgba(16,185,129,0.16)" />
+                <polyline points="${poly}" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="${x(last.ts).toFixed(1)}" cy="${y(last.count).toFixed(1)}" r="5" fill="#059669" stroke="#ffffff" stroke-width="2" />
+              `;
+            }
+          }
+          render(fallbackData);
+          const apiBase = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? 'https://williamguindon.me/api/e7834-stats' : '/api/e7834-stats';
+          function load() {
+            fetch(apiBase, { cache: 'no-store' })
+              .then(r => r.ok ? r.json() : null)
+              .then(d => { if (d && d.ok) render(d); })
+              .catch(() => {});
+          }
+          load();
+          setInterval(load, 10 * 60 * 1000);
+        })();
+      </script>
+
       <!-- Fiche d'information officielle du greffe -->
       <div style="background: rgba(29, 78, 216, 0.06); border: 1px solid rgba(29, 78, 216, 0.2); border-radius: 10px; padding: 18px 20px; margin-bottom: 24px; font-size: 0.92rem; line-height: 1.6; color: var(--text);">
         <h3 style="margin: 0 0 12px; font-size: 1.1rem; color: #1d4ed8; display: flex; align-items: center; gap: 8px;">
