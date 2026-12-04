@@ -91,6 +91,42 @@ const TOOLS = [
       additionalProperties: false
     },
     annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "list_readable_pdfs",
+    description: "List all official primary PDFs that have full page-by-page verbatim text transcriptions available for reading (89/PP, 62/DET, 72/RSP, SEM-26-003, BVG 0546, etc.).",
+    inputSchema: {
+      type: "object",
+      properties: {},
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "read_pdf_pages",
+    description: "Read the exact verbatim text of pages from a primary PDF (e.g. '89-pp-fr', '62-det-fr', '72-rsp-fr', 'sem-revisee-fr', '0546-eccc-fr'). Returns page text, SHA-256, and PDF URL.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        document: {
+          type: "string",
+          description: "Document ID or alias (e.g. '89-pp-fr', '89/pp', '62-det-fr', '72-rsp-fr', '0546-petition-fr')."
+        },
+        start_page: {
+          type: "integer",
+          minimum: 1,
+          description: "First 1-based page number to read (default: 1)."
+        },
+        end_page: {
+          type: "integer",
+          minimum: 1,
+          description: "Last 1-based page number to read (default: start_page + 4, max 10 pages per call)."
+        }
+      },
+      required: ["document"],
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
   }
 ];
 
@@ -202,6 +238,51 @@ async function callTool(name, args = {}, env = {}) {
     case "get_dossier_summary": {
       const txt = await fetchText("/llms.txt");
       return { content: [{ type: "text", text: txt }] };
+    }
+    case "list_readable_pdfs": {
+      const manifest = await fetchJson("/data/ai-documents/manifest.json");
+      const docs = (manifest.documents || []).map(d => ({
+        id: d.id,
+        title: d.title,
+        pageCount: d.pageCount,
+        availablePageCount: d.availablePageCount,
+        aliases: d.aliases || [],
+        sha256: d.sha256,
+        pdf_url: `${BASE_URL}${d.pdf}`
+      }));
+      return { content: [{ type: "text", text: JSON.stringify({ scope: manifest.scope, documents: docs }, null, 2) }] };
+    }
+    case "read_pdf_pages": {
+      const q = normalize(args.document || "").trim();
+      if (!q) {
+        return { isError: true, content: [{ type: "text", text: "Parameter 'document' is required." }] };
+      }
+      const manifest = await fetchJson("/data/ai-documents/manifest.json");
+      const docs = manifest.documents || [];
+      const doc = docs.find(d => normalize(d.id) === q || (d.aliases || []).some(a => normalize(a) === q))
+        || docs.find(d => normalize(d.id).includes(q) || normalize(d.title).includes(q) || (d.aliases || []).some(a => normalize(a).includes(q)));
+      if (!doc) {
+        return { isError: true, content: [{ type: "text", text: `Document not found for '${args.document}'. Call list_readable_pdfs to see available IDs.` }] };
+      }
+      const payload = await fetchJson(doc.path);
+      const allPages = Array.isArray(payload.pages) ? payload.pages : [];
+      const startPage = Math.max(1, Number(args.start_page) || 1);
+      const endPage = Math.min(allPages.length, Math.max(startPage, Math.min(startPage + 9, Number(args.end_page) || (startPage + 4))));
+      const selected = allPages.filter(p => p.page >= startPage && p.page <= endPage);
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({
+            id: payload.id,
+            title: payload.title,
+            pdf_url: `${BASE_URL}${payload.pdf}`,
+            sha256: payload.sha256,
+            total_pages: allPages.length,
+            returned_range: `${startPage}-${endPage}`,
+            pages: selected
+          }, null, 2)
+        }]
+      };
     }
     default:
       return { isError: true, content: [{ type: "text", text: `Unknown tool: ${name}` }] };
