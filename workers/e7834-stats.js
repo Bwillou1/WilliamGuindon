@@ -102,7 +102,10 @@ export class E7834Ledger extends DurableObject {
         this.sql.exec("INSERT OR IGNORE INTO history (ts, count) VALUES (?, ?)", openTs, 0);
       }
       const bucketTs = Math.floor(fresh.fetchedAt / CACHE_TTL_MS) * CACHE_TTL_MS;
-      this.sql.exec("INSERT OR REPLACE INTO history (ts, count) VALUES (?, ?)", bucketTs, fresh.count);
+      const lastHist = this.sql.exec("SELECT ts, count FROM history ORDER BY ts DESC LIMIT 1").toArray();
+      if (!lastHist.length || lastHist[0].count !== fresh.count || (bucketTs - lastHist[0].ts) >= 3600000) {
+        this.sql.exec("INSERT OR REPLACE INTO history (ts, count) VALUES (?, ?)", bucketTs, fresh.count);
+      }
     } catch (err) {
       if (!latest) throw err;
     }
@@ -110,7 +113,17 @@ export class E7834Ledger extends DurableObject {
   }
 
   getPayload(latest) {
-    const history = this.sql.exec("SELECT ts, count FROM history ORDER BY ts ASC LIMIT 2500").toArray();
+    const raw = this.sql.exec("SELECT ts, count FROM history ORDER BY ts ASC").toArray();
+    let history = raw;
+    if (raw.length > 140) {
+      const sampled = [raw[0]];
+      const step = (raw.length - 1) / 138;
+      for (let i = 1; i < 138; i++) {
+        sampled.push(raw[Math.round(i * step)]);
+      }
+      sampled.push(raw[raw.length - 1]);
+      history = sampled;
+    }
     return {
       ok: true,
       petition: "e-7834",

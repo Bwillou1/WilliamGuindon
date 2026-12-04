@@ -268,11 +268,19 @@
           <div>
             <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#059669;">Suivi en direct · Actualisation toutes les 10 minutes</div>
             <h2 style="margin:4px 0 0; font-size:1.3rem; font-weight:900; color:var(--text);">
-              <span id="e7834-live-count">519</span> signatures validées
+              <span id="e7834-live-count">531</span> signatures validées
               <span style="display:inline-block; margin-left:8px; font-size:0.75rem; font-weight:800; padding:3px 10px; border-radius:9999px; background:#dcfce7; color:#166534;">Seuil de 500 dépassé ✓</span>
             </h2>
           </div>
-          <div id="e7834-live-updated" style="font-size:0.78rem; color:var(--text-muted);">Source : noscommunes.ca · Ouverte jusqu’au 31 mars 2027</div>
+          <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+            <div id="e7834-range-tabs" role="group" aria-label="Période du graphique" style="display:inline-flex; gap:4px; background:var(--bg, #f1f5f9); padding:3px; border-radius:9999px; border:1px solid var(--line, #e2e8f0);">
+              <button type="button" data-range="all" style="padding:3px 10px; border-radius:9999px; border:none; font-size:11px; font-weight:800; cursor:pointer; background:#059669; color:#ffffff;">Tout</button>
+              <button type="button" data-range="30" style="padding:3px 10px; border-radius:9999px; border:none; font-size:11px; font-weight:700; cursor:pointer; background:transparent; color:var(--text-muted, #64748b);">30 j</button>
+              <button type="button" data-range="7" style="padding:3px 10px; border-radius:9999px; border:none; font-size:11px; font-weight:700; cursor:pointer; background:transparent; color:var(--text-muted, #64748b);">7 j</button>
+              <button type="button" data-range="1" style="padding:3px 10px; border-radius:9999px; border:none; font-size:11px; font-weight:700; cursor:pointer; background:transparent; color:var(--text-muted, #64748b);">24 h</button>
+            </div>
+            <div id="e7834-live-updated" style="font-size:0.78rem; color:var(--text-muted);">Source : noscommunes.ca · Ouverte jusqu’au 31 mars 2027</div>
+          </div>
         </div>
         <div id="e7834-svg-wrap" style="position:relative; width:100%; overflow:hidden; border-radius:12px; background:var(--bg, #f8fafc); border:1px solid var(--line, #e2e8f0); padding:14px 12px 10px; box-sizing:border-box;">
           <svg id="e7834-curve-svg" viewBox="0 0 680 230" style="width:100%; height:230px; display:block; overflow:visible;" role="img" aria-label="Courbe de progression des signatures e-7834"></svg>
@@ -288,6 +296,23 @@
           const tipEl = document.getElementById('e7834-chart-tip');
           const wrapEl = document.getElementById('e7834-svg-wrap');
           const provEl = document.getElementById('e7834-prov-grid');
+          const rangeTabs = document.getElementById('e7834-range-tabs');
+          let activeRange = 'all';
+          let lastData = null;
+          if (rangeTabs) {
+            rangeTabs.querySelectorAll('button[data-range]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                activeRange = btn.getAttribute('data-range') || 'all';
+                rangeTabs.querySelectorAll('button[data-range]').forEach(b => {
+                  const on = b === btn;
+                  b.style.background = on ? '#059669' : 'transparent';
+                  b.style.color = on ? '#ffffff' : 'var(--text-muted, #64748b)';
+                  b.style.fontWeight = on ? '800' : '700';
+                });
+                if (lastData) render(lastData);
+              });
+            });
+          }
           const PROV_FR = {
             'Quebec': 'Québec', 'Ontario': 'Ontario', 'New Brunswick': 'Nouveau-Brunswick',
             'Alberta': 'Alberta', 'British Columbia': 'Colombie-Britannique', 'Manitoba': 'Manitoba',
@@ -305,6 +330,7 @@
           };
           function render(data) {
             if (!data || typeof data.count !== 'number') return;
+            lastData = data;
             if (countEl) countEl.textContent = String(data.count);
             if (updEl && data.updatedAt) {
               const dt = new Date(data.updatedAt);
@@ -317,7 +343,13 @@
                 .join('');
             }
             if (svgEl && Array.isArray(data.history) && data.history.length) {
-              const pts = data.history;
+              let pts = data.history;
+              if (activeRange !== 'all') {
+                const days = Number(activeRange);
+                const cutoff = Date.now() - days * 86400000;
+                const sliced = pts.filter(p => p.ts >= cutoff);
+                if (sliced.length >= 2) pts = sliced;
+              }
               const W = 680, H = 230, PL = 46, PR = 18, PT = 18, PB = 32;
               const minTs = pts[0].ts;
               const maxTs = Math.max(pts[pts.length - 1].ts, minTs + 600000);
@@ -349,8 +381,13 @@
                 linePath += ` C ${cx},${prev.y.toFixed(1)} ${cx},${cur.y.toFixed(1)} ${cur.x.toFixed(1)},${cur.y.toFixed(1)}`;
               }
               const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)},${(H - PB).toFixed(1)} L ${coords[0].x.toFixed(1)},${(H - PB).toFixed(1)} Z`;
+              const dotStep = coords.length > 14 ? Math.ceil(coords.length / 12) : 1;
               const dots = coords.map((c, idx) => {
                 const isLast = idx === coords.length - 1;
+                const showDot = isLast || idx === 0 || (idx % dotStep === 0 && (coords.length - 1 - idx) >= Math.max(2, Math.floor(dotStep / 2)));
+                if (!showDot) {
+                  return `<circle class="e7834-pt" data-idx="${idx}" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="7" fill="transparent" style="cursor:pointer;" />`;
+                }
                 return `<circle class="e7834-pt" data-idx="${idx}" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isLast ? 5.5 : 3.5}" fill="${isLast ? '#059669' : '#10b981'}" stroke="#ffffff" stroke-width="2" style="cursor:pointer;" />`;
               }).join('');
               const lastPt = coords[coords.length - 1];
