@@ -1345,6 +1345,12 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
           .then((res) => {
             if (currentTargetFile === getSafeDocUrl(fileUrl)) {
               window.WGProbatoryTools.updateIntegrityBadges(res);
+              if (res && res.status === 'error' && !currentTargetFile.startsWith('blob:')) {
+                const checkUrl = currentTargetFile.startsWith('http') ? currentTargetFile : `${window.location.origin}/${encodeLocalDocPath(currentTargetFile)}`;
+                fetch(checkUrl, { method: 'HEAD', cache: 'force-cache' })
+                  .then((r) => { if (!r.ok && r.status === 404) showMissingDocOverlay(currentTargetFile); })
+                  .catch(() => {});
+              }
             }
           })
           .catch(() => {});
@@ -3038,21 +3044,98 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
   const initialTheme = urlTheme || storedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   applyViewerTheme(initialTheme);
 
+  function showMissingDocOverlay(requestedLabel) {
+    if (document.getElementById('wg-missing-doc-overlay')) return;
+    const copy = VIEWER_UI_LANG === 'en' ? {
+      badge: 'DOCUMENT UNAVAILABLE',
+      title: 'This document does not exist or is no longer available.',
+      desc: 'The requested exhibit path or identifier could not be found. No fallback document is displayed so you are not misled.',
+      label: 'Requested reference',
+      back: 'Open official registry'
+    } : VIEWER_UI_LANG === 'es' ? {
+      badge: 'DOCUMENTO NO DISPONIBLE',
+      title: 'Este documento no existe o ya no está disponible.',
+      desc: 'No se encontró la ruta o el identificador solicitado. No se muestra ningún documento alternativo para evitar confusiones.',
+      label: 'Referencia solicitada',
+      back: 'Ir al registro oficial'
+    } : {
+      badge: 'DOCUMENT INTROUVABLE',
+      title: 'Ce document n’existe pas ou n’est plus disponible.',
+      desc: 'Le chemin ou l’identifiant demandé est introuvable. Aucun autre document du dossier n’est affiché à sa place afin d’éviter toute confusion.',
+      label: 'Référence demandée',
+      back: 'Retourner au registre officiel'
+    };
+
+    const ov = document.createElement('div');
+    ov.id = 'wg-missing-doc-overlay';
+    ov.setAttribute('role', 'alertdialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483635;background:rgba(15,23,42,0.96);color:#f8fafc;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,sans-serif;';
+
+    const card = document.createElement('div');
+    card.style.cssText = 'max-width:620px;width:100%;background:#111827;border:2px solid #f59e0b;border-radius:14px;padding:28px;box-shadow:0 24px 56px rgba(0,0,0,0.6);';
+
+    const badgeEl = document.createElement('div');
+    badgeEl.style.cssText = 'display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(245,158,11,0.18);border:1px solid #f59e0b;color:#fcd34d;font-weight:700;font-size:12px;margin-bottom:14px;';
+    badgeEl.textContent = '⚠️ ' + copy.badge;
+
+    const hEl = document.createElement('h2');
+    hEl.style.cssText = 'font-size:20px;font-weight:700;line-height:1.35;margin:0 0 10px;color:#ffffff;';
+    hEl.textContent = copy.title;
+
+    const pEl = document.createElement('p');
+    pEl.style.cssText = 'font-size:14px;line-height:1.55;margin:0 0 16px;color:#cbd5e1;';
+    pEl.textContent = copy.desc;
+
+    const refLbl = document.createElement('div');
+    refLbl.style.cssText = 'font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;margin-bottom:4px;';
+    refLbl.textContent = copy.label;
+
+    const refCode = document.createElement('code');
+    refCode.style.cssText = 'display:block;word-break:break-all;background:#020617;border:1px solid #334155;border-radius:6px;padding:8px 10px;font-size:12px;color:#fde68a;margin-bottom:18px;';
+    refCode.textContent = String(requestedLabel || '—');
+
+    const backLink = document.createElement('a');
+    backLink.href = window.location.pathname;
+    backLink.style.cssText = 'display:inline-flex;align-items:center;padding:10px 16px;border-radius:8px;background:#059669;color:#fff;font-weight:700;text-decoration:none;font-size:14px;';
+    backLink.textContent = copy.back;
+
+    card.appendChild(badgeEl);
+    card.appendChild(hEl);
+    card.appendChild(pEl);
+    card.appendChild(refLbl);
+    card.appendChild(refCode);
+    card.appendChild(backLink);
+    ov.appendChild(card);
+    document.body.appendChild(ov);
+  }
+
   const rawFile = urlParams.get('file') || urlParams.get('doc');
   const targetDocKey = urlParams.get('id');
 
-  let initialFile = rawFile;
-  if (!initialFile && targetDocKey && DOCS_CATALOG[targetDocKey]) {
-    initialFile = DOCS_CATALOG[targetDocKey].file;
-  }
-  if (!initialFile && dom.docSelect && dom.docSelect.value && DOCS_CATALOG[dom.docSelect.value]) {
-    initialFile = DOCS_CATALOG[dom.docSelect.value].file;
-  }
-  if (!initialFile) {
-    initialFile = 'assets/docs/observations-reponse-canada-sem26003.pdf';
-  }
+  const explicitInvalidFile = Boolean(
+    rawFile &&
+    getSafeDocUrl(rawFile) === 'assets/docs/89-pp_fr.pdf' &&
+    !String(rawFile).includes('89-pp_fr')
+  );
+  const explicitInvalidId = Boolean(!rawFile && targetDocKey && !DOCS_CATALOG[targetDocKey]);
 
-  initEmbedPDF(initialFile);
+  if (explicitInvalidFile || explicitInvalidId) {
+    showMissingDocOverlay(rawFile || targetDocKey);
+  } else {
+    let initialFile = rawFile;
+    if (!initialFile && targetDocKey && DOCS_CATALOG[targetDocKey]) {
+      initialFile = DOCS_CATALOG[targetDocKey].file;
+    }
+    if (!initialFile && dom.docSelect && dom.docSelect.value && DOCS_CATALOG[dom.docSelect.value]) {
+      initialFile = DOCS_CATALOG[dom.docSelect.value].file;
+    }
+    if (!initialFile) {
+      initialFile = 'assets/docs/observations-reponse-canada-sem26003.pdf';
+    }
+
+    initEmbedPDF(initialFile);
+  }
 
   // =========================================================================
   // VAGUE 3 : CITATION SUR SÉLECTION, SPLIT-VIEW FR/EN, PINCH 60 FPS & CMD+K
