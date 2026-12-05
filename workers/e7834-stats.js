@@ -6,6 +6,8 @@ const SPIKE_INTERVAL_MS = 10 * 60 * 1000;   // 10 min (pic >= +15)
 const ACTIVE_INTERVAL_MS = 30 * 60 * 1000;  // 30 min (activité modérée +1..+14)
 const DEFAULT_INTERVAL_MS = 60 * 60 * 1000; // 1 h par défaut
 const MAX_INTERVAL_MS = 5 * 60 * 60 * 1000; // 5 h max (calme prolongé)
+const MANUAL_GLOBAL_FLOOR_MS = 2 * 60 * 1000; // 2 min minimum global entre 2 rafraîchissements manuels
+const MANUAL_IP_COOLDOWN_MS = 5 * 60 * 1000;  // 5 min par empreinte IP hachée
 const BUCKET_MS = 5 * 60 * 1000;
 const HISTORICAL_SEED = [
   ["2026-12-01T18:52:00Z", 0],
@@ -90,7 +92,9 @@ export class E7834Ledger extends DurableObject {
     }
   }
 
-  async refresh() {
+  async refresh(opts = {}) {
+    const isManual = Boolean(opts && opts.manual);
+    const clientHash = opts && opts.clientHash ? String(opts.clientHash) : "";
     const metaRows = this.sql.exec("SELECT v FROM meta WHERE k = 'latest'").toArray();
     const stateRows = this.sql.exec("SELECT v FROM meta WHERE k = 'poll_state'").toArray();
     let latest = metaRows.length ? JSON.parse(metaRows[0].v) : null;
@@ -98,8 +102,26 @@ export class E7834Ledger extends DurableObject {
       ? JSON.parse(stateRows[0].v)
       : { intervalMs: DEFAULT_INTERVAL_MS, nextCheckAt: 0, idleStreak: 0, lastDelta: 0 };
     const now = Date.now();
-    if (latest && pollState.nextCheckAt && now < (pollState.nextCheckAt - 30000)) {
-      return this.getPayload(latest, pollState);
+
+    if (isManual && latest) {
+      const globalRemaining = MANUAL_GLOBAL_FLOOR_MS - (now - (latest.fetchedAt || 0));
+      let ipRemaining = 0;
+      if (clientHash) {
+        const rlRow = this.sql.exec("SELECT v FROM meta WHERE k = ?", `rl:${clientHash}`).toArray();
+        if (rlRow.length) {
+          ipRemaining = Number(rlRow[0].v) - now;
+        }
+      }
+      if (globalRemaining > 0 || ipRemaining > 0) {
+        const waitSec = Math.max(1, Math.ceil(Math.max(globalRemaining, ipRemaining) / 1000));
+        return this.getPayload(latest, pollState, { refreshed: false, cooldown_seconds: waitSec });
+      }
+      if (clientHash) {
+        this.sql.exec("DELETE FROM meta WHERE k LIKE 'rl:%' AND CAST(v AS INTEGER) < ?", now);
+        this.sql.exec("INSERT OR REPLACE INTO meta (k, v) VALUES (?, ?)", `rl:${clientHash}`, String(now + MANUAL_IP_COOLDOWN_MS));
+      }
+    } else if (!isManual && latest && pollState.nextCheckAt && now < (pollState.nextCheckAt - 30000)) {
+      return this.getPayload(latest, pollState, { refreshed: false });
     }
     try {
       const fresh = await fetchPetitionLive();
@@ -146,10 +168,10 @@ export class E7834Ledger extends DurableObject {
     } catch (err) {
       if (!latest) throw err;
     }
-    return this.getPayload(latest, pollState);
+    return this.getPayload(latest, pollState, { refreshed: true });
   }
 
-  getPayload(latest, pollState = null) {
+  getPayload(latest, pollState = null, metaInfo = null) {
     const raw = this.sql.exec("SELECT ts, count FROM history ORDER BY ts ASC").toArray();
     let history = raw;
     if (raw.length > 140) {
@@ -168,6 +190,8 @@ export class E7834Ledger extends DurableObject {
       count: latest.count,
       provinces: latest.provinces || {},
       updatedAt: new Date(latest.fetchedAt).toISOString(),
+      refreshed: metaInfo ? Boolean(metaInfo.refreshed) : false,
+      cooldown_seconds: metaInfo && metaInfo.cooldown_seconds ? metaInfo.cooldown_seconds : 0,
       polling: pollState ? {
         interval_minutes: Math.round((pollState.intervalMs || DEFAULT_INTERVAL_MS) / 60000),
         next_check_at: pollState.nextCheckAt ? new Date(pollState.nextCheckAt).toISOString() : null,
@@ -190,14 +214,22 @@ export default {
       });
     }
     try {
+      const url = new URL(request.url);
+      const isManual = url.searchParams.get("refresh") === "1";
+      let clientHash = "";
+      if (isManual) {
+        const ip = request.headers.get("CF-Connecting-IP") || "anon";
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip + ":e7834-rl"));
+        clientHash = Array.from(new Uint8Array(buf)).slice(0, 6).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
       const id = env.E7834_DO.idFromName("e-7834");
       const stub = env.E7834_DO.get(id);
-      const data = await stub.refresh();
+      const data = await stub.refresh(isManual ? { manual: true, clientHash } : {});
       return new Response(JSON.stringify(data), {
         status: 200,
         headers: {
           "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": "public, max-age=300",
+          "Cache-Control": isManual ? "no-store" : "public, max-age=300",
           ...corsHeaders(request)
         }
       });

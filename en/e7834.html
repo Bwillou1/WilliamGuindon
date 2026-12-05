@@ -300,6 +300,7 @@ header.site nav { display: flex; align-items: center; gap: 14px; }
                 <button type="button" id="e7834-zoom-out" title="Zoom out" aria-label="Zoom out" style="width:24px; height:22px; border-radius:9999px; border:none; font-size:13px; font-weight:800; cursor:pointer; background:transparent; color:var(--text, #0f172a); line-height:1;">−</button>
                 <button type="button" id="e7834-zoom-reset" title="Reset zoom" aria-label="Reset zoom" style="padding:0 8px; height:22px; border-radius:9999px; border:none; font-size:11px; font-weight:700; cursor:pointer; background:transparent; color:var(--text-muted, #64748b); opacity:0.5;">↺</button>
               </div>
+              <button type="button" id="e7834-refresh-btn" title="Refresh live signature count" style="padding:3px 10px; height:28px; border-radius:9999px; border:1px solid rgba(5,150,105,0.35); font-size:11px; font-weight:800; cursor:pointer; background:rgba(16,185,129,0.08); color:#047857;">↻ Refresh</button>
             </div>
             <div id="e7834-live-updated" style="font-size:0.78rem; color:var(--text-muted);">Source: ourcommons.ca · Open until March 31, 2027</div>
           </div>
@@ -439,9 +440,21 @@ header.site nav { display: flex; align-items: center; gap: 14px; }
           }
           render(fallbackData);
           const apiBase = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? 'https://williamguindon.me/api/e7834-stats' : '/api/e7834-stats';
-          function load() { fetch(apiBase, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => { if (d && d.ok) render(d); }).catch(() => {}); }
-          load();
-          setInterval(load, 10 * 60 * 1000);
+          function load(manual) {
+            return fetch(manual ? (apiBase + '?refresh=1') : apiBase, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => { if (d && d.ok) render(d); return d; }).catch(() => null);
+          }
+          const refreshBtn = document.getElementById('e7834-refresh-btn');
+          if (refreshBtn) {
+            refreshBtn.addEventListener('click', () => {
+              refreshBtn.disabled = true; refreshBtn.textContent = '↻ …';
+              load(true).then(d => {
+                refreshBtn.textContent = (d && d.refreshed) ? '✓ Updated' : (d && d.cooldown_seconds ? `↻ ${Math.ceil(d.cooldown_seconds / 60)}m` : '↻ Refresh');
+                setTimeout(() => { refreshBtn.disabled = false; refreshBtn.textContent = '↻ Refresh'; }, 2500);
+              });
+            });
+          }
+          load(false);
+          setInterval(() => load(false), 10 * 60 * 1000);
         })();
       </script>
 

@@ -359,6 +359,7 @@ html.e7834-chart-only #e7834-curve-svg {
                 <button type="button" id="e7834-zoom-out" title="Zoom arrière" aria-label="Zoom arrière" style="width:24px; height:22px; border-radius:9999px; border:none; font-size:13px; font-weight:800; cursor:pointer; background:transparent; color:var(--text, #0f172a); line-height:1;">−</button>
                 <button type="button" id="e7834-zoom-reset" title="Réinitialiser le zoom" aria-label="Réinitialiser le zoom" style="padding:0 8px; height:22px; border-radius:9999px; border:none; font-size:11px; font-weight:700; cursor:pointer; background:transparent; color:var(--text-muted, #64748b); opacity:0.5;">↺</button>
               </div>
+              <button type="button" id="e7834-refresh-btn" title="Actualiser les signatures en direct" style="padding:3px 10px; height:28px; border-radius:9999px; border:1px solid rgba(5,150,105,0.35); font-size:11px; font-weight:800; cursor:pointer; background:rgba(16,185,129,0.08); color:#047857;">↻ Actualiser</button>
             </div>
             <div id="e7834-live-updated" style="font-size:0.78rem; color:var(--text-muted);">Source : noscommunes.ca · Ouverte jusqu’au 31 mars 2027</div>
           </div>
@@ -631,14 +632,33 @@ html.e7834-chart-only #e7834-curve-svg {
           }
           render(fallbackData);
           const apiBase = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? 'https://williamguindon.me/api/e7834-stats' : '/api/e7834-stats';
-          function load() {
-            fetch(apiBase, { cache: 'no-store' })
+          function load(manual) {
+            const url = manual ? (apiBase + '?refresh=1') : apiBase;
+            return fetch(url, { cache: 'no-store' })
               .then(r => r.ok ? r.json() : null)
-              .then(d => { if (d && d.ok) render(d); })
-              .catch(() => {});
+              .then(d => { if (d && d.ok) render(d); return d; })
+              .catch(() => null);
           }
-          load();
-          setInterval(load, 10 * 60 * 1000);
+          const refreshBtn = document.getElementById('e7834-refresh-btn');
+          if (refreshBtn) {
+            refreshBtn.addEventListener('click', () => {
+              refreshBtn.disabled = true;
+              refreshBtn.textContent = '↻ …';
+              load(true).then(d => {
+                if (d && d.refreshed) {
+                  refreshBtn.textContent = '✓ À jour';
+                } else if (d && d.cooldown_seconds) {
+                  const m = Math.ceil(d.cooldown_seconds / 60);
+                  refreshBtn.textContent = `↻ ${m} min`;
+                } else {
+                  refreshBtn.textContent = '↻ Actualiser';
+                }
+                setTimeout(() => { refreshBtn.disabled = false; refreshBtn.textContent = '↻ Actualiser'; }, 2500);
+              });
+            });
+          }
+          load(false);
+          setInterval(() => load(false), 10 * 60 * 1000);
         })();
       </script>
 
