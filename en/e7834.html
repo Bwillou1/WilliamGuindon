@@ -120,6 +120,7 @@ html.e7834-chart-only, html.e7834-chart-only body {
   min-height: 100vh !important; min-height: 100dvh !important;
   overflow-x: hidden !important; background: transparent !important;
 }
+html.e7834-chart-only body > *:not(main):not(script):not(style),
 html.e7834-chart-only .skip-link,
 html.e7834-chart-only .scroll-progress-bar,
 html.e7834-chart-only .bg-blob-container,
@@ -141,7 +142,7 @@ html.e7834-chart-only .legal-content > .wrap {
   margin: 0 !important; padding: 0 !important; max-width: 100vw !important; width: 100vw !important;
 }
 html.e7834-chart-only #e7834-live-chart-box {
-  margin: 0 !important; width: 100vw !important; min-height: 100vh !important; min-height: 100dvh !important;
+  margin: 0 !important; padding: 14px 16px !important; width: 100vw !important; height: 100dvh !important; overflow-y: auto !important;
   box-sizing: border-box !important; border-radius: 0 !important; border: none !important;
   display: flex !important; flex-direction: column !important; justify-content: space-between !important;
 }
@@ -149,8 +150,11 @@ html.e7834-chart-only #e7834-svg-wrap {
   flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; justify-content: center !important;
 }
 html.e7834-chart-only #e7834-curve-svg {
-  height: clamp(220px, 60vh, 560px) !important;
+  height: clamp(190px, 50vh, 440px) !important;
 }
+.breadcrumb-list { display: flex; flex-wrap: wrap; align-items: center; list-style: none; padding: 0; margin: 0 0 12px; gap: 6px; font-size: 0.85rem; }
+.legal-hero-badge { display: inline-flex; width: fit-content; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 9999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; }
+header.site nav { display: flex; align-items: center; gap: 14px; }
 </style>
 </head>
 
@@ -211,7 +215,7 @@ html.e7834-chart-only #e7834-curve-svg {
         </ol>
       </nav>
 
-      <div class="legal-hero-badge" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399;">
+      <div class="legal-hero-badge" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(5, 150, 105, 0.35); color: #047857;">
         <span class="live-dot" style="background: #10b981; box-shadow: 0 0 10px #10b981;" aria-hidden="true"></span>
         House of Commons of Canada — Official Registry
       </div>
@@ -244,7 +248,7 @@ html.e7834-chart-only #e7834-curve-svg {
     <div class="wrap">
 
       <!-- Official Parliamentary Authorization Status -->
-      <div id="chrono-e7834" style="background: linear-gradient(135deg, rgba(6, 78, 59, 0.25) 0%, rgba(15, 23, 42, 0.95) 100%); border: 2px solid #059669; border-radius: 12px; padding: 24px; margin-bottom: 32px; box-shadow: 0 10px 30px rgba(5, 150, 105, 0.25);">
+      <div id="chrono-e7834" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(5, 150, 105, 0.03) 100%); border: 2px solid #059669; border-radius: 14px; padding: 24px; margin-bottom: 32px; box-shadow: 0 10px 30px rgba(5, 150, 105, 0.12);">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
           <div style="display: flex; align-items: center; gap: 10px;">
             <span style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #10b981; box-shadow: 0 0 12px #10b981;" aria-hidden="true"></span>

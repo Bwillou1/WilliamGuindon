@@ -126,6 +126,7 @@ html.e7834-chart-only, html.e7834-chart-only body {
   overflow-x: hidden !important;
   background: transparent !important;
 }
+html.e7834-chart-only body > *:not(main):not(script):not(style),
 html.e7834-chart-only .skip-link,
 html.e7834-chart-only .scroll-progress-bar,
 html.e7834-chart-only .bg-blob-container,
@@ -150,9 +151,10 @@ html.e7834-chart-only .legal-section > .wrap {
 }
 html.e7834-chart-only #e7834-live-chart-box {
   margin: 0 !important;
+  padding: 14px 16px !important;
   width: 100vw !important;
-  min-height: 100vh !important;
-  min-height: 100dvh !important;
+  height: 100dvh !important;
+  overflow-y: auto !important;
   box-sizing: border-box !important;
   border-radius: 0 !important;
   border: none !important;
@@ -167,7 +169,7 @@ html.e7834-chart-only #e7834-svg-wrap {
   justify-content: center !important;
 }
 html.e7834-chart-only #e7834-curve-svg {
-  height: clamp(220px, 60vh, 560px) !important;
+  height: clamp(190px, 50vh, 440px) !important;
 }
 </style>
 </head>

@@ -120,6 +120,7 @@ html.e7834-chart-only, html.e7834-chart-only body {
   min-height: 100vh !important; min-height: 100dvh !important;
   overflow-x: hidden !important; background: transparent !important;
 }
+html.e7834-chart-only body > *:not(main):not(script):not(style),
 html.e7834-chart-only .skip-link,
 html.e7834-chart-only .scroll-progress-bar,
 html.e7834-chart-only .bg-blob-container,
@@ -141,7 +142,7 @@ html.e7834-chart-only .legal-content > .wrap {
   margin: 0 !important; padding: 0 !important; max-width: 100vw !important; width: 100vw !important;
 }
 html.e7834-chart-only #e7834-live-chart-box {
-  margin: 0 !important; width: 100vw !important; min-height: 100vh !important; min-height: 100dvh !important;
+  margin: 0 !important; padding: 14px 16px !important; width: 100vw !important; height: 100dvh !important; overflow-y: auto !important;
   box-sizing: border-box !important; border-radius: 0 !important; border: none !important;
   display: flex !important; flex-direction: column !important; justify-content: space-between !important;
 }
@@ -149,8 +150,11 @@ html.e7834-chart-only #e7834-svg-wrap {
   flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; justify-content: center !important;
 }
 html.e7834-chart-only #e7834-curve-svg {
-  height: clamp(220px, 60vh, 560px) !important;
+  height: clamp(190px, 50vh, 440px) !important;
 }
+.breadcrumb-list { display: flex; flex-wrap: wrap; align-items: center; list-style: none; padding: 0; margin: 0 0 12px; gap: 6px; font-size: 0.85rem; }
+.legal-hero-badge { display: inline-flex; width: fit-content; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 9999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; }
+header.site nav { display: flex; align-items: center; gap: 14px; }
 </style>
 </head>
 
