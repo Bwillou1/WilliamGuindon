@@ -98,6 +98,60 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://williamguindon.me/assets/img/og-image-1200x630.png?v=20261017">
 <!-- BRANDKIT:END -->
+<script>
+(function () {
+  try {
+    var params = new URLSearchParams(window.location.search || '');
+    var chartOnly = false;
+    params.forEach(function (val, key) {
+      var k = String(key || '').toLowerCase();
+      var v = String(val || '').toLowerCase();
+      if ((k === 'embed' && v === 'chart') || (k === 'view' && v === 'chart') || ((k === 'chartonly' || k === 'courbe') && (v === '1' || v === 'true' || v === ''))) {
+        chartOnly = true;
+      }
+    });
+    if (chartOnly) document.documentElement.classList.add('e7834-chart-only');
+  } catch (_) {}
+})();
+</script>
+<style>
+html.e7834-chart-only, html.e7834-chart-only body {
+  margin: 0 !important; padding: 0 !important; width: 100vw !important;
+  min-height: 100vh !important; min-height: 100dvh !important;
+  overflow-x: hidden !important; background: transparent !important;
+}
+html.e7834-chart-only .skip-link,
+html.e7834-chart-only .scroll-progress-bar,
+html.e7834-chart-only .bg-blob-container,
+html.e7834-chart-only header.site,
+html.e7834-chart-only footer,
+html.e7834-chart-only #wg-petition-e7834-modal,
+html.e7834-chart-only [id*="liam"],
+html.e7834-chart-only [class*="liam-"],
+html.e7834-chart-only #ai-chat,
+html.e7834-chart-only .ai-fab,
+html.e7834-chart-only .legal-hero,
+html.e7834-chart-only .legal-content > .wrap > *:not(#e7834-live-chart-box):not(script),
+html.e7834-chart-only main#main-content > *:not(.legal-content) {
+  display: none !important;
+}
+html.e7834-chart-only main#main-content,
+html.e7834-chart-only .legal-content,
+html.e7834-chart-only .legal-content > .wrap {
+  margin: 0 !important; padding: 0 !important; max-width: 100vw !important; width: 100vw !important;
+}
+html.e7834-chart-only #e7834-live-chart-box {
+  margin: 0 !important; width: 100vw !important; min-height: 100vh !important; min-height: 100dvh !important;
+  box-sizing: border-box !important; border-radius: 0 !important; border: none !important;
+  display: flex !important; flex-direction: column !important; justify-content: space-between !important;
+}
+html.e7834-chart-only #e7834-svg-wrap {
+  flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; justify-content: center !important;
+}
+html.e7834-chart-only #e7834-curve-svg {
+  height: clamp(220px, 60vh, 560px) !important;
+}
+</style>
 </head>
 
 <body class="legal-page" data-page="policy">
@@ -212,6 +266,174 @@
           </a>
         </div>
       </div>
+
+      <!-- Curva en vivo y estadísticas oficiales e-7834 -->
+      <section id="e7834-live-chart-box" aria-label="Estadísticas en vivo de la petición e-7834" style="background: var(--bg-card, #ffffff); border: 1.5px solid rgba(5, 150, 105, 0.35); border-radius: 14px; padding: 20px 22px; margin: 0 0 24px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+          <div>
+            <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#059669;">Seguimiento en vivo · Actualización automática</div>
+            <h2 style="margin:4px 0 0; font-size:1.3rem; font-weight:900; color:var(--text);">
+              <span id="e7834-live-count">531</span> firmas validadas
+              <span style="display:inline-block; margin-left:8px; font-size:0.75rem; font-weight:800; padding:3px 10px; border-radius:9999px; background:#dcfce7; color:#166534;">Umbral de 500 superado ✓</span>
+            </h2>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+              <div id="e7834-range-tabs" role="group" aria-label="Período del gráfico" style="display:inline-flex; gap:4px; background:var(--bg, #f1f5f9); padding:3px; border-radius:9999px; border:1px solid var(--line, #e2e8f0);">
+                <button type="button" data-range="all" style="padding:3px 10px; border-radius:9999px; border:none; font-size:11px; font-weight:800; cursor:pointer; background:#059669; color:#ffffff;">Todo</button>
+                <button type="button" data-range="30" style="padding:3px 10px; border-radius:9999px; border:none; font-size:11px; font-weight:700; cursor:pointer; background:transparent; color:var(--text-muted, #64748b);">30 d</button>
+                <button type="button" data-range="7" style="padding:3px 10px; border-radius:9999px; border:none; font-size:11px; font-weight:700; cursor:pointer; background:transparent; color:var(--text-muted, #64748b);">7 d</button>
+                <button type="button" data-range="1" style="padding:3px 10px; border-radius:9999px; border:none; font-size:11px; font-weight:700; cursor:pointer; background:transparent; color:var(--text-muted, #64748b);">24 h</button>
+              </div>
+              <div role="group" aria-label="Controles de zoom" style="display:inline-flex; gap:3px; background:var(--bg, #f1f5f9); padding:3px; border-radius:9999px; border:1px solid var(--line, #e2e8f0);">
+                <button type="button" id="e7834-zoom-in" title="Acercar" aria-label="Acercar" style="width:24px; height:22px; border-radius:9999px; border:none; font-size:13px; font-weight:800; cursor:pointer; background:transparent; color:var(--text, #0f172a); line-height:1;">+</button>
+                <button type="button" id="e7834-zoom-out" title="Alejar" aria-label="Alejar" style="width:24px; height:22px; border-radius:9999px; border:none; font-size:13px; font-weight:800; cursor:pointer; background:transparent; color:var(--text, #0f172a); line-height:1;">−</button>
+                <button type="button" id="e7834-zoom-reset" title="Restablecer zoom" aria-label="Restablecer zoom" style="padding:0 8px; height:22px; border-radius:9999px; border:none; font-size:11px; font-weight:700; cursor:pointer; background:transparent; color:var(--text-muted, #64748b); opacity:0.5;">↺</button>
+              </div>
+            </div>
+            <div id="e7834-live-updated" style="font-size:0.78rem; color:var(--text-muted);">Fuente: noscommunes.ca · Abierta hasta el 31 de marzo de 2027</div>
+          </div>
+        </div>
+        <div id="e7834-svg-wrap" style="position:relative; width:100%; overflow:hidden; border-radius:12px; background:var(--bg, #f8fafc); border:1px solid var(--line, #e2e8f0); padding:14px 12px 10px; box-sizing:border-box;">
+          <svg id="e7834-curve-svg" viewBox="0 0 680 230" style="width:100%; height:230px; display:block; overflow:visible;" role="img" aria-label="Curva de progreso de firmas e-7834"></svg>
+          <div id="e7834-chart-tip" style="display:none; position:absolute; pointer-events:none; background:#0f172a; color:#f8fafc; font-size:11.5px; font-weight:700; padding:5px 9px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.2); white-space:nowrap; z-index:5;"></div>
+        </div>
+        <div id="e7834-prov-grid" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; font-size:0.82rem;"></div>
+      </section>
+      <script>
+        (function () {
+          const countEl = document.getElementById('e7834-live-count');
+          const updEl = document.getElementById('e7834-live-updated');
+          const svgEl = document.getElementById('e7834-curve-svg');
+          const tipEl = document.getElementById('e7834-chart-tip');
+          const wrapEl = document.getElementById('e7834-svg-wrap');
+          const provEl = document.getElementById('e7834-prov-grid');
+          const rangeTabs = document.getElementById('e7834-range-tabs');
+          const zoomInBtn = document.getElementById('e7834-zoom-in');
+          const zoomOutBtn = document.getElementById('e7834-zoom-out');
+          const zoomResetBtn = document.getElementById('e7834-zoom-reset');
+          let activeRange = 'all', lastData = null, zoomMinTs = null, zoomMaxTs = null;
+          function getBasePoints(data) {
+            let pts = (data && Array.isArray(data.history)) ? data.history : [];
+            if (activeRange !== 'all' && pts.length) {
+              const cutoff = Date.now() - Number(activeRange) * 86400000;
+              const sliced = pts.filter(p => p.ts >= cutoff);
+              if (sliced.length >= 2) pts = sliced;
+            }
+            return pts;
+          }
+          function updateZoomUi(isZoomed) {
+            if (zoomResetBtn) { zoomResetBtn.style.opacity = isZoomed ? '1' : '0.45'; zoomResetBtn.style.color = isZoomed ? '#059669' : 'var(--text-muted, #64748b)'; }
+            if (wrapEl) wrapEl.style.cursor = isZoomed ? 'grab' : 'default';
+          }
+          function zoomAt(factor, ratio) {
+            if (!lastData) return;
+            const base = getBasePoints(lastData);
+            if (base.length < 2) return;
+            const fullMin = base[0].ts, fullMax = Math.max(base[base.length - 1].ts, fullMin + 600000);
+            const curMin = zoomMinTs !== null ? zoomMinTs : fullMin, curMax = zoomMaxTs !== null ? zoomMaxTs : fullMax;
+            const span = curMax - curMin, fullSpan = fullMax - fullMin;
+            const newSpan = Math.max(Math.min(fullSpan, 1200000), Math.min(fullSpan, span * factor));
+            if (newSpan >= fullSpan - 1000) { zoomMinTs = null; zoomMaxTs = null; }
+            else {
+              const anchor = curMin + span * Math.max(0, Math.min(1, ratio));
+              let nextMin = Math.max(fullMin, anchor - newSpan * Math.max(0, Math.min(1, ratio)));
+              let nextMax = nextMin + newSpan;
+              if (nextMax > fullMax) { nextMax = fullMax; nextMin = Math.max(fullMin, nextMax - newSpan); }
+              zoomMinTs = nextMin; zoomMaxTs = nextMax;
+            }
+            render(lastData);
+          }
+          if (zoomInBtn) zoomInBtn.addEventListener('click', () => zoomAt(0.55, 0.75));
+          if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => zoomAt(1.8, 0.5));
+          if (zoomResetBtn) zoomResetBtn.addEventListener('click', () => { zoomMinTs = null; zoomMaxTs = null; if (lastData) render(lastData); });
+          if (wrapEl) {
+            wrapEl.addEventListener('wheel', e => { if (!lastData) return; e.preventDefault(); const r = wrapEl.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 0.72 : 1.38, r.width > 0 ? (e.clientX - r.left) / r.width : 0.5); }, { passive: false });
+            wrapEl.addEventListener('dblclick', () => { zoomMinTs = null; zoomMaxTs = null; if (lastData) render(lastData); });
+          }
+          if (rangeTabs) {
+            rangeTabs.querySelectorAll('button[data-range]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                activeRange = btn.getAttribute('data-range') || 'all'; zoomMinTs = null; zoomMaxTs = null;
+                rangeTabs.querySelectorAll('button[data-range]').forEach(b => { const on = b === btn; b.style.background = on ? '#059669' : 'transparent'; b.style.color = on ? '#ffffff' : 'var(--text-muted, #64748b)'; b.style.fontWeight = on ? '800' : '700'; });
+                if (lastData) render(lastData);
+              });
+            });
+          }
+          const fallbackData = { count: 519, provinces: { Quebec: 499, Ontario: 8, 'New Brunswick': 4, Alberta: 3, 'British Columbia': 2, Manitoba: 1 }, updatedAt: '2026-12-04T15:08:00Z', history: [{ ts: Date.parse('2026-12-01T18:52:00Z'), count: 0 }, { ts: Date.parse('2026-12-04T15:08:00Z'), count: 519 }] };
+          function render(data) {
+            if (!data || typeof data.count !== 'number') return;
+            lastData = data;
+            if (countEl) countEl.textContent = String(data.count);
+            if (updEl && data.updatedAt) updEl.textContent = 'Actualizado: ' + new Date(data.updatedAt).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }) + ' · noscommunes.ca';
+            if (provEl && data.provinces) {
+              provEl.innerHTML = Object.entries(data.provinces).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span style="padding:4px 10px;border-radius:9999px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);font-weight:700;">${k}: ${v}</span>`).join('');
+            }
+            if (svgEl && Array.isArray(data.history) && data.history.length) {
+              const pts = getBasePoints(data);
+              const W = 680, H = 230, PL = 46, PR = 18, PT = 18, PB = 32;
+              const fullMin = pts[0].ts, fullMax = Math.max(pts[pts.length - 1].ts, fullMin + 600000);
+              const isZoomed = zoomMinTs !== null && zoomMaxTs !== null;
+              updateZoomUi(isZoomed);
+              const minTs = isZoomed ? Math.max(fullMin, zoomMinTs) : fullMin;
+              const maxTs = isZoomed ? Math.min(fullMax, Math.max(minTs + 600000, zoomMaxTs)) : fullMax;
+              const inView = pts.filter(p => p.ts >= minTs && p.ts <= maxTs);
+              const peakVis = Math.max(10, ...(inView.length ? inView : pts).map(p => p.count));
+              const stepY = peakVis <= 50 ? 10 : peakVis <= 200 ? 50 : 100;
+              const maxY = Math.ceil((isZoomed ? Math.max(peakVis * 1.15, stepY) : Math.max(550, peakVis)) / stepY) * stepY;
+              const x = ts => PL + ((ts - minTs) / (maxTs - minTs)) * (W - PL - PR);
+              const y = c => H - PB - (c / maxY) * (H - PT - PB);
+              const gridSvg = [0, Math.round(maxY * 0.25), Math.round(maxY * 0.5), Math.round(maxY * 0.75), maxY].map(v => {
+                const yy = y(v).toFixed(1);
+                return `<line x1="${PL}" y1="${yy}" x2="${W - PR}" y2="${yy}" stroke="rgba(148,163,184,0.28)" stroke-width="1" /><text x="${PL - 8}" y="${(Number(yy) + 4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="11" font-weight="600">${v}</text>`;
+              }).join('');
+              const showTime = (maxTs - minTs) <= 48 * 3600 * 1000;
+              const xTicks = [minTs, minTs + (maxTs - minTs) * 0.5, maxTs].map((ts, idx) => {
+                const dObj = new Date(ts);
+                const label = showTime ? dObj.toLocaleString('es-ES', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : dObj.toLocaleDateString('es-ES', { month: 'short', day: 'numeric' });
+                return `<text x="${x(ts).toFixed(1)}" y="${H - 8}" text-anchor="${idx === 0 ? 'start' : idx === 2 ? 'end' : 'middle'}" fill="#64748b" font-size="11" font-weight="600">${label}</text>`;
+              }).join('');
+              const y500 = y(500);
+              const thresholdSvg = maxY >= 500 ? `<line x1="${PL}" y1="${y500.toFixed(1)}" x2="${W - PR}" y2="${y500.toFixed(1)}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 4" /><text x="${PL + 6}" y="${(y500 - 6).toFixed(1)}" text-anchor="start" fill="#b45309" font-size="11" font-weight="700">Umbral 500</text>` : '';
+              const coords = pts.map(p => ({ x: x(p.ts), y: y(p.count), ts: p.ts, count: p.count }));
+              let linePath = `M ${coords[0].x.toFixed(1)},${coords[0].y.toFixed(1)}`;
+              for (let i = 1; i < coords.length; i++) {
+                const prev = coords[i - 1], cur = coords[i], cx = ((prev.x + cur.x) / 2).toFixed(1);
+                linePath += ` C ${cx},${prev.y.toFixed(1)} ${cx},${cur.y.toFixed(1)} ${cur.x.toFixed(1)},${cur.y.toFixed(1)}`;
+              }
+              const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)},${(H - PB).toFixed(1)} L ${coords[0].x.toFixed(1)},${(H - PB).toFixed(1)} Z`;
+              const visibleIdx = coords.map((c, idx) => (c.ts >= minTs && c.ts <= maxTs ? idx : -1)).filter(idx => idx >= 0);
+              const dotStep = visibleIdx.length > 14 ? Math.ceil(visibleIdx.length / 12) : 1;
+              const visibleSet = new Set(visibleIdx.filter((_, k) => k === 0 || k === visibleIdx.length - 1 || (k % dotStep === 0 && (visibleIdx.length - 1 - k) >= Math.max(2, Math.floor(dotStep / 2)))));
+              const dots = coords.map((c, idx) => {
+                if (c.ts < minTs || c.ts > maxTs) return '';
+                const isLast = idx === coords.length - 1;
+                if (!visibleSet.has(idx)) return `<circle class="e7834-pt" data-idx="${idx}" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="7" fill="transparent" style="cursor:pointer;" />`;
+                return `<circle class="e7834-pt" data-idx="${idx}" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isLast ? 5.5 : 3.8}" fill="${isLast ? '#059669' : '#10b981'}" stroke="#ffffff" stroke-width="2" style="cursor:pointer;" />`;
+              }).join('');
+              const lastPt = coords[coords.length - 1];
+              const lastLabel = (lastPt.ts >= minTs && lastPt.ts <= maxTs) ? `<text x="${(lastPt.x - 10).toFixed(1)}" y="${Math.max(14, lastPt.y - 10).toFixed(1)}" text-anchor="end" fill="#047857" font-size="12" font-weight="800">${lastPt.count}</text>` : '';
+              svgEl.innerHTML = `<defs><linearGradient id="e7834Grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10b981" stop-opacity="0.32" /><stop offset="100%" stop-color="#10b981" stop-opacity="0.02" /></linearGradient><clipPath id="e7834PlotClip"><rect x="${PL}" y="${PT - 8}" width="${W - PL - PR}" height="${H - PT - PB + 14}" /></clipPath></defs>${gridSvg}${xTicks}${thresholdSvg}<g clip-path="url(#e7834PlotClip)"><path d="${areaPath}" fill="url(#e7834Grad)" /><path d="${linePath}" fill="none" stroke="#059669" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />${dots}</g>${lastLabel}`;
+              svgEl.querySelectorAll('.e7834-pt').forEach(dot => {
+                dot.addEventListener('mouseenter', () => {
+                  const pt = coords[Number(dot.getAttribute('data-idx'))]; if (!pt || !tipEl || !wrapEl) return;
+                  tipEl.textContent = `${pt.count} firmas · ${new Date(pt.ts).toLocaleString('es-ES', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`;
+                  tipEl.style.display = 'block';
+                  const rect = wrapEl.getBoundingClientRect(), dotRect = dot.getBoundingClientRect();
+                  tipEl.style.left = Math.min(rect.width - 170, Math.max(8, dotRect.left - rect.left - 50)) + 'px';
+                  tipEl.style.top = Math.max(6, dotRect.top - rect.top - 34) + 'px';
+                });
+                dot.addEventListener('mouseleave', () => { if (tipEl) tipEl.style.display = 'none'; });
+              });
+            }
+          }
+          render(fallbackData);
+          const apiBase = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? 'https://williamguindon.me/api/e7834-stats' : '/api/e7834-stats';
+          function load() { fetch(apiBase, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => { if (d && d.ok) render(d); }).catch(() => {}); }
+          load();
+          setInterval(load, 10 * 60 * 1000);
+        })();
+      </script>
 
       <!-- Ficha del registro oficial -->
       <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; margin-bottom: 32px;">
