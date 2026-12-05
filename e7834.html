@@ -98,6 +98,78 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://williamguindon.me/assets/img/og-image-1200x630.png?v=20261017">
 <!-- BRANDKIT:END -->
+<script>
+(function () {
+  try {
+    var params = new URLSearchParams(window.location.search || '');
+    var chartOnly = false;
+    params.forEach(function (val, key) {
+      var k = String(key || '').toLowerCase();
+      var v = String(val || '').toLowerCase();
+      if ((k === 'embed' && v === 'chart') || (k === 'view' && v === 'chart') || ((k === 'chartonly' || k === 'courbe') && (v === '1' || v === 'true' || v === ''))) {
+        chartOnly = true;
+      }
+    });
+    if (chartOnly) {
+      document.documentElement.classList.add('e7834-chart-only');
+    }
+  } catch (_) {}
+})();
+</script>
+<style>
+html.e7834-chart-only, html.e7834-chart-only body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100vw !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  overflow-x: hidden !important;
+  background: transparent !important;
+}
+html.e7834-chart-only .skip-link,
+html.e7834-chart-only .scroll-progress-bar,
+html.e7834-chart-only .bg-blob-container,
+html.e7834-chart-only header.site,
+html.e7834-chart-only footer,
+html.e7834-chart-only #wg-petition-e7834-modal,
+html.e7834-chart-only [id*="liam"],
+html.e7834-chart-only [class*="liam-"],
+html.e7834-chart-only #ai-chat,
+html.e7834-chart-only .ai-fab,
+html.e7834-chart-only .legal-section > .wrap > *:not(#e7834-live-chart-box):not(script),
+html.e7834-chart-only main#main-content > *:not(.legal-section) {
+  display: none !important;
+}
+html.e7834-chart-only main#main-content,
+html.e7834-chart-only .legal-section,
+html.e7834-chart-only .legal-section > .wrap {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: 100vw !important;
+  width: 100vw !important;
+}
+html.e7834-chart-only #e7834-live-chart-box {
+  margin: 0 !important;
+  width: 100vw !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  box-sizing: border-box !important;
+  border-radius: 0 !important;
+  border: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+html.e7834-chart-only #e7834-svg-wrap {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+html.e7834-chart-only #e7834-curve-svg {
+  height: clamp(220px, 60vh, 560px) !important;
+}
+</style>
 </head>
 
 <body class="legal-page" data-page="policy">

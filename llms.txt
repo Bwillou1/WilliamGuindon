@@ -207,3 +207,23 @@ Les textes sont préparés à l’avance : aucune lecture des PDF à chaque ques
 - Index machine avec TXT/JSON, pagination et empreintes : https://williamguindon.me/data/ai-documents/manifest.json
 
 Portée : dix PDF sélectionnés, 111 pages repérées et 108 transcrites. Coordonnées omises ; page de garde de la SEM exclue pour préserver le caviardage ; pages 1–2 de la pétition BVG sans texte extractible. Ce n’est pas tout le dossier ni ses annexes externes. Les PDF originaux font foi. Ne pas inventer le contenu des pages absentes ni confondre allégations de l’auteur, décisions de la CCE et réponses ministérielles.
+
+
+## Serveur MCP v2.0 & Découverte A2A (Lecture seule · CC BY-NC-ND 4.0 · ISNI 0000-0005-3171-9103)
+
+- Endpoint MCP Streamable HTTP : https://williamguindon.me/mcp
+- Découverte MCP : https://williamguindon.me/.well-known/mcp.json
+- Carte Agent-to-Agent (A2A — « Agent Greffier SEM-26-003 ») : https://williamguindon.me/.well-known/agent.json
+- Télémétrie publique : https://williamguindon.me/mcp/stats
+
+### Ressources MCP (`resources/read` & `resources/templates/list`)
+- `sem26003://chronologie` — Frise chronologique complète structurée (CCE & événements)
+- `sem26003://statut-live` — Statut procédural en direct (CCE SEM-26-003 & pétition e-7834)
+- `sem26003://manifeste-sha256` — Manifeste complet SHA-256 / SHA-512 / SHA3-512 / ML-DSA-65
+- `sem26003://pdf/{document_id}` — Accès direct aux métadonnées et pages verbatim d'une pièce probatoire
+
+### Prompts MCP (`prompts/list` & `prompts/get`)
+- `briefing-journaliste` (arg optionnel : `angle`)
+- `fact-check-affirmation` (arg requis : `affirmation`)
+- `analyse-juridique-aceum` (arg optionnel : `article`)
+- `resume-grand-public`

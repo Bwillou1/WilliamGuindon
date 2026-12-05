@@ -1,32 +1,57 @@
 {
-  "name": "william-guindon-server",
-  "version": "1.0.0",
-  "description": "MCP endpoint for William Guindon environmental activism data and CEC dossier SEM-26-003.",
+  "name": "william-guindon-mcp",
+  "version": "2.0.0",
+  "description": "Public read-only MCP v2.0 server for William Guindon's documentary archive (CEC SEM-26-003, Stablex Blainville, Grande Tourbière de Blainville) and House of Commons e-petition e-7834.",
+  "protocolVersion": "2025-03-26",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://williamguindon.me/mcp"
+  },
+  "documentation": "https://williamguindon.me/llms.txt",
+  "telemetry": "https://williamguindon.me/mcp/stats",
+  "license": "CC-BY-NC-ND-4.0",
+  "author": {
+    "name": "William Guindon",
+    "isni": "0000-0005-3171-9103",
+    "url": "https://williamguindon.me/"
+  },
+  "capabilities": {
+    "tools": { "listChanged": false },
+    "resources": { "subscribe": false, "listChanged": false },
+    "prompts": { "listChanged": false }
+  },
   "tools": [
-    {
-      "name": "get_case_status",
-      "description": "Fetch real-time CEC determination status and countdown",
-      "endpoint": "https://williamguindon.me/status.json"
-    },
-    {
-      "name": "get_full_corpus",
-      "description": "Fetch full text and structured knowledge corpus of all pages and charters",
-      "endpoint": "https://williamguindon.me/api/v1/corpus.json"
-    },
-    {
-      "name": "get_documents_archive",
-      "description": "Fetch complete index and metadata of all 222 evidence documents",
-      "endpoint": "https://williamguindon.me/api/v1/documents.json"
-    },
-    {
-      "name": "get_apis_json",
-      "description": "Fetch APIs.json machine-readable discovery manifest",
-      "endpoint": "https://williamguindon.me/apis.json"
-    },
-    {
-      "name": "get_llm_context",
-      "description": "Fetch structured knowledge context for LLMs",
-      "endpoint": "https://williamguindon.me/llms.txt"
-    }
+    "get_cec_status",
+    "get_e7834_live",
+    "search_documents",
+    "get_blog_updates",
+    "get_dossier_summary",
+    "list_readable_pdfs",
+    "read_pdf_pages",
+    "search_pdf_text",
+    "verify_document_hash",
+    "search_site_corpus",
+    "semantic_search",
+    "cross_examine_claim",
+    "get_legal_citations",
+    "get_media_and_impact",
+    "verify_chain_of_custody"
+  ],
+  "resources": [
+    "sem26003://chronologie",
+    "sem26003://statut-live",
+    "sem26003://manifeste-sha256",
+    "williamguindon://status",
+    "williamguindon://e7834",
+    "williamguindon://llms"
+  ],
+  "resourceTemplates": [
+    "sem26003://pdf/{document_id}"
+  ],
+  "prompts": [
+    "briefing-journaliste",
+    "fact-check-affirmation",
+    "analyse-juridique-aceum",
+    "resume-grand-public"
   ]
 }

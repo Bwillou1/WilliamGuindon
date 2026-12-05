@@ -1,0 +1,57 @@
+{
+  "name": "Agent Greffier SEM-26-003",
+  "description": "Agent documentaire officiel en lecture seule pour le dossier CCE/ACEUM SEM-26-003 (Stablex Blainville / Grande Tourbière de Blainville) et la pétition parlementaire canadienne e-7834.",
+  "url": "https://williamguindon.me/mcp",
+  "version": "2.0.0",
+  "protocol": "A2A / MCP Streamable HTTP (2025-03-26)",
+  "provider": {
+    "organization": "William Guindon — Registre documentaire public",
+    "url": "https://williamguindon.me/"
+  },
+  "author": {
+    "name": "William Guindon",
+    "isni": "0000-0005-3171-9103"
+  },
+  "license": "CC-BY-NC-ND-4.0",
+  "attribution": {
+    "required": true,
+    "citation": "William Guindon (https://williamguindon.me/ — Dossier CCE SEM-26-003 — ISNI 0000-0005-3171-9103)",
+    "commercialUse": false,
+    "derivatives": false
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true,
+    "mcpEndpoint": "https://williamguindon.me/mcp",
+    "discoveryMcp": "https://williamguindon.me/.well-known/mcp.json"
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "semantic-search-sem26003",
+      "name": "Recherche sémantique multilingue (FR/EN/ES)",
+      "description": "Recherche vectorielle et textuelle dans les pièces PDF probatoires et les pages du registre.",
+      "tags": ["SEM-26-003", "CCE", "ACEUM", "Blainville", "Stablex"]
+    },
+    {
+      "id": "cross-examine-claim",
+      "name": "Recoupement contradictoire SEM / Canada / CCE",
+      "description": "Compare sur un même sujet la communication SEM-26-003, la réponse du Canada (72-RSP / BVG 0546) et les décisions de la CCE (62/DET, 89/PP).",
+      "tags": ["fact-check", "89/PP", "72-RSP", "BVG 0546"]
+    },
+    {
+      "id": "verify-chain-of-custody",
+      "name": "Vérification cryptographique & chaîne de garde",
+      "description": "Vérifie SHA-256, SHA-512, SHA3-512, signature post-quantique ML-DSA-65, Perma.cc, Zenodo DOI et OpenTimestamps.",
+      "tags": ["SHA-256", "ML-DSA-65", "OpenTimestamps", "Perma.cc"]
+    },
+    {
+      "id": "legal-citations-aceum",
+      "name": "Citations juridiques ACEUM / Loi sur les pêches / LEP / Loi 93",
+      "description": "Filtre les dispositions légales et analyses associées dans les pièces officielles.",
+      "tags": ["ACEUM 24.27", "ACEUM 24.28", "Loi sur les pêches 36(3)", "Loi 93"]
+    }
+  ]
+}

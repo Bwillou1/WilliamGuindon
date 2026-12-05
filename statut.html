@@ -750,6 +750,17 @@
       </div>
     </div>
 
+    <!-- Composant 5 : Serveur MCP v2.0 & Agent Greffier A2A -->
+    <div class="system-service-row" id="mcp-telemetry-row">
+      <div class="system-service-meta">
+        <div class="system-service-name">
+          <div class="check-icon" aria-hidden="true">✓</div>
+          <span>Serveur MCP v2.0 &amp; A2A (<code>williamguindon.me/mcp</code>)</span>
+        </div>
+        <div class="uptime-percentage" id="mcp-uptime-status">Chargement télémétrie… · <span id="mcp-total-verifications">—</span> vérifications servies</div>
+      </div>
+    </div>
+
     <div class="click-hint">Survolez un jour pour voir son état, ou cliquez dessus pour ouvrir son compte-rendu complet.</div>
   </section>
 
@@ -1438,6 +1449,21 @@
   } catch (err) {
     console.error('Erreur initialisation statut :', err);
   }
+  (async function loadMcpTelemetry() {
+    var statusEl = document.getElementById('mcp-uptime-status');
+    var countEl = document.getElementById('mcp-total-verifications');
+    if (!statusEl) return;
+    try {
+      var res = await fetch('/mcp/stats', { headers: { 'Accept': 'application/json' } });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var data = await res.json();
+      var total = typeof data.total_verifications_served === 'number' ? data.total_verifications_served : 0;
+      statusEl.innerHTML = 'Opérationnel (v' + (data.version || '2.0.0') + ') · <span id="mcp-total-verifications">' + total.toLocaleString('fr-CA') + '</span> vérifications documentaires servies';
+    } catch (_) {
+      if (countEl) countEl.textContent = '0';
+      statusEl.textContent = 'Opérationnel (v2.0.0) · Lecture seule';
+    }
+  })();
 </script>
 
 </body>

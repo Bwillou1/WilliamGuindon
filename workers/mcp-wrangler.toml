@@ -10,3 +10,19 @@ routes = [
 [[services]]
 binding = "E7834_STATS"
 service = "e7834-stats"
+
+[ai]
+binding = "AI"
+
+[[vectorize]]
+binding = "VECTORIZE"
+index_name = "sem26003-index"
+
+[[kv_namespaces]]
+binding = "MCP_CACHE"
+id = "d56fdc34a17842d188fcd33b277d9930"
+
+# Optionnel : décommenter après activation dans Cloudflare Dashboard -> Workers -> Analytics Engine
+# [[analytics_engine_datasets]]
+# binding = "ANALYTICS"
+# dataset = "william_guindon_mcp_events"
