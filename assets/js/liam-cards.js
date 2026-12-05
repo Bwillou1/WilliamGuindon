@@ -34,7 +34,7 @@
 
   // Cartes éditoriales : aucune URL, coordonnée ou balise n'est fournie par le
   // modèle. Les variantes ne changent que la présentation, jamais les faits.
-  const LIAM_CARD_IDS = ['contact','press','act','share','profile','glossary','discover','timeline','capabilities','privacy','laws','petition','live','evidence','peatland','e7834','law_glossary','social'];
+  const LIAM_CARD_IDS = ['contact','press','act','share','profile','glossary','discover','timeline','capabilities','privacy','laws','petition','live','evidence','peatland','e7834','weather','law_glossary','social'];
   const LIAM_PUBLIC_CONTACT = Object.freeze({
     email: 'contact@williamguindon.me', parents: 'parents@williamguindon.me',
     phone: '+15145651108', phoneLabel: '+1 514-565-1108',
@@ -169,6 +169,17 @@
         intro:tr('Canaux publics officiels de William Guindon et rappel de calendrier (.ics).','Official public channels of William Guindon and calendar reminder (.ics).','Canales públicos oficiales de William Guindon y recordatorio de calendario (.ics).'),
         rows:[source('Facebook', 'https://www.facebook.com/williamguindon.officiel'),source('YouTube', 'https://www.youtube.com/@william-guindon'),source('LinkedIn', 'https://www.linkedin.com/in/william-guindon/'),source(tr('Tous les liens officiels','All official links','Todos los enlaces oficiales'),'/liens.html'),row(tr('Rappel calendrier (.ics)','Calendar reminder (.ics)','Recordatorio calendario (.ics)'),tr('Télécharger le rappel de suivi SEM-26-003','Download SEM-26-003 follow-up reminder','Descargar recordatorio SEM-26-003'),null,'ical','sem26003')],
         note:tr('Aucun autre compte social n’est officiellement rattaché au dossier sur ce site.','No other social account is officially linked to the dossier on this site.','Ninguna otra cuenta social está vinculada oficialmente al expediente en este sitio.')
+      },
+      weather: {
+        icon:'map',
+        titles:[tr('Météo terrain · Grande Tourbière de Blainville','Field weather · Grande Tourbière de Blainville','Clima de campo · Turbera de Blainville'),tr('Historique (7 j) & Prévisions (7 j) · Blainville','7-Day History & 7-Day Forecast · Blainville','Historial (7 d) y Pronóstico (7 d) · Blainville')],
+        intro:tr('Conditions en direct, historique de pluie/vent (7 j) et prévisions à 7 jours sur la Grande Tourbière de Blainville (45,67° N, 73,88° O) pour contextualiser ruissellement et signalements.','Live conditions, 7-day rain/wind history, and 7-day forecast at Grande Tourbière de Blainville (45.67° N, 73.88° W).','Condiciones en vivo, historial de lluvia/viento (7 d) y pronóstico a 7 días en la Turbera de Blainville (45.67° N, 73.88° O).'),
+        rows:[
+          {label:tr('Contamination & lixiviat','Contamination & leachate','Contaminación y lixiviados'),text:tr('Dossier terrain','Field dossier','Expediente de campo'),href:'contamination.html'},
+          {label:tr('Suivi en direct','Live tracking','Seguimiento en vivo'),text:tr('Page Live SEM-26-003','Live SEM-26-003 page','Página Live SEM-26-003'),href:'live.html'},
+          {label:tr('Source météo','Weather source','Fuente meteorológica'),text:'Open-Meteo (cache 20 min)',href:'https://open-meteo.com/'}
+        ],
+        note:tr('Données météorologiques publiques Open-Meteo mises en cache 20 min via williamguindon.me/mcp/weather.','Public Open-Meteo data cached 20 min via williamguindon.me/mcp/weather.','Datos públicos Open-Meteo en caché 20 min vía williamguindon.me/mcp/weather.')
       }
     };
     if (id==='contact') {
@@ -231,6 +242,7 @@
       ['social',/\b(reseaux|social|facebook|youtube|linkedin|ical|ics|calendrier)\b/],
       ['laws',/\b(lois|loi|laws|law|leyes|ley|dispositions)\b/],
       ['e7834',/\b(e-?7834|noscommunes|ourcommons)\b/],
+      ['weather',/\b(meteo|weather|clima|pluie|rain|lluvia|vent|wind|viento|precipitations?|temperature)\b/],
       ['live',/\b(direct|live|statut|status|decompte|compte a rebours|countdown|ou en est)\b/],
       ['evidence',/\b(pieces|registre|registry|dossier journalistes|archives?)\b/],
       ['peatland',/\b(tourbiere|peatland|turbera|contamination|lixiviat|leachate|cellule 6|stablex)\b/],
@@ -246,7 +258,7 @@
     // affirmatives. Une analyse, une citation ou un message sensible reste IA.
     const complex = /pourquoi|why|porque|por que|compar(?!t)|analys|comprendre|understand|expliqu|explain|explica|jurid|legal|article|paragrap|cite|citation|exact|violation|viole|violat|infraction|preuve|evidence|secret|confidentiel|confidential information|confidencial|que dit|au sujet|89 ?\/?pp|62 ?\/?det|72[- ]?rsp|notification|determination|bape|loi ?93|resum|qu est-ce|what does|say about|\b(?:ne|pas|non|not|don t|no)\b/.test(q);
     const direct = /^(?:(?:bonjour|salut|hello|hola)[ ,!.]*)?(?:(?:comment|ou|quel|quels|quelle|quelles|je|j |qui|c est|peux|peut|puis|montre|affiche|donne|voir|lire|les|la|le|un|une|mes|tes|ton|ta|son|sa|ses|confidentialite|privacy|privacidad|dictionnaire|lexique|chronologie|frise|ce|discover|descubrir|soy|chat|how|where|what|who|i |show|can|contact|email|phone|share|help|como|donde|que|quien|quiero|mostrar|ver)\b)/.test(q);
-    const topicOnly = /^(?:contact|coordonnees|telephone|messenger|journaliste|presse|partager|agir|aider|dictionnaire|lexique|chronologie|frise chronologique|confidentialite|privacy|lois|les lois|bvg|bgv|petition bvg|direct|statut|pieces|registre|tourbiere|contamination|e-?7834|glossaire lois|reseaux)[ ?!.]*$/.test(q);
+    const topicOnly = /^(?:contact|coordonnees|telephone|messenger|journaliste|presse|partager|agir|aider|dictionnaire|lexique|chronologie|frise chronologique|confidentialite|privacy|lois|les lois|bvg|bgv|petition bvg|direct|statut|pieces|registre|tourbiere|contamination|e-?7834|meteo|weather|clima|pluie|vent|meteo tourbiere|meteo blainville|glossaire lois|reseaux)[ ?!.]*$/.test(q);
     return {ids:ids.slice(0,2),local:q.length<=200 && !complex && (direct || topicOnly)};
   }
 
@@ -262,7 +274,11 @@
       return `<li${id==='timeline'?` value="${index+1}"`:''}>${body}</li>`;
     }).join('');
     const list=id==='timeline'?'ol':'ul';
-    const liveWidget = id==='e7834' ? `<div class="liam-e7834-widget" data-e7834-widget style="margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:var(--stitch-wash,#f0fdf4);border:1px solid var(--stitch-outline,#bbf7d0);"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;font-weight:700;color:var(--stitch-primary,#166534);"><span data-e7834-count>528+ ${escapeLiamText(liamText(lang,'signatures validées','validated signatures','firmas validadas'))}</span><span>${escapeLiamText(liamText(lang,'Seuil 500 ✓','500+ reached ✓','Umbral 500 ✓'))}</span></div><svg data-e7834-svg viewBox="0 0 320 74" style="width:100%;height:74px;display:block;" role="img" aria-label="e-7834"></svg></div>` : '';
+    const liveWidget = id==='e7834'
+      ? `<div class="liam-e7834-widget" data-e7834-widget style="margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:var(--stitch-wash,#f0fdf4);border:1px solid var(--stitch-outline,#bbf7d0);"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;font-weight:700;color:var(--stitch-primary,#166534);"><span data-e7834-count>528+ ${escapeLiamText(liamText(lang,'signatures validées','validated signatures','firmas validadas'))}</span><span>${escapeLiamText(liamText(lang,'Seuil 500 ✓','500+ reached ✓','Umbral 500 ✓'))}</span></div><svg data-e7834-svg viewBox="0 0 320 74" style="width:100%;height:74px;display:block;" role="img" aria-label="e-7834"></svg></div>`
+      : (id==='weather'
+        ? `<div class="liam-weather-widget" data-weather-widget style="margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:var(--stitch-wash,#f0fdf4);border:1px solid var(--stitch-outline,#bbf7d0);font-size:12px;line-height:1.45;"><div data-weather-current style="font-weight:700;color:var(--stitch-primary,#166534);margin-bottom:6px;">${escapeLiamText(liamText(lang,'Chargement météo Tourbière de Blainville…','Loading Blainville Peatland weather…','Cargando clima de Turbera de Blainville…'))}</div><div data-weather-grid style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div></div>`
+        : '');
     return `<section class="liam-card liam-card--${esc(id)} liam-card--v${card.variant}" data-liam-card="${esc(id)}"><div class="liam-card-heading">${aiIcon(card.icon)}<h3>${esc(card.title)}</h3></div><p class="liam-card-intro">${esc(card.intro)}</p>${liveWidget}<${list} class="liam-card-rows">${rows}</${list}>${card.note?`<p class="liam-card-note">${esc(card.note)}</p>`:''}${card.more?`<a class="liam-card-more" href="${esc(card.more)}">${esc(liamText(lang,'Chronologie complète','Full chronology','Cronología completa'))} ↗</a>`:''}</section>`;
   }
 

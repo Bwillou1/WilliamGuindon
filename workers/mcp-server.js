@@ -321,6 +321,19 @@ const TOOLS = [
       additionalProperties: false
     },
     annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_blainville_weather",
+    description: "Fetch live, 7-day historical, and 7-day forecast weather (precipitation, rain, wind, temperature) for the Grande Tourbière de Blainville (45.67° N, 73.88° W) via Open-Meteo, cached 20 minutes.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        past_days: { type: "integer", minimum: 1, maximum: 14, description: "Number of past days to include (default: 7)." },
+        forecast_days: { type: "integer", minimum: 1, maximum: 14, description: "Number of forecast days to include (default: 7)." }
+      },
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
   }
 ];
 
@@ -415,6 +428,37 @@ async function fetchJsonCached(path, env = {}, ttl = CACHE_TTL_SECONDS) {
 
 async function fetchText(path, env = {}, ttl = 300) {
   return fetchWithEdgeCache(`${BASE_URL}${path}`, env, ttl);
+}
+
+async function fetchBlainvilleWeather(env = {}, pastDays = 7, forecastDays = 7) {
+  const pDays = Math.min(14, Math.max(1, Number(pastDays) || 7));
+  const fDays = Math.min(14, Math.max(1, Number(forecastDays) || 7));
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=45.67&longitude=-73.88&current=temperature_2m,precipitation,rain,wind_speed_10m,wind_direction_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,weather_code&past_days=${pDays}&forecast_days=${fDays}&timezone=America%2FToronto`;
+  const raw = await fetchWithEdgeCache(url, env, CACHE_TTL_SECONDS);
+  const data = JSON.parse(raw);
+  const daily = data.daily || {};
+  const times = Array.isArray(daily.time) ? daily.time : [];
+  const rows = times.map((date, idx) => ({
+    date,
+    temp_max_c: daily.temperature_2m_max ? daily.temperature_2m_max[idx] : null,
+    temp_min_c: daily.temperature_2m_min ? daily.temperature_2m_min[idx] : null,
+    precipitation_mm: daily.precipitation_sum ? daily.precipitation_sum[idx] : null,
+    precip_prob_pct: daily.precipitation_probability_max ? daily.precipitation_probability_max[idx] : null,
+    wind_max_kmh: daily.wind_speed_10m_max ? daily.wind_speed_10m_max[idx] : null,
+    weather_code: daily.weather_code ? daily.weather_code[idx] : null
+  }));
+  const todayStr = (data.current && data.current.time ? String(data.current.time).slice(0, 10) : new Date().toISOString().slice(0, 10));
+  return {
+    location: "Grande Tourbière de Blainville (Québec)",
+    latitude: 45.67,
+    longitude: -73.88,
+    source: "Open-Meteo (https://open-meteo.com/)",
+    cache_ttl_seconds: CACHE_TTL_SECONDS,
+    current: data.current || null,
+    today: todayStr,
+    history_days: rows.filter(r => r.date < todayStr),
+    forecast_days: rows.filter(r => r.date >= todayStr)
+  };
 }
 
 async function fetchE7834Data(env = {}) {
@@ -866,6 +910,10 @@ async function callTool(name, args = {}, env = {}) {
         }]
       };
     }
+    case "get_blainville_weather": {
+      const weather = await fetchBlainvilleWeather(env, args.past_days, args.forecast_days);
+      return { content: [{ type: "text", text: JSON.stringify(weather, null, 2) }] };
+    }
     default:
       return { isError: true, content: [{ type: "text", text: `Unknown tool: ${name}` }] };
   }
@@ -1026,6 +1074,18 @@ export default {
         headers: buildProvenanceHeaders(manifestSha, {
           "Content-Type": "application/json; charset=utf-8",
           "Cache-Control": "public, max-age=60"
+        })
+      });
+    }
+
+    // Endpoint météo terrain Blainville / Grande Tourbière (Open-Meteo, cache 20 min)
+    if (request.method === "GET" && url.pathname === "/mcp/weather") {
+      const weather = await fetchBlainvilleWeather(env, 7, 7);
+      return new Response(JSON.stringify(weather, null, 2), {
+        status: 200,
+        headers: buildProvenanceHeaders(manifestSha, {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "public, max-age=1200"
         })
       });
     }
