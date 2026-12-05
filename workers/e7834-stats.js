@@ -1,7 +1,12 @@
 import { DurableObject } from "cloudflare:workers";
 
 const PETITION_URL = "https://www.ourcommons.ca/petitions/en/Petition/Details?Petition=e-7834";
-const CACHE_TTL_MS = 10 * 60 * 1000;
+const MIN_INTERVAL_MS = 5 * 60 * 1000;      // 5 min (gros pic >= +30)
+const SPIKE_INTERVAL_MS = 10 * 60 * 1000;   // 10 min (pic >= +15)
+const ACTIVE_INTERVAL_MS = 30 * 60 * 1000;  // 30 min (activité modérée +1..+14)
+const DEFAULT_INTERVAL_MS = 60 * 60 * 1000; // 1 h par défaut
+const MAX_INTERVAL_MS = 5 * 60 * 60 * 1000; // 5 h max (calme prolongé)
+const BUCKET_MS = 5 * 60 * 1000;
 const HISTORICAL_SEED = [
   ["2026-12-01T18:52:00Z", 0],
   ["2026-12-01T19:56:57.846Z", 6],
@@ -85,34 +90,66 @@ export class E7834Ledger extends DurableObject {
     }
   }
 
-  async refresh(force = false) {
+  async refresh() {
     const metaRows = this.sql.exec("SELECT v FROM meta WHERE k = 'latest'").toArray();
+    const stateRows = this.sql.exec("SELECT v FROM meta WHERE k = 'poll_state'").toArray();
     let latest = metaRows.length ? JSON.parse(metaRows[0].v) : null;
+    let pollState = stateRows.length
+      ? JSON.parse(stateRows[0].v)
+      : { intervalMs: DEFAULT_INTERVAL_MS, nextCheckAt: 0, idleStreak: 0, lastDelta: 0 };
     const now = Date.now();
-    if (!force && latest && (now - (latest.fetchedAt || 0)) < CACHE_TTL_MS) {
-      return this.getPayload(latest);
+    if (latest && pollState.nextCheckAt && now < (pollState.nextCheckAt - 30000)) {
+      return this.getPayload(latest, pollState);
     }
     try {
       const fresh = await fetchPetitionLive();
+      const prevCount = latest && typeof latest.count === "number" ? latest.count : fresh.count;
+      const delta = Math.max(0, fresh.count - prevCount);
+
+      let nextInterval = DEFAULT_INTERVAL_MS;
+      let idleStreak = 0;
+      if (delta >= 30) {
+        nextInterval = MIN_INTERVAL_MS;
+      } else if (delta >= 15) {
+        nextInterval = SPIKE_INTERVAL_MS;
+      } else if (delta >= 1) {
+        nextInterval = ACTIVE_INTERVAL_MS;
+      } else {
+        idleStreak = (pollState.idleStreak || 0) + 1;
+        const prevInt = pollState.intervalMs || DEFAULT_INTERVAL_MS;
+        if (prevInt < ACTIVE_INTERVAL_MS) nextInterval = ACTIVE_INTERVAL_MS;
+        else if (prevInt < DEFAULT_INTERVAL_MS) nextInterval = DEFAULT_INTERVAL_MS;
+        else if (idleStreak >= 3) nextInterval = Math.min(MAX_INTERVAL_MS, prevInt * 2);
+        else nextInterval = DEFAULT_INTERVAL_MS;
+      }
+
+      pollState = {
+        intervalMs: nextInterval,
+        nextCheckAt: now + nextInterval,
+        idleStreak,
+        lastDelta: delta
+      };
       latest = fresh;
       this.sql.exec("INSERT OR REPLACE INTO meta (k, v) VALUES ('latest', ?)", JSON.stringify(fresh));
+      this.sql.exec("INSERT OR REPLACE INTO meta (k, v) VALUES ('poll_state', ?)", JSON.stringify(pollState));
+
       const histCount = this.sql.exec("SELECT COUNT(*) AS c FROM history").toArray()[0].c;
       if (histCount === 0) {
         const openTs = Date.parse("2026-12-01T18:52:00Z");
         this.sql.exec("INSERT OR IGNORE INTO history (ts, count) VALUES (?, ?)", openTs, 0);
       }
-      const bucketTs = Math.floor(fresh.fetchedAt / CACHE_TTL_MS) * CACHE_TTL_MS;
+      const bucketTs = Math.floor(fresh.fetchedAt / BUCKET_MS) * BUCKET_MS;
       const lastHist = this.sql.exec("SELECT ts, count FROM history ORDER BY ts DESC LIMIT 1").toArray();
-      if (!lastHist.length || lastHist[0].count !== fresh.count || (bucketTs - lastHist[0].ts) >= 3600000) {
+      if (!lastHist.length || lastHist[0].count !== fresh.count || (bucketTs - lastHist[0].ts) >= DEFAULT_INTERVAL_MS) {
         this.sql.exec("INSERT OR REPLACE INTO history (ts, count) VALUES (?, ?)", bucketTs, fresh.count);
       }
     } catch (err) {
       if (!latest) throw err;
     }
-    return this.getPayload(latest);
+    return this.getPayload(latest, pollState);
   }
 
-  getPayload(latest) {
+  getPayload(latest, pollState = null) {
     const raw = this.sql.exec("SELECT ts, count FROM history ORDER BY ts ASC").toArray();
     let history = raw;
     if (raw.length > 140) {
@@ -131,6 +168,11 @@ export class E7834Ledger extends DurableObject {
       count: latest.count,
       provinces: latest.provinces || {},
       updatedAt: new Date(latest.fetchedAt).toISOString(),
+      polling: pollState ? {
+        interval_minutes: Math.round((pollState.intervalMs || DEFAULT_INTERVAL_MS) / 60000),
+        next_check_at: pollState.nextCheckAt ? new Date(pollState.nextCheckAt).toISOString() : null,
+        last_delta: pollState.lastDelta || 0
+      } : undefined,
       history
     };
   }
@@ -150,7 +192,7 @@ export default {
     try {
       const id = env.E7834_DO.idFromName("e-7834");
       const stub = env.E7834_DO.get(id);
-      const data = await stub.refresh(false);
+      const data = await stub.refresh();
       return new Response(JSON.stringify(data), {
         status: 200,
         headers: {
@@ -171,7 +213,7 @@ export default {
     try {
       const id = env.E7834_DO.idFromName("e-7834");
       const stub = env.E7834_DO.get(id);
-      await stub.refresh(true);
+      await stub.refresh();
     } catch (_) {}
   }
 };
