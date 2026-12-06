@@ -441,13 +441,24 @@ header.site nav { display: flex; align-items: center; gap: 14px; }
           render(fallbackData);
           const apiBase = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? 'https://williamguindon.me/api/e7834-stats' : '/api/e7834-stats';
           function load(manual) {
-            return fetch(manual ? (apiBase + '?refresh=1') : apiBase, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => { if (d && d.ok) render(d); return d; }).catch(() => null);
+            return fetch(manual ? (apiBase + '?refresh=1') : apiBase, { cache: 'no-store' }).then(r => (r.ok || r.status === 429) ? r.json() : null).then(d => { if (d && d.ok) render(d); return d; }).catch(() => null);
           }
           const refreshBtn = document.getElementById('e7834-refresh-btn');
           if (refreshBtn) {
+            const CD_KEY = 'wg_e7834_cd_until';
             refreshBtn.addEventListener('click', () => {
+              let until = 0;
+              try { until = Number(localStorage.getItem(CD_KEY) || 0); } catch (_) {}
+              if (until > Date.now()) {
+                refreshBtn.disabled = true;
+                refreshBtn.textContent = `↻ ${Math.ceil((until - Date.now()) / 60000)}m`;
+                setTimeout(() => { refreshBtn.disabled = false; refreshBtn.textContent = '↻ Refresh'; }, 2500);
+                return;
+              }
               refreshBtn.disabled = true; refreshBtn.textContent = '↻ …';
               load(true).then(d => {
+                if (d && d.refreshed) { try { localStorage.setItem(CD_KEY, String(Date.now() + 10 * 60 * 1000)); } catch (_) {} }
+                else if (d && d.cooldown_seconds) { try { localStorage.setItem(CD_KEY, String(Date.now() + d.cooldown_seconds * 1000)); } catch (_) {} }
                 refreshBtn.textContent = (d && d.refreshed) ? '✓ Updated' : (d && d.cooldown_seconds ? `↻ ${Math.ceil(d.cooldown_seconds / 60)}m` : '↻ Refresh');
                 setTimeout(() => { refreshBtn.disabled = false; refreshBtn.textContent = '↻ Refresh'; }, 2500);
               });

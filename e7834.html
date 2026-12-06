@@ -635,19 +635,31 @@ html.e7834-chart-only #e7834-curve-svg {
           function load(manual) {
             const url = manual ? (apiBase + '?refresh=1') : apiBase;
             return fetch(url, { cache: 'no-store' })
-              .then(r => r.ok ? r.json() : null)
+              .then(r => (r.ok || r.status === 429) ? r.json() : null)
               .then(d => { if (d && d.ok) render(d); return d; })
               .catch(() => null);
           }
           const refreshBtn = document.getElementById('e7834-refresh-btn');
           if (refreshBtn) {
+            const CD_KEY = 'wg_e7834_cd_until';
             refreshBtn.addEventListener('click', () => {
+              let until = 0;
+              try { until = Number(localStorage.getItem(CD_KEY) || 0); } catch (_) {}
+              if (until > Date.now()) {
+                const m = Math.ceil((until - Date.now()) / 60000);
+                refreshBtn.disabled = true;
+                refreshBtn.textContent = `↻ ${m} min`;
+                setTimeout(() => { refreshBtn.disabled = false; refreshBtn.textContent = '↻ Actualiser'; }, 2500);
+                return;
+              }
               refreshBtn.disabled = true;
               refreshBtn.textContent = '↻ …';
               load(true).then(d => {
                 if (d && d.refreshed) {
+                  try { localStorage.setItem(CD_KEY, String(Date.now() + 10 * 60 * 1000)); } catch (_) {}
                   refreshBtn.textContent = '✓ À jour';
                 } else if (d && d.cooldown_seconds) {
+                  try { localStorage.setItem(CD_KEY, String(Date.now() + d.cooldown_seconds * 1000)); } catch (_) {}
                   const m = Math.ceil(d.cooldown_seconds / 60);
                   refreshBtn.textContent = `↻ ${m} min`;
                 } else {

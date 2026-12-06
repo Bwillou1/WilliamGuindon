@@ -6,8 +6,10 @@ const SPIKE_INTERVAL_MS = 10 * 60 * 1000;   // 10 min (pic >= +15)
 const ACTIVE_INTERVAL_MS = 30 * 60 * 1000;  // 30 min (activité modérée +1..+14)
 const DEFAULT_INTERVAL_MS = 60 * 60 * 1000; // 1 h par défaut
 const MAX_INTERVAL_MS = 5 * 60 * 60 * 1000; // 5 h max (calme prolongé)
-const MANUAL_GLOBAL_FLOOR_MS = 2 * 60 * 1000; // 2 min minimum global entre 2 rafraîchissements manuels
-const MANUAL_IP_COOLDOWN_MS = 5 * 60 * 1000;  // 5 min par empreinte IP hachée
+const MANUAL_GLOBAL_FLOOR_MS = 5 * 60 * 1000; // 5 min minimum global entre 2 rafraîchissements manuels
+const MANUAL_IP_COOLDOWN_MS = 10 * 60 * 1000; // 10 min par empreinte IP hachée
+const MANUAL_MAX_PENALTY_MS = 60 * 60 * 1000; // 60 min max en cas de spam répété
+const MANUAL_DAILY_CAP = 120;                 // Plafond quotidien global de rafraîchissements manuels
 const BUCKET_MS = 5 * 60 * 1000;
 const HISTORICAL_SEED = [
   ["2026-12-01T18:52:00Z", 0],
@@ -106,20 +108,52 @@ export class E7834Ledger extends DurableObject {
     if (isManual && latest) {
       const globalRemaining = MANUAL_GLOBAL_FLOOR_MS - (now - (latest.fetchedAt || 0));
       let ipRemaining = 0;
+      let strikes = 0;
       if (clientHash) {
         const rlRow = this.sql.exec("SELECT v FROM meta WHERE k = ?", `rl:${clientHash}`).toArray();
         if (rlRow.length) {
-          ipRemaining = Number(rlRow[0].v) - now;
+          try {
+            const parsed = JSON.parse(rlRow[0].v);
+            ipRemaining = Number(parsed.until || 0) - now;
+            strikes = Number(parsed.strikes || 0);
+          } catch (_) {
+            ipRemaining = Number(rlRow[0].v) - now;
+          }
         }
       }
-      if (globalRemaining > 0 || ipRemaining > 0) {
-        const waitSec = Math.max(1, Math.ceil(Math.max(globalRemaining, ipRemaining) / 1000));
+      const dayKey = `manual_day:${new Date(now).toISOString().slice(0, 10)}`;
+      const dayRow = this.sql.exec("SELECT v FROM meta WHERE k = ?", dayKey).toArray();
+      const dayCount = dayRow.length ? Number(dayRow[0].v) : 0;
+
+      if (globalRemaining > 0 || ipRemaining > 0 || dayCount >= MANUAL_DAILY_CAP) {
+        const waitMs = dayCount >= MANUAL_DAILY_CAP
+          ? 3600000
+          : Math.max(globalRemaining, ipRemaining);
+        const waitSec = Math.max(1, Math.ceil(waitMs / 1000));
+        if (clientHash && ipRemaining > 0) {
+          const nextStrikes = Math.min(4, strikes + 1);
+          const penaltyMs = Math.min(MANUAL_MAX_PENALTY_MS, MANUAL_IP_COOLDOWN_MS * Math.pow(2, nextStrikes));
+          this.sql.exec(
+            "INSERT OR REPLACE INTO meta (k, v) VALUES (?, ?)",
+            `rl:${clientHash}`,
+            JSON.stringify({ until: now + penaltyMs, strikes: nextStrikes })
+          );
+          return this.getPayload(latest, pollState, { refreshed: false, cooldown_seconds: Math.ceil(penaltyMs / 1000), rate_limited: true });
+        }
         return this.getPayload(latest, pollState, { refreshed: false, cooldown_seconds: waitSec });
       }
       if (clientHash) {
-        this.sql.exec("DELETE FROM meta WHERE k LIKE 'rl:%' AND CAST(v AS INTEGER) < ?", now);
-        this.sql.exec("INSERT OR REPLACE INTO meta (k, v) VALUES (?, ?)", `rl:${clientHash}`, String(now + MANUAL_IP_COOLDOWN_MS));
+        try {
+          this.sql.exec("DELETE FROM meta WHERE k LIKE 'rl:%' AND COALESCE(CAST(json_extract(v, '$.until') AS INTEGER), CAST(v AS INTEGER)) < ?", now);
+        } catch (_) {}
+        this.sql.exec(
+          "INSERT OR REPLACE INTO meta (k, v) VALUES (?, ?)",
+          `rl:${clientHash}`,
+          JSON.stringify({ until: now + MANUAL_IP_COOLDOWN_MS, strikes: 0 })
+        );
       }
+      this.sql.exec("DELETE FROM meta WHERE k LIKE 'manual_day:%' AND k != ?", dayKey);
+      this.sql.exec("INSERT OR REPLACE INTO meta (k, v) VALUES (?, ?)", dayKey, String(dayCount + 1));
     } else if (!isManual && latest && pollState.nextCheckAt && now < (pollState.nextCheckAt - 30000)) {
       return this.getPayload(latest, pollState, { refreshed: false });
     }
@@ -192,6 +226,7 @@ export class E7834Ledger extends DurableObject {
       updatedAt: new Date(latest.fetchedAt).toISOString(),
       refreshed: metaInfo ? Boolean(metaInfo.refreshed) : false,
       cooldown_seconds: metaInfo && metaInfo.cooldown_seconds ? metaInfo.cooldown_seconds : 0,
+      rate_limited: metaInfo ? Boolean(metaInfo.rate_limited) : false,
       polling: pollState ? {
         interval_minutes: Math.round((pollState.intervalMs || DEFAULT_INTERVAL_MS) / 60000),
         next_check_at: pollState.nextCheckAt ? new Date(pollState.nextCheckAt).toISOString() : null,
@@ -216,6 +251,32 @@ export default {
     try {
       const url = new URL(request.url);
       const isManual = url.searchParams.get("refresh") === "1";
+
+      // Pour les requêtes manuelles (?refresh=1), exiger une origine/référent du site (bloque les bots directs / cross-site)
+      if (isManual) {
+        const origin = request.headers.get("Origin") || "";
+        const referer = request.headers.get("Referer") || "";
+        const secFetch = request.headers.get("Sec-Fetch-Site") || "";
+        const trustedOrigin = ALLOWED_ORIGINS.has(origin)
+          || Array.from(ALLOWED_ORIGINS).some(o => referer.startsWith(o + "/"));
+        if (!trustedOrigin || secFetch === "cross-site") {
+          return new Response(JSON.stringify({ ok: false, error: "Forbidden", cooldown_seconds: 300 }), {
+            status: 403,
+            headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...corsHeaders(request) }
+          });
+        }
+      } else {
+        // Cache Edge Cloudflare 5 min pour les lectures normales (évite de réveiller le Durable Object)
+        const cache = caches.default;
+        const cacheKey = new Request(url.origin + url.pathname, { method: "GET" });
+        const cached = await cache.match(cacheKey);
+        if (cached) {
+          const cloned = new Response(cached.body, cached);
+          for (const [k, v] of Object.entries(corsHeaders(request))) cloned.headers.set(k, v);
+          return cloned;
+        }
+      }
+
       let clientHash = "";
       if (isManual) {
         const ip = request.headers.get("CF-Connecting-IP") || "anon";
@@ -225,14 +286,22 @@ export default {
       const id = env.E7834_DO.idFromName("e-7834");
       const stub = env.E7834_DO.get(id);
       const data = await stub.refresh(isManual ? { manual: true, clientHash } : {});
-      return new Response(JSON.stringify(data), {
-        status: 200,
-        headers: {
-          "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": isManual ? "no-store" : "public, max-age=300",
-          ...corsHeaders(request)
-        }
-      });
+      const status = data && data.rate_limited ? 429 : 200;
+      const respHeaders = {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": isManual ? "no-store" : "public, max-age=300",
+        ...corsHeaders(request)
+      };
+      if (status === 429 && data.cooldown_seconds) {
+        respHeaders["Retry-After"] = String(data.cooldown_seconds);
+      }
+      const response = new Response(JSON.stringify(data), { status, headers: respHeaders });
+      if (!isManual && status === 200) {
+        const cacheKey = new Request(url.origin + url.pathname, { method: "GET" });
+        const toCache = response.clone();
+        try { await caches.default.put(cacheKey, toCache); } catch (_) {}
+      }
+      return response;
     } catch (err) {
       return new Response(JSON.stringify({ ok: false, error: String(err && err.message || err) }), {
         status: 502,
