@@ -942,3 +942,39 @@ test('preuve exacte : une commande de carte ne contourne jamais la validation de
   assert.equal(result.cardRequest,null);
   assert.match(result.answer,/Je ne peux pas fournir/);
 });
+
+test('cartes Liam : lignes de page dépliables sur place, courriels et téléphones restent directs', () => {
+  const api=loadChatAiWithMockFetch(async()=>({}));
+  const laws=api.renderLiamCard('laws','fr');
+  // Chaque ligne de page devient un bouton de dépliage + un panneau caché
+  // contenant la destination, l'ouverture explicite et la copie.
+  assert.match(laws,/data-liam-expand/);
+  assert.match(laws,/class="liam-row-panel"[^>]*hidden/);
+  assert.ok(laws.includes('href="/assets/docs/89-pp_fr.pdf#page=6"'),'ancre primaire 89/PP page 6 présente');
+  assert.ok(laws.includes('liam-row-open'),'ouverture explicite');
+  assert.ok(laws.includes('data-liam-copy='),'copie du lien');
+  const panelRef=laws.match(/aria-controls="([^"]+)"/);
+  assert.ok(panelRef,'aria-controls');
+  assert.ok(laws.includes('id="'+panelRef[1]+'"'),'panneau référencé présent');
+  assert.equal(laws.includes('undefined'),false);
+  // Courriel et téléphone : aucune ligne dépliable, une ancre directe chacun
+  // (le sélecteur navigateur du contrat exige une correspondance unique).
+  const contact=api.renderLiamCard('contact','fr');
+  assert.doesNotMatch(contact,/data-liam-expand/);
+  assert.equal((contact.match(/<a href="mailto:contact@williamguindon\.me\?cc=parents@williamguindon\.me/g)||[]).length,1);
+  assert.equal((contact.match(/<a href="tel:\+15145651108"/g)||[]).length,1);
+  // Barres de progression : uniquement sur les ratios réels, valeurs finies.
+  const act=api.renderLiamCard('act','fr');
+  assert.match(act,/liam-ratio" aria-hidden="true" style="--p:32\.5%"/);
+  assert.doesNotMatch(act,/NaN|undefined/);
+  const live=api.renderLiamCard('live','fr');
+  assert.match(live,/style="--p:40%"/);
+  // L'hydratation des widgets est exposée à la galerie.
+  assert.equal(typeof api.hydrateLiamWidgets,'function');
+  // Deux rendus successifs ne partagent aucun identifiant de panneau.
+  const en=api.renderLiamCard('laws','en');
+  const idsFr=[...laws.matchAll(/id="(liam-panel-\d+)"/g)].map(m=>m[1]);
+  const idsEn=[...en.matchAll(/id="(liam-panel-\d+)"/g)].map(m=>m[1]);
+  assert.ok(idsFr.length>=3,'panneaux sur la carte lois');
+  assert.equal(idsFr.filter(id=>idsEn.includes(id)).length,0);
+});
