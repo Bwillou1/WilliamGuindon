@@ -1251,6 +1251,10 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
       text = text.replace(/\[([^\]]+)\]\(\/assets\/docs\/([^\s)]+\.pdf)\)/gi, '[$1](/dossier-journalistes.html?doc=$2#pieces)');
       text = text.replace(/(^|\s)(\/assets\/docs\/([^\s<)]+\.pdf))/gi, '$1[Consulter la pièce ($3) — Dossier journalistes](/dossier-journalistes.html?doc=$3#pieces)');
 
+      // Rétablir les sauts de ligne avant les titres/séparateurs si le modèle les a concaténés sur une ligne
+      text = text.replace(/([^\n])\s+(#{1,4}\s+)/g, '$1\n\n$2');
+      text = text.replace(/(\|)\s+(\|(?:\s*:?-{3,}:?\s*\|)+)/g, '$1\n$2');
+
       text = text.replace(/[&<>'"]/g, (char) => ({
         '&': '&amp;',
         '<': '&lt;',
@@ -1262,9 +1266,11 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
       text = text.replace(/```([\s\S]*?)```/g, '<pre style="background:rgba(0,0,0,0.25); padding:10px; border-radius:6px; overflow-x:auto; font-family:monospace; font-size:12px; margin:8px 0; border:1px solid var(--border-color, rgba(255,255,255,0.1));">$1</pre>');
       text = text.replace(/`([^`]+)`/g, '<code style="background:rgba(0,0,0,0.2); padding:2px 5px; border-radius:4px; font-family:monospace; font-size:12px;">$1</code>');
 
+      text = text.replace(/^#### (.*?)$/gm, '<h5 style="margin:10px 0 4px; color:var(--accent,#10b981); font-size:0.96rem; font-weight:700;">$1</h5>');
       text = text.replace(/^### (.*?)$/gm, '<h4 style="margin:12px 0 4px; color:var(--accent,#10b981); font-size:1.02rem; font-weight:700;">$1</h4>');
       text = text.replace(/^## (.*?)$/gm, '<h3 style="margin:14px 0 6px; color:var(--accent,#10b981); font-size:1.1rem; font-weight:700;">$1</h3>');
       text = text.replace(/^# (.*?)$/gm, '<h2 style="margin:16px 0 8px; color:var(--accent,#10b981); font-size:1.2rem; font-weight:700;">$1</h2>');
+      text = text.replace(/^-{3,}$/gm, '<hr style="border:none; border-top:1px solid var(--border-color, rgba(16,185,129,0.2)); margin:10px 0;">');
 
       text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
       text = text.replace(/\*(.*?)\*/g, '<em>$1</em>');
@@ -1304,13 +1310,14 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
 
       text = text.replace(/^&gt; (.*)$/gm, '<blockquote class="ai-source-quote">$1</blockquote>');
       text = text.replace(/^[-*•]\s+(.*)$/gm, '<li style="margin-bottom:4px;">$1</li>');
+      text = text.replace(/^\d+\.\s+(.*)$/gm, '<li style="margin-bottom:4px;">$1</li>');
       text = text.replace(/(<li.*<\/li>(?:\n<li.*<\/li>)*)/g, '<ul style="padding-left:18px; margin:8px 0;">$1</ul>');
 
       text = text.replace(/\n\n+/g, '<br><br>');
       text = text.replace(/\n/g, '<br>');
 
-      text = text.replace(/<br>\s*(<\/?(?:h[1-6]|ul|ol|li|div|table|thead|tbody|tr|th|td|pre|blockquote)[^>]*>)/gi, '$1');
-      text = text.replace(/(<\/(?:h[1-6]|ul|ol|li|div|table|thead|tbody|tr|th|td|pre|blockquote)>)\s*<br>/gi, '$1');
+      text = text.replace(/<br>\s*(<\/?(?:h[1-6]|ul|ol|li|div|table|thead|tbody|tr|th|td|pre|blockquote|hr)[^>]*>)/gi, '$1');
+      text = text.replace(/(<\/(?:h[1-6]|ul|ol|li|div|table|thead|tbody|tr|th|td|pre|blockquote|hr)>)\s*<br>/gi, '$1');
 
       if (typeof window.DOMPurify !== 'undefined' && typeof window.DOMPurify.sanitize === 'function') {
         text = window.DOMPurify.sanitize(text, {
@@ -1615,9 +1622,11 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
         target.querySelectorAll('.ai-thinking-summary > span:first-child').forEach(label => {
           label.textContent = t.thinkingTitle;
         });
+      } else if (typeof item.text === 'string' && item.text.trim()) {
+        // formatAiResponse échappe tout HTML brut (&<>'") avant de convertir le Markdown en balises sûres.
+        target.innerHTML = formatAiResponse(item.text);
       } else {
-        // Sans assainisseur, ne jamais réinterpréter l'historique stocké comme HTML.
-        target.textContent = typeof item.text === 'string' ? item.text : item.html;
+        target.textContent = item.html || '';
       }
     }
 
@@ -2821,13 +2830,22 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
           routeStatus.textContent = formatPriorityRetry(retryAt);
         };
         const routeTimer = setInterval(refreshRetry, 1000);
+        let lastStreamRenderAt = 0;
         const updateProgress = partial => {
           reasoningBody.textContent = partial.reasoning || t.thinkingStatus;
           routeBadge.textContent = t.profiles[partial.profile] || t.profiles.priority;
           retryAt = partial.retryAt || 0;
           refreshRetry();
-          // Texte brut pendant le flux : aucun HTML non fiable n'est interprété.
-          answerBody.textContent = partial.answer || pendingReplyHint;
+          if (!partial.answer) {
+            answerBody.textContent = pendingReplyHint;
+            return;
+          }
+          const nowTs = Date.now();
+          if (nowTs - lastStreamRenderAt >= 90) {
+            lastStreamRenderAt = nowTs;
+            // formatAiResponse échappe systématiquement tout HTML brut (&<>'") avant le rendu Markdown.
+            answerBody.innerHTML = formatAiResponse(partial.answer);
+          }
         };
         chatBox.appendChild(botBubble);
         scrollChatToBottom();
