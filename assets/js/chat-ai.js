@@ -583,7 +583,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
     return excerpts ? (base + excerpts) : base;
   }
 
-  let LIAM_CARD_IDS, LIAM_PUBLIC_CONTACT, getLiamCard, selectLiamCards, renderLiamCard, liamCardPlainText, renderLiamTools, liamText, parseCardRequest, maskCardRequest;
+  let LIAM_CARD_IDS, LIAM_PUBLIC_CONTACT, getLiamCard, selectLiamCards, renderLiamCard, liamCardPlainText, renderLiamTools, liamText, parseCardRequest, maskCardRequest, hydrateLiamWidgets;
 
   const primaryDocumentState = { manifest: null, manifestPromise: null, documents: Object.create(null), reference: null };
 
@@ -1098,6 +1098,8 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
           .ai-chat-messages { min-height:140px; }
           .ai-modal-overlay.ai-keyboard-open .ai-modal-header { display:flex; flex-wrap:wrap; gap:3px; margin-bottom:3px!important; padding-bottom:3px!important; flex-shrink:0; }
           .ai-modal-overlay.ai-keyboard-open .ai-modal-title { font-size:13px!important; padding:0; white-space:nowrap; }
+          .ai-modal-overlay.ai-keyboard-open .ai-title-sub { display:none; }
+          .ai-modal-overlay.ai-keyboard-open .ai-wg-mark { display:none; }
           .ai-modal-overlay.ai-keyboard-open .ai-header-actions { width:auto; flex:1; justify-content:flex-end; }
           .ai-modal-overlay.ai-keyboard-open .ai-tabs-compact { display:none; }
           .ai-modal-overlay.ai-keyboard-open .ai-tab-btn { font-size:11px!important; min-height:32px; padding:4px 6px; }
@@ -1119,7 +1121,11 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
           .ai-modal-header { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
           .ai-header-actions { display: flex; justify-content: space-between; width: 100%; }
           .ai-tabs-compact { flex: 1; min-width:0; }
-          .ai-tabs-compact .ai-tab-btn { flex: 1; min-height: 40px; }
+          .ai-tabs-compact .ai-tab-btn { flex: 1; min-width:0; min-height: 40px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+          .ai-expand-btn { display: none !important; }
+        }
+        @container ai-panel (max-width: 340px) {
+          .ai-header-icon-btn { width: 24px; min-width: 24px; padding: 0 4px; justify-content: center; }
         }
         @media (prefers-reduced-motion: reduce) {
           .ai-modal-overlay, .ai-modal-card, body.ai-sidebar-active { transition: none !important; }
@@ -1984,7 +1990,9 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
           }
           if (fullAnswer) {
             const cardRequest=!exact && finishReason!=='length' ? parseCardRequest(fullAnswer) : null;
-            return {answer:exact?validateEvidenceAnswer(fullAnswer,evidence,query):cardRequest?liamCardPlainText(cardRequest,detectSiteLang(),0):fullAnswer,cardRequest,reasoning:fullReasoning,model:modelName,profile,finishReason,webSources};
+            const rawResidual = String(fullAnswer).replace(/\s*\[CARD:[A-Z0-9_-]+\]/gi, '').trim();
+            const pureCardCommand = Boolean(cardRequest) && (!rawResidual || /^\*[a-z0-9-]+\*$/.test(rawResidual));
+            return {answer:exact?validateEvidenceAnswer(fullAnswer,evidence,query):cardRequest?liamCardPlainText(cardRequest,detectSiteLang(),0):fullAnswer,cardRequest,cardOnly:pureCardCommand,reasoning:fullReasoning,model:modelName,profile,finishReason,webSources};
           }
         } catch (error) {
           lastError = error && error.message || 'AI unavailable';
@@ -2053,6 +2061,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
                 <button class="ai-tab-btn active" data-tab="chat" role="tab" aria-selected="true">${escapeHtmlPlain(t.tabChat)}</button>
                 <button class="ai-tab-btn" data-tab="models" role="tab" aria-selected="false">${escapeHtmlPlain(t.tabLinks)}</button>
               </div>
+              <button type="button" class="ai-header-icon-btn ai-expand-btn" id="ai-expand-width-btn" title="${escapeHtmlPlain(t.expandBtnTitle)}" aria-label="${escapeHtmlPlain(t.expandBtnTitle)}">${aiIcon('expand')}</button>
               <button type="button" class="ai-header-icon-btn" id="ai-mcp-connect-btn" title="${escapeHtmlPlain(liamText(siteLang,'Connecter à mon IA (MCP)','Connect to my AI (MCP)','Conectar a mi IA (MCP)'))}" aria-label="${escapeHtmlPlain(liamText(siteLang,'Connecter à mon IA (MCP)','Connect to my AI (MCP)','Conectar a mi IA (MCP)'))}"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></button>
               <button type="button" class="ai-header-icon-btn" id="ai-show-policy-btn" title="${escapeHtmlPlain(t.policyBtnTitle)}" aria-label="${escapeHtmlPlain(t.policyBtnTitle)}">${aiIcon('shield')}</button>
               <a href="/assistant-parametres.html" class="ai-header-icon-btn" title="${escapeHtmlPlain(liamText(siteLang,'Paramètres','Settings','Ajustes'))}" aria-label="${escapeHtmlPlain(liamText(siteLang,'Paramètres','Settings','Ajustes'))}" style="text-decoration:none;"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></a>
@@ -2081,7 +2090,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
 
             <!-- Espace de clavardage actif une fois la politique acceptée -->
             <div class="ai-chat-workspace" id="ai-chat-workspace" style="${alreadyAccepted ? 'display:flex;' : 'display:none;'}">
-              <div class="ai-ovh-limit-banner" id="ai-ovh-limit-banner" role="status">
+              <div class="ai-ovh-limit-banner" id="ai-ovh-limit-banner" role="status" style="display:none;">
                 <span>${escapeHtmlPlain(liamText(siteLang, 'Vous êtes temporairement limité à 1 message par modèle en raison d’un problème côté serveurs OVHcloud. Les cartes (/direct, /pieces, /tourbiere, /e7834…) restent illimitées. Merci de votre patience.', 'You are temporarily limited to 1 message per model due to an OVHcloud server-side issue. Cards (/direct, /pieces, /tourbiere, /e7834…) remain unlimited. Thank you for your patience.', 'Está temporalmente limitado a 1 mensaje por modelo debido a un problema en los servidores de OVHcloud. Las tarjetas (/direct, /pieces, /tourbiere, /e7834…) siguen ilimitadas. Gracias por su paciencia.'))}</span>
                 <button type="button" class="ai-ovh-limit-close" aria-label="${escapeHtmlPlain(liamText(siteLang, 'Fermer cet avis', 'Dismiss notice', 'Cerrar aviso'))}">×</button>
               </div>
@@ -2798,7 +2807,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
         const botBubble = document.createElement('div');
         botBubble.className = 'ai-chat-bubble bot';
         botBubble.setAttribute('aria-busy', 'true');
-        botBubble.innerHTML = `<span class="ai-route-badge"></span><p class="ai-route-status" role="status"></p><details class="ai-thinking-box"><summary class="ai-thinking-summary"><span>${aiIcon('reasoning')} ${escapeHtmlPlain(t.thinkingTitle)}</span><span>${escapeHtmlPlain(t.thinkingToggleHint)}</span></summary><p class="ai-thinking-caution">${escapeHtmlPlain(t.reasoningCaution)}</p><div class="ai-thinking-body"></div></details><div class="ai-final-answer"></div>`;
+        botBubble.innerHTML = `<span class="ai-route-badge"></span><p class="ai-route-status" role="status"></p><details class="ai-thinking-box" open><summary class="ai-thinking-summary"><span>${aiIcon('reasoning')} ${escapeHtmlPlain(t.thinkingTitle)}</span><span>${escapeHtmlPlain(t.thinkingToggleHint)}</span></summary><p class="ai-thinking-caution">${escapeHtmlPlain(t.reasoningCaution)}</p><div class="ai-thinking-body"></div></details><div class="ai-final-answer"></div>`;
 
         const reasoningBody = botBubble.querySelector('.ai-thinking-body');
         const answerBody = botBubble.querySelector('.ai-final-answer');
@@ -2846,7 +2855,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
           try {
             const res = await callAiDetailed(messages, updateProgress);
             hideOfflineBanner();
-            if (res.cardRequest && LIAM_CARD_IDS.includes(res.cardRequest) && !String(res.answer || '').replace(/\s*\[CARD:[A-Z0-9_-]+\]/gi, '').trim()) {
+            if (res.cardRequest && LIAM_CARD_IDS.includes(res.cardRequest) && res.cardOnly) {
               const id=res.cardRequest;
               const variant=nativeHistory.reduce((sum,item)=>sum+(Array.isArray(item.cards)?item.cards.filter(card=>card && card.id===id).length:0),0)%(id==='contact'?10:2);
               cardDescriptors=[{id,variant}];
@@ -3231,7 +3240,8 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
         validateEvidenceAnswer,
         buildDecisionReferenceAnswer,
         parseRetryDelay,
-        formatPriorityRetry
+        formatPriorityRetry,
+        hydrateLiamWidgets
       };
     }
 
@@ -3288,15 +3298,15 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
     if (document.documentElement.classList.contains('e7834-chart-only')) return;
     if (!window.WGLiamCards) {
       const script=document.createElement('script');
-      script.src='/assets/js/liam-cards.js?v=20261203-liam2';
+      script.src='/assets/js/liam-cards.js?v=20261205-liam4';
       script.onload=bootLiam;
       script.onerror=()=>console.error('Le catalogue de Liam ne peut pas être chargé.');
       document.head.appendChild(script);
       return;
     }
-    ({ids:LIAM_CARD_IDS,contact:LIAM_PUBLIC_CONTACT,get:getLiamCard,select:selectLiamCards,render:renderLiamCard,text:liamCardPlainText,tools:renderLiamTools,tr:liamText,parse:parseCardRequest,mask:maskCardRequest}=window.WGLiamCards);
+    ({ids:LIAM_CARD_IDS,contact:LIAM_PUBLIC_CONTACT,get:getLiamCard,select:selectLiamCards,render:renderLiamCard,text:liamCardPlainText,tools:renderLiamTools,tr:liamText,parse:parseCardRequest,mask:maskCardRequest,hydrate:hydrateLiamWidgets}=window.WGLiamCards);
     if (!document.getElementById('liam-cards-styles')) {
-      const link=document.createElement('link'); link.id='liam-cards-styles'; link.rel='stylesheet'; link.href='/assets/css/liam-cards.css?v=20261203-liam2'; document.head.appendChild(link);
+      const link=document.createElement('link'); link.id='liam-cards-styles'; link.rel='stylesheet'; link.href='/assets/css/liam-cards.css?v=20261205-liam4'; document.head.appendChild(link);
     }
     initFloatingAiHub();
   }

@@ -254,7 +254,7 @@ const server = http.createServer((req,res) => {
       await page.waitForFunction(()=>typeof window.openAiChat==='function');
       await page.evaluate(()=>window.openAiChat());
       await page.locator('#ai-policy-accept-btn').click();
-      assert.equal(await page.locator('#ai-modal-title').innerText(),'Liam Assistant');
+      assert.match(await page.locator('#ai-modal-title').innerText(),/Liam Assistant/);
       for(const [height,offsetTop] of [[420,32],[340,0],[300,48]]) {
         await page.locator('#ai-user-input').focus();
         await page.evaluate(({height,offsetTop})=>{
@@ -311,14 +311,14 @@ const server = http.createServer((req,res) => {
       const page=await browser.newPage({viewport:{width:1100,height:900}});
       await page.route('**/*',route=>new URL(route.request().url()).hostname==='localhost'?route.continue():route.abort());
       await page.goto(`http://localhost:${port}/liam-cartes.html`,{waitUntil:'domcontentloaded'});
-      assert.equal(await page.locator('[data-liam-card]').count(),12);
+      assert.equal(await page.locator('[data-liam-card]').count(),19);
       assert.match(await page.locator('meta[name="robots"]').getAttribute('content'),/noindex/);
       await page.locator('#gallery-mode').selectOption('contact');
       assert.equal(await page.locator('[data-liam-card="contact"]').count(),10);
       await page.locator('#gallery-language').selectOption('en');
       assert.equal(await page.locator('[data-liam-card="contact"]').count(),10);
       await page.close();
-      console.log('Galerie non indexée : catalogue commun, 12 cartes et 10 variantes contact : OK');
+      console.log('Galerie non indexée : catalogue commun, 19 cartes et 10 variantes contact : OK');
     }
 
     // Régression signalée : délai énorme et fausses références juridiques.
@@ -376,10 +376,10 @@ const server = http.createServer((req,res) => {
       await page.locator('#ai-user-input').fill('Question en flux');
       await page.locator('#ai-send-btn').click();
       await page.waitForFunction(()=>document.querySelector('.ai-thinking-body')?.textContent === 'Première étape.');
-      assert.equal(await page.locator('.ai-final-answer').textContent(), '');
+      assert.equal(await page.locator('.ai-final-answer').textContent(), 'Réflexion en cours… la réponse s’affichera ici dans un instant.');
       await page.locator('.ai-thinking-summary').click();
       await page.waitForFunction(()=>document.querySelector('.ai-thinking-body')?.textContent.includes('Deuxième étape.'));
-      assert.equal(await page.locator('.ai-final-answer').textContent(), '');
+      assert.equal(await page.locator('.ai-final-answer').textContent(), 'Réflexion en cours… la réponse s’affichera ici dans un instant.');
       await page.evaluate(() => fetch('/__test-ai-stream-finish'));
       await page.waitForFunction(()=>document.querySelector('[aria-busy="false"] .ai-final-answer'));
       assert.equal(await page.locator('.ai-thinking-box').evaluate(el => el.open),false);
