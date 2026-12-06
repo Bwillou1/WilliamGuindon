@@ -253,7 +253,7 @@ async function run() {
     const p2671Claims = currentClaims["P2671"] || [];
     for (const c of p2671Claims) {
       const v = c.mainsnak?.datavalue?.value;
-      if (v !== "/g/11ntpnwc2z") {
+      if (v !== "/g/11zxkn1n79") {
         await removeClaim(csrfToken, c.id);
       }
     }
@@ -302,7 +302,7 @@ async function run() {
     await setClaimIfMissing(csrfToken, currentClaims, 'P1477', 'value', { 'text': 'William Tristan Logan Théo Guindon', 'language': 'fr' }, 'Nom de naissance complet');
 
     // 3. Identifiants plateformes & Graphes
-    await setClaimIfMissing(csrfToken, currentClaims, 'P2671', 'value', '/g/11ntpnwc2z', 'Google Knowledge Graph: /g/11ntpnwc2z');
+    await setClaimIfMissing(csrfToken, currentClaims, 'P2671', 'value', '/g/11zxkn1n79', 'Google Knowledge Graph: /g/11zxkn1n79');
     await setClaimIfMissing(csrfToken, currentClaims, 'P1960', 'value', 'K3af0voAAAAJ', 'Google Scholar: K3af0voAAAAJ');
     await setClaimIfMissing(csrfToken, currentClaims, 'P10283', 'value', 'A5141063521', 'OpenAlex: A5141063521');
     await setClaimIfMissing(csrfToken, currentClaims, 'P2037', 'value', 'Bwillou1', 'GitHub: Bwillou1');
