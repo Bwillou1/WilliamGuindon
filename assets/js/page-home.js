@@ -523,7 +523,7 @@
           currentActiveCueEl = null;
         }
         btnAudioRead.innerHTML = `
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5zM19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M11 5L6 9H2v6h4l5 4V5zM19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
           <span>Écouter la biographie</span>
         `;
       }
@@ -557,7 +557,7 @@
             floatingPlayer.classList.add('visible');
             if (playPauseBtn) playPauseBtn.textContent = '⏸';
             btnAudioRead.innerHTML = `
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
               <span>Pause audio</span>
             `;
           });
@@ -565,7 +565,7 @@
           audio.addEventListener('pause', () => {
             if (playPauseBtn) playPauseBtn.textContent = '▶';
             btnAudioRead.innerHTML = `
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9V3z"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 3l14 9-14 9V3z"/></svg>
               <span>Reprendre la lecture</span>
             `;
           });
@@ -739,7 +739,7 @@
             <p class="yt-info-text">Retrouvez les vidéos documentaires, prises de parole publiques et entrevues consacrées au dossier SEM-26-003 et à la préservation de la Grande Tourbière de Blainville.</p>
             <div class="yt-quick-links">
               <a href="https://youtube.com/shorts/WbJj7S6M4Ic?si=mNZ8IlDWraSfEVkX" target="_blank" rel="noopener noreferrer" class="yt-quick-item" style="border-left: 3px solid #dc2626;">
-                <span class="yt-quick-title" style="font-weight: 700; color: #dc2626;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block; vertical-align:text-bottom; margin-right:4px;"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>Déclaration aux journalistes (Short)</span>
+                <span class="yt-quick-title" style="font-weight: 700; color: #dc2626;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block; vertical-align:text-bottom; margin-right:4px;"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>Déclaration aux journalistes (Short)</span>
                 <span class="yt-quick-arrow" aria-hidden="true">↗</span>
               </a>
               <a href="https://www.youtube.com/watch?v=lC7uBOXQsQs&amp;t=30s" target="_blank" rel="noopener noreferrer" class="yt-quick-item">

@@ -438,11 +438,11 @@ function renderCollabBar(roomId) {
       </button>
       <span id="wg-collab-peers-count" style="font-size:11px; opacity:0.85;">Connexion P2P...</span>
       <button type="button" id="btn-collab-copy-link" class="wg-collab-btn" title="Copier le lien d'invitation secret">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
         <span>Inviter</span>
       </button>
       <button type="button" id="btn-collab-leave" class="wg-collab-btn-stop" title="Arrêter complètement la collaboration et rétablir le mode privé">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path><line x1="12" y1="2" x2="12" y2="12"></line></svg>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path><line x1="12" y1="2" x2="12" y2="12"></line></svg>
         <span>Arrêter</span>
       </button>
       <button type="button" id="btn-collab-minimize" class="wg-collab-btn-icon" title="Réduire la barre pour dégager les contrôles du document">_</button>
@@ -452,7 +452,7 @@ function renderCollabBar(roomId) {
     <div class="wg-collab-bar-collapsed" title="Cliquer pour afficher les contrôles de collaboration">
       <span class="wg-collab-status-dot"></span>
       <span id="wg-collab-mini-count" style="font-size:11px; font-weight:700;">En direct</span>
-      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="18 15 12 9 6 15"></polyline></svg>
     </div>
   `;
   document.body.appendChild(bar);

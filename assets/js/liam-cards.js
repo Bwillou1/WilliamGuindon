@@ -15,7 +15,7 @@
       light: '<path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 3H9c0-1 0-2-1-3Z"/>',
       reasoning: '<path d="M12 4a3 3 0 0 0-5-1 4 4 0 0 0-3 6 4 4 0 0 0 0 7 4 4 0 0 0 8 3V4Zm0 0a3 3 0 0 1 5-1 4 4 0 0 1 3 6 4 4 0 0 1 0 7 4 4 0 0 1-8 3M7 8l2 2m8-2-2 2M7 16l2-2m8 2-2-2"/>'
     };
-    return `<svg class="ai-ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[name] || paths.shield}</svg>`;
+    return `<svg class="ai-ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[name] || paths.shield}</svg>`;
   }
 
   function normalizeForSearch(str) {
@@ -416,8 +416,8 @@
   function renderLiamTools(lang) {
     const speakLabel = escapeLiamText(liamText(lang,'Écouter la réponse','Listen to reply','Escuchar respuesta'));
     const copyLabel = escapeLiamText(liamText(lang,'Copier la réponse','Copy reply','Copiar respuesta'));
-    const speakerSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
-    const copySvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+    const speakerSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+    const copySvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>';
     return `<div role="group" class="liam-tools" aria-label="${escapeLiamText(liamText(lang,'Outils Liam','Liam tools','Herramientas Liam'))}"><button type="button" class="liam-tool-icon" data-liam-action="speak" title="${speakLabel}" aria-label="${speakLabel}">${speakerSvg}</button><button type="button" class="liam-tool-icon" data-liam-action="copy-reply" title="${copyLabel}" aria-label="${copyLabel}">${copySvg}</button><button type="button" data-liam-action="card" data-liam-value="capabilities">${escapeLiamText(liamText(lang,'Ce que Liam peut faire','What Liam can do','Qué puede hacer Liam'))}</button><button type="button" data-liam-action="card" data-liam-value="privacy">${escapeLiamText(liamText(lang,'Confidentialité du chat','Chat privacy','Privacidad del chat'))}</button><span class="liam-action-status" role="status"></span></div>`;
   }
 

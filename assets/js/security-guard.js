@@ -786,7 +786,7 @@
 
     overlay.innerHTML = `
       <div style="background:#0f1713;border:1.5px solid #1f2922;border-radius:16px;padding:36px;max-width:580px;width:100%;box-shadow:0 25px 60px rgba(0,0,0,0.9);text-align:center;">
-        <div style="margin-bottom:12px;"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><line x1="6" y1="12" x2="18" y2="12"></line></svg></div>
+        <div style="margin-bottom:12px;"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.75"><rect x="2" y="6" width="20" height="12" rx="2"></rect><line x1="6" y1="12" x2="18" y2="12"></line></svg></div>
         <h1 style="color:#22c55e;font-size:22px;margin-bottom:8px;font-weight:800;">Site en Maintenance Totale</h1>
         <p style="color:#9bb0a2;font-size:14px;line-height:1.6;margin-bottom:20px;">
           Le site officiel fait actuellement l'objet d'une mise à jour de structure et de sécurité.<br>
@@ -909,7 +909,7 @@
 
     overlay.innerHTML = `
       <div style="background:#0b1329;border:2px solid #38bdf8;border-radius:18px;padding:36px;max-width:680px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,0.95);text-align:center;">
-        <div style="margin-bottom:12px;"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+        <div style="margin-bottom:12px;"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
         <div style="display:inline-block;background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid #0284c7;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">
           MODE RADICAL 4 : FORTERESSE JURIDIQUE &amp; CONFINEMENT CCE
         </div>
@@ -921,7 +921,7 @@
 
         <div style="background:#030712;border:1.5px solid #1e293b;border-radius:12px;padding:18px;text-align:left;margin-bottom:24px;font-size:13.5px;color:#cbd5e1;line-height:1.6;">
           <div style="font-weight:800;color:#38bdf8;margin-bottom:10px;font-size:14px;display:flex;align-items:center;gap:6px;">
-            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="20" y2="21"></line><line x1="4" y1="10" x2="20" y2="10"></line><polyline points="12 3 2 10 22 10"></polyline></svg></span> Pièces Juridiques Officielles Enregistrées :
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="4" y1="21" x2="20" y2="21"></line><line x1="4" y1="10" x2="20" y2="10"></line><polyline points="12 3 2 10 22 10"></polyline></svg></span> Pièces Juridiques Officielles Enregistrées :
           </div>
           <p style="margin:6px 0;">• <strong>Instance Internationale :</strong> Commission de coopération environnementale (CCE / CEC)</p>
           <p style="margin:6px 0;">• <strong>Traité d'Origine :</strong> Accord Canada-États-Unis-Mexique (ACEUM, Chapitre 24, Art. 24.27)</p>
@@ -964,7 +964,7 @@
 
     overlay.innerHTML = `
       <div style="background:radial-gradient(circle at top, #082f49 0%, #030708 85%);border:2px solid #06b6d4;border-radius:20px;padding:36px;max-width:720px;width:100%;box-shadow:0 0 60px rgba(6,182,212,0.25), 0 30px 90px rgba(0,0,0,0.95);text-align:center;">
-        <div style="margin-bottom:12px;filter:drop-shadow(0 0 20px #06b6d4);"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+        <div style="margin-bottom:12px;filter:drop-shadow(0 0 20px #06b6d4);"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
         <div style="display:inline-block;background:rgba(6,182,212,0.15);color:#22d3ee;border:1px solid #0891b2;padding:6px 16px;border-radius:24px;font-size:12px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;">
           MODE RADICAL 5 : PROTOCOLE ALPHA-ZERO // BUNKER AIR-GAP
         </div>
@@ -1052,7 +1052,7 @@
       <div style="background:#0d1424;border:2px solid #ef4444;border-radius:20px;padding:36px;max-width:620px;width:100%;box-shadow:0 0 50px rgba(239,68,68,0.35),0 30px 80px rgba(0,0,0,0.95);box-sizing:border-box;">
         <div style="margin-bottom:14px;display:flex;justify-content:center;">
           <div style="width:68px;height:68px;border-radius:50%;background:rgba(239,68,68,0.12);border:2px solid #ef4444;display:flex;align-items:center;justify-content:center;">
-            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#ef4444" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
@@ -1069,11 +1069,11 @@
 
         <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
           <a href="index.html" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#22c55e;color:#042f2e;font-weight:800;padding:12px 20px;border-radius:10px;text-decoration:none;font-size:14px;box-shadow:0 4px 14px rgba(34,197,94,0.35);transition:transform 0.15s ease;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
             Retourner au portail d'accueil
           </a>
           <a href="https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#1e293b;border:1.5px solid #38bdf8;color:#38bdf8;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none;font-size:13.5px;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
             Consulter le registre officiel CCE SEM-26-003 ↗
           </a>
         </div>
@@ -1112,7 +1112,7 @@
 
     el.innerHTML = `
       <div style="background:linear-gradient(180deg, #1c1404 0%, #0c0a03 100%);border:2.5px solid #eab308;border-radius:20px;padding:34px;max-width:660px;width:100%;box-shadow:0 0 50px rgba(234,179,8,0.4),0 25px 70px rgba(0,0,0,0.9);text-align:center;font-family:system-ui,-apple-system,sans-serif;">
-        <div style="margin-bottom:12px;filter:drop-shadow(0 0 15px #eab308);"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></div>
+        <div style="margin-bottom:12px;filter:drop-shadow(0 0 15px #eab308);"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="1.75"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></div>
         <div style="display:inline-block;background:rgba(234,179,8,0.18);color:#facc15;border:1.5px solid #eab308;padding:6px 16px;border-radius:24px;font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;">
           COMMUNIQUÉ ENVIRONNEMENTAL D'URGENCE
         </div>
@@ -1144,7 +1144,7 @@
     el.innerHTML = `
       <div style="background:#0b1911;border:2px solid #22c55e;border-radius:20px;padding:36px;max-width:820px;width:100%;box-shadow:0 0 60px rgba(34,197,94,0.3),0 30px 90px rgba(0,0,0,0.95);">
         <div style="text-align:center;margin-bottom:20px;">
-          <div style="margin-bottom:10px;"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div>
+          <div style="margin-bottom:10px;"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div>
           <div style="display:inline-block;background:rgba(34,197,94,0.15);color:#4ade80;border:1px solid #22c55e;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;">
             CHAMBRE PROBATOIRE OFFICIELLE // DOSSIER CCE SEM-26-003
           </div>
@@ -1202,7 +1202,7 @@
     el.innerHTML = `
       <div style="background:#18080b;border:2.5px solid #f43f5e;border-radius:20px;padding:32px;max-width:840px;width:100%;box-shadow:0 0 60px rgba(244,63,94,0.35),0 30px 90px rgba(0,0,0,0.95);">
         <div style="text-align:center;margin-bottom:18px;">
-          <div style="margin-bottom:8px;"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+          <div style="margin-bottom:8px;"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
           <div style="display:inline-block;background:rgba(244,63,94,0.18);color:#fb7185;border:1.5px solid #f43f5e;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;">
             DÉNONCIATION PUBLIQUE // RIPOSTE LÉGALE &amp; CITOYENNE
           </div>
