@@ -1,5 +1,30 @@
 [
   {
+    "id": "post-2026-12-06-serveur-mcp-gratuit-liam-assistant",
+    "title": "Lancement de mon serveur MCP gratuit (williamguindon.me/mcp) & prochaines améliorations de l'assistant Liam",
+    "title_en": "Launch of My Free MCP Server (williamguindon.me/mcp) & Upcoming Improvements to Liam Assistant",
+    "title_es": "Lanzamiento de mi servidor MCP gratuito (williamguindon.me/mcp) y próximas mejoras del asistente Liam",
+    "slug": "serveur-mcp-gratuit-william-guindon-liam-assistant",
+    "date": "2026-12-06",
+    "author": "William Guindon",
+    "category": "IA & Outils ouverts",
+    "category_en": "AI & Open Tools",
+    "category_es": "IA y Herramientas Abiertas",
+    "summary": "Je suis honoré aujourd'hui de laisser à votre disposition ma toute dernière création : mon serveur MCP gratuit (https://williamguindon.me/mcp), avec le format JSON à copier-coller et les commandes pour explorer le dossier SEM-26-003 et la pétition e-7834. Prochainement, l'assistant Liam sera perfectionné — veuillez m'excuser des légers problèmes liés au serveur.",
+    "summary_en": "I am honored today to share my latest creation with you: my free MCP server (https://williamguindon.me/mcp), complete with the copy-paste JSON config and available commands to query CEC dossier SEM-26-003 and petition e-7834. Liam Assistant will be upgraded soon — please excuse the recent minor server issues.",
+    "summary_es": "Me honra poner hoy a su disposición mi más reciente creación: mi servidor MCP gratuito (https://williamguindon.me/mcp), con el formato JSON para copiar y pegar y los comandos para consultar el expediente SEM-26-003 y la petición e-7834. Próximamente se perfeccionará el asistente Liam; disculpen los ligeros problemas del servidor.",
+    "coverImage": "/assets/media/sem-26-003-apercu-banniere.webp",
+    "tags": [
+      "MCP",
+      "Serveur gratuit",
+      "Assistant Liam",
+      "SEM-26-003",
+      "e-7834",
+      "Open Data"
+    ],
+    "content": "Je suis honoré aujourd'hui de laisser à votre disposition ma toute dernière création : **mon serveur MCP gratuit** (**Model Context Protocol v2.0**, en lecture seule et sans clé API).\n\nGrâce à ce serveur public, les journalistes, chercheurs, juristes, développeurs et citoyens peuvent connecter directement leurs outils d'intelligence artificielle (Claude, Cursor, VS Code, Antigravity ou tout client compatible MCP Streamable HTTP) aux archives probatoires vérifiées du dossier **CCE SEM-26-003**, de la **Grande Tourbière de Blainville** et du suivi en direct de la pétition parlementaire **e-7834**.\n\n---\n\n### 1. URL officielle du serveur MCP\n\n* **Endpoint Streamable HTTP :** `https://williamguindon.me/mcp`\n* **Protocole :** `2025-03-26` (`streamable-http`)\n* **Carte serveur :** `https://williamguindon.me/.well-known/mcp/server-card.json`\n* **Statistiques / Télémétrie :** `https://williamguindon.me/mcp/stats`\n* **Coût :** **100 % gratuit**, public, sans jeton ni inscription.\n\n---\n\n### 2. Code JSON à copier-coller\n\nCollez ce bloc dans la configuration MCP de votre client (Claude Desktop, Cursor, Antigravity, etc.) :\n\n```json\n{\n  \"mcpServers\": {\n    \"william-guindon\": {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://williamguindon.me/mcp\"\n    }\n  }\n}\n```\n\nSi votre client utilise l'URL directe avec champ `serverUrl` :\n\n```json\n{\n  \"mcpServers\": {\n    \"william-guindon\": {\n      \"serverUrl\": \"https://williamguindon.me/mcp\"\n    }\n  }\n}\n```\n\n---\n\n### 3. Quelques commandes et outils disponibles\n\nUne fois connecté, votre assistant peut appeler directement **16 outils**, **6 ressources** et **4 invites prêtes à l'emploi** :\n\n* **`get_cec_status`** — Obtenir le statut officiel en direct du dossier CCE **SEM-26-003** et le compte à rebours.\n* **`get_e7834_live`** — Consulter le nombre de signatures validées en temps réel de la pétition parlementaire **e-7834**.\n* **`search_documents`** & **`search_site_corpus`** — Rechercher dans l'ensemble des pièces déposées et des pages du site.\n* **`list_readable_pdfs`**, **`read_pdf_pages`**, **`search_pdf_text`** — Lire et chercher directement dans le texte des PDF officiels.\n* **`verify_document_hash`** & **`verify_chain_of_custody`** — Vérifier l'empreinte SHA-256 et la chaîne de traçabilité probatoire d'une pièce.\n* **`get_legal_citations`** & **`cross_examine_claim`** — Extraire les citations juridiques (ACEUM art. 24.27/24.28, Loi 93, BAPE 371) et contre-vérifier une affirmation.\n* **`get_blog_updates`** & **`get_dossier_summary`** — Lire les dernières actualités et la synthèse complète du dossier.\n\nVous pouvez aussi tester l'initialisation en ligne de commande via `curl` :\n\n```bash\ncurl -s -X POST https://williamguindon.me/mcp \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Accept: application/json, text/event-stream\" \\\n  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-03-26\",\"capabilities\":{},\"clientInfo\":{\"name\":\"test\",\"version\":\"1.0\"}}}'\n```\n\n---\n\n### 4. Prochainement : perfectionnement de l'assistant Liam\n\nProchainement, **l'assistant Liam sera perfectionné** avec une intégration encore plus fluide et fiable de ces sources documentaires. **Veuillez m'excuser des légers problèmes liés au serveur** qui ont pu survenir récemment — la page dédiée ([assistant.html](assistant.html)) est temporairement placée en mode **À venir** pendant cette mise à niveau."
+  },
+  {
     "id": "post-2026-12-04-petition-e7834-519-signatures",
     "title": "Cap des 500 signatures franchi en 3 jours pour la pétition parlementaire e-7834 (528+ signatures validées) !",
     "title_en": "500-Signature Threshold Surpassed in 3 Days for Parliamentary Petition e-7834 (528+ Validated Signatures)!",

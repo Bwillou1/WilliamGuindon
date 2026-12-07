@@ -3405,6 +3405,42 @@
         notifBody.insertAdjacentHTML('afterbegin', cce89AlertHtml);
       }
 
+      if (notifBody && !notifBody.innerHTML.includes('serveur-mcp-gratuit-liam-assistant')) {
+        const docLang = (document.documentElement.lang || 'fr').toLowerCase();
+        const mcpAlertHtml = docLang.startsWith('en') ? `
+          <article class="notif-item">
+            <div class="notif-item-tag">December 6, 2026 · Free MCP Server &amp; Liam Assistant</div>
+            <h5 class="notif-item-title">Public MCP v2.0 Server now available (williamguindon.me/mcp)</h5>
+            <p class="notif-item-desc">Connect Claude, Cursor, or your AI agents for free without an API key to CEC SEM-26-003 and petition e-7834. Liam Assistant will be upgraded soon — thank you for your patience regarding recent minor server issues.</p>
+            <div class="notif-item-links">
+              <a href="blog.html#post-2026-12-06-serveur-mcp-gratuit-liam-assistant" class="notif-link-btn notif-link-primary">Read article &amp; copy config ↗</a>
+              <a href="a-venir.html?mode=page&amp;lang=en" class="notif-link-btn notif-link-ghost">Liam Assistant (Coming soon)</a>
+            </div>
+          </article>
+        ` : (docLang.startsWith('es') ? `
+          <article class="notif-item">
+            <div class="notif-item-tag">6 de diciembre de 2026 · Servidor MCP gratuito y Asistente Liam</div>
+            <h5 class="notif-item-title">Servidor MCP público v2.0 disponible (williamguindon.me/mcp)</h5>
+            <p class="notif-item-desc">Conecta Claude, Cursor o tus agentes IA gratis y sin clave API al expediente SEM-26-003 y a la petición e-7834. El asistente Liam se perfeccionará próximamente — disculpa los ligeros inconvenientes del servidor.</p>
+            <div class="notif-item-links">
+              <a href="blog.html#post-2026-12-06-serveur-mcp-gratuit-liam-assistant" class="notif-link-btn notif-link-primary">Leer artículo y copiar código ↗</a>
+              <a href="a-venir.html?mode=page&amp;lang=es" class="notif-link-btn notif-link-ghost">Asistente Liam (Próximamente)</a>
+            </div>
+          </article>
+        ` : `
+          <article class="notif-item">
+            <div class="notif-item-tag">6 décembre 2026 · Serveur MCP gratuit &amp; Assistant Liam</div>
+            <h5 class="notif-item-title">Serveur MCP public v2.0 disponible (williamguindon.me/mcp)</h5>
+            <p class="notif-item-desc">Connectez Claude, Cursor ou vos agents IA gratuitement et sans clé API aux pièces du dossier SEM-26-003 et à la pétition e-7834. L'assistant Liam sera perfectionné prochainement — veuillez m'excuser des légers problèmes liés au serveur.</p>
+            <div class="notif-item-links">
+              <a href="blog.html#post-2026-12-06-serveur-mcp-gratuit-liam-assistant" class="notif-link-btn notif-link-primary">Lire l'article &amp; copier le code ↗</a>
+              <a href="assistant.html" class="notif-link-btn notif-link-ghost">Assistant Liam (À venir)</a>
+            </div>
+          </article>
+        `);
+        notifBody.insertAdjacentHTML('afterbegin', mcpAlertHtml);
+      }
+
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         
