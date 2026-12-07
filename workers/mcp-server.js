@@ -436,6 +436,12 @@ const TOOLS = [
       additionalProperties: false
     },
     annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_spills_and_field_incidents",
+    description: "Fetch the public registry of documented spills and field incidents (https://williamguindon.me/deversements), including the Dec 7, 2026 sediment discharge, ECCC CNUE/NEEC Report #409786, citizen photos, and safety notice.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
   }
 ];
 
@@ -475,6 +481,12 @@ const RESOURCES = [
     name: "Dossier Summary (llms.txt)",
     description: "Verified summary of the documentary archive",
     mimeType: "text/plain"
+  },
+  {
+    uri: "sem26003://deversements",
+    name: "Registre des déversements et incidents terrain (https://williamguindon.me/deversements)",
+    description: "Recensement des déversements constatés à Blainville, incluant l'alerte du 7 déc. 2026 (Dossier ECCC CNUE #409786).",
+    mimeType: "application/json"
   }
 ];
 
@@ -1224,6 +1236,40 @@ async function callTool(name, args = {}, env = {}) {
       const letter = lang === "en" ? bodyEn : bodyFr;
       return { content: [{ type: "text", text: JSON.stringify({ target, lang, verified_signatures: sigCount, letter }, null, 2) }] };
     }
+    case "get_spills_and_field_incidents": {
+      const [photos, blog] = await Promise.all([
+        fetchJsonCached("/data/photos.json", env, CACHE_TTL_SECONDS).catch(() => []),
+        fetchJsonCached("/data/blog.json", env, CACHE_TTL_SECONDS).catch(() => [])
+      ]);
+      const sedPhotos = (Array.isArray(photos) ? photos : []).filter(p => String(p.id || "").includes("sediments")).map(p => ({
+        id: p.id, title: p.title, credit: p.creditText || p.author, url: `${BASE_URL}${p.imageUrl}`
+      }));
+      const sedBlog = (Array.isArray(blog) ? blog : []).find(b => String(b.id || "").includes("sediments"));
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({
+            registry_url: `${BASE_URL}/deversements`,
+            registry_urls: { fr: `${BASE_URL}/deversements.html`, en: `${BASE_URL}/en/deversements.html`, es: `${BASE_URL}/es/deversements.html` },
+            incidents: [
+              {
+                id: "incident-2026-12-07-sediments",
+                date: "2026-12-07",
+                location: "Blainville (Québec)",
+                title: "Déversement de sédiments constaté le lundi 7 décembre 2026",
+                safety_notice: "Personne ne doit s'approcher du secteur ni des eaux.",
+                notified_authorities: ["ECCC / CNUE-NEEC", "MPO", "Gouvernement du Québec", "Stablex"],
+                federal_report_id: "CNUE / NEEC Dossier # 409786 (2026-12-07 17:42 EST)",
+                press_release_url: `${BASE_URL}/communiques.html#communique-2026-12-07-sediments`,
+                blog_url: sedBlog ? `${BASE_URL}/blog.html#${sedBlog.id}` : `${BASE_URL}/blog.html#post-2026-12-07-alerte-deversement-sediments`,
+                video_url: "https://drive.google.com/file/d/1EANrPEy9NVAnmsX0zM-2bZDjJ5nYGxyj/view",
+                photos: sedPhotos
+              }
+            ]
+          }, null, 2)
+        }]
+      };
+    }
     default:
       return { isError: true, content: [{ type: "text", text: `Unknown tool: ${name}` }] };
   }
@@ -1268,6 +1314,27 @@ async function readResource(uri, env = {}) {
       return { contents: [{ uri, mimeType: "application/json", text: JSON.stringify(await fetchE7834Data(env), null, 2) }] };
     case "williamguindon://llms":
       return { contents: [{ uri, mimeType: "text/plain", text: await fetchText("/llms.txt", env, CACHE_TTL_SECONDS) }] };
+    case "sem26003://deversements":
+      return {
+        contents: [{
+          uri,
+          mimeType: "application/json",
+          text: JSON.stringify({
+            url: `${BASE_URL}/deversements`,
+            incidents: [
+              {
+                id: "incident-2026-12-07-sediments",
+                date: "2026-12-07",
+                title: "Déversement de sédiments constaté le lundi 7 décembre 2026 — Ne pas s'approcher",
+                federal_report_id: "CNUE / NEEC Dossier # 409786 (2026-12-07 17:42 EST)",
+                notified_authorities: ["ECCC / CNUE-NEEC", "MPO", "Gouvernement du Québec", "Stablex"],
+                photos_credit: "Citoyen de Blainville",
+                video_url: "https://drive.google.com/file/d/1EANrPEy9NVAnmsX0zM-2bZDjJ5nYGxyj/view"
+              }
+            ]
+          }, null, 2)
+        }]
+      };
     default: {
       if (uri.startsWith("sem26003://pdf/")) {
         const docId = decodeURIComponent(uri.slice("sem26003://pdf/".length)).trim();
