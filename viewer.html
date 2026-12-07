@@ -183,7 +183,7 @@
     <div class="embed-banner-inner">
       <div class="embed-banner-left">
         <span class="embed-banner-badge">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path></svg>
           REGISTRE CITOYEN OFFICIEL CCE SEM-26-003
         </span>
         <span class="embed-banner-title">Lecteur Officiel de Pièces &amp; Actes Juridiques</span>
@@ -201,7 +201,7 @@
 
       <div class="viewer-header-left">
         <a href="/" class="viewer-back-btn" title="Retour au site principal (williamguindon.me)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
           <span>Retour</span>
         </a>
 
@@ -235,7 +235,7 @@
         </div>
 
         <div class="viewer-integrity-badge" title="Intégrité probatoire certifiée SHA-256 · Annotations strictement locales (navigateur) sans altération du serveur">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path></svg>
           <span>Actes certifiés SHA-256 · Annotations locales</span>
         </div>
       </div>
@@ -244,12 +244,7 @@
         <!-- Module Collaboration P2P (Désactivé de l'interface publique, réactivable à la demande) -->
         <!--
         <button type="button" id="btn-collab-toggle" class="btn-collab-toggle tool-btn" title="Mode collaboration P2P en direct (Curseurs partagés &amp; révision en direct)" aria-label="Collaboration en direct" onclick="if(window.__wg_collab&amp;&amp;window.__wg_collab.start){window.__wg_collab.start();}else{import('/assets/js/collab-p2p-live.js').then(m=>m.startCollabSession());}">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
           <span>Collaboration</span>
         </button>
         -->
@@ -260,10 +255,7 @@
         </button>
 
         <button type="button" id="btn-doc-dark-toggle" class="tool-btn" title="Couleur du document : Inverser en mode sombre / clair" aria-label="Inverser les couleurs du document">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M12 3a9 9 0 0 0 0 18v-18z" fill="currentColor"></path>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 18a6 6 0 0 0 0-12v12z"></path></svg>
         </button>
 
         <button type="button" id="btn-cmd-palette" class="wg-cmdk-trigger-btn" title="Palette de commandes rapide (Cmd+K / Ctrl+K)" aria-label="Palette de commandes">
@@ -272,7 +264,7 @@
         </button>
 
         <button type="button" id="btn-split-sync-launch" class="tool-btn" title="Comparer FR / EN côte à côte (Split-View synchronisé)" aria-label="Comparer FR / EN">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="12" y1="3" x2="12" y2="21"></line></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="M15 3v18"></path></svg>
         </button>
 
         <button type="button" id="btn-cite-doc" class="tool-btn" title="Citation académique &amp; Deep-link sur sélection (APA / McGill / SHA-256)" aria-label="Citation et deep-link">
@@ -280,19 +272,15 @@
         </button>
 
         <button type="button" id="btn-download" class="tool-btn" title="Télécharger le PDF original" aria-label="Télécharger">
-          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
         </button>
 
         <button type="button" id="btn-theme-toggle" class="tool-btn" title="Basculer thème Clair/Sombre de l'interface" aria-label="Changer de thème">
-          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
         </button>
 
         <button type="button" id="btn-viewer-about" class="tool-btn" title="À propos du lecteur &amp; Licences tierces (MIT)" aria-label="À propos et licences">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="16" x2="12" y2="12"></line>
-            <line x1="12" y1="8" x2="12.01" y2="8"></line>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
         </button>
       </div>
 
@@ -323,7 +311,7 @@
             </div>
           </div>
           <button type="button" id="btn-switch-to-page-translation" class="btn btn-primary" style="background: #059669; border-color: #059669; font-weight: 700; font-size: 12px; padding: 8px 14px; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
             <span>Traduire sur la page ↗</span>
           </button>
         </div>
@@ -333,7 +321,7 @@
           <div style="font-size: 12.5px; font-weight: 700; color: #059669; margin-bottom: 4px;">Version officielle bilingue certifiée CCE disponible</div>
           <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">Ce mémoire possède une version officielle en anglais déposée à la Commission de coopération environnementale :</div>
           <button type="button" id="btn-open-official-english" class="btn btn-primary" style="background: #059669; border-color: #059669; font-size: 12px; padding: 6px 14px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
             <span>Ouvrir la version anglaise officielle (English PDF) ↗</span>
           </button>
         </div>
@@ -356,7 +344,7 @@
             <div style="display: flex; gap: 8px; align-items: center;">
               <button type="button" id="btn-use-selection" style="background: transparent; border: none; color: #059669; font-size: 11.5px; font-weight: 600; cursor: pointer; text-decoration: underline;">Récupérer ma sélection</button>
               <button type="button" id="btn-embedpdf-do-translate" class="btn btn-primary" style="background: #059669; border-color: #059669; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
                 <span>Traduire via le Worker Edge</span>
               </button>
             </div>
@@ -411,7 +399,7 @@
 
         <div class="license-terms-card">
           <div class="license-terms-header">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path></svg>
             <strong>Licence du logiciel tiers (Licence MIT)</strong>
           </div>
           <p class="license-terms-text">
@@ -433,7 +421,7 @@
 
         <div class="license-terms-card" style="margin-top: 12px; background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3);">
           <div class="license-terms-header">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent, #10b981)" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent, #10b981)" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path></svg>
             <strong style="font-size: 13px; color: var(--accent, #10b981);">Intégrité probatoire &amp; Confidentialité locale des annotations</strong>
           </div>
           <p class="license-terms-text" style="font-size: 12px; margin-top: 6px;">
@@ -468,7 +456,7 @@
 
         <div class="license-terms-card" id="license-terms-card">
           <div class="license-terms-header" id="license-terms-header">
-            <svg id="license-terms-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <svg id="license-terms-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path></svg>
             <strong id="license-terms-title">Notice de Propriété Intellectuelle & Droits des Auteurs Tiers</strong>
           </div>
           <p class="license-terms-text" id="license-terms-text">
@@ -507,11 +495,11 @@
 
       <div class="license-dialog-footer" style="flex-wrap: wrap;">
         <button id="btn-confirm-download" class="btn btn-primary btn-license-download" type="button" title="Télécharger le fichier binaire original intact (empreinte SHA-256 et signatures électroniques préservées)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
           <span>Télécharger le PDF original (SHA-256 intact)</span>
         </button>
         <button id="btn-download-watermarked" class="btn btn-ghost btn-license-share" type="button" title="Générer une copie de travail horodatée avec mention de source">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path></svg>
           <span>Copie de travail estampillée</span>
         </button>
         <button id="btn-copy-share-link" class="btn btn-ghost btn-license-share" type="button">

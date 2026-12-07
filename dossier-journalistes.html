@@ -774,9 +774,11 @@
     .btn-preview-action {
       color: #0d652d;
       text-decoration: none;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 3px 8px;
+      line-height: 1.2;
+      white-space: nowrap;
       border-radius: 6px;
       background: #eaf5ee;
       border: 1px solid #c8e4d0;
@@ -3264,7 +3266,7 @@ NOTE SUR L'ACCÈS :
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg>
             <span>Plein écran</span>
           </a>
-          <select id="select-translate-lang" class="btn-preview-action" style="display: none; cursor: pointer; padding: 6px 12px;" aria-label="Choisir la langue de traduction (Français, English, Español)" title="Choisir la langue : Français (Original), English ou Español">
+          <select id="select-translate-lang" class="btn-preview-action" style="display: none; cursor: pointer; padding: 3px 8px; font-size: 11.5px; line-height: 1.2;" aria-label="Choisir la langue de traduction (Français, English, Español)" title="Choisir la langue : Français (Original), English ou Español">
             <option value="fr">FR · Original</option>
             <option value="en">EN · English</option>
             <option value="es">ES · Español</option>
@@ -3274,7 +3276,7 @@ NOTE SUR L'ACCÈS :
             <span id="direct-file-label">Télécharger original</span>
           </a>
           <button type="button" id="btn-split-view" class="btn-preview-action" title="Comparer deux pièces côte à côte (Split View)">
-            <span>◫ Côte à côte</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="M15 3v18"></path></svg><span>Côte à côte</span>
           </button>
         </div>
       </div>
@@ -5699,7 +5701,7 @@ function getCleanDisplayName(fullPath) {
         dlLink.href = fileUrl;
         dlLink.download = fileObj.name || (lower.endsWith(".kml") ? "donnees.kml" : "donnees.geojson");
         dlLink.className = "btn-preview-action";
-        dlLink.textContent = "⬇ Télécharger original";
+        dlLink.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg><span>Télécharger original</span>';
 
         actions.appendChild(toggleBtn);
         actions.appendChild(dlLink);
