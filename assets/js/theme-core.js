@@ -5260,11 +5260,24 @@
       if (navigator.webdriver || /bot|crawler|spider|gptbot|chatgpt|claudebot|anthropic|perplexity|googlebot|bingbot|slurp|duckduckbot|yandex|baidu|headless|playwright|puppeteer|lighthouse|curl|wget/i.test(navigator.userAgent || '')) return;
       const p = window.location.pathname || '';
       if (p.includes('viewer.html') || p.includes('lecteur.html') || p.includes('offline.html') || p.includes('dossier-journalistes.html') || p.includes('console-admin.html') || p.includes('admin.html') || p.includes('assistant')) return;
-      if (localStorage.getItem('wg_alert_sediments_2026_12_07_dismissed') === '1' || document.cookie.includes('wg_alert_sed_20261207=1')) return;
-      if (document.getElementById('wg-petition-e7834-modal')) return;
-
       const isEn = p.startsWith('/en/');
       const isEs = p.startsWith('/es/');
+      if (!document.getElementById('wg-sediments-top-banner') && document.body) {
+        const bar = document.createElement('div');
+        bar.id = 'wg-sediments-top-banner';
+        bar.setAttribute('role', 'alert');
+        bar.style.cssText = 'background:#991b1b;color:#ffffff;padding:8px 14px;text-align:center;font-size:0.86rem;font-weight:700;line-height:1.35;border-bottom:2px solid #fca5a5;position:relative;z-index:9999;';
+        const barHref = isEn ? '/en/communiques.html#communique-2026-12-07-sediments' : (isEs ? '/es/communiques.html#communique-2026-12-07-sediments' : '/communiques.html#communique-2026-12-07-sediments');
+        const barTxt = isEn
+          ? 'URGENT ALERT (Dec 7, 2026): Sediment discharge observed — Do not approach the area or water. Federal authorities, government &amp; Stablex notified.'
+          : (isEs ? 'ALERTA URGENTE (7 dic. 2026): Vertido de sedimentos — No acercarse a la zona ni al agua. Autoridades federales, gobierno y Stablex notificados.'
+            : "ALERTE URGENTE (7 déc. 2026) : Déversement de sédiments — Ne pas s'approcher du secteur ni des eaux. Autorités fédérales, gouvernement et Stablex avisés.");
+        const barBtn = isEn ? 'Press Release ↗' : (isEs ? 'Comunicado ↗' : 'Communiqué ↗');
+        bar.innerHTML = `<span>${barTxt}</span> <a href="${barHref}" style="color:#fef08a;text-decoration:underline;margin-left:8px;white-space:nowrap;">${barBtn}</a>`;
+        document.body.prepend(bar);
+      }
+      if (localStorage.getItem('wg_alert_sediments_2026_12_07_dismissed') === '1' || document.cookie.includes('wg_alert_sed_20261207=1')) return;
+      if (document.getElementById('wg-petition-e7834-modal')) return;
       const badge = isEn
         ? 'Urgent Field Alert · Monday, December 7, 2026'
         : (isEs ? 'Alerta Urgente en Terreno · Lunes 7 de diciembre de 2026' : 'Alerte urgente terrain · Lundi 7 décembre 2026');
@@ -5276,8 +5289,8 @@
         : (isEs
           ? 'Se constató un <strong>vertido de sedimentos</strong> hoy, <strong>lunes 7 de diciembre de 2026</strong>. <strong>Nadie debe acercarse a la zona ni al agua.</strong> Las autoridades federales, el gobierno y Stablex han sido notificados.'
           : 'Un <strong>déversement de sédiments</strong> a été constaté aujourd’hui, <strong>lundi 7 décembre 2026</strong>. <strong>Personne ne doit s’approcher du secteur ni des eaux.</strong> Les autorités fédérales, le gouvernement et Stablex ont été avisés.');
-      const ctaHref = isEn ? '/en/contact.html' : (isEs ? '/es/contact.html' : '/contact.html');
-      const cta = isEn ? 'Contact / Press & Authorities ↗' : (isEs ? 'Contacto / Prensa y Autoridades ↗' : 'Contacter / Presse & Autorités ↗');
+      const ctaHref = isEn ? '/en/communiques.html#communique-2026-12-07-sediments' : (isEs ? '/es/communiques.html#communique-2026-12-07-sediments' : '/communiques.html#communique-2026-12-07-sediments');
+      const cta = isEn ? 'Read Press Release & Safety Notice ↗' : (isEs ? 'Leer Comunicado de Prensa y Aviso ↗' : 'Lire le communiqué de presse & avis ↗');
       const closeLabel = isEn ? 'Close' : (isEs ? 'Cerrar' : 'Fermer');
       const note = isEn ? 'Temporary safety notice — will not reappear once closed.' : (isEs ? 'Aviso temporal de seguridad — no volverá a mostrarse al cerrarlo.' : "Avis temporaire de sécurité — ne s'affichera plus une fois fermé.");
 
