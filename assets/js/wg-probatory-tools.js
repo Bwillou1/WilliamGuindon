@@ -913,7 +913,7 @@
       dlg.innerHTML = `
         <div class="wg-v3-dialog-header">
           <h3 class="wg-v3-dialog-title">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path></svg>
             <span>${I18N.shaInspectorTitle}</span>
           </h3>
           <button type="button" class="wg-v3-close-btn" data-close-sha aria-label="${I18N.close}">&times;</button>
@@ -1405,7 +1405,7 @@
       dlg.innerHTML = `
         <div class="wg-v3-dialog-header">
           <h3 class="wg-v3-dialog-title">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             <span>${I18N.vaultExportTitle}</span>
           </h3>
           <button type="button" class="wg-v3-close-btn" data-cancel-vault aria-label="${I18N.cancel}">&times;</button>
@@ -1512,7 +1512,7 @@
       dlg.innerHTML = `
         <div class="wg-v3-dialog-header">
           <h3 class="wg-v3-dialog-title">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             <span>${I18N.vaultDecryptTitle}</span>
           </h3>
           <button type="button" class="wg-v3-close-btn" data-cancel-dec aria-label="${I18N.cancel}">&times;</button>
