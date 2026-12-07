@@ -173,12 +173,7 @@ export default {
     const SAFE_DESTINATION = "guindonwilliam2@gmail.com";
 
     try {
-      // 1. Capture du flux MIME brut .eml
-      const rawBuffer = await new Response(message.raw).arrayBuffer();
-      const rawBytes = new Uint8Array(rawBuffer);
-      const rawText = new TextDecoder("utf-8", { fatal: false }).decode(rawBytes);
-
-      // 2. Décodage des en-têtes (sujet, expéditeur)
+      // 1. Décodage des en-têtes (sans encore charger le corps brut en mémoire)
       const rawSubject = message.headers.get("subject") || "(Sans objet)";
       const decodedSubject = decodeRfc2047(rawSubject).trim() || "(Sans objet)";
       const decodedFrom = decodeRfc2047(message.from || "");
@@ -190,8 +185,6 @@ export default {
       // 1) correspondance stricte de l'adresse d'expédition normalisée,
       // 2) validation SPF/DKIM dans Authentication-Results (injecté par Cloudflare Email Routing),
       // 3) présence du jeton REPAIR_SECRET (en-tête X-Repair-Token ou objet).
-      // Si un courriel contient la commande REPARER-ARCHIVES ou le secret, il n'est jamais
-      // versé au dépôt GitHub d'archives afin de ne jamais exposer le secret.
       const repairSecret = env && env.REPAIR_SECRET;
       const wantsRepair = decodedSubject.toUpperCase().includes("REPARER-ARCHIVES");
       const headerRepairToken = message.headers.get("x-repair-token") || "";
@@ -217,9 +210,7 @@ export default {
         return;
       }
 
-      // Verrouillage anti-spam / anti-usurpation : seuls les expéditeurs inscrits dans la liste
-      // blanche (variable ALLOWED_ARCHIVE_SENDERS + data/archive-allowlist.txt) avec DKIM/SPF valide
-      // peuvent archiver sur archive@williamguindon.me.
+      // 2. Verrouillage anti-spam / anti-usurpation AVANT de lire message.raw en RAM
       const senderBare = extractBareEmail(message.from);
       const allowedEntries = await loadArchiveAllowlist(env, SAFE_DESTINATION);
       if (!senderBare || !dkimOrSpfPass || !isSenderAllowed(senderBare, allowedEntries)) {
@@ -229,6 +220,19 @@ export default {
         }
         return;
       }
+
+      // 3. Garde-fou mémoire Cloudflare Free (128 Mo RAM / 10 ms CPU) : éviter exceededMemory
+      const MAX_ARCHIVE_BYTES = 10 * 1024 * 1024; // 10 Mo
+      if (typeof message.rawSize === "number" && message.rawSize > MAX_ARCHIVE_BYTES) {
+        console.warn(`[archive-probatoire] Courriel trop volumineux (${message.rawSize} octets > ${MAX_ARCHIVE_BYTES}), transfert direct sans scellement en mémoire.`);
+        await message.forward(SAFE_DESTINATION);
+        return;
+      }
+
+      // 4. Capture du flux MIME brut .eml (uniquement pour courriels autorisés <= 10 Mo)
+      const rawBuffer = await new Response(message.raw).arrayBuffer();
+      const rawBytes = new Uint8Array(rawBuffer);
+      const rawText = new TextDecoder("utf-8", { fatal: false }).decode(rawBytes);
 
       // 3. Extraction automatique de toutes les pièces jointes (photos, PDF, etc.)
       const attachments = extractAllAttachments(rawText);
