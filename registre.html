@@ -699,13 +699,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://williamguindon.me/assets/img/og-image-1200x630.png?v=20261017">
 <!-- BRANDKIT:END -->
+  <link rel="stylesheet" href="/assets/css/site-icons.css?v=20261207">
+  <script src="/assets/js/site-icons.js?v=20261207"></script>
 </head>
 <body>
   <div class="portal-container">
     <header class="portal-header">
       <div class="portal-left">
         <a href="./" class="portal-brand" aria-label="Retour au site principal">
-          <span>&larr;</span>
+          <span><svg class="wg-inline-icon wg-icon" data-wg-icon="arrow-left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
           <span>Accueil</span>
         </a>
         <div class="portal-title-group">
@@ -716,11 +718,11 @@
 
       <nav class="portal-nav-tabs" role="tablist" aria-label="Modes d'affichage du registre">
         <button type="button" class="portal-tab-btn active" id="tab-btn-iframe" role="tab" aria-selected="true" aria-controls="portal-view-iframe" onclick="switchPortalView('iframe')">
-          <svg class="tab-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <svg class="tab-icon wg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wg-icon="languages" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span class="tab-label">Registre CCE (Direct)</span>
         </button>
         <button type="button" class="portal-tab-btn" id="tab-btn-summary" role="tab" aria-selected="false" aria-controls="portal-view-summary" onclick="switchPortalView('summary')">
-          <svg class="tab-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+          <svg class="tab-icon wg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wg-icon="scale" focusable="false"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
           <span class="tab-label">Synthèse &amp; Analyse</span>
         </button>
       </nav>
@@ -729,32 +731,32 @@
         <div class="portal-dropdown-wrapper" id="portal-archive-dropdown">
           <button type="button" class="portal-btn portal-dropdown-toggle" id="portal-dropdown-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleArchiveDropdown(event)">
             <span>Archives<span class="btn-long-text"> &amp; Liens</span></span>
-            <span class="dropdown-chevron">▾</span>
+            <span class="dropdown-chevron"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="chevron-down" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
           </button>
           <div class="portal-dropdown-menu" id="portal-dropdown-menu" role="menu">
             <a href="viewer.html" class="portal-dropdown-item" role="menuitem" title="Consulter dans le lecteur HD">
-              <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Lecteur HD (PDF)</span>
+              <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="book-open" focusable="false"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Lecteur HD (PDF)</span>
             </a>
             <a href="dossier-journalistes.html" class="portal-dropdown-item" role="menuitem" title="Explorateur documentaire des 222 pièces">
-              <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Dossier (222 pièces)</span>
+              <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="folder-open" focusable="false"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg> Dossier (222 pièces)</span>
             </a>
             <a href="https://raw.githubusercontent.com/Bwillou1/WilliamGuindon/main/assets/docs/26-2-det2_fr.pdf" target="_blank" rel="noopener noreferrer" class="portal-dropdown-item" role="menuitem" title="Miroir immuable et certifié Git">
-              <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Miroir Git (Raw) ↗</span>
+              <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon fmt-light-pdf" data-wg-icon="format-pdf" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h7"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M20 8v4"></path><line x1="8" y1="12" x2="13" y2="12"></line><line x1="8" y1="15.5" x2="12" y2="15.5"></line><line x1="8" y1="19" x2="11" y2="19"></line><circle cx="17.5" cy="17.5" r="2.75"></circle><path d="m16.2 19.9-.7 2.6 2-1.1 2 1.1-.7-2.6"></path></svg> Miroir Git (Raw) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
             </a>
             <a href="https://web.archive.org/web/20260829205913/https://www.cec.org/fr/communications/registre-des-communications/enfouissement-de-matieres-dangereuses-a-blainville/" target="_blank" rel="noopener noreferrer" class="portal-dropdown-item" role="menuitem">
-              <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="21" x2="21" y2="21"/><line x1="4" y1="10" x2="20" y2="10"/><polygon points="12 2 20 7 4 7"/><line x1="6" y1="10" x2="6" y2="21"/><line x1="10" y1="10" x2="10" y2="21"/><line x1="14" y1="10" x2="14" y2="21"/><line x1="18" y1="10" x2="18" y2="21"/></svg> Web Archive ↗</span>
+              <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="landmark" focusable="false"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> Web Archive <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
             </a>
             <a href="https://perma.cc/Q3NF-UKWD" target="_blank" rel="noopener noreferrer" class="portal-dropdown-item" role="menuitem" title="Archive légale permanente Perma.cc (Détermination CCE)">
-              <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Perma.cc (Légal) ↗</span>
+              <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="lock" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Perma.cc (Légal) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
             </a>
             <a href="https://www.canada.ca/fr/verificateur-general/petitions-environnementales/catalogue-des-petitions-environnementales/15-546-petiton-202606-application-lois-environnementales-federales-site-stablex-blainville-loi-peches-habitats-aquatiques-oiseaux-migrateurs-especes-susceptibles-etre-concernees.html" target="_blank" rel="noopener noreferrer" class="portal-dropdown-item" role="menuitem" title="Consulter la Pétition 546 au catalogue du Vérificateur général du Canada">
-              <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M12 4l3 3-1 2 4 1-1 3 3 2-4 2 1 3-5-2-5 2 1-3-4-2 3-2-1-3 4-1-1-2 3-3z"/></svg> Pétition 546 (CEDD) ↗</span>
+              <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wg-preserve="embleme:canada"><path d="M12 2v20M12 4l3 3-1 2 4 1-1 3 3 2-4 2 1 3-5-2-5 2 1-3-4-2 3-2-1-3 4-1-1-2 3-3z"/></svg> Pétition 546 (CEDD) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
             </a>
             <a href="https://folo.is/feed/1320323670668607488" target="_blank" rel="noopener noreferrer" class="portal-dropdown-item" role="menuitem" title="Recevoir une alerte en direct lors de toute modification sur cec.org via Folo">
-              <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg> Alertes Folo ↗</span>
+              <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="bell-notice" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> Alertes Folo <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
             </a>
             <a href="https://linktr.ee/CEC_social" target="_blank" rel="noopener noreferrer" class="portal-dropdown-item" role="menuitem" title="Consulter l'ensemble des réseaux sociaux officiels de la CCE (Français, Anglais, Espagnol)">
-              <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> Réseaux officiels CCE ↗</span>
+              <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="share" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> Réseaux officiels CCE <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
             </a>
           </div>
         </div>
@@ -774,7 +776,7 @@
     <main class="portal-frame-wrapper" id="portal-view-iframe">
       <div id="cce-iframe-shield" style="width: 100%; height: 100%; min-height: 75vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 24px; background: var(--bg-card, #ffffff);">
         <div style="width: 64px; height: 64px; border-radius: 50%; background: #059669; color: #ffffff; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; box-shadow: 0 4px 16px rgba(5,150,105,0.3);">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="languages" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         </div>
         <h3 style="margin: 0 0 10px; font-size: 1.4rem; color: var(--text-color); font-weight: 800;">Visualisation externe du serveur CCE (cec.org) bloquée par défaut</h3>
         <p style="margin: 0 0 24px; max-width: 580px; font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">
@@ -782,17 +784,17 @@
         </p>
         <div style="display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap;">
           <button type="button" onclick="window.loadCceIframe &amp;&amp; window.loadCceIframe()" class="portal-btn portal-btn-primary" style="padding: 12px 24px; font-size: 0.95rem; cursor: pointer;">
-            <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Activer et charger le registre CCE en direct</span>
+            <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="languages" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Activer et charger le registre CCE en direct</span>
           </button>
           <a href="https://www.cec.org/fr/communications/registre-des-communications/enfouissement-de-matieres-dangereuses-a-blainville/" target="_blank" rel="noopener noreferrer" class="portal-btn" style="padding: 12px 20px; font-size: 0.95rem;">
-            <span>Ouvrir sur cec.org ↗</span>
+            <span>Ouvrir sur cec.org <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
           </a>
           <button type="button" onclick="switchPortalView('summary')" class="portal-btn" style="padding: 12px 20px; font-size: 0.95rem;">
             <span>Consulter la synthèse locale (Sans aucun cookie)</span>
           </button>
         </div>
         <span style="display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; font-size: 0.82rem; color: #047857; background: rgba(5,150,105,0.1); padding: 5px 14px; border-radius: 9999px;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="shield-lock" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
           <span>Zéro traceur CCE/Google avant clic · Conformité stricte Loi 25</span>
         </span>
       </div>
@@ -877,11 +879,11 @@
             
             <div style="display:inline-flex; background:var(--bg-bar); border:1px solid var(--line); border-radius:8px; padding:3px; gap:4px;">
               <button type="button" id="tab-btn-compare" onclick="switchRegistryTab('compare')" style="padding:6px 14px; border-radius:6px; font-size:12px; font-weight:700; border:none; cursor:pointer; background:var(--accent); color:#064e3b; transition:all 0.15s; display:inline-flex; align-items:center; gap:6px;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="scale" focusable="false"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
                 <span>Preuves vs Réponse du Canada</span>
               </button>
               <button type="button" id="tab-btn-timeline" onclick="switchRegistryTab('timeline')" style="padding:6px 14px; border-radius:6px; font-size:12px; font-weight:700; border:none; cursor:pointer; background:transparent; color:var(--text-muted); transition:all 0.15s; display:inline-flex; align-items:center; gap:6px;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="clock" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 <span>Calendrier des 120 jours (BVG)</span>
               </button>
             </div>
@@ -999,7 +1001,7 @@
                 <span style="position:absolute; left:-31px; top:12px; width:12px; height:12px; border-radius:50%; background:#10b981; box-shadow:0 0 8px #10b981; border:2px solid var(--bg);"></span>
                 <div style="font-size:11px; font-weight:800; color:#059669; text-transform:uppercase;">10 novembre 2026 · Réponses reçues &amp; Observations complémentaires</div>
                 <div style="font-size:0.95rem; font-weight:800; color:var(--text);">Réponses d'ECCC et du MPO à la pétition 0546 &amp; Transmission à la CCE</div>
-                <div style="font-size:0.82rem; color:var(--text); line-height:1.5; margin-top:4px;">À l'échéance des 120 jours (art. 22 LVG), ECCC et le MPO transmettent leurs réponses aux 24 questions de la pétition 0546 (aucune inspection terrain, aucun échantillonnage indépendant ni autorisation fédérale pour la cellule 6). William Guindon transmet le même jour ses observations complémentaires au Secrétariat de la CCE (<a href="bgv.html" style="color:#059669; font-weight:700;">lire les 24 réponses sur /bgv ↗</a>).</div>
+                <div style="font-size:0.82rem; color:var(--text); line-height:1.5; margin-top:4px;">À l'échéance des 120 jours (art. 22 LVG), ECCC et le MPO transmettent leurs réponses aux 24 questions de la pétition 0546 (aucune inspection terrain, aucun échantillonnage indépendant ni autorisation fédérale pour la cellule 6). William Guindon transmet le même jour ses observations complémentaires au Secrétariat de la CCE (<a href="bgv.html" style="color:#059669; font-weight:700;">lire les 24 réponses sur /bgv <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>).</div>
               </div>
 
               <!-- Étape 6 (Rencontres parlementaires de novembre) -->
@@ -1015,7 +1017,7 @@
                 <span style="position:absolute; left:-31px; top:14px; width:12px; height:12px; border-radius:50%; background:#10b981; box-shadow:0 0 10px #10b981; border:2px solid var(--bg);"></span>
                 <div style="font-size:11px; font-weight:800; color:#047857; text-transform:uppercase;">25 novembre 2026 · Notification officielle CCE (A24.27(2)(3)/SEM/26-003/89/PP)</div>
                 <div style="font-size:0.95rem; font-weight:800; color:var(--text);">Rejet de l'exception procédurale du Canada &amp; sommation de déposer la réponse sur le fond</div>
-                <div style="font-size:0.82rem; color:var(--text); line-height:1.5; margin-top:4px;">Par décision de 13 pages signée par Paolo Solano, le Secrétariat juge que la pétition BVG n° 0546 ne constitue pas une procédure en instance (art. 24.27(4)(a) ACEUM), constate que le délai de 60 jours est déjà écoulé sans informations sous l'art. 24.27(4)(b) et demande à Ottawa de présenter le reste de sa réponse officielle dans les meilleurs délais (<a href="viewer.html?file=assets/docs/89-pp_fr.pdf" style="color:#047857; font-weight:800;">lire le PDF 89/PP ↗</a>).</div>
+                <div style="font-size:0.82rem; color:var(--text); line-height:1.5; margin-top:4px;">Par décision de 13 pages signée par Paolo Solano, le Secrétariat juge que la pétition BVG n° 0546 ne constitue pas une procédure en instance (art. 24.27(4)(a) ACEUM), constate que le délai de 60 jours est déjà écoulé sans informations sous l'art. 24.27(4)(b) et demande à Ottawa de présenter le reste de sa réponse officielle dans les meilleurs délais (<a href="viewer.html?file=assets/docs/89-pp_fr.pdf" style="color:#047857; font-weight:800;">lire le PDF 89/PP <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>).</div>
               </div>
             </div>
           </div>
@@ -1059,19 +1061,19 @@
           <!-- Barre des 5 étapes cliquables -->
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin-bottom:16px;" role="tablist" aria-label="Étapes de la procédure ACEUM">
             <button type="button" class="js-aceum-step" onclick="selectAceumStep(1, this)" style="text-align:left; padding:10px 12px; border-radius:10px; border:1px solid rgba(16,185,129,0.35); background:rgba(16,185,129,0.08); color:var(--text); cursor:pointer;">
-              <div style="font-size:10px; font-weight:800; color:var(--accent); text-transform:uppercase;">Étape 1 · Complétée ✓</div>
+              <div style="font-size:10px; font-weight:800; color:var(--accent); text-transform:uppercase;">Étape 1 · Complétée <svg class="wg-inline-icon wg-icon" data-wg-icon="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></div>
               <div style="font-size:12.5px; font-weight:700; margin-top:2px;">Dépôt citoyen (Art. 24.27(1))</div>
             </button>
             <button type="button" class="js-aceum-step" onclick="selectAceumStep(2, this)" style="text-align:left; padding:10px 12px; border-radius:10px; border:1px solid rgba(16,185,129,0.35); background:rgba(16,185,129,0.08); color:var(--text); cursor:pointer;">
-              <div style="font-size:10px; font-weight:800; color:var(--accent); text-transform:uppercase;">Étape 2 · Complétée ✓</div>
+              <div style="font-size:10px; font-weight:800; color:var(--accent); text-transform:uppercase;">Étape 2 · Complétée <svg class="wg-inline-icon wg-icon" data-wg-icon="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></div>
               <div style="font-size:12.5px; font-weight:700; margin-top:2px;">Recevabilité (Art. 24.27(2)-(3))</div>
             </button>
             <button type="button" class="js-aceum-step" onclick="selectAceumStep(3, this)" style="text-align:left; padding:10px 12px; border-radius:10px; border:1px solid rgba(16,185,129,0.35); background:rgba(16,185,129,0.08); color:var(--text); cursor:pointer;">
-              <div style="font-size:10px; font-weight:800; color:var(--accent); text-transform:uppercase;">Étape 3 · Complétée ✓</div>
+              <div style="font-size:10px; font-weight:800; color:var(--accent); text-transform:uppercase;">Étape 3 · Complétée <svg class="wg-inline-icon wg-icon" data-wg-icon="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></div>
               <div style="font-size:12.5px; font-weight:700; margin-top:2px;">Réponse du Canada &amp; Réplique</div>
             </button>
             <button type="button" class="js-aceum-step" onclick="selectAceumStep(4, this)" style="text-align:left; padding:10px 12px; border-radius:10px; border:2px solid #10b981; background:rgba(16,185,129,0.18); color:var(--text); cursor:pointer; box-shadow:0 0 16px rgba(16,185,129,0.2);">
-              <div style="font-size:10px; font-weight:800; color:var(--accent); text-transform:uppercase;">● Étape 4 · Active (60 j)</div>
+              <div style="font-size:10px; font-weight:800; color:var(--accent); text-transform:uppercase;"><svg class="wg-inline-icon wg-icon" data-wg-icon="activity" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> Étape 4 · Active (60 j)</div>
               <div style="font-size:12.5px; font-weight:800; margin-top:2px;">Examen Secrétariat (Art. 24.28(1))</div>
             </button>
             <button type="button" class="js-aceum-step" onclick="selectAceumStep(5, this)" style="text-align:left; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--text-muted); cursor:pointer;">
@@ -1088,10 +1090,10 @@
               Par Notification de 13 pages (<strong>89/PP</strong>, 25 nov. 2026), le Secrétariat de la CCE rejette la demande de clôture du Canada (<strong>72-RSP</strong>) fondée sur la pétition BVG n° 0546, constate que le délai impératif de 60 jours est déjà écoulé sans informations sur le fond, et somme Ottawa de présenter le reste de sa réponse officielle dans les meilleurs délais en vue de l'évaluation d'un Dossier factuel (art. 24.28).
             </p>
             <div id="aceum-step-links" style="display:flex; gap:8px; flex-wrap:wrap;">
-              <a href="viewer.html?file=assets/docs/89-pp_fr.pdf" class="btn btn-primary btn-sm" style="font-size:12px; text-decoration:none;">Notification CCE 89/PP (25 nov.) ↗</a>
-              <a href="viewer.html?file=assets/docs/observations-reponse-canada-sem26003.pdf" class="btn btn-outline btn-sm" style="font-size:12px; text-decoration:none;">Observations du 17 oct. (PDF) ↗</a>
-              <a href="viewer.html?file=assets/docs/72-rsp_fr.pdf" class="btn btn-outline btn-sm" style="font-size:12px; text-decoration:none;">Notification Canada 72-RSP (PDF) ↗</a>
-              <a href="live.html" class="btn btn-outline btn-sm" style="font-size:12px; text-decoration:none;">Horloge des 60 jours ↗</a>
+              <a href="viewer.html?file=assets/docs/89-pp_fr.pdf" class="btn btn-primary btn-sm" style="font-size:12px; text-decoration:none;">Notification CCE 89/PP (25 nov.) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+              <a href="viewer.html?file=assets/docs/observations-reponse-canada-sem26003.pdf" class="btn btn-outline btn-sm" style="font-size:12px; text-decoration:none;">Observations du 17 oct. (PDF) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+              <a href="viewer.html?file=assets/docs/72-rsp_fr.pdf" class="btn btn-outline btn-sm" style="font-size:12px; text-decoration:none;">Notification Canada 72-RSP (PDF) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+              <a href="live.html" class="btn btn-outline btn-sm" style="font-size:12px; text-decoration:none;">Horloge des 60 jours <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
             </div>
           </div>
           <script>
@@ -1100,37 +1102,37 @@
                 badge: "Étape 1 sur 5 · Juillet – Août 2026 · Complétée ✓",
                 title: "Dépôt de la communication citoyenne SEM-26-003 (Article 24.27(1) ACEUM)",
                 desc: "William Guindon (15 ans, premier citoyen mineur de l'histoire du mécanisme SEM depuis 1994) saisit formellement le Secrétariat de la CCE avec un mémoire juridique consolidé et 222 pièces probatoires alléguant l'omission du Canada d'assurer l'application efficace de ses lois environnementales (Loi sur les pêches, LEP) face à Stablex et la Grande Tourbière de Blainville.",
-                links: '<a href="viewer.html?file=assets/docs/26-3-rsub_fr_redacted.pdf" class="btn btn-primary btn-sm" style="font-size:12px; text-decoration:none;">Mémoire révisé SEM-26-003 (PDF) ↗</a> <a href="dossier-journalistes.html" class="btn btn-outline btn-sm" style="font-size:12px; text-decoration:none;">Explorer les 222 pièces ↗</a>'
+                links: "<a href=\"viewer.html?file=assets/docs/26-3-rsub_fr_redacted.pdf\" class=\"btn btn-primary btn-sm\" style=\"font-size:12px; text-decoration:none;\">Mémoire révisé SEM-26-003 (PDF) <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a> <a href=\"dossier-journalistes.html\" class=\"btn btn-outline btn-sm\" style=\"font-size:12px; text-decoration:none;\">Explorer les 222 pièces <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a>"
               },
               2: {
                 badge: "Étape 2 sur 5 · 17 août 2026 · Complétée ✓",
                 title: "Détermination positive de recevabilité et demande de réponse (Article 24.27(2)-(3) ACEUM)",
                 desc: "Par sa détermination officielle DET-26-003 (26-2-det2_fr.pdf), le Secrétariat de la CCE conclut que la communication SEM-26-003 satisfait à tous les critères de recevabilité et d'épuisement des recours internes (par. 66-79), et ordonne au gouvernement du Canada de déposer une réponse formelle concernant l'application de 17 dispositions dans 5 lois fédérales.",
-                links: '<a href="viewer.html?file=assets/docs/26-2-det2_fr.pdf" class="btn btn-primary btn-sm" style="font-size:12px; text-decoration:none;">Détermination 26-2-DET2 (PDF) ↗</a>'
+                links: "<a href=\"viewer.html?file=assets/docs/26-2-det2_fr.pdf\" class=\"btn btn-primary btn-sm\" style=\"font-size:12px; text-decoration:none;\">Détermination 26-2-DET2 (PDF) <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a>"
               },
               3: {
                 badge: "Étape 3 sur 5 · 16 & 17 octobre 2026 · Complétée ✓",
                 title: "Réponse officielle du Canada (72-RSP) & Réplique juridique de l'auteur (Art. 24.27(4))",
                 desc: "Le 16 octobre 2026, Ottawa dépose sa réponse (72-RSP) : sans contester les rejets de cadmium (320x la norme) ni l'empiètement sur 278 000 m² de tourbière, le Canada invoque la pétition citoyenne 0546 au BVG pour demander la clôture ou le report. Dès le 17 octobre 2026, William Guindon dépose ses Observations en 7 moyens de droit réfutant cette fin de non-recevoir.",
-                links: '<a href="viewer.html?file=assets/docs/72-rsp_fr.pdf" class="btn btn-primary btn-sm" style="font-size:12px; text-decoration:none;">Réponse du Canada 72-RSP (PDF) ↗</a> <a href="viewer.html?file=assets/docs/observations-reponse-canada-sem26003.pdf" class="btn btn-outline btn-sm" style="font-size:12px; text-decoration:none;">Réplique du 17 oct. (PDF) ↗</a>'
+                links: "<a href=\"viewer.html?file=assets/docs/72-rsp_fr.pdf\" class=\"btn btn-primary btn-sm\" style=\"font-size:12px; text-decoration:none;\">Réponse du Canada 72-RSP (PDF) <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a> <a href=\"viewer.html?file=assets/docs/observations-reponse-canada-sem26003.pdf\" class=\"btn btn-outline btn-sm\" style=\"font-size:12px; text-decoration:none;\">Réplique du 17 oct. (PDF) <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a>"
               },
               4: {
                 badge: "Étape 4 sur 5 · En cours depuis le 16 octobre 2026 (Délai de 60 jours ouvrables)",
                 title: "Examen de la réponse et recommandation d'un Dossier factuel (Article 24.28(1) ACEUM)",
                 desc: "Le Secrétariat de la CCE examine la réponse du Canada (72-RSP) ainsi que les observations juridiques de l'auteur (17 oct. 2026) démontrant qu'une pétition citoyenne au Vérificateur général (n° 0546) n'est pas une procédure judiciaire ou quasi-judiciaire pendante sous l'art. 24.27(4)a). Le Secrétariat détermine s'il recommande au Conseil ministériel l'élaboration d'un Dossier factuel indépendant.",
-                links: '<a href="viewer.html?file=assets/docs/observations-reponse-canada-sem26003.pdf" class="btn btn-primary btn-sm" style="font-size:12px; text-decoration:none;">Observations du 17 oct. (PDF) ↗</a> <a href="viewer.html?file=assets/docs/72-rsp_fr.pdf" class="btn btn-outline btn-sm" style="font-size:12px; text-decoration:none;">Réponse Canada 72-RSP (PDF) ↗</a> <a href="viewer.html?file=assets/docs/73-rec_fr.pdf" class="btn btn-outline btn-sm" style="font-size:12px; text-decoration:none;">Accusé CCE 73-REC (PDF) ↗</a> <a href="live.html" class="btn btn-outline btn-sm" style="font-size:12px; text-decoration:none;">Horloge des 60 jours ↗</a>'
+                links: "<a href=\"viewer.html?file=assets/docs/observations-reponse-canada-sem26003.pdf\" class=\"btn btn-primary btn-sm\" style=\"font-size:12px; text-decoration:none;\">Observations du 17 oct. (PDF) <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a> <a href=\"viewer.html?file=assets/docs/72-rsp_fr.pdf\" class=\"btn btn-outline btn-sm\" style=\"font-size:12px; text-decoration:none;\">Réponse Canada 72-RSP (PDF) <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a> <a href=\"viewer.html?file=assets/docs/73-rec_fr.pdf\" class=\"btn btn-outline btn-sm\" style=\"font-size:12px; text-decoration:none;\">Accusé CCE 73-REC (PDF) <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a> <a href=\"live.html\" class=\"btn btn-outline btn-sm\" style=\"font-size:12px; text-decoration:none;\">Horloge des 60 jours <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a>"
               },
               5: {
                 badge: "Étape 5 sur 5 · Étape subséquente (Article 24.28(2)-(5) ACEUM)",
                 title: "Vote du Conseil ministériel trinational & Élaboration du Dossier factuel indépendant",
                 desc: "Sur recommandation du Secrétariat, le Conseil de la CCE (États-Unis, Mexique, Canada) vote sur l'ouverture d'un Dossier factuel complet (un vote d'au moins deux Parties sur trois suffit). Le Secrétariat mène alors une enquête scientifique et juridique indépendante dont le rapport final est rendu public.",
-                links: '<a href="agir.html" class="btn btn-primary btn-sm" style="font-size:12px; text-decoration:none;">Comment appuyer la démarche ↗</a>'
+                links: "<a href=\"agir.html\" class=\"btn btn-primary btn-sm\" style=\"font-size:12px; text-decoration:none;\">Comment appuyer la démarche <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a>"
               }
             };
             function selectAceumStep(num, btn) {
               var d = ACEUM_STEPS_DATA[num];
               if (!d) return;
-              document.getElementById('aceum-step-badge').textContent = d.badge;
+              (window.WGIcons ? window.WGIcons.setLabel(document.getElementById('aceum-step-badge'), d.badge) : document.getElementById('aceum-step-badge').textContent = d.badge);
               document.getElementById('aceum-step-title').textContent = d.title;
               document.getElementById('aceum-step-desc').textContent = d.desc;
               document.getElementById('aceum-step-links').innerHTML = d.links;
@@ -1154,7 +1156,7 @@
               <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#3b82f6; margin-bottom:4px;">Fixité probatoire · WebCrypto API (SHA-256)</div>
               <h3 style="margin:0; font-size:1.15rem; color:var(--text);">Vérificateur d'authenticité SHA-256 des pièces déposées</h3>
             </div>
-            <a href="tracabilite.html" style="font-size:12px; font-weight:700; color:#3b82f6; text-decoration:none;">Charte 07 (Traçabilité) →</a>
+            <a href="tracabilite.html" style="font-size:12px; font-weight:700; color:#3b82f6; text-decoration:none;">Charte 07 (Traçabilité) <svg class="wg-inline-icon wg-icon" data-wg-icon="arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </div>
           <p style="font-size:0.86rem; color:var(--text-muted); margin:0 0 14px; line-height:1.55;">
             Vérifiez instantanément dans votre navigateur (via <code>crypto.subtle.digest</code>, sans aucun envoi serveur) qu'un PDF téléchargé ou hébergé correspond bit pour bit à l'empreinte cryptographique originale versée au dossier <strong>SEM-26-003</strong> :
@@ -1165,7 +1167,7 @@
             <button type="button" onclick="verifyServerPdfSha256('assets/docs/73-rec_fr.pdf')" style="padding:6px 12px; border-radius:8px; font-size:12px; font-weight:700; border:1px solid rgba(59,130,246,0.45); background:rgba(37,99,235,0.12); color:var(--text); cursor:pointer;">Vérifier : Accusé CCE (73-REC)</button>
             <button type="button" onclick="verifyServerPdfSha256('assets/docs/26-2-det2_fr.pdf')" style="padding:6px 12px; border-radius:8px; font-size:12px; font-weight:700; border:1px solid rgba(59,130,246,0.45); background:rgba(37,99,235,0.12); color:var(--text); cursor:pointer;">Vérifier : Décision 26-2-DET2</button>
             <label style="padding:6px 12px; border-radius:8px; font-size:12px; font-weight:700; border:1px dashed rgba(16,185,129,0.65); background:rgba(16,185,129,0.12); color:var(--accent); cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
-              <span style="display:inline-flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Glisser / Choisir un PDF local</span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="folder-open" focusable="false"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg> Glisser / Choisir un PDF local</span>
               <input type="file" accept=".pdf" onchange="verifyLocalFileSha256(this.files[0])" style="display:none;">
             </label>
           </div>
@@ -1201,7 +1203,7 @@
                 box.style.borderColor = '#10b981';
                 var title = document.createElement('div');
                 title.style.cssText = 'color:var(--accent); font-weight:800; margin-bottom:4px;';
-                title.textContent = '✔ INTÉGRITÉ CRYPTOGRAPHIQUE CERTIFIÉE CONFORME (SHA-256)';
+                (window.WGIcons ? window.WGIcons.setLabel(title, '✔ INTÉGRITÉ CRYPTOGRAPHIQUE CERTIFIÉE CONFORME (SHA-256)') : title.textContent = '✔ INTÉGRITÉ CRYPTOGRAPHIQUE CERTIFIÉE CONFORME (SHA-256)');
                 box.appendChild(title);
 
                 var pieceDiv = document.createElement('div');
@@ -1213,7 +1215,7 @@
 
                 var hashDiv = document.createElement('div');
                 var strongH = document.createElement('strong');
-                strongH.textContent = 'Empreinte SHA-256 : ';
+                (window.WGIcons ? window.WGIcons.setLabel(strongH, 'Empreinte SHA-256 : ') : strongH.textContent = 'Empreinte SHA-256 : ');
                 hashDiv.appendChild(strongH);
                 var spanH = document.createElement('span');
                 spanH.style.cssText = 'color:var(--accent); font-weight:700;';
@@ -1224,12 +1226,12 @@
                 box.style.borderColor = '#f59e0b';
                 var title = document.createElement('div');
                 title.style.cssText = 'color:#d97706; font-weight:800; margin-bottom:4px;';
-                title.textContent = 'ℹ EMPREINTE SHA-256 CALCULÉE (' + safeLabel + ')';
+                (window.WGIcons ? window.WGIcons.setLabel(title, 'ℹ EMPREINTE SHA-256 CALCULÉE (' + safeLabel + ')') : title.textContent = 'ℹ EMPREINTE SHA-256 CALCULÉE (' + safeLabel + ')');
                 box.appendChild(title);
 
                 var hashDiv = document.createElement('div');
                 var strongH = document.createElement('strong');
-                strongH.textContent = 'Empreinte SHA-256 : ';
+                (window.WGIcons ? window.WGIcons.setLabel(strongH, 'Empreinte SHA-256 : ') : strongH.textContent = 'Empreinte SHA-256 : ');
                 hashDiv.appendChild(strongH);
                 hashDiv.appendChild(document.createTextNode(safeHash));
                 box.appendChild(hashDiv);
@@ -1237,7 +1239,7 @@
             }
             async function verifyServerPdfSha256(path) {
               var box = document.getElementById('sha256-result-box');
-              if (box) box.textContent = 'Calcul cryptographique SHA-256 en cours sur ' + path + '...';
+              if (box) (window.WGIcons ? window.WGIcons.setLabel(box, 'Calcul cryptographique SHA-256 en cours sur ' + path + '...') : box.textContent = 'Calcul cryptographique SHA-256 en cours sur ' + path + '...');
               try {
                 var res = await fetch(path);
                 var buf = await res.arrayBuffer();
@@ -1280,13 +1282,13 @@
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
             <a href="bgv.html" class="portal-doc-item" style="margin:0; padding:0.55rem 0.9rem; display:inline-flex; align-items:center; gap:0.4rem; width:auto; border-color:var(--accent); background:rgba(16,185,129,0.1);">
-              <span class="portal-doc-name" style="margin:0; font-size:0.8rem; color:var(--accent); font-weight:700;">Lire les 24 réponses et mon analyse (/bgv) ↗</span>
+              <span class="portal-doc-name" style="margin:0; font-size:0.8rem; color:var(--accent); font-weight:700;">Lire les 24 réponses et mon analyse (/bgv) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
             </a>
             <a href="viewer.html?file=assets/docs/petition-546-cedd-bvg.pdf" class="portal-doc-item" style="margin:0; padding:0.55rem 0.9rem; display:inline-flex; align-items:center; gap:0.4rem; width:auto;">
-              <span class="portal-doc-name" style="margin:0; font-size:0.8rem;">Consulter la Pétition fédérale n° 0546 (PDF) ↗</span>
+              <span class="portal-doc-name" style="margin:0; font-size:0.8rem;">Consulter la Pétition fédérale n° 0546 (PDF) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
             </a>
             <a href="viewer.html?file=assets/docs/observations-reponse-canada-sem26003.pdf" class="portal-doc-item" style="margin:0; padding:0.55rem 0.9rem; display:inline-flex; align-items:center; gap:0.4rem; width:auto;">
-              <span class="portal-doc-name" style="margin:0; font-size:0.8rem;">Lire la réfutation intégrale du 17 oct. 2026 (PDF) ↗</span>
+              <span class="portal-doc-name" style="margin:0; font-size:0.8rem;">Lire la réfutation intégrale du 17 oct. 2026 (PDF) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
             </a>
           </div>
         </article>
@@ -1368,8 +1370,8 @@
               if (!out || !navigator.clipboard) return;
               navigator.clipboard.writeText(out.textContent).then(function() {
                 var old = btn.textContent;
-                btn.textContent = '✓ Copié !';
-                setTimeout(function() { btn.textContent = old; }, 2000);
+                (window.WGIcons ? window.WGIcons.setLabel(btn, '✓ Copié !') : btn.textContent = '✓ Copié !');
+                setTimeout(function() { (window.WGIcons ? window.WGIcons.setLabel(btn, old) : btn.textContent = old); }, 2000);
               });
             }
           </script>
@@ -1380,51 +1382,51 @@
           <p>L'ensemble des pièces versées au dossier international est consultable en libre accès sous formats numériques ouverts :</p>
           <div class="portal-docs-list">
             <a href="viewer.html?file=assets/docs/89-pp_fr.pdf" class="portal-doc-item" style="border-color: #10b981; background: rgba(16, 185, 129, 0.16);">
-              <span class="portal-doc-name" style="color: var(--accent); font-weight: 800;">Notification officielle CCE — Art. 24.27(4)(a) (89-pp_fr.pdf · 25 nov. 2026) ↗</span>
+              <span class="portal-doc-name" style="color: var(--accent); font-weight: 800;">Notification officielle CCE — Art. 24.27(4)(a) (89-pp_fr.pdf · 25 nov. 2026) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
               <span class="portal-doc-desc">Décision de 13 pages signée par Paolo Solano rejetant l'exception procédurale du Canada (pétition BVG 0546), constatant que le délai de 60 jours est écoulé et sommant Ottawa de présenter le reste de sa réponse officielle sur le fond.</span>
             </a>
             <a href="viewer.html?file=assets/docs/observations-reponse-canada-sem26003.pdf" class="portal-doc-item" style="border-color: rgba(34, 197, 94, 0.8); background: rgba(34, 197, 94, 0.12);">
-              <span class="portal-doc-name" style="color: var(--accent); font-weight: 700;">Observations de l'auteur sur la réponse du Canada (17 oct. 2026) ↗</span>
+              <span class="portal-doc-name" style="color: var(--accent); font-weight: 700;">Observations de l'auteur sur la réponse du Canada (17 oct. 2026) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
               <span class="portal-doc-desc">Mémoire formel de William Guindon réfutant la demande de clôture du Canada : 7 points démontrant que la pétition BVG ne constitue pas une procédure judiciaire/administrative et que la réponse du Canada ne mentionne aucune mesure d'application fédérale.</span>
             </a>
             <a href="viewer.html?file=assets/docs/72-rsp_fr.pdf" class="portal-doc-item" style="border-color: rgba(34, 197, 94, 0.6); background: rgba(34, 197, 94, 0.08);">
-              <span class="portal-doc-name" style="color: var(--accent);">Réponse officielle du Canada (72-rsp_fr.pdf) ↗</span>
+              <span class="portal-doc-name" style="color: var(--accent);">Réponse officielle du Canada (72-rsp_fr.pdf) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
               <span class="portal-doc-desc">Réponse de la Partie demandant de mettre fin à la communication SEM-26-003 en invoquant la Pétition 546 (16 oct. 2026).</span>
             </a>
             <a href="viewer.html?file=assets/docs/73-rec_fr.pdf" class="portal-doc-item" style="border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.04);">
-              <span class="portal-doc-name" style="color: var(--accent);">Accusé de réception formel CCE (73-rec_fr.pdf) ↗</span>
+              <span class="portal-doc-name" style="color: var(--accent);">Accusé de réception formel CCE (73-rec_fr.pdf) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
               <span class="portal-doc-desc">Lettre officielle de Paolo Solano (CCE) accusant réception et annonçant l'examen sous l'art. 24.28 (16 oct. 2026).</span>
             </a>
             <a href="viewer.html?file=assets/docs/petition-546-cedd-bvg.pdf" class="portal-doc-item" style="border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.04);">
-              <span class="portal-doc-name" style="color: var(--accent);">Pétition 0546 &amp; Accusé officiel CEDD / BVG (7 p.) ↗</span>
+              <span class="portal-doc-name" style="color: var(--accent);">Pétition 0546 &amp; Accusé officiel CEDD / BVG (7 p.) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
               <span class="portal-doc-desc">Accusé de réception officiel de la directrice de liaison du BVG (13 juil. 2026) et formulaire intégral de la pétition environnementale transmise aux ministres d'ECCC et du MPO (échéance 10 nov. 2026).</span>
             </a>
             <a href="https://archive.org/details/sem-26-003-canada-response" target="_blank" rel="noopener noreferrer" class="portal-doc-item" style="border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.04);">
-              <span class="portal-doc-name" style="color: var(--accent);">Miroir Internet Archive · Réponse Canada (72-RSP) &amp; CCE (73-REC) ↗</span>
+              <span class="portal-doc-name" style="color: var(--accent);">Miroir Internet Archive · Réponse Canada (72-RSP) &amp; CCE (73-REC) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
               <span class="portal-doc-desc">Dépôt permanent pérenne certifié sur Archive.org avec versions bilingues FR/EN et archive BitTorrent.</span>
             </a>
             <a href="viewer.html?file=assets/docs/26-2-det2_fr.pdf" class="portal-doc-item">
-              <span class="portal-doc-name">Détermination positive CCE (26-2-det2_fr.pdf) ↗</span>
+              <span class="portal-doc-name">Détermination positive CCE (26-2-det2_fr.pdf) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
               <span class="portal-doc-desc">Décision formelle du Secrétariat ordonnant la réponse du Canada (17 août 2026).</span>
             </a>
             <a href="viewer.html?file=assets/docs/26-3-rsub_fr_redacted.pdf" class="portal-doc-item">
-              <span class="portal-doc-name">Communication révisée (26-3-rsub_fr_redacted.pdf) ↗</span>
+              <span class="portal-doc-name">Communication révisée (26-3-rsub_fr_redacted.pdf) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
               <span class="portal-doc-desc">Mémoire juridique consolidé de 15 pages de William Guindon devant la CCE.</span>
             </a>
             <a href="dossier-journalistes.html" class="portal-doc-item">
-              <span class="portal-doc-name">Explorateur des 222 pièces probatoires ↗</span>
+              <span class="portal-doc-name">Explorateur des 222 pièces probatoires <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
               <span class="portal-doc-desc">Archive intégrale des preuves scientifiques, analyses d'eau, cartes et démarches administratives.</span>
             </a>
             <a href="llms-full.txt" class="portal-doc-item">
-              <span class="portal-doc-name">Corpus textuel intégral (llms-full.txt) ↗</span>
+              <span class="portal-doc-name">Corpus textuel intégral (llms-full.txt) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
               <span class="portal-doc-desc">Base documentaire brute complète optimisée pour les modèles de langage et agents IA.</span>
             </a>
             <a href="live.html" class="portal-doc-item">
-              <span class="portal-doc-name">Compte à rebours légal du 16 octobre 2026 ↗</span>
+              <span class="portal-doc-name">Compte à rebours légal du 16 octobre 2026 <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
               <span class="portal-doc-desc">Horloge temps réel décomptant l'échéance internationale de réponse du gouvernement fédéral.</span>
             </a>
             <a href="https://www.canada.ca/fr/verificateur-general/petitions-environnementales/catalogue-des-petitions-environnementales/15-546-petiton-202606-application-lois-environnementales-federales-site-stablex-blainville-loi-peches-habitats-aquatiques-oiseaux-migrateurs-especes-susceptibles-etre-concernees.html" target="_blank" rel="noopener noreferrer" class="portal-doc-item">
-              <span class="portal-doc-name">Pétition 546 · Vérificateur général du Canada ↗</span>
+              <span class="portal-doc-name">Pétition 546 · Vérificateur général du Canada <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
               <span class="portal-doc-desc">Pétition environnementale officielle no 546 déposée auprès du Commissaire à l'environnement.</span>
             </a>
           </div>
@@ -1438,7 +1440,7 @@
               <h3 style="margin: 0; font-size: 1.25rem; color: var(--text);">Réseaux sociaux officiels de la Commission de coopération environnementale</h3>
             </div>
             <a href="https://linktr.ee/CEC_social" target="_blank" rel="noopener noreferrer" class="portal-btn" style="font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-              <span>Linktree officiel (CEC_social) ↗</span>
+              <span>Linktree officiel (CEC_social) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
             </a>
           </div>
           <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0 0 16px; line-height: 1.55;">
@@ -1454,15 +1456,15 @@
               <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem;">
                 <a href="https://facebook.com/CCEconnexion" target="_blank" rel="noopener noreferrer" style="color: var(--text); text-decoration: none; display: flex; align-items: center; justify-content: space-between;">
                   <span>Facebook : <strong>CCEconnexion</strong></span>
-                  <span style="color: var(--accent);">↗</span>
+                  <span style="color: var(--accent);"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
                 </a>
                 <a href="https://x.com/CCE_Francais" target="_blank" rel="noopener noreferrer" style="color: var(--text); text-decoration: none; display: flex; align-items: center; justify-content: space-between;">
                   <span>X (Twitter) : <strong>@CCE_Francais</strong></span>
-                  <span style="color: var(--accent);">↗</span>
+                  <span style="color: var(--accent);"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
                 </a>
                 <a href="https://instagram.com/cceameriquedunord" target="_blank" rel="noopener noreferrer" style="color: var(--text); text-decoration: none; display: flex; align-items: center; justify-content: space-between;">
                   <span>Instagram : <strong>@cceameriquedunord</strong></span>
-                  <span style="color: var(--accent);">↗</span>
+                  <span style="color: var(--accent);"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
                 </a>
               </div>
             </div>
@@ -1470,20 +1472,20 @@
             <!-- Bloc Trilingue / International -->
             <div style="background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px; border-top: 3px solid #3b82f6;">
               <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #3b82f6; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-                <span>🌐 Trilingue · Institutionnel</span>
+                <span><svg class="wg-inline-icon wg-icon" data-wg-icon="globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> Trilingue · Institutionnel</span>
               </div>
               <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem;">
                 <a href="https://www.linkedin.com/company/commission-for-environmental-cooperation-of-north-america/" target="_blank" rel="noopener noreferrer" style="color: var(--text); text-decoration: none; display: flex; align-items: center; justify-content: space-between;">
                   <span>LinkedIn : <strong>Commission (CEC)</strong></span>
-                  <span style="color: #3b82f6;">↗</span>
+                  <span style="color: #3b82f6;"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
                 </a>
                 <a href="https://www.youtube.com/cecweb" target="_blank" rel="noopener noreferrer" style="color: var(--text); text-decoration: none; display: flex; align-items: center; justify-content: space-between;">
                   <span>YouTube : <strong>@cecweb</strong></span>
-                  <span style="color: #3b82f6;">↗</span>
+                  <span style="color: #3b82f6;"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
                 </a>
                 <a href="https://linktr.ee/CEC_social" target="_blank" rel="noopener noreferrer" style="color: var(--text); text-decoration: none; display: flex; align-items: center; justify-content: space-between;">
                   <span>Linktree : <strong>@CEC_social</strong></span>
-                  <span style="color: #3b82f6;">↗</span>
+                  <span style="color: #3b82f6;"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
                 </a>
               </div>
             </div>
@@ -1496,15 +1498,15 @@
               <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem;">
                 <a href="https://facebook.com/CECconnect" target="_blank" rel="noopener noreferrer" style="color: var(--text); text-decoration: none; display: flex; align-items: center; justify-content: space-between;">
                   <span>Facebook : <strong>CECconnect</strong></span>
-                  <span style="color: var(--text-muted);">↗</span>
+                  <span style="color: var(--text-muted);"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
                 </a>
                 <a href="https://x.com/CECweb" target="_blank" rel="noopener noreferrer" style="color: var(--text); text-decoration: none; display: flex; align-items: center; justify-content: space-between;">
                   <span>X (Twitter) : <strong>@CECweb</strong></span>
-                  <span style="color: var(--text-muted);">↗</span>
+                  <span style="color: var(--text-muted);"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
                 </a>
                 <a href="https://instagram.com/cecnorthamerica" target="_blank" rel="noopener noreferrer" style="color: var(--text); text-decoration: none; display: flex; align-items: center; justify-content: space-between;">
                   <span>Instagram : <strong>@cecnorthamerica</strong></span>
-                  <span style="color: var(--text-muted);">↗</span>
+                  <span style="color: var(--text-muted);"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
                 </a>
               </div>
             </div>
@@ -1517,15 +1519,15 @@
               <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem;">
                 <a href="https://facebook.com/CCAconecta" target="_blank" rel="noopener noreferrer" style="color: var(--text); text-decoration: none; display: flex; align-items: center; justify-content: space-between;">
                   <span>Facebook : <strong>CCAconecta</strong></span>
-                  <span style="color: var(--text-muted);">↗</span>
+                  <span style="color: var(--text-muted);"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
                 </a>
                 <a href="https://x.com/CCA_Espanol" target="_blank" rel="noopener noreferrer" style="color: var(--text); text-decoration: none; display: flex; align-items: center; justify-content: space-between;">
                   <span>X (Twitter) : <strong>@CCA_Espanol</strong></span>
-                  <span style="color: var(--text-muted);">↗</span>
+                  <span style="color: var(--text-muted);"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
                 </a>
                 <a href="https://instagram.com/ccaamericadelnorte" target="_blank" rel="noopener noreferrer" style="color: var(--text); text-decoration: none; display: flex; align-items: center; justify-content: space-between;">
                   <span>Instagram : <strong>@ccaamericadelnorte</strong></span>
-                  <span style="color: var(--text-muted);">↗</span>
+                  <span style="color: var(--text-muted);"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
                 </a>
               </div>
             </div>

@@ -94,7 +94,7 @@ function showCollabToast(msg) {
     toast.className = 'wg-collab-toast';
     document.body.appendChild(toast);
   }
-  toast.textContent = msg;
+  (window.WGIcons ? window.WGIcons.setLabel(toast, msg) : toast.textContent = msg);
   toast.classList.add('visible');
   clearTimeout(toast._timer);
   toast._timer = setTimeout(() => {
@@ -333,9 +333,7 @@ function createRemoteCursorElement(peerId, color, name) {
   el.id = 'wg-cursor-' + peerId;
   el.className = 'wg-collab-cursor';
   el.innerHTML = `
-    <svg class="wg-collab-cursor-svg" viewBox="0 0 24 24" fill="none">
-      <path d="M5.65 2.14a1 1 0 0 0-1.28 1.28l5.24 16.3a1 1 0 0 0 1.84.1l3.32-6.64 6.64-3.32a1 1 0 0 0-.1-1.84L5.65 2.14z" fill="${color}" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
-    </svg>
+    <svg class="wg-collab-cursor-svg wg-icon" viewBox="0 0 24 24" fill="none" data-wg-icon="cursor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m4 3 7 18 3-7 7-3L4 3Z"/></svg>
     <div class="wg-collab-cursor-badge" style="background-color: ${color};">${name}</div>
   `;
   document.body.appendChild(el);
@@ -368,7 +366,7 @@ function updateRemoteCursorPosition(peerId, data) {
     peer.color = color;
     const badge = peer.el.querySelector('.wg-collab-cursor-badge');
     if (badge) {
-      badge.textContent = name;
+      (window.WGIcons ? window.WGIcons.setLabel(badge, name) : badge.textContent = name);
       badge.style.backgroundColor = color;
     }
     const path = peer.el.querySelector('path');
@@ -414,8 +412,8 @@ function updatePeerCountUI() {
   const miniLabel = document.getElementById('wg-collab-mini-count');
   const count = state.peers.size;
   const txt = count === 0 ? 'En attente de pairs...' : (count === 1 ? '1 pair connecté' : `${count} pairs connectés`);
-  if (label) label.textContent = txt;
-  if (miniLabel) miniLabel.textContent = count === 0 ? 'En direct' : `${count} connecté${count > 1 ? 's' : ''}`;
+  if (label) (window.WGIcons ? window.WGIcons.setLabel(label, txt) : label.textContent = txt);
+  if (miniLabel) (window.WGIcons ? window.WGIcons.setLabel(miniLabel, count === 0 ? 'En direct' : `${count} connecté${count > 1 ? 's' : ''}`) : miniLabel.textContent = count === 0 ? 'En direct' : `${count} connecté${count > 1 ? 's' : ''}`);
 }
 
 /**
@@ -438,11 +436,11 @@ function renderCollabBar(roomId) {
       </button>
       <span id="wg-collab-peers-count" style="font-size:11px; opacity:0.85;">Connexion P2P...</span>
       <button type="button" id="btn-collab-copy-link" class="wg-collab-btn" title="Copier le lien d'invitation secret">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="copy" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
         <span>Inviter</span>
       </button>
       <button type="button" id="btn-collab-leave" class="wg-collab-btn-stop" title="Arrêter complètement la collaboration et rétablir le mode privé">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path><line x1="12" y1="2" x2="12" y2="12"></line></svg>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="power" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
         <span>Arrêter</span>
       </button>
       <button type="button" id="btn-collab-minimize" class="wg-collab-btn-icon" title="Réduire la barre pour dégager les contrôles du document">_</button>
@@ -452,7 +450,7 @@ function renderCollabBar(roomId) {
     <div class="wg-collab-bar-collapsed" title="Cliquer pour afficher les contrôles de collaboration">
       <span class="wg-collab-status-dot"></span>
       <span id="wg-collab-mini-count" style="font-size:11px; font-weight:700;">En direct</span>
-      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="18 15 12 9 6 15"></polyline></svg>
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="chevron-up" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
     </div>
   `;
   document.body.appendChild(bar);
@@ -466,7 +464,7 @@ function renderCollabBar(roomId) {
       state.color = getConsistentColor(state.name);
       try { localStorage.setItem('wg_collab_username', state.name); } catch (_) {}
       const label = document.getElementById('wg-collab-my-name');
-      if (label) label.textContent = state.name;
+      if (label) (window.WGIcons ? window.WGIcons.setLabel(label, state.name) : label.textContent = state.name);
       showCollabToast(`Nom mis à jour : ${state.name}`);
     }
   });

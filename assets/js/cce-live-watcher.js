@@ -81,7 +81,7 @@
       pill.id = 'cce-live-update-badge';
       pill.href = '/live.html';
       pill.setAttribute('style', 'display:inline-flex; align-items:center; gap:5px; background:#ecfdf5; border:1px solid #10b981; color:#065f46; font-size:11px; font-weight:700; padding:2px 8px; border-radius:12px; margin-left:8px; text-decoration:none; white-space:nowrap; flex-shrink:0; animation:pulse 2s infinite;');
-      if (!document.getElementById('cce-live-badge-css')) { const st = document.createElement('style'); st.id = 'cce-live-badge-css'; st.textContent = '@media (max-width: 900px){#cce-live-update-badge{display:none !important;}}'; document.head.appendChild(st); }
+      if (!document.getElementById('cce-live-badge-css')) { const st = document.createElement('style'); st.id = 'cce-live-badge-css'; (window.WGIcons ? window.WGIcons.setLabel(st, '@media (max-width: 900px){#cce-live-update-badge{display:none !important;}}') : st.textContent = '@media (max-width: 900px){#cce-live-update-badge{display:none !important;}}'); document.head.appendChild(st); }
       pill.innerHTML = `<span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#10b981;margin-right:5px;" aria-hidden="true"></span>Mise à jour CCE</span> <span style="text-decoration:underline;">Consulter →</span>`;
 
       const rightArea = topbar.querySelector('.site-deadline-right');

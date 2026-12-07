@@ -1162,14 +1162,14 @@
     for (const [key, doc] of Object.entries(DOCS_CATALOG)) {
       if (safePath === doc.file || safePath.includes(key)) {
         dom.docSelect.value = key;
-        if (dom.badge) dom.badge.textContent = doc.badge;
+        if (dom.badge) (window.WGIcons ? window.WGIcons.setLabel(dom.badge, doc.badge) : dom.badge.textContent = doc.badge);
         document.title = `${doc.title} — Lecteur Officiel · William Guindon`;
         updateNativeViewerLink();
         return;
       }
     }
     // Document externe ou archive probatoire
-    if (dom.badge) dom.badge.textContent = "Archive Probatoire";
+    if (dom.badge) (window.WGIcons ? window.WGIcons.setLabel(dom.badge, "Archive Probatoire") : dom.badge.textContent = "Archive Probatoire");
     const filename = decodeURIComponent(safePath.split('/').pop() || 'Document PDF');
     document.title = `${filename} — Lecteur Officiel · William Guindon`;
 
@@ -1252,7 +1252,7 @@
       state.totalPages = state.pdfDoc.numPages;
       state.currentPage = Math.min(Math.max(1, startPage), state.totalPages);
 
-      if (dom.labelTotalPages) dom.labelTotalPages.textContent = `/ ${state.totalPages}`;
+      if (dom.labelTotalPages) (window.WGIcons ? window.WGIcons.setLabel(dom.labelTotalPages, `/ ${state.totalPages}`) : dom.labelTotalPages.textContent = `/ ${state.totalPages}`);
       if (dom.inputPage) {
         dom.inputPage.value = state.currentPage;
         dom.inputPage.max = state.totalPages;
@@ -1299,7 +1299,7 @@
 
         const iconCircle = document.createElement('div');
         iconCircle.style.cssText = 'width: 58px; height: 58px; border-radius: 50%; background: rgba(220, 38, 38, 0.1); color: #dc2626; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;';
-        iconCircle.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>';
+        iconCircle.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="alert-circle" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>';
 
         const h3 = document.createElement('h3');
         h3.style.cssText = 'margin: 0 0 8px 0; font-size: 1.25rem; font-weight: 700; color: #064e3b;';
@@ -1317,7 +1317,7 @@
         dlBtn.download = fileName;
         dlBtn.className = 'btn';
         dlBtn.style.cssText = 'display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 9px 18px; border-radius: 8px; background: #064e3b; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.88rem;';
-        dlBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>';
+        dlBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="download" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>';
         const dlSpan = document.createElement('span');
         dlSpan.textContent = L10N.errDownload(fileName);
         dlBtn.appendChild(dlSpan);
@@ -1326,7 +1326,7 @@
         retryBtn.type = 'button';
         retryBtn.className = 'btn';
         retryBtn.style.cssText = 'display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 9px 18px; border-radius: 8px; background: var(--surface, #f4f4f4); border: 1px solid var(--border, #cbd7cf); color: var(--text, #111); cursor: pointer; font-weight: 600; font-size: 0.88rem;';
-        retryBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>';
+        retryBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="refresh" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>';
         const retrySpan = document.createElement('span');
         retrySpan.textContent = L10N.retry;
         retryBtn.appendChild(retrySpan);
@@ -1387,7 +1387,7 @@
       restoreBtn.style.display = 'none';
       restoreBtn.title = 'Afficher la traduction de cette page';
       restoreBtn.innerHTML = `
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="globe" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
         <span>Traduction (EN)</span>
       `;
       restoreBtn.addEventListener('click', () => {
@@ -1797,7 +1797,7 @@
 
     // Mettre à jour le libellé IA
     if (dom.viewerAiCurrentPageLabel) {
-      dom.viewerAiCurrentPageLabel.textContent = `Page ${pageNum}`;
+      (window.WGIcons ? window.WGIcons.setLabel(dom.viewerAiCurrentPageLabel, `Page ${pageNum}`) : dom.viewerAiCurrentPageLabel.textContent = `Page ${pageNum}`);
     }
 
     // Mettre en évidence la vignette correspondante
@@ -1832,7 +1832,7 @@
 
       const label = document.createElement('div');
       label.className = 'thumb-label';
-      label.textContent = `Page ${i}`;
+      (window.WGIcons ? window.WGIcons.setLabel(label, `Page ${i}`) : label.textContent = `Page ${i}`);
 
       card.appendChild(canvasWrap);
       card.appendChild(label);
@@ -2031,8 +2031,8 @@
         <tr><td class="label">Date :</td><td class="value">${info.CreationDate ? formatPDFDate(info.CreationDate) : escapeHTML(doc.date)}</td></tr>
         <tr><td class="label">Licence / Statut :</td><td class="value">${licenseBadge}</td></tr>
         ${sha ? `<tr><td class="label">SHA-256 :</td><td class="value"><code style="font-size:11px; word-break:break-all; background:rgba(0,0,0,0.06); padding:2px 4px; border-radius:3px;">${escapeHTML(sha)}</code></td></tr>` : ''}
-        ${doc.key && DOCS_CATALOG[doc.key] ? `<tr><td class="label">Miroir Git (Raw) :</td><td class="value"><a href="https://raw.githubusercontent.com/Bwillou1/WilliamGuindon/main/${DOCS_CATALOG[doc.key].file}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:700;">Ouvrir la copie certifiée Git ↗</a></td></tr>` : ''}
-        <tr><td class="label">Fichier :</td><td class="value"><a href="${state.currentFile}" download style="color:var(--accent); font-weight:700;">Télécharger le binaire original ↗</a></td></tr>
+        ${doc.key && DOCS_CATALOG[doc.key] ? `<tr><td class="label">Miroir Git (Raw) :</td><td class="value"><a href="https://raw.githubusercontent.com/Bwillou1/WilliamGuindon/main/${DOCS_CATALOG[doc.key].file}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:700;">Ouvrir la copie certifiée Git <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></td></tr>` : ''}
+        <tr><td class="label">Fichier :</td><td class="value"><a href="${state.currentFile}" download style="color:var(--accent); font-weight:700;">Télécharger le binaire original <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></td></tr>
       `;
       dom.docMetaTable.innerHTML = html;
     } catch (e) {
@@ -2180,9 +2180,11 @@
       dom.findbarCount.style.color = (total === 0 && state.searchQuery) ? '#ef4444' : 'var(--text-muted)';
     }
     if (dom.searchCountLabel) {
-      dom.searchCountLabel.textContent = total === 0 
+      (window.WGIcons ? window.WGIcons.setLabel(dom.searchCountLabel, total === 0
         ? (state.searchQuery ? '0 résultat' : '0 résultat')
-        : `${current} / ${total} résultat${total > 1 ? 's' : ''}`;
+        : `${current} / ${total} résultat${total > 1 ? 's' : ''}`) : dom.searchCountLabel.textContent = total === 0
+        ? (state.searchQuery ? '0 résultat' : '0 résultat')
+        : `${current} / ${total} résultat${total > 1 ? 's' : ''}`);
     }
   }
 
@@ -2210,7 +2212,7 @@
     }
 
     if (dom.findbarCount) dom.findbarCount.textContent = '...';
-    if (dom.searchCountLabel) dom.searchCountLabel.textContent = 'Recherche en cours...';
+    if (dom.searchCountLabel) (window.WGIcons ? window.WGIcons.setLabel(dom.searchCountLabel, 'Recherche en cours...') : dom.searchCountLabel.textContent = 'Recherche en cours...');
     if (dom.searchResultsList) dom.searchResultsList.innerHTML = '';
     state.searchResults = [];
     state.currentSearchIndex = -1;
@@ -2656,9 +2658,9 @@
       return;
     }
     const pageNum = state.currentPage || 1;
-    if (dom.translationPageBadge) dom.translationPageBadge.textContent = `Page ${pageNum}`;
+    if (dom.translationPageBadge) (window.WGIcons ? window.WGIcons.setLabel(dom.translationPageBadge, `Page ${pageNum}`) : dom.translationPageBadge.textContent = `Page ${pageNum}`);
     if (dom.translationStatus) {
-      dom.translationStatus.innerHTML = `<span style="color:var(--brand-primary, #0d652d);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>Extraction du texte et traduction...</span>`;
+      dom.translationStatus.innerHTML = `<span style="color:var(--brand-primary, #0d652d);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;" aria-hidden="true" class="wg-icon" data-wg-icon="clock" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Extraction du texte et traduction...</span>`;
     }
     if (dom.translationOutput) dom.translationOutput.textContent = "Extraction et traduction du texte en cours...";
 
@@ -2671,7 +2673,7 @@
         const paragraphs = await extractStructuredPageBlocks(page);
 
         if (paragraphs.length === 0) {
-          if (dom.translationStatus) dom.translationStatus.textContent = "Aucun texte extractible sur cette page.";
+          if (dom.translationStatus) (window.WGIcons ? window.WGIcons.setLabel(dom.translationStatus, "Aucun texte extractible sur cette page.") : dom.translationStatus.textContent = "Aucun texte extractible sur cette page.");
           if (dom.translationOutput) dom.translationOutput.textContent = "Cette page ne contient pas de texte vectoriel indexé (ou est un scan d'image pur).";
           return;
         }
@@ -2695,16 +2697,16 @@
       const resultText = pageData.fluidParagraphs.join('\n\n');
       if (dom.translationOutput) dom.translationOutput.textContent = resultText;
       if (dom.translationStatus) {
-        dom.translationStatus.textContent = '';
+        (window.WGIcons ? window.WGIcons.setLabel(dom.translationStatus, '') : dom.translationStatus.textContent = '');
         const statusSpan = document.createElement('span');
         statusSpan.style.cssText = 'color:#059669; font-weight:600;';
-        statusSpan.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+        statusSpan.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;" aria-hidden="true" class="wg-icon" data-wg-icon="check" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>';
         const statusText = document.createTextNode(`Traduction de la page ${pageNum} prête (${targetLang.toUpperCase()})`);
         statusSpan.appendChild(statusText);
         dom.translationStatus.appendChild(statusSpan);
       }
     } catch (err) {
-      if (dom.translationStatus) dom.translationStatus.textContent = "Erreur lors de la traduction.";
+      if (dom.translationStatus) (window.WGIcons ? window.WGIcons.setLabel(dom.translationStatus, "Erreur lors de la traduction.") : dom.translationStatus.textContent = "Erreur lors de la traduction.");
       if (dom.translationOutput) dom.translationOutput.textContent = "Impossible d'extraire ou de traduire cette page automatiquement.";
     }
   }
@@ -2715,7 +2717,7 @@
 
     const titleSpan = document.createElement('span');
     titleSpan.className = 'translation-layer-title';
-    titleSpan.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>';
+    titleSpan.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="globe" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>';
     const titleText = document.createTextNode(`Page ${pageNum} / ${totalPages} · Traduit (${targetLang.toUpperCase()})`);
     titleSpan.appendChild(titleText);
 
@@ -2727,7 +2729,7 @@
       layoutBtn.type = 'button';
       layoutBtn.className = 'btn-layout-toggle';
       layoutBtn.title = 'Basculer entre la superposition exacte et le mode texte continu';
-      layoutBtn.textContent = isOverlay ? 'Mode texte continu' : 'Superposition exacte';
+      (window.WGIcons ? window.WGIcons.setLabel(layoutBtn, isOverlay ? 'Mode texte continu' : 'Superposition exacte') : layoutBtn.textContent = isOverlay ? 'Mode texte continu' : 'Superposition exacte');
       layoutBtn.addEventListener('click', onLayoutToggle);
       actionsDiv.appendChild(layoutBtn);
     }
@@ -2736,7 +2738,7 @@
     origBtn.type = 'button';
     origBtn.className = 'btn-toggle-original-btn';
     origBtn.title = 'Afficher la page originale en français';
-    origBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>';
+    origBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="file-pdf" focusable="false"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>';
     const origSpan = document.createElement('span');
     origSpan.textContent = 'Voir original (FR)';
     origBtn.appendChild(origSpan);
@@ -2790,7 +2792,7 @@
 
       const titleSpan = document.createElement('span');
       titleSpan.className = 'translation-layer-title';
-      titleSpan.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>';
+      titleSpan.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="globe" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>';
       const emptyTitleText = document.createTextNode(`Page ${pageNum} / ${state.totalPages} · Aucun texte détecté`);
       titleSpan.appendChild(emptyTitleText);
 
@@ -2800,7 +2802,7 @@
       origBtn.type = 'button';
       origBtn.className = 'btn-toggle-original-btn';
       origBtn.title = 'Afficher la page originale en français';
-      origBtn.textContent = 'Voir original (FR)';
+      (window.WGIcons ? window.WGIcons.setLabel(origBtn, 'Voir original (FR)') : origBtn.textContent = 'Voir original (FR)');
       origBtn.addEventListener('click', handleOriginalToggle);
       actionsDiv.appendChild(origBtn);
 
@@ -2944,7 +2946,7 @@
     loadingToolbar.className = 'translation-layer-toolbar';
     const loadingTitle = document.createElement('span');
     loadingTitle.className = 'translation-layer-title';
-    loadingTitle.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>';
+    loadingTitle.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="globe" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>';
     const loadingTitleText = document.createTextNode(`Page ${pageNum} / ${state.totalPages} · Traduction en cours...`);
     loadingTitle.appendChild(loadingTitleText);
     loadingToolbar.appendChild(loadingTitle);
@@ -3011,7 +3013,7 @@
       const errOrigBtn = document.createElement('button');
       errOrigBtn.type = 'button';
       errOrigBtn.className = 'btn-toggle-original-btn';
-      errOrigBtn.textContent = 'Voir original (FR)';
+      (window.WGIcons ? window.WGIcons.setLabel(errOrigBtn, 'Voir original (FR)') : errOrigBtn.textContent = 'Voir original (FR)');
       errOrigBtn.addEventListener('click', () => {
         const canvas = document.getElementById(`canvas-page-${pageNum}`);
         const textLayer = document.getElementById(`text-layer-${pageNum}`);
@@ -3079,7 +3081,7 @@
       const langLabel = isOfficialEn ? 'ANGLAIS (EN)' : 'ESPAGNOL (ES)';
       banner.innerHTML = `
         <div style="display:inline-flex;align-items:center;gap:6px;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="globe" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
           <strong style="color:#065f46;">Version officielle traduite ${langLabel}</strong>
         </div>
         <span style="font-size:11px;color:#047857;margin-left:8px;">Registre international officiel CCE (SEM-26-003) · Téléchargement et citations autorisés</span>
@@ -3089,7 +3091,7 @@
       const targetLang = /^[a-zA-Z]{2,5}$/.test(String(rawLang || '').trim()) ? String(rawLang).trim().toUpperCase() : 'EN';
       banner.innerHTML = `
         <div style="display:inline-flex;align-items:center;gap:6px;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="globe" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
           <strong class="js-translate-banner-title" style="color:#065f46;"></strong>
         </div>
         <span style="font-size:11px;color:#047857;margin-left:8px;">Assistance linguistique non officielle · Document probatoire source en français (copie de citation autorisée)</span>
@@ -3270,9 +3272,11 @@
     }
 
     if (dom.btnToggleDocTranslationText) {
-      dom.btnToggleDocTranslationText.textContent = state.translationMode 
+      (window.WGIcons ? window.WGIcons.setLabel(dom.btnToggleDocTranslationText, state.translationMode
+        ? "Revenir à l'original (FR)"
+        : "Traduire le document sur la page") : dom.btnToggleDocTranslationText.textContent = state.translationMode
         ? "Revenir à l'original (FR)" 
-        : "Traduire le document sur la page";
+        : "Traduire le document sur la page");
     }
 
     if (window.parent && window.parent !== window) {
@@ -3475,8 +3479,8 @@
         const header = document.createElement('div');
         header.style.cssText = 'display:flex; align-items:center; gap:6px; padding:5px 8px; cursor:pointer; font-size:12px; font-weight:600; border-radius:6px; color:var(--text);';
         header.innerHTML = `
-          <span style="font-size:9px; width:12px; text-align:center; color:var(--text-faint);">▶</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"></path></svg>
+          <span style="font-size:9px; width:12px; text-align:center; color:var(--text-faint);"><svg class="wg-inline-icon wg-icon" data-wg-icon="play" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;" class="wg-icon" data-wg-icon="folder" focusable="false"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
           <span style="flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${escapeHTML(fName)}">${escapeHTML(fName)}</span>
           <span style="font-size:10px; color:var(--accent-deep); background:var(--accent-wash); padding:1px 6px; border-radius:10px;">${total}</span>
         `;
@@ -3488,7 +3492,7 @@
           e.stopPropagation();
           const isOpen = div.classList.toggle('open');
           children.style.display = isOpen ? 'block' : 'none';
-          header.querySelector('span').textContent = isOpen ? '▼' : '▶';
+          (window.WGIcons ? window.WGIcons.setLabel(header.querySelector('span'), isOpen ? '▼' : '▶') : header.querySelector('span').textContent = isOpen ? '▼' : '▶');
         });
 
         if (isRoot && idx === 0) {
@@ -3509,10 +3513,8 @@
         item.style.cssText = 'display:flex; align-items:center; gap:6px; padding:4px 8px; cursor:pointer; font-size:11.5px; border-radius:5px; margin:1px 0; color:var(--text); transition:background 0.12s;';
         item.dataset.fileName = f.name.toLowerCase();
 
-        let svgIcon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>';
-        if (f.isPdf) {
-          svgIcon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h7"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M20 8v4"></path><line x1="8" y1="12" x2="13" y2="12"></line><line x1="8" y1="15.5" x2="12" y2="15.5"></line><line x1="8" y1="19" x2="11" y2="19"></line><circle cx="17.5" cy="17.5" r="2.75"></circle><path d="m16.2 19.9-.7 2.6 2-1.1 2 1.1-.7-2.6"></path></svg>';
-        }
+        const svgIcon = window.WGIcons ? window.WGIcons.file(f.name, 13)
+          : (f.isPdf ? '<svg class="wg-icon fmt-light-pdf" data-wg-icon="format-pdf" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h7"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M20 8v4"></path><line x1="8" y1="12" x2="13" y2="12"></line><line x1="8" y1="15.5" x2="12" y2="15.5"></line><line x1="8" y1="19" x2="11" y2="19"></line><circle cx="17.5" cy="17.5" r="2.75"></circle><path d="m16.2 19.9-.7 2.6 2-1.1 2 1.1-.7-2.6"></path></svg>' : '<svg class="wg-icon" data-wg-icon="file-text" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>');
 
         item.innerHTML = `
           <span style="display:inline-flex;align-items:center;flex-shrink:0;">${svgIcon}</span>
@@ -3537,7 +3539,7 @@
 
           if (f.isPdf) {
             loadPDF(localAssetUrl, 1);
-            if (dom.badge) dom.badge.textContent = 'Archive Probatoire';
+            if (dom.badge) (window.WGIcons ? window.WGIcons.setLabel(dom.badge, 'Archive Probatoire') : dom.badge.textContent = 'Archive Probatoire');
             document.title = `${f.name} — Lecteur Officiel · William Guindon`;
             if (window.innerWidth < 900) toggleSidebar(false);
           } else {
@@ -3593,7 +3595,7 @@
         if (DOCS_CATALOG[docKey]) {
           const doc = DOCS_CATALOG[docKey];
           loadPDF(doc.file, 1);
-          if (dom.badge) dom.badge.textContent = doc.badge;
+          if (dom.badge) (window.WGIcons ? window.WGIcons.setLabel(dom.badge, doc.badge) : dom.badge.textContent = doc.badge);
           updateNativeViewerLink();
         }
       });
@@ -4133,7 +4135,7 @@ ER  -
         translateBadge.type = 'button';
         translateBadge.setAttribute('aria-label', 'Traduire le texte sélectionné avec Google Traduction');
         translateBadge.innerHTML = `
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+          <svg viewBox="0 0 24 24" class="wg-icon" data-wg-icon="globe" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
           <span>Traduire la sélection</span>
         `;
         document.body.appendChild(translateBadge);
@@ -4648,12 +4650,12 @@ ER  -
     if (dom.licenseBadgePill) {
       dom.licenseBadgePill.classList.remove('pill-cce', 'pill-third-party');
       if (docInfo.isOriginalWork) {
-        dom.licenseBadgePill.textContent = "CC BY-NC-ND 4.0";
+        (window.WGIcons ? window.WGIcons.setLabel(dom.licenseBadgePill, "CC BY-NC-ND 4.0") : dom.licenseBadgePill.textContent = "CC BY-NC-ND 4.0");
       } else if (docInfo.isCCE) {
-        dom.licenseBadgePill.textContent = "Registre Officiel CCE";
+        (window.WGIcons ? window.WGIcons.setLabel(dom.licenseBadgePill, "Registre Officiel CCE") : dom.licenseBadgePill.textContent = "Registre Officiel CCE");
         dom.licenseBadgePill.classList.add('pill-cce');
       } else {
-        dom.licenseBadgePill.textContent = "Archive Publique · Pièce Documentaire";
+        (window.WGIcons ? window.WGIcons.setLabel(dom.licenseBadgePill, "Archive Publique · Pièce Documentaire") : dom.licenseBadgePill.textContent = "Archive Publique · Pièce Documentaire");
         dom.licenseBadgePill.classList.add('pill-third-party');
       }
     }
@@ -4673,7 +4675,7 @@ ER  -
       dom.licenseTermsCard.classList.remove('card-cce', 'card-third-party');
       if (docInfo.isOriginalWork) {
         // Mode Auteur (William Guindon)
-        if (dom.licenseTermsTitle) dom.licenseTermsTitle.textContent = "Conditions de Licence Creative Commons (CC BY-NC-ND 4.0)";
+        if (dom.licenseTermsTitle) (window.WGIcons ? window.WGIcons.setLabel(dom.licenseTermsTitle, "Conditions de Licence Creative Commons (CC BY-NC-ND 4.0)") : dom.licenseTermsTitle.textContent = "Conditions de Licence Creative Commons (CC BY-NC-ND 4.0)");
         if (dom.licenseTermsText) {
           dom.licenseTermsText.innerHTML = "Vous êtes libre de partager, copier et redistribuer ce document original rédigé par William Guindon dans tout format. Vous devez obligatoirement <strong>créditer l'auteur (William Guindon)</strong>, intégrer un lien vers la source officielle et indiquer si des modifications ont été effectuées (pas d'utilisation commerciale ni d'œuvres dérivées sans accord préalable).";
         }
@@ -4690,7 +4692,7 @@ ER  -
             dom.licenseTermsText.innerHTML += `
               <div style="margin-top:10px; padding:10px; background:rgba(14,165,233,0.08); border:1px solid rgba(14,165,233,0.3); border-radius:6px; font-size:11.5px; line-height:1.45;">
                 <strong style="color:#0284c7; display:flex; align-items:center; gap:5px; margin-bottom:4px;">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="shield-lock" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
                   Métadonnées forensiques certifiées du fichier (ECCC) :
                 </strong>
                 <div>• <strong>Fichier source Word interne :</strong> <code>${escapeHTML(docInfo.internalTitle)}</code></div>
@@ -4721,7 +4723,7 @@ ER  -
       if (docInfo.sha256) {
         dom.licenseDocHash.textContent = docInfo.sha256;
       } else {
-        dom.licenseDocHash.textContent = "Calcul de l'empreinte SHA-256 en cours...";
+        (window.WGIcons ? window.WGIcons.setLabel(dom.licenseDocHash, "Calcul de l'empreinte SHA-256 en cours...") : dom.licenseDocHash.textContent = "Calcul de l'empreinte SHA-256 en cours...");
         computeCurrentDocSha256().then(computed => {
           if (computed && dom.licenseDocHash) {
             dom.licenseDocHash.textContent = computed;
@@ -4735,9 +4737,11 @@ ER  -
     // Citation
     if (dom.licenseCitationText) dom.licenseCitationText.textContent = docInfo.citation;
     if (dom.licenseCitationLabel) {
-      dom.licenseCitationLabel.textContent = docInfo.isOriginalWork
+      (window.WGIcons ? window.WGIcons.setLabel(dom.licenseCitationLabel, docInfo.isOriginalWork
         ? "Citation Recommandée (ISO 690 / APA / Juridique) :"
-        : "Référence & Citation Recommandée :";
+        : "Référence & Citation Recommandée :") : dom.licenseCitationLabel.textContent = docInfo.isOriginalWork
+        ? "Citation Recommandée (ISO 690 / APA / Juridique) :"
+        : "Référence & Citation Recommandée :");
     }
 
     // Case à cocher
@@ -4925,7 +4929,7 @@ ER  -
   function showToast(message, isError = false) {
     if (!dom.toast) return;
     clearTimeout(toastTimer);
-    dom.toast.textContent = message;
+    (window.WGIcons ? window.WGIcons.setLabel(dom.toast, message) : dom.toast.textContent = message);
     dom.toast.style.background = isError ? '#ef4444' : '#131715';
     dom.toast.classList.add('visible');
     toastTimer = setTimeout(() => {
@@ -4975,7 +4979,7 @@ ER  -
 
   function updateHighlightsBadge() {
     if (dom.highlightsCountBadge) {
-      dom.highlightsCountBadge.textContent = state.userHighlights.length;
+      (window.WGIcons ? window.WGIcons.setLabel(dom.highlightsCountBadge, state.userHighlights.length) : dom.highlightsCountBadge.textContent = state.userHighlights.length);
     }
   }
 

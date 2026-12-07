@@ -644,6 +644,8 @@
     color: #fff;
   }
 </style>
+  <link rel="stylesheet" href="/assets/css/site-icons.css?v=20261207">
+  <script src="/assets/js/site-icons.js?v=20261207"></script>
 </head>
 <body>
 
@@ -676,9 +678,9 @@
         <p class="card-header-subtitle">Historial de los últimos 60 días en producción (1 barra = 1 día)</p>
       </div>
       <div class="date-switcher">
-        <button class="date-switcher-btn" type="button" aria-label="Période précédente" onclick="shiftDayWindow(-1)">‹</button>
+        <button class="date-switcher-btn" type="button" aria-label="Période précédente" onclick="shiftDayWindow(-1)"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg></button>
         <span id="uptimeWindowLabel">8 sept. – 6 de nov. de 2026</span>
-        <button class="date-switcher-btn" type="button" aria-label="Période suivante" onclick="shiftDayWindow(1)">›</button>
+        <button class="date-switcher-btn" type="button" aria-label="Période suivante" onclick="shiftDayWindow(1)"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
     </div>
 
@@ -701,7 +703,7 @@
     <div class="system-service-row">
       <div class="system-service-meta">
         <div class="system-service-name">
-          <div class="check-icon" aria-hidden="true">✓</div>
+          <div class="check-icon" aria-hidden="true"><svg class="wg-inline-icon wg-icon" data-wg-icon="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></div>
           <span>Site web &amp; Carnet de bord (williamguindon.me)</span>
         </div>
         <div class="uptime-percentage">99.93% disponibilité</div>
@@ -713,7 +715,7 @@
     <div class="system-service-row">
       <div class="system-service-meta">
         <div class="system-service-name">
-          <div class="check-icon" aria-hidden="true">✓</div>
+          <div class="check-icon" aria-hidden="true"><svg class="wg-inline-icon wg-icon" data-wg-icon="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></div>
           <span>Registre documentaire CCE &amp; Visionneuses PDF hors-ligne</span>
         </div>
         <div class="uptime-percentage">99.96% disponibilité</div>
@@ -725,7 +727,7 @@
     <div class="system-service-row">
       <div class="system-service-meta">
         <div class="system-service-name">
-          <div class="check-icon" aria-hidden="true">✓</div>
+          <div class="check-icon" aria-hidden="true"><svg class="wg-inline-icon wg-icon" data-wg-icon="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></div>
           <span>API Cloudflare Worker, status.json &amp; Flux RSS</span>
         </div>
         <div class="uptime-percentage">99.94% disponibilité</div>
@@ -744,9 +746,9 @@
         <p class="card-header-subtitle">Haga clic en una fecha marcada para ver la ficha del incidente</p>
       </div>
       <div class="date-switcher">
-        <button class="date-switcher-btn" type="button" aria-label="Mois précédent" onclick="prevMonth()">‹</button>
+        <button class="date-switcher-btn" type="button" aria-label="Mois précédent" onclick="prevMonth()"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg></button>
         <span id="calendarMonthLabel">Nov. de 2026</span>
-        <button class="date-switcher-btn" type="button" aria-label="Mois suivant" onclick="nextMonth()">›</button>
+        <button class="date-switcher-btn" type="button" aria-label="Mois suivant" onclick="nextMonth()"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
     </div>
 
@@ -784,7 +786,7 @@
       <div class="contact-card">
         <div>
           <div class="contact-card-header">
-            <span class="contact-card-icon" style="background:rgba(239, 68, 68, 0.15); color:var(--color-red); display:flex; align-items:center; justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+            <span class="contact-card-icon" style="background:rgba(239, 68, 68, 0.15); color:var(--color-red); display:flex; align-items:center; justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="wrench" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
             <span class="contact-card-badge">Option 1</span>
           </div>
           <h3 class="contact-card-title">Informar un problema técnico en el sitio.</h3>
@@ -792,7 +794,7 @@
         </div>
         <a href="https://github.com/Bwillou1/WilliamGuindon/issues/new?template=bogue_site.yml" target="_blank" rel="noopener noreferrer" class="contact-btn btn-bug">
           <span>Ouvrir le modèle de bogue</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" x2="21" y1="14" y2="3"></line></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
         </a>
       </div>
 
@@ -800,7 +802,7 @@
       <div class="contact-card">
         <div>
           <div class="contact-card-header">
-            <span class="contact-card-icon" style="background:rgba(59, 130, 246, 0.15); color:#60a5fa; display:flex; align-items:center; justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+            <span class="contact-card-icon" style="background:rgba(59, 130, 246, 0.15); color:#60a5fa; display:flex; align-items:center; justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="message-square" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
             <span class="contact-card-badge">Option 2</span>
           </div>
           <h3 class="contact-card-title">Haga una pregunta pública (Registrarse y presentar)</h3>
@@ -808,7 +810,7 @@
         </div>
         <a href="https://github.com/Bwillou1/WilliamGuindon/issues/new?template=question_publique.yml" target="_blank" rel="noopener noreferrer" class="contact-btn btn-question">
           <span>Ouvrir le modèle de question</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" x2="21" y1="14" y2="3"></line></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
         </a>
       </div>
     </div>
@@ -816,18 +818,18 @@
     <!-- Encadré strict de clauses de sécurité -->
     <div class="security-warning-box">
       <div class="security-warning-header">
-        <span class="security-warning-icon" aria-hidden="true" style="display:flex; align-items:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+        <span class="security-warning-icon" aria-hidden="true" style="display:flex; align-items:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="wg-icon" data-wg-icon="warning-triangle" focusable="false" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
         <strong>Clause stricte de confidentialité &amp; Sécurité — GitHub n'est pas un canal sécurisé</strong>
       </div>
       <p class="security-warning-text"><strong>Tenga en cuenta:</strong> todas las discusiones y problemas abiertos en GitHub son estrictamente públicos, permanentes e indexados. No incluya ninguna información personal, datos confidenciales de encuestas o detalles de contacto privados.</p>
-      <p class="security-warning-text" style="margin-top:8px;"><strong>Nuestras disposiciones de seguridad no son equivalentes a GitHub:</strong> los informes de vulnerabilidades de seguridad, vulnerabilidades o divulgaciones protegidas nunca deben enviarse a través de GitHub. Para cualquier informe de seguridad o intercambio confidencial, consulte nuestra política de seguridad (SECURITY.md) y utilice nuestros protocolos seguros fuera de línea (OPSEC) (PGP/ProtonMail cifrados). <a href="https://github.com/Bwillou1/WilliamGuindon/blob/main/SECURITY.md">↗</a> <a href="/opsec">↗</a></p>
+      <p class="security-warning-text" style="margin-top:8px;"><strong>Nuestras disposiciones de seguridad no son equivalentes a GitHub:</strong> los informes de vulnerabilidades de seguridad, vulnerabilidades o divulgaciones protegidas nunca deben enviarse a través de GitHub. Para cualquier informe de seguridad o intercambio confidencial, consulte nuestra política de seguridad (SECURITY.md) y utilice nuestros protocolos seguros fuera de línea (OPSEC) (PGP/ProtonMail cifrados). <a href="https://github.com/Bwillou1/WilliamGuindon/blob/main/SECURITY.md"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a> <a href="/opsec"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></p>
     </div>
   </section>
 
   <!-- Pied de page -->
   <footer class="page-footer">
     <p>Monitoreo técnico y trazabilidad operados para la infraestructura pública de <strong>William Guindon</strong>.</p>
-    <p style="margin-top: 6px;"><a href="/es/">← Revenir au site officiel</a> · <a href="/feed.xml">Flux RSS</a> · <a href="#contact-options">Reportar un error / Hacer una pregunta</a> · <a href="/opsec">Canaux sécurisés OPSEC</a></p>
+    <p style="margin-top: 6px;"><a href="/es/"><svg class="wg-inline-icon wg-icon" data-wg-icon="arrow-left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Revenir au site officiel</a> · <a href="/feed.xml">Flux RSS</a> · <a href="#contact-options">Reportar un error / Hacer una pregunta</a> · <a href="/opsec">Canaux sécurisés OPSEC</a></p>
   </footer>
 </div>
 
@@ -1180,7 +1182,7 @@
 
       var lbl = document.getElementById('uptimeWindowLabel');
       if (lbl) {
-        lbl.textContent = startDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) + ' – ' + endDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+        (window.WGIcons ? window.WGIcons.setLabel(lbl, startDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) + ' – ' + endDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })) : lbl.textContent = startDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) + ' – ' + endDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }));
       }
 
       for (var i = totalDays - 1; i >= 0; i--) {
@@ -1302,7 +1304,7 @@
   function renderCalendar(monthKey) {
     var data = monthsData[monthKey];
     if (!data) return;
-    document.getElementById('calendarMonthLabel').textContent = data.label;
+    (window.WGIcons ? window.WGIcons.setLabel(document.getElementById('calendarMonthLabel'), data.label) : document.getElementById('calendarMonthLabel').textContent = data.label);
 
     var html = '<table class="calendar-table">';
     html += '<thead><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th><th>D</th></tr></thead>';
@@ -1361,16 +1363,16 @@
 
     if (inc) {
       badge.className = 'severity-pill ' + inc.severity;
-      badge.textContent = inc.severityLabel;
+      (window.WGIcons ? window.WGIcons.setLabel(badge, inc.severityLabel) : badge.textContent = inc.severityLabel);
       titleEl.textContent = inc.title;
       descEl.textContent = inc.desc;
       resEl.style.display = 'block';
       resEl.innerHTML = '<strong>Correctif :</strong> ' + inc.resolution;
     } else {
       badge.className = 'severity-pill green';
-      badge.textContent = 'Tout bon';
+      (window.WGIcons ? window.WGIcons.setLabel(badge, 'Tout bon') : badge.textContent = 'Tout bon');
       titleEl.textContent = 'Tous les services étaient opérationnels';
-      descEl.textContent = 'Aucune anomalie ni interruption de service signalée ce jour-là.';
+      (window.WGIcons ? window.WGIcons.setLabel(descEl, 'Aucune anomalie ni interruption de service signalée ce jour-là.') : descEl.textContent = 'Aucune anomalie ni interruption de service signalée ce jour-là.');
       resEl.style.display = 'none';
     }
 

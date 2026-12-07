@@ -657,6 +657,8 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
 .wg-cookie-revoke-link{color:#94a3b8;background:none;border:none;padding:0;font-size:.78rem;text-decoration:underline;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:color .2s ease}
 .wg-cookie-revoke-link:hover{color:#f8fafc}
 </style>
+  <link rel="stylesheet" href="/assets/css/site-icons.css?v=20261207">
+  <script src="/assets/js/site-icons.js?v=20261207"></script>
 </head>
 <body id="accueil">
 <a href="#main-content" class="skip-link">Passer au contenu principal</a>
@@ -698,23 +700,23 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
       <img class="brand-mark brand-mark--dark" src="/assets/img/wg-monogram-reversed.svg" alt="" width="28" height="17" aria-hidden="true" style="display: none !important;">
       <span class="brand-text" style="color: var(--text) !important;">William Guindon</span></span>
     </a>
-    <button class="menu-toggle" aria-label="Abrir menú de navegación" type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><nav aria-label="Navegación principal"><div class="mobile-nav-header">
+    <button class="menu-toggle" aria-label="Abrir menú de navegación" type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="wg-icon" data-wg-icon="menu" focusable="false" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button><nav aria-label="Navegación principal"><div class="mobile-nav-header">
           <span class="mobile-nav-title">Navigation</span>
           <button class="mobile-menu-close-btn" type="button" aria-label="Cerrar menú">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="wg-icon" data-wg-icon="close" focusable="false" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
             <span>Cerrar</span>
           </button>
         </div>
       <!-- Rubrique 1 : Expediente CCA & Stablex -->
       <div class="nav-dropdown">
         <button class="nav-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true">
-          <span>Caso CCA<span class="nav-label-extra"> &amp; Stablex</span> ▾</span>
+          <span>Caso CCA<span class="nav-label-extra"> &amp; Stablex</span> <svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="chevron-down" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="nav-dropdown-menu">
           <details class="nav-submenu">
             <summary class="nav-submenu-summary">
               <span>Investigaciones & Análisis</span>
-              <span class="nav-submenu-arrow">▾</span>
+              <span class="nav-submenu-arrow"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="nav-submenu-items">
               <a href="/es/stablex" class="nav-dropdown-item">Expediente de investigación Stablex</a>
@@ -730,13 +732,13 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           <details class="nav-submenu">
             <summary class="nav-submenu-summary">
               <span>Registro CCA & Pruebas</span>
-              <span class="nav-submenu-arrow">▾</span>
+              <span class="nav-submenu-arrow"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="nav-submenu-items">
               <a href="/es/viewer?file=assets/docs/observations-reponse-canada-sem26003.pdf" class="nav-dropdown-item" style="color: #10b981; font-weight: 600;">Observaciones del autor (17 oct.)</a>
               <a href="/es/viewer?file=assets/docs/72-rsp_fr.pdf" class="nav-dropdown-item">Respuesta de Canadá (16 oct.)</a>
               <a href="/registre" class="nav-dropdown-item">Registro oficial CCA (Directo)</a>
-              <a href="https://web.archive.org/web/20260829205913/https://www.cec.org/fr/communications/registre-des-communications/enfouissement-de-matieres-dangereuses-a-blainville/" target="_blank" rel="noopener noreferrer" class="nav-dropdown-item">Registro CCA (Archivo Web) ↗</a>
+              <a href="https://web.archive.org/web/20260829205913/https://www.cec.org/fr/communications/registre-des-communications/enfouissement-de-matieres-dangereuses-a-blainville/" target="_blank" rel="noopener noreferrer" class="nav-dropdown-item">Registro CCA (Archivo Web) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
               <a href="/es/viewer" class="nav-dropdown-item">Consultar documentos (PDF)</a>
               <a href="/es/dossier-journalistes" class="nav-dropdown-item">Explorador documental</a>
               <a href="/es/miroirs" class="nav-dropdown-item">Espejos descentralizados (IPFS/Tor)</a>
@@ -745,15 +747,15 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           <details class="nav-submenu">
             <summary class="nav-submenu-summary">
               <span>Seguimiento & Herramientas</span>
-              <span class="nav-submenu-arrow">▾</span>
+              <span class="nav-submenu-arrow"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="nav-submenu-items">
-              <a href="/es/agir" class="nav-dropdown-item" style="font-weight: 700; color: #059669;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block; vertical-align:text-bottom; margin-right:6px;"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>Cómo actuar y apoyar</a>
+              <a href="/es/agir" class="nav-dropdown-item" style="font-weight: 700; color: #059669;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block; vertical-align:text-bottom; margin-right:6px;" class="wg-icon" data-wg-icon="handshake" focusable="false"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>Cómo actuar y apoyar</a>
               <a href="/es/live" class="nav-dropdown-item">Reloj y respuesta de Canadá (16 oct.)</a>
               <a href="/es/satellite" class="nav-dropdown-item">Imágenes satelitales Copernicus</a>
               <a href="/es/#tracker" class="nav-dropdown-item">Panel de seguimiento CCA</a>
               <a href="/es/#carte" class="nav-dropdown-item">Mapa interactivo SIG</a>
-              <a href="#ai-chat" class="nav-dropdown-item js-trigger-ai-chat" data-open-ai-chat><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg> Chat con la IA sobre el expediente</a>
+              <a href="#ai-chat" class="nav-dropdown-item js-trigger-ai-chat" data-open-ai-chat><svg class="svg-icon wg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wg-icon="bot" focusable="false"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg> Chat con la IA sobre el expediente</a>
             </div>
           </details>
         </div>
@@ -762,13 +764,13 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
       <!-- Rubrique 2 : Actualités & Médias -->
       <div class="nav-dropdown">
         <button class="nav-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true">
-          <span>Noticias<span class="nav-label-extra"> &amp; Medios</span> ▾</span>
+          <span>Noticias<span class="nav-label-extra"> &amp; Medios</span> <svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="chevron-down" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="nav-dropdown-menu">
           <details class="nav-submenu">
             <summary class="nav-submenu-summary">
               <span>Terreno y Redes</span>
-              <span class="nav-submenu-arrow">▾</span>
+              <span class="nav-submenu-arrow"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="nav-submenu-items">
               <a href="/es/blog" class="nav-dropdown-item">Blog oficial y Bitácora</a>
@@ -782,7 +784,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           <details class="nav-submenu">
             <summary class="nav-submenu-summary">
               <span>Prensa y Declaraciones</span>
-              <span class="nav-submenu-arrow">▾</span>
+              <span class="nav-submenu-arrow"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="nav-submenu-items">
               <a href="/es/portrait" class="nav-dropdown-item" style="color: #10b981; font-weight: 600;">Gran Retrato: ¿Quién es William Guindon?</a>
@@ -799,7 +801,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
       <!-- Rubrique 3 : Autonomie & Adultisme -->
       <div class="nav-dropdown">
         <button class="nav-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true">
-          <span>Autonomía<span class="nav-label-extra"> &amp; Adultismo</span> ▾</span>
+          <span>Autonomía<span class="nav-label-extra"> &amp; Adultismo</span> <svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="chevron-down" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="nav-dropdown-menu">
           <a href="/es/adultisme" class="nav-dropdown-item">01. Apoyo científico y Adultismo (Liebel y Meade)</a>
@@ -811,14 +813,14 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
       <!-- Rubrique 4 : Chartes & Politiques (Cadre légal) -->
       <div class="nav-dropdown nav-dropdown-right">
         <button class="nav-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true">
-          <span>Cartas<span class="nav-label-extra"> &amp; Políticas</span> ▾</span>
+          <span>Cartas<span class="nav-label-extra"> &amp; Políticas</span> <svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="chevron-down" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="nav-dropdown-menu">
           <a href="/es/politiques" class="nav-dropdown-item" style="font-weight: 700; color: var(--accent);">00. Registro de cartas (Centro)</a>
           <details class="nav-submenu">
             <summary class="nav-submenu-summary">
               <span>01–03. Cartas y Deontología</span>
-              <span class="nav-submenu-arrow">▾</span>
+              <span class="nav-submenu-arrow"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="nav-submenu-items">
               <a href="/es/deontologie" class="nav-dropdown-item">01. Carta de deontología</a>
@@ -829,7 +831,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           <details class="nav-submenu">
             <summary class="nav-submenu-summary">
               <span>04–08. Protección y Procedimientos</span>
-              <span class="nav-submenu-arrow">▾</span>
+              <span class="nav-submenu-arrow"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="nav-submenu-items">
               <a href="/es/anti-slapp" class="nav-dropdown-item">04. Declaración Anti-SLAPP</a>
@@ -842,7 +844,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           <details class="nav-submenu">
             <summary class="nav-submenu-summary">
               <span>09–12. Estatus, Archivos y Marco legal</span>
-              <span class="nav-submenu-arrow">▾</span>
+              <span class="nav-submenu-arrow"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="nav-submenu-items">
               <a href="/statut-mineur" class="nav-dropdown-item">09. Estatus de ciudadano menor</a>
@@ -860,13 +862,13 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
       <!-- Rubrique 5 : À propos & Contact -->
       <div class="nav-dropdown nav-dropdown-right">
         <button class="nav-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true">
-          <span>Acerca de<span class="nav-label-extra"> &amp; Contacto</span> ▾</span>
+          <span>Acerca de<span class="nav-label-extra"> &amp; Contacto</span> <svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="chevron-down" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="nav-dropdown-menu">
           <details class="nav-submenu">
             <summary class="nav-submenu-summary">
               <span>Perfil y Logros</span>
-              <span class="nav-submenu-arrow">▾</span>
+              <span class="nav-submenu-arrow"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="nav-submenu-items">
               <a href="/es/portrait" class="nav-dropdown-item" style="color: #10b981; font-weight: 600;">Gran Retrato: ¿Quién es William Guindon?</a>
@@ -882,13 +884,13 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           <details class="nav-submenu">
             <summary class="nav-submenu-summary">
               <span>Consultas y Contacto</span>
-              <span class="nav-submenu-arrow">▾</span>
+              <span class="nav-submenu-arrow"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="nav-submenu-items">
-              <a href="/es/agir" class="nav-dropdown-item" style="font-weight: 700; color: #10b981;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block; vertical-align:text-bottom; margin-right:6px;"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>Cómo actuar y apoyar</a>
+              <a href="/es/agir" class="nav-dropdown-item" style="font-weight: 700; color: #10b981;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block; vertical-align:text-bottom; margin-right:6px;" class="wg-icon" data-wg-icon="handshake" focusable="false"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>Cómo actuar y apoyar</a>
               <a href="/es/#contact" class="nav-dropdown-item">Datos de contacto</a>
-              <a href="/es/messagerie" class="nav-dropdown-item"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Mensajería segura (Nostr)</a>
-              <a href="#ai-chat" class="nav-dropdown-item js-trigger-ai-chat" data-open-ai-chat><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg> Chat con IA (Modo directo)</a>
+              <a href="/es/messagerie" class="nav-dropdown-item"><svg class="svg-icon wg-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" data-wg-icon="lock" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Mensajería segura (Nostr)</a>
+              <a href="#ai-chat" class="nav-dropdown-item js-trigger-ai-chat" data-open-ai-chat><svg class="svg-icon wg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wg-icon="bot" focusable="false"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg> Chat con IA (Modo directo)</a>
             </div>
           </details>
         </div>
@@ -897,9 +899,9 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
       <!-- Sélecteur de langue unique (FR / EN / ES) -->
       <div class="nav-dropdown nav-lang-dropdown">
         <button class="nav-dropdown-btn nav-lang-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Langue / Language">
-          <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+          <svg class="svg-icon wg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wg-icon="globe" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
           <span class="current-lang-code">ES</span>
-          <span>▾</span>
+          <span><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="nav-dropdown-menu nav-lang-menu" role="menu">
           <span class="nav-dropdown-group-title">Langue / Language</span>
@@ -921,7 +923,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
       <!-- Panneau des alertes & notifications -->
       <div class="nav-notif-dropdown" data-nosnippet>
         <button class="nav-notif-btn" type="button" aria-label="Notificaciones y alertas de medios de la CCA" aria-expanded="false" aria-haspopup="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="bell-notice" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
           <span class="nav-notif-badge" role="status" aria-label="3 nuevas alertas activas" title="3 nuevas alertas activas"></span>
         </button>
         <div class="nav-notif-panel" role="region" aria-label="Panel de alertas y medios">
@@ -930,7 +932,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
               <span class="nav-notif-pulse"></span>
               <h4>Alertas y Publicaciones</h4>
             </div>
-            <button class="nav-notif-close" type="button" aria-label="Cerrar notificaciones">&times;</button>
+            <button class="nav-notif-close" type="button" aria-label="Cerrar notificaciones"><svg class="wg-inline-icon wg-icon" data-wg-icon="close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
           </div>
           <div class="nav-notif-body">
             <article class="notif-item">
@@ -938,7 +940,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
               <h5 class="notif-item-title">Reuniones en noviembre con Nadine Le Gal (diputada de Blainville) y Madeleine Chenette (diputada federal)</h5>
               <p class="notif-item-desc">Dos reuniones bilaterales confirmadas. <strong>Nadine Le Gal</strong> quiso programar este intercambio incluso antes de abrir su oficina permanente. Temas en agenda: <strong>Ley 93</strong>, <strong>BAPE 371</strong>, respuesta federal a la OAG (10 nov.) y seguimiento CCA <strong>SEM-26-003</strong>.</p>
               <div class="notif-item-links">
-                <a href="/es/blog#rencontres-parlementaires-novembre-nadine-le-gal-madeleine-chenette" class="notif-link-btn notif-link-primary">Leer artículo del blog ↗</a>
+                <a href="/es/blog#rencontres-parlementaires-novembre-nadine-le-gal-madeleine-chenette" class="notif-link-btn notif-link-primary">Leer artículo del blog <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
                 <a href="/es/agir" class="notif-link-btn notif-link-ghost">Movilización y Representantes</a>
               </div>
             </article>
@@ -947,7 +949,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
               <h5 class="notif-item-title">Observaciones del autor refutando la objeción preliminar de Canadá (Petición BVG 0546)</h5>
               <p class="notif-item-desc">Presentación de observaciones jurídicas demostrando que una petición ciudadana ante el Auditor General (art. 22 LVG) no es un procedimiento judicial o cuasijudicial pendiente bajo el artículo 24.27(4)(a) del T-MEC.</p>
               <div class="notif-item-links">
-                <a href="/es/viewer?file=assets/docs/observations-reponse-canada-sem26003.pdf" class="notif-link-btn notif-link-primary">Leer observaciones (PDF) ↗</a>
+                <a href="/es/viewer?file=assets/docs/observations-reponse-canada-sem26003.pdf" class="notif-link-btn notif-link-primary">Leer observaciones (PDF) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
                 <a href="/registre" class="notif-link-btn notif-link-ghost">Registro CCA</a>
               </div>
             </article>
@@ -956,8 +958,8 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
               <h5 class="notif-item-title">Canadá presenta su respuesta oficial e intenta un rechazo procesal (SEM-26-003)</h5>
               <p class="notif-item-desc">Ottawa invoca su propia petición ante la OAG para solicitar el cierre o aplazamiento del examen, sin refutar los vertidos críticos de cadmio (320x la norma) ni el daño a la turbera. Examen de la CCA en curso (art. 24.28).</p>
               <div class="notif-item-links">
-                <a href="/es/communiques#communique-2026-10-16-cce" class="notif-link-btn notif-link-primary">Leer comunicado ↗</a>
-                <a href="/es/viewer?file=assets/docs/72-rsp_fr.pdf" class="notif-link-btn notif-link-ghost">Respuesta 72-RSP (PDF) ↗</a>
+                <a href="/es/communiques#communique-2026-10-16-cce" class="notif-link-btn notif-link-primary">Leer comunicado <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+                <a href="/es/viewer?file=assets/docs/72-rsp_fr.pdf" class="notif-link-btn notif-link-ghost">Respuesta 72-RSP (PDF) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
               </div>
             </article>
             <article class="notif-item">
@@ -965,8 +967,8 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
               <h5 class="notif-item-title">Un joven de 15 años exige a Canadá aplicar sus propias leyes ambientales (faltan 7 días)</h5>
               <p class="notif-item-desc">En siete días (16 de octubre), Canadá debe responder a la petición <strong>SEM-26-003</strong> declarada admisible por la CCA (T-MEC). Declaración oficial de prensa de <strong>William Guindon</strong>.</p>
               <div class="notif-item-links">
-                <a href="/es/communiques#communique-2026-10-09-cce" class="notif-link-btn notif-link-primary">Leer comunicado ↗</a>
-                <a href="https://ia601006.us.archive.org/29/items/communique_presse_SEM-26-003/communique_presse_SEM-26-003.pdf" target="_blank" rel="noopener noreferrer" class="notif-link-btn notif-link-ghost">Descargar PDF ↗</a>
+                <a href="/es/communiques#communique-2026-10-09-cce" class="notif-link-btn notif-link-primary">Leer comunicado <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+                <a href="https://ia601006.us.archive.org/29/items/communique_presse_SEM-26-003/communique_presse_SEM-26-003.pdf" target="_blank" rel="noopener noreferrer" class="notif-link-btn notif-link-ghost">Descargar PDF <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
               </div>
             </article>
             <article class="notif-item">
@@ -974,7 +976,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
               <h5 class="notif-item-title">SEM-26-003 explicado de forma sencilla: El expediente completo y accesible</h5>
               <p class="notif-item-desc">Publicación de una síntesis divulgativa en 12 partes que analiza la petición ciudadana, la decisión de la CCA del 17 de agosto de 2026, las alegaciones admitidas y los datos clave.</p>
               <div class="notif-item-links">
-                <a href="/es/apercu" class="notif-link-btn notif-link-primary">Consultar el expediente explicado ↗</a>
+                <a href="/es/apercu" class="notif-link-btn notif-link-primary">Consultar el expediente explicado <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
                 <a href="/es/blog#sem-26-003-blainville-dossier-complet-explique-vulgarisation" class="notif-link-btn notif-link-ghost">Artículo del blog</a>
               </div>
             </article>
@@ -983,7 +985,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
               <h5 class="notif-item-title">Adopción de la Carta Fundamental 12 (Protección del archivo)</h5>
               <p class="notif-item-desc">Adopción formal de la política que regula la fijeza probatoria, el cumplimiento de derechos de autor y el procedimiento de testado/retiro de las 222 pruebas.</p>
               <div class="notif-item-links">
-                <a href="/es/protection-archive" class="notif-link-btn notif-link-primary">Consultar la Carta 12 ↗</a>
+                <a href="/es/protection-archive" class="notif-link-btn notif-link-primary">Consultar la Carta 12 <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
                 <a href="/es/politiques" class="notif-link-btn notif-link-ghost">Centro de cartas</a>
               </div>
             </article>
@@ -992,7 +994,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
               <h5 class="notif-item-title">Certificación CCA: Primer autor menor en la historia del mecanismo SEM (desde 1994)</h5>
               <p class="notif-item-desc">Confirmación oficial del Secretariado de la CCA certificando que <strong>William Guindon</strong> (15 años) es el primer ciudadano menor de la historia en presentar una petición internacional SEM desde la creación del tratado en 1994.</p>
               <div class="notif-item-links">
-                <a href="/statut-mineur#preuve-officielle-cce" class="notif-link-btn notif-link-primary">Ver certificación CCA ↗</a>
+                <a href="/statut-mineur#preuve-officielle-cce" class="notif-link-btn notif-link-primary">Ver certificación CCA <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
                 <a href="/es/presse#statut-mineur" class="notif-link-btn notif-link-ghost">Kit de Prensa</a>
               </div>
             </article>
@@ -1001,7 +1003,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
               <h5 class="notif-item-title">Motor de búsqueda y Archivo ZIP de pruebas (En línea)</h5>
               <p class="notif-item-desc">Lanzamiento oficial del motor de búsqueda de texto completo (OCR) y del archivo ZIP descargable que reúne más del 96 % de las pruebas documentales del expediente <strong>SEM-26-003</strong>.</p>
               <div class="notif-item-links">
-                <a href="/es/presse#moteur-recherche-pieces" class="notif-link-btn notif-link-primary">Acceder al Kit de Medios ↗</a>
+                <a href="/es/presse#moteur-recherche-pieces" class="notif-link-btn notif-link-primary">Acceder al Kit de Medios <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
                 <a href="/es/blog#moteur-recherche-pieces-justificatives-archive-zip" class="notif-link-btn notif-link-ghost">Artículo del blog</a>
               </div>
             </article>
@@ -1010,7 +1012,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
               <h5 class="notif-item-title">Investigación: Posicionamiento de los partidos políticos (Celda 6)</h5>
               <p class="notif-item-desc">Publicación del informe de investigación ciudadana que evalúa la postura de los partidos políticos de Quebec y Canadá ante la decisión CCA <strong>SEM-26-003</strong>.</p>
               <div class="notif-item-links">
-                <a href="/enquete-partis" class="notif-link-btn notif-link-primary">Consultar el informe ↗</a>
+                <a href="/enquete-partis" class="notif-link-btn notif-link-primary">Consultar el informe <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
                 <a href="https://zenodo.org/records/22714995" target="_blank" rel="noopener noreferrer" class="notif-link-btn notif-link-ghost">Archivo Zenodo</a>
               </div>
             </article>
@@ -1019,7 +1021,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
               <h5 class="notif-item-title">Determinación positiva histórica de la CCA</h5>
               <p class="notif-item-desc">El Gobierno de Canadá está oficialmente obligado a responder antes del <strong>16 de octubre de 2026</strong> en el caso Stablex y la Gran Turbera de Blainville (SEM-26-003).</p>
               <div class="notif-item-links">
-                <a href="/es/viewer?file=assets/docs/26-2-det2_fr.pdf" target="_blank" rel="noopener noreferrer" class="notif-link-btn notif-link-primary">Leer decisión CCA (PDF) ↗</a>
+                <a href="/es/viewer?file=assets/docs/26-2-det2_fr.pdf" target="_blank" rel="noopener noreferrer" class="notif-link-btn notif-link-primary">Leer decisión CCA (PDF) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
                 <a href="/es/communiques" class="notif-link-btn notif-link-ghost">Comunicado oficial</a>
                 <a href="/es/live" class="notif-link-btn notif-link-ghost">Reloj en vivo</a>
               </div>
@@ -1027,7 +1029,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </div>
           <div class="nav-notif-footer" style="padding: 10px 14px; background: rgba(0,0,0,0.15); border-top: 1px solid var(--border-color, rgba(255,255,255,0.1)); display: flex; gap: 8px; justify-content: center; align-items: center;">
             <button type="button" class="btn-enable-push notif-link-btn notif-link-primary" style="font-size: 11px; padding: 6px 14px; cursor: pointer; width: 100%; text-align: center; justify-content: center; display: inline-flex; align-items: center; gap: 6px;" aria-label="S'abonner aux alertes de notification">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block; vertical-align:text-bottom; margin-right:4px;"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>Suscribirse a las notificaciones
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block; vertical-align:text-bottom; margin-right:4px;" class="wg-icon" data-wg-icon="bell-notice" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Suscribirse a las notificaciones
             </button>
           </div>
         </div>
@@ -1148,7 +1150,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
     <section class="agenda-subscribe-card" aria-label="Abonnement à l'agenda public de William Guindon">
       <div class="agenda-subscribe-header">
         <div class="agenda-subscribe-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="wg-icon" data-wg-icon="calendar" focusable="false" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
         </div>
         <div class="agenda-subscribe-text">
           <h2 class="agenda-subscribe-title" style="margin: 0 0 4px 0; font-size: 1.15rem;">Suscribirse a la agenda de eventos e intervenciones públicas</h2>
@@ -1157,23 +1159,23 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
       </div>
       <div class="agenda-subscribe-actions">
         <a href="https://calendar.google.com/calendar/render?cid=https%3A%2F%2Fcalendar.google.com%2Fcalendar%2Fical%2Fafe03776594facb455ca9d2eaeac2535f596aaa1bf30af55bf1f3976b11cad14%40group.calendar.google.com%2Fpublic%2Fbasic.ics" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm agenda-btn agenda-btn-google" title="Ajouter à Google Calendar en 1 clic">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="wg-icon" data-wg-icon="calendar" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
           <span>Google Calendar</span>
         </a>
         <a href="/webcal://calendar.google.com/calendar/ical/afe03776594facb455ca9d2eaeac2535f596aaa1bf30af55bf1f3976b11cad14%40group.calendar.google.com/public/basic.ics" class="btn btn-ghost btn-sm agenda-btn agenda-btn-apple" title="S'abonner via Apple Calendrier (Mac, iPhone, iPad)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><polygon points="12 6 12 12 16 14"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="clock" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <span>Apple Calendar (Webcal)</span>
         </a>
         <a href="https://outlook.live.com/calendar/0/addcalendar?url=https%3A%2F%2Fcalendar.google.com%2Fcalendar%2Fical%2Fafe03776594facb455ca9d2eaeac2535f596aaa1bf30af55bf1f3976b11cad14%40group.calendar.google.com%2Fpublic%2Fbasic.ics&name=William%20Guindon%20%E2%80%94%20Agenda%20Public" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm agenda-btn agenda-btn-outlook" title="Ajouter à Outlook Web">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="calendar" focusable="false"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
           <span>Outlook</span>
         </a>
         <button type="button" class="btn btn-ghost btn-sm agenda-btn js-copy-trigger" data-copy="https://calendar.google.com/calendar/ical/afe03776594facb455ca9d2eaeac2535f596aaa1bf30af55bf1f3976b11cad14%40group.calendar.google.com/public/basic.ics" aria-label="Copiar l'adresse du flux iCal (.ics)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="copy" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span>Copiar flux iCal (.ics)</span>
         </button>
         <a href="https://calendar.google.com/calendar/ical/afe03776594facb455ca9d2eaeac2535f596aaa1bf30af55bf1f3976b11cad14%40group.calendar.google.com/public/basic.ics" download="agenda-william-guindon.ics" class="btn btn-ghost btn-sm agenda-btn" title="Télécharger le fichier iCalendar .ics">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="download" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
           <span>Descargar .ics</span>
         </a>
       </div>
@@ -1214,28 +1216,28 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
       <div class="press-legend-items">
         <div class="press-legend-item">
           <span class="press-type-pill pill-interview">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="mic" focusable="false"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
             <span>Entrevue exclusive</span>
           </span>
           <span class="press-legend-subtext">Entrevista directa concedida en estudio, en persona o a micrófono abierto.</span>
         </div>
         <div class="press-legend-item">
           <span class="press-type-pill pill-citation">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="newspaper" focusable="false"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
             <span>Enquête &amp; Citation</span>
           </span>
           <span class="press-legend-subtext">Reportaje o investigación periodística que cita el expediente y las gestiones ciudadanas.</span>
         </div>
         <div class="press-legend-item">
           <span class="press-type-pill pill-tribune">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="pencil" focusable="false"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
             <span>Tribune d'opinion</span>
           </span>
           <span class="press-legend-subtext">Artículo o carta abierta redactada y firmada personalmente por William Guindon.</span>
         </div>
         <div class="press-legend-item">
           <span class="press-type-pill pill-speech">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="megaphone" focusable="false"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
             <span>Prise de parole publique</span>
           </span>
           <span class="press-legend-subtext">Intervención ciudadana en el concejo, coloquio académico o alocución plenaria.</span>
@@ -1254,7 +1256,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </a>
           <div class="press-meta-header">
             <span class="press-type-pill pill-citation">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="newspaper" focusable="false"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
               <span>Enquête &amp; Citation</span>
             </span>
             <span class="press-date-tag">28 de octubre de 2026</span>
@@ -1264,7 +1266,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           <h2 class="press-headline"><a href="https://www.sciencepresse.qc.ca/vote-pour-science/2026/10/28/tourbiere-blainville-bientot-enfouie-dechets" target="_blank" rel="noopener noreferrer">Turbera de Blainville: ¿pronto quedará sepultada bajo los residuos?</a></h2>
           <p class="press-excerpt">Amplio expediente de investigación de la Agence Science-Presse dedicado a los riesgos ecológicos e hidrogeológicos de la ampliación del sitio Stablex. The article analyzes toxic cadmium releases, the value of boreal wetlands and the international citizen procedure <strong>SEM-26-003</strong> initiated before the CCE (Comisión para la Cooperación Ambiental).</p>
         </div>
-        <div class="press-card-footer"><a href="https://www.sciencepresse.qc.ca/vote-pour-science/2026/10/28/tourbiere-blainville-bientot-enfouie-dechets" target="_blank" rel="noopener noreferrer" class="press-read-link">Leer artículo en Science-Presse ↗</a></div>
+        <div class="press-card-footer"><a href="https://www.sciencepresse.qc.ca/vote-pour-science/2026/10/28/tourbiere-blainville-bientot-enfouie-dechets" target="_blank" rel="noopener noreferrer" class="press-read-link">Leer artículo en Science-Presse <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></div>
       </article>
 
       <!-- ITEM : THE NORTH SHORE NEWS -->
@@ -1275,7 +1277,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </a>
           <div class="press-meta-header">
             <span class="press-type-pill pill-citation">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="newspaper" focusable="false"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
               <span>Enquête &amp; Citation</span>
             </span>
             <span class="press-date-tag">Automne 2026</span>
@@ -1286,7 +1288,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           <p class="press-excerpt">Informe de investigación regional en inglés de The North Shore News que cubre los debates en el consejo municipal de Blainville, las preocupaciones de los residentes locales y las intervenciones ciudadanas relacionadas con el desafío a la Celda 6 de Stablex.</p>
         </div>
         <div class="press-card-footer">
-          <a href="https://ns-news.com/stablex-debate-returns-to-blainville-city-hall/" target="_blank" rel="noopener noreferrer" class="press-read-link">Read on North Shore News ↗</a>
+          <a href="https://ns-news.com/stablex-debate-returns-to-blainville-city-hall/" target="_blank" rel="noopener noreferrer" class="press-read-link">Read on North Shore News <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
         </div>
       </article>
 
@@ -1298,7 +1300,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </a>
           <div class="press-meta-header">
             <span class="press-type-pill pill-interview">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="mic" focusable="false"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
               <span>Reportage exclusif &amp; Entrevue</span>
             </span>
             <span class="press-date-tag">3 de julio de 2026</span>
@@ -1308,7 +1310,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           <h2 class="press-headline"><a href="https://www.lapresse.ca/actualites/environnement/2026-07-03/protection-d-une-tourbiere-a-blainville/le-combat-d-un-adolescent-a-l-onu.php" target="_blank" rel="noopener noreferrer">Protección de una turbera en Blainville: la lucha de un adolescente en la ONU</a></h2>
           <p class="press-excerpt">“A la edad de 14 años, <strong>William Guindon</strong> se puso en contacto con el Relator Especial de las Naciones Unidas sobre Sustancias Tóxicas para denunciar la expansión de Stablex en el Grande Tourbière (Gran Turbera). » Importante informe nacional de Valérie Simard que destaca el rigor de sus 250 horas de investigación.</p>
         </div>
-        <div class="press-card-footer"><a href="https://www.lapresse.ca/actualites/environnement/2026-07-03/protection-d-une-tourbiere-a-blainville/le-combat-d-un-adolescent-a-l-onu.php" target="_blank" rel="noopener noreferrer" class="press-read-link">Leer artículo en La Presse ↗</a></div>
+        <div class="press-card-footer"><a href="https://www.lapresse.ca/actualites/environnement/2026-07-03/protection-d-une-tourbiere-a-blainville/le-combat-d-un-adolescent-a-l-onu.php" target="_blank" rel="noopener noreferrer" class="press-read-link">Leer artículo en La Presse <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></div>
       </article>
 
       <!-- ITEM 2 : TVBL TÉLÉVISION -->
@@ -1319,7 +1321,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </a>
           <div class="press-meta-header">
             <span class="press-type-pill pill-interview">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="mic" focusable="false"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
               <span>Entrevue exclusive</span>
             </span>
             <span class="press-date-tag">Julio de 2026</span>
@@ -1331,14 +1333,14 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           <div style="margin-top:12px;">
             <button type="button" class="wg-video-trigger" data-video-dialog="dialog-tvbl" aria-label="Ver entrevista TVBL en pantalla grande">
               <img src="/assets/media/william-guindon.webp" alt="Entrevista TVBL — William Guindon" loading="lazy">
-              <span class="wg-video-play-badge" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
-              <span class="wg-video-trigger-label"><span>Ver entrevista (12 min)</span><span>Pantalla grande ⤢</span></span>
+              <span class="wg-video-play-badge" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="wg-icon" data-wg-icon="play" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+              <span class="wg-video-trigger-label"><span>Ver entrevista (12 min)</span><span>Pantalla grande <svg class="wg-inline-icon wg-icon" data-wg-icon="fullscreen" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span></span>
             </button>
             <dialog id="dialog-tvbl" class="wg-video-dialog" aria-labelledby="dialog-tvbl-title">
               <div class="wg-dialog-box">
                 <div class="wg-dialog-header">
                   <h3 id="dialog-tvbl-title" class="wg-dialog-title">Entrevista TVBL — Preservación ambiental y archivo Stablex</h3>
-                  <button type="button" class="wg-dialog-close" aria-label="Cerrar reproductor">Cerrar ✕</button>
+                  <button type="button" class="wg-dialog-close" aria-label="Cerrar reproductor">Cerrar <svg class="wg-inline-icon wg-icon" data-wg-icon="close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
                 </div>
                 <div class="wg-video-player-container">
                   <video controls playsinline preload="metadata" poster="/assets/media/william-guindon.webp" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;border-radius:8px;">
@@ -1349,15 +1351,15 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
                 <div class="wg-dialog-footer" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:8px;border-top:1px solid rgba(148,163,184,.2);font-size:0.86rem;flex-wrap:wrap;gap:8px;">
                   <div style="display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;">
                     <span style="display:inline-flex;align-items:center;gap:6px;color:#10b981;font-weight:700;">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="shield-lock" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
                       Video nativo HD · Cero cookies de terceros
                     </span>
                     <a href="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Entrevue_TVBL_William_Guindon_juillet.mp4" download target="_blank" rel="noopener noreferrer" style="color:#94a3b8;text-decoration:none;font-size:0.8rem;">
-                      Descargar (MP4) ⤓
+                      Descargar (MP4) <svg class="wg-inline-icon wg-icon" data-wg-icon="download" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
                     </a>
                   </div>
                   <a href="https://www.youtube.com/watch?v=lC7uBOXQsQs&amp;t=30s" target="_blank" rel="noopener noreferrer" style="color:#94a3b8;font-size:0.8rem;text-decoration:none;">
-                    Ver en YouTube ↗
+                    Ver en YouTube <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
                   </a>
                 </div>
               </div>
@@ -1365,10 +1367,10 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </div>
         </div>
         <div class="press-card-footer">
-          <a href="https://www.youtube.com/watch?v=lC7uBOXQsQs&amp;t=30s" target="_blank" rel="noopener noreferrer" class="press-read-link">Visionner l'entrevue TVBL (12 min) ↗</a>
+          <a href="https://www.youtube.com/watch?v=lC7uBOXQsQs&amp;t=30s" target="_blank" rel="noopener noreferrer" class="press-read-link">Visionner l'entrevue TVBL (12 min) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
           <a href="/transcriptions.txt" target="_blank" rel="noopener noreferrer" class="press-read-link" style="margin-top: 8px; display: inline-flex; align-items: center; gap: 6px;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-            Transcription intégrale certifiée (TXT) ↗
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon fmt-light-txt" data-wg-icon="format-txt" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" y1="7" x2="16" y2="7"></line><line x1="8" y1="10.5" x2="16" y2="10.5"></line><line x1="8" y1="14" x2="16" y2="14"></line><line x1="8" y1="17.5" x2="13" y2="17.5"></line></svg>
+            Transcription intégrale certifiée (TXT) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
           </a>
         </div>
       </article>
@@ -1381,7 +1383,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </a>
           <div class="press-meta-header">
             <span class="press-type-pill pill-speech">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="megaphone" focusable="false"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
               <span>Intervención pública ciudadana</span>
             </span>
             <span class="press-date-tag">8 de julio de 2026</span>
@@ -1393,14 +1395,14 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           <div style="margin-top:12px;">
             <button type="button" class="wg-video-trigger" data-video-dialog="dialog-blainville" aria-label="Ver intervención en el Concejo de Blainville en pantalla grande">
               <img src="/assets/media/grande-tourbiere-couverture.webp" alt="Intervención en el Concejo Municipal de Blainville" loading="lazy">
-              <span class="wg-video-play-badge" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
-              <span class="wg-video-trigger-label"><span>Ver intervención</span><span>Pantalla grande ⤢</span></span>
+              <span class="wg-video-play-badge" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="wg-icon" data-wg-icon="play" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+              <span class="wg-video-trigger-label"><span>Ver intervención</span><span>Pantalla grande <svg class="wg-inline-icon wg-icon" data-wg-icon="fullscreen" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span></span>
             </button>
             <dialog id="dialog-blainville" class="wg-video-dialog" aria-labelledby="dialog-blainville-title">
               <div class="wg-dialog-box">
                 <div class="wg-dialog-header">
                   <h3 id="dialog-blainville-title" class="wg-dialog-title">Cara a cara en el Consejo Municipal: Mortalidad en el lago Fauvel y ética pública</h3>
-                  <button type="button" class="wg-dialog-close" aria-label="Cerrar reproductor">Cerrar ✕</button>
+                  <button type="button" class="wg-dialog-close" aria-label="Cerrar reproductor">Cerrar <svg class="wg-inline-icon wg-icon" data-wg-icon="close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
                 </div>
                 <div class="wg-video-player-container">
                   <video controls playsinline preload="metadata" poster="/assets/media/grande-tourbiere-couverture.webp" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;border-radius:8px;">
@@ -1411,15 +1413,15 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
                 <div class="wg-dialog-footer" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:8px;border-top:1px solid rgba(148,163,184,.2);font-size:0.86rem;flex-wrap:wrap;gap:8px;">
                   <div style="display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;">
                     <span style="display:inline-flex;align-items:center;gap:6px;color:#10b981;font-weight:700;">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="shield-lock" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
                       Video nativo HD · Cero cookies de terceros
                     </span>
                     <a href="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Intervention_Blainville_lac_Fauvel.mp4" download target="_blank" rel="noopener noreferrer" style="color:#94a3b8;text-decoration:none;font-size:0.8rem;">
-                      Descargar (MP4) ⤓
+                      Descargar (MP4) <svg class="wg-inline-icon wg-icon" data-wg-icon="download" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
                     </a>
                   </div>
                   <a href="https://www.youtube.com/watch?v=jegYlVFOW2Y&amp;t=6s" target="_blank" rel="noopener noreferrer" style="color:#94a3b8;font-size:0.8rem;text-decoration:none;">
-                    Ver en YouTube ↗
+                    Ver en YouTube <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
                   </a>
                 </div>
               </div>
@@ -1427,14 +1429,14 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </div>
         </div>
         <div class="press-card-footer">
-          <a href="https://www.youtube.com/watch?v=jegYlVFOW2Y&amp;t=6s" target="_blank" rel="noopener noreferrer" class="press-read-link">Ver video en YouTube ↗</a>
+          <a href="https://www.youtube.com/watch?v=jegYlVFOW2Y&amp;t=6s" target="_blank" rel="noopener noreferrer" class="press-read-link">Ver video en YouTube <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
           <a href="https://www.youtube.com/playlist?list=PLfwkPEn8BO1s" target="_blank" rel="noopener noreferrer" class="press-read-link" style="margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; color: #dc2626;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
-            Todas las sesiones del Concejo (Lista completa) ↗
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="video-call" focusable="false"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2"/></svg>
+            Todas las sesiones del Concejo (Lista completa) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
           </a>
           <a href="/transcriptions.txt" target="_blank" rel="noopener noreferrer" class="press-read-link" style="margin-top: 8px; display: inline-flex; align-items: center; gap: 6px;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-            Transcription intégrale certifiée (TXT) ↗
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon fmt-light-txt" data-wg-icon="format-txt" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" y1="7" x2="16" y2="7"></line><line x1="8" y1="10.5" x2="16" y2="10.5"></line><line x1="8" y1="14" x2="16" y2="14"></line><line x1="8" y1="17.5" x2="13" y2="17.5"></line></svg>
+            Transcription intégrale certifiée (TXT) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
           </a>
         </div>
       </article>
@@ -1447,7 +1449,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </a>
           <div class="press-meta-header">
             <span class="press-type-pill pill-tribune">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="pencil" focusable="false"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
               <span>Tribune d'opinion</span>
             </span>
             <span class="press-date-tag">8 de abril de 2025</span>
@@ -1457,7 +1459,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           <h2 class="press-headline"><a href="https://www.ledevoir.com/opinion/lettres/865027/francois-legault-vous-detruisez-notre-avenir" target="_blank" rel="noopener noreferrer">“François Legault, estás destruyendo nuestro futuro”</a></h2>
           <p class="press-excerpt">«Contundente carta abierta dirigida al primer ministro de Quebec al día siguiente de la adopción por mordaza parlamentaria del Proyecto de ley 93 que facilita la ampliación del sitio.» Destacada columna ciudadana firmada por <strong>William Guindon</strong>.</p>
         </div>
-        <div class="press-card-footer"><a href="https://www.ledevoir.com/opinion/lettres/865027/francois-legault-vous-detruisez-notre-avenir" target="_blank" rel="noopener noreferrer" class="press-read-link">Leer carta en Le Devoir ↗</a></div>
+        <div class="press-card-footer"><a href="https://www.ledevoir.com/opinion/lettres/865027/francois-legault-vous-detruisez-notre-avenir" target="_blank" rel="noopener noreferrer" class="press-read-link">Leer carta en Le Devoir <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></div>
       </article>
 
       <!-- ITEM 5 : CBC PODCASTS -->
@@ -1468,7 +1470,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </a>
           <div class="press-meta-header">
             <span class="press-type-pill pill-interview">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="mic" focusable="false"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
               <span>Entrevue audio d'enquête</span>
             </span>
             <span class="press-date-tag">Été 2026</span>
@@ -1478,19 +1480,19 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           <h2 class="press-headline"><a href="https://www.cbc.ca/listen/cbc-podcasts/1419-this-is-montreal" target="_blank" rel="noopener noreferrer">Podcasts de CBC: Esto es Montreal: la lucha por Blainville Peatland</a></h2>
           <p class="press-excerpt">Episodio de la serie de investigación metropolitana en habla inglesa de CBC News dedicada a la protección de los humedales en el Bajo Laurentiano y el alcance internacional del expediente <strong>SEM-26-003</strong>.</p>
           <div class="cbc-spotify-gate" data-spotify-src="https://open.spotify.com/episode/3Nsd3mYfIJiA2pidAh3gRk?utm_source=generator&amp;theme=0&amp;si=20f51b604ede4dd3" style="margin-top:12px;border:1px solid rgba(16,185,129,0.35);border-radius:12px;padding:12px 14px;background:rgba(16,185,129,0.06);">
-            <p style="margin:0 0 10px;font-size:0.84rem;line-height:1.45;color:var(--text-muted,#475569);">🔒 <strong>Protección de cookies y privacidad:</strong> el reproductor de Spotify está bloqueado por defecto. No se envían cookies de terceros ni solicitudes a <code>open.spotify.com</code> hasta su clic.</p>
-            <button type="button" onclick="var b=this.closest('.cbc-spotify-gate');if(b){var s=b.getAttribute('data-spotify-src');try{var u=new URL(s);if(u.origin==='https://open.spotify.com'){b.style.padding='0';b.style.border='none';b.style.background='transparent';var sp=document.createElement('spotify-audio');sp.setAttribute('src',u.href);sp.setAttribute('controls','');sp.setAttribute('autoplay','');sp.style.cssText='width:100%;height:152px;border-radius:12px;display:block;';b.replaceChildren(sp);}}catch(_){}}" style="background:#064e3b;color:#ffffff;border:1px solid #10b981;border-radius:8px;padding:8px 14px;font-size:0.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">▶ Permitir Spotify y escuchar episodio</button>
+            <p style="margin:0 0 10px;font-size:0.84rem;line-height:1.45;color:var(--text-muted,#475569);"><svg class="wg-inline-icon wg-icon" data-wg-icon="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <strong>Protección de cookies y privacidad:</strong> el reproductor de Spotify está bloqueado por defecto. No se envían cookies de terceros ni solicitudes a <code>open.spotify.com</code> hasta su clic.</p>
+            <button type="button" onclick="var b=this.closest('.cbc-spotify-gate');if(b){var s=b.getAttribute('data-spotify-src');try{var u=new URL(s);if(u.origin==='https://open.spotify.com'){b.style.padding='0';b.style.border='none';b.style.background='transparent';var sp=document.createElement('spotify-audio');sp.setAttribute('src',u.href);sp.setAttribute('controls','');sp.setAttribute('autoplay','');sp.style.cssText='width:100%;height:152px;border-radius:12px;display:block;';b.replaceChildren(sp);}}catch(_){}}" style="background:#064e3b;color:#ffffff;border:1px solid #10b981;border-radius:8px;padding:8px 14px;font-size:0.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;"><svg class="wg-inline-icon wg-icon" data-wg-icon="play" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="6 3 20 12 6 21 6 3"/></svg> Permitir Spotify y escuchar episodio</button>
           </div>
         </div>
         <div class="press-card-footer">
-          <a href="https://www.cbc.ca/listen/cbc-podcasts/1419-this-is-montreal" target="_blank" rel="noopener noreferrer" class="press-read-link">Escuchar en CBC Listen ↗</a>
+          <a href="https://www.cbc.ca/listen/cbc-podcasts/1419-this-is-montreal" target="_blank" rel="noopener noreferrer" class="press-read-link">Escuchar en CBC Listen <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
           <a href="https://www.podchaser.com/creators/william-guindon-108CiDwM5b" target="_blank" rel="me noopener noreferrer" class="press-read-link" style="margin-top: 8px; display: inline-flex; align-items: center; gap: 6px;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
-            Perfil de Creador en Podchaser ↗
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="mic" focusable="false"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            Perfil de Creador en Podchaser <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
           </a>
           <a href="/transcriptions.txt" target="_blank" rel="noopener noreferrer" class="press-read-link" style="margin-top: 8px; display: inline-flex; align-items: center; gap: 6px;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-            Transcription intégrale certifiée (TXT) ↗
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon fmt-light-txt" data-wg-icon="format-txt" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" y1="7" x2="16" y2="7"></line><line x1="8" y1="10.5" x2="16" y2="10.5"></line><line x1="8" y1="14" x2="16" y2="14"></line><line x1="8" y1="17.5" x2="13" y2="17.5"></line></svg>
+            Transcription intégrale certifiée (TXT) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
           </a>
         </div>
       </article>
@@ -1503,7 +1505,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </a>
           <div class="press-meta-header">
             <span class="press-type-pill pill-interview">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="mic" focusable="false"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
               <span>Reportage exclusif (EN)</span>
             </span>
             <span class="press-date-tag">Julio de 2026</span>
@@ -1514,7 +1516,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           <p class="press-excerpt">Investigación independiente de Taylor C. Noakes que relata el proceso jurídico internacional iniciado por <strong>William Guindon</strong> ante la Comisión para la Cooperación Ambiental (CCA) creada en virtud del T-MEC.</p>
         </div>
         <div class="press-card-footer">
-          <a href="https://therover.ca/blainville-teenager-takes-stablex-fight-international/" target="_blank" rel="noopener noreferrer" class="press-read-link">Read on The Rover ↗</a>
+          <a href="https://therover.ca/blainville-teenager-takes-stablex-fight-international/" target="_blank" rel="noopener noreferrer" class="press-read-link">Read on The Rover <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
         </div>
       </article>
 
@@ -1526,7 +1528,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </a>
           <div class="press-meta-header">
             <span class="press-type-pill pill-citation">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="newspaper" focusable="false"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
               <span>Analyse &amp; Veille juridique</span>
             </span>
             <span class="press-date-tag">30 de septiembre de 2026</span>
@@ -1538,7 +1540,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
             « Nous avons été informés que, le 17 de agosto de 2026, la CCE a rendu une décision attestant la conformité de la communication émise par le citoyen William Guindon. » Analyse du Front commun québécois pour une gestion écologique des déchets sur la recevabilité de la soumission SEM-26-003 sous l'ACEUM et l'échéance de réponse du Canada au 16 de octubre de 2026.
           </p>
         </div>
-        <div class="press-card-footer"><a href="https://info-fcqged.beehiiv.com/p/infolettre-fcqged-septembre-2026" target="_blank" rel="noopener noreferrer" class="press-read-link">Consultar boletín del FCQGED ↗</a></div>
+        <div class="press-card-footer"><a href="https://info-fcqged.beehiiv.com/p/infolettre-fcqged-septembre-2026" target="_blank" rel="noopener noreferrer" class="press-read-link">Consultar boletín del FCQGED <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></div>
       </article>
 
       <!-- ITEM 8 : ÉDUCALOI -->
@@ -1549,7 +1551,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </a>
           <div class="press-meta-header">
             <span class="press-type-pill pill-citation">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="newspaper" focusable="false"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
               <span>Référence juridique</span>
             </span>
             <span class="press-date-tag">Septiembre de 2026</span>
@@ -1559,7 +1561,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           <h2 class="press-headline"><a href="https://educaloi.qc.ca/actualites-juridiques/porter-plainte-a-linternational-pour-faire-respecter-les-lois-en-environnement/" target="_blank" rel="noopener noreferrer">“Presentar una denuncia internacional para hacer cumplir las leyes ambientales”</a></h2>
           <p class="press-excerpt">Artículo de actualidad jurídica de Éducaloi que explica el mecanismo ciudadano internacional en virtud de los artículos 24.27 y 24.28 del T-MEC, citando la petición <strong>SEM-26-003</strong> presentada por <strong>William Guindon</strong>.</p>
         </div>
-        <div class="press-card-footer"><a href="https://educaloi.qc.ca/actualites-juridiques/porter-plainte-a-linternational-pour-faire-respecter-les-lois-en-environnement/" target="_blank" rel="noopener noreferrer" class="press-read-link">Consultar en Éducaloi ↗</a></div>
+        <div class="press-card-footer"><a href="https://educaloi.qc.ca/actualites-juridiques/porter-plainte-a-linternational-pour-faire-respecter-les-lois-en-environnement/" target="_blank" rel="noopener noreferrer" class="press-read-link">Consultar en Éducaloi <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></div>
       </article>
 
       <!-- ITEM 9 : LES AS DE L'INFO -->
@@ -1570,7 +1572,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </a>
           <div class="press-meta-header">
             <span class="press-type-pill pill-citation">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="newspaper" focusable="false"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
               <span>Reportage jeunesse</span>
             </span>
             <span class="press-date-tag">Julio de 2026</span>
@@ -1580,7 +1582,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           <h2 class="press-headline"><a href="https://lesasdelinfo.com/articles/6171/super-william-a-la-rescousse-de-la-grande-tourbiere" target="_blank" rel="noopener noreferrer">“¡Super William al rescate del Grande Tourbière!»</a></h2>
           <p class="press-excerpt">Sección Climate Aces: informe juvenil que explica la importancia de preservar Grande Tourbière de Blainville (Gran Turbera de Blainville) y saluda el compromiso excepcional y perseverante de William.</p>
         </div>
-        <div class="press-card-footer"><a href="https://lesasdelinfo.com/articles/6171/super-william-a-la-rescousse-de-la-grande-tourbiere" target="_blank" rel="noopener noreferrer" class="press-read-link">Leer en Les as de l'info ↗</a></div>
+        <div class="press-card-footer"><a href="https://lesasdelinfo.com/articles/6171/super-william-a-la-rescousse-de-la-grande-tourbiere" target="_blank" rel="noopener noreferrer" class="press-read-link">Leer en Les as de l'info <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></div>
       </article>
 
       <!-- ITEM 10 : JOURNAL DE MONTRÉAL ARCHIVE -->
@@ -1591,7 +1593,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </a>
           <div class="press-meta-header">
             <span class="press-type-pill pill-citation">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="newspaper" focusable="false"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
               <span>Archive historique</span>
             </span>
             <span class="press-date-tag">28 de noviembre de 2021</span>
@@ -1601,7 +1603,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           <h2 class="press-headline"><a href="https://www.journaldemontreal.com/2021/11/28/francois-legault-felicite-le-premier-enfant-vaccine-1" target="_blank" rel="noopener noreferrer">“François Legault felicita al primer niño vacunado”</a></h2>
           <p class="press-excerpt">Archivo histórico del encuentro público con el Primer Ministro de Quebec, François Legault, durante el lanzamiento de la campaña de vacunación juvenil en el Palacio de Congresos de Montreal.</p>
         </div>
-        <div class="press-card-footer"><a href="https://www.journaldemontreal.com/2021/11/28/francois-legault-felicite-le-premier-enfant-vaccine-1" target="_blank" rel="noopener noreferrer" class="press-read-link">Leer artículo ↗</a></div>
+        <div class="press-card-footer"><a href="https://www.journaldemontreal.com/2021/11/28/francois-legault-felicite-le-premier-enfant-vaccine-1" target="_blank" rel="noopener noreferrer" class="press-read-link">Leer artículo <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></div>
       </article>
 
       <!-- ITEM 11 : COLLOQUE RÉSEAU ACTES CSQ -->
@@ -1612,7 +1614,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </a>
           <div class="press-meta-header">
             <span class="press-type-pill pill-speech">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="megaphone" focusable="false"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
               <span>Conférence &amp; Atelier</span>
             </span>
             <span class="press-date-tag">12-13 novembre 2026</span>
@@ -1631,11 +1633,11 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </div>
           <div style="margin-top: 6px; font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
             <span style="color: var(--text-muted); font-size: 0.78rem;">Presentación plenaria · 13 nov. 2026 (tamaño a título indicativo)</span>
-            <a href="/es/photos" style="color: var(--accent); font-weight: 700; text-decoration: none;">Ver galería HD ↗</a>
+            <a href="/es/photos" style="color: var(--accent); font-weight: 700; text-decoration: none;">Ver galería HD <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
           </div>
         </div>
         <div class="press-card-footer">
-          <a href="https://www.lacsq.org" target="_blank" rel="noopener noreferrer" class="press-read-link">Site de la CSQ ↗</a>
+          <a href="https://www.lacsq.org" target="_blank" rel="noopener noreferrer" class="press-read-link">Site de la CSQ <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
         </div>
       </article>
 
@@ -1647,7 +1649,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </a>
           <div class="press-meta-header">
             <span class="press-type-pill pill-speech">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="megaphone" focusable="false"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
               <span>Allocution plénière</span>
             </span>
             <span class="press-date-tag">27 de noviembre de 2026</span>
@@ -1672,11 +1674,11 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </div>
           <div style="margin-top: 6px; font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
             <span style="color: var(--text-muted); font-size: 0.78rem;">4 fotografías de la conferencia · Salles Laviolette, Saint-Jérôme</span>
-            <a href="/es/photos" style="color: var(--accent); font-weight: 700; text-decoration: none;">Ver galería HD ↗</a>
+            <a href="/es/photos" style="color: var(--accent); font-weight: 700; text-decoration: none;">Ver galería HD <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
           </div>
         </div>
         <div class="press-card-footer">
-          <a href="https://laurentides.areq.lacsq.org" target="_blank" rel="noopener noreferrer" class="press-read-link">Site de l'AREQ Laurentides ↗</a>
+          <a href="https://laurentides.areq.lacsq.org" target="_blank" rel="noopener noreferrer" class="press-read-link">Site de l'AREQ Laurentides <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
         </div>
       </article>
 
@@ -1688,10 +1690,10 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </a>
           <div class="press-meta-header">
             <span class="press-type-pill pill-interview">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="mic" focusable="false"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
               <span>Entrevue grand format</span>
             </span>
-            <span class="press-status-badge">⏳ À paraître · Hiver 2026-2027</span>
+            <span class="press-status-badge"><svg class="wg-inline-icon wg-icon" data-wg-icon="hourglass" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg> À paraître · Hiver 2026-2027</span>
           </div>
         </div>
         <div class="press-card-body">
@@ -1700,7 +1702,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
         </div>
         <div class="press-card-footer">
           <span class="press-upcoming-note">Entrevue tournée • Publication au numéro d'hiver 2026-2027</span>
-          <a href="https://curiummag.com" target="_blank" rel="noopener noreferrer" class="press-read-link">Site officiel de Curium ↗</a>
+          <a href="https://curiummag.com" target="_blank" rel="noopener noreferrer" class="press-read-link">Site officiel de Curium <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
         </div>
       </article>
 
@@ -1712,10 +1714,10 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </a>
           <div class="press-meta-header">
             <span class="press-type-pill pill-speech">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="megaphone" focusable="false"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
               <span>Participation documentaire</span>
             </span>
-            <span class="press-status-badge">⏳ En production · Première printemps 2027</span>
+            <span class="press-status-badge"><svg class="wg-inline-icon wg-icon" data-wg-icon="hourglass" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg> En production · Première printemps 2027</span>
           </div>
         </div>
         <div class="press-card-body">
@@ -1724,7 +1726,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
         </div>
         <div class="press-card-footer">
           <span class="press-upcoming-note">Tournage &amp; première au printemps 2027 • Diffusion générale en 2028</span>
-          <a href="https://lab22.org" target="_blank" rel="noopener noreferrer" class="press-read-link">Descubrir Lab22 ↗</a>
+          <a href="https://lab22.org" target="_blank" rel="noopener noreferrer" class="press-read-link">Descubrir Lab22 <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
         </div>
       </article>
 
@@ -1736,7 +1738,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </a>
           <div class="press-meta-header">
             <span class="press-type-pill pill-speech">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="megaphone" focusable="false"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
               <span>Coloquio y Video</span>
             </span>
             <span class="press-date-tag">13 de noviembre de 2026</span>
@@ -1754,14 +1756,14 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           <div class="actes-video-wrap" style="margin-top:12px;">
             <button type="button" class="wg-video-trigger" data-video-dialog="dialog-actes" aria-label="Ver video del Coloquio ACTES en pantalla grande">
               <img src="/assets/media/grande-tourbiere-lever-soleil.webp" alt="Coloquio de Réseau ACTES (CSQ)" loading="lazy">
-              <span class="wg-video-play-badge" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
-              <span class="wg-video-trigger-label"><span>Ver cápsula ACTES</span><span>Pantalla grande ⤢</span></span>
+              <span class="wg-video-play-badge" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="wg-icon" data-wg-icon="play" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+              <span class="wg-video-trigger-label"><span>Ver cápsula ACTES</span><span>Pantalla grande <svg class="wg-inline-icon wg-icon" data-wg-icon="fullscreen" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span></span>
             </button>
             <dialog id="dialog-actes" class="wg-video-dialog" aria-labelledby="dialog-actes-title">
               <div class="wg-dialog-box">
                 <div class="wg-dialog-header">
                   <h3 id="dialog-actes-title" class="wg-dialog-title">Coloquio de Réseau ACTES (CSQ) — Movilización juvenil y defensa ambiental</h3>
-                  <button type="button" class="wg-dialog-close" aria-label="Cerrar reproductor">Cerrar ✕</button>
+                  <button type="button" class="wg-dialog-close" aria-label="Cerrar reproductor">Cerrar <svg class="wg-inline-icon wg-icon" data-wg-icon="close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
                 </div>
                 <div class="wg-video-player-container">
                   <video controls playsinline preload="metadata" poster="/assets/media/grande-tourbiere-lever-soleil.webp" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;border-radius:8px;">
@@ -1772,18 +1774,18 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
                 <div class="wg-dialog-footer" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:8px;border-top:1px solid rgba(148,163,184,.2);font-size:0.86rem;flex-wrap:wrap;gap:8px;">
                   <div style="display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;">
                     <span style="display:inline-flex;align-items:center;gap:6px;color:#10b981;font-weight:700;">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="shield-lock" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
                       Video oficial HD · Coloquio ACTES (CSQ)
                     </span>
                     <a href="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Montage_ACTES_HD.mp4" download target="_blank" rel="noopener noreferrer" style="color:#94a3b8;text-decoration:none;font-size:0.8rem;">
-                      Descargar HD (MP4) ⤓
+                      Descargar HD (MP4) <svg class="wg-inline-icon wg-icon" data-wg-icon="download" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
                     </a>
                     <a href="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/ACTES_William_Guindon_Reel_9x16.mp4" target="_blank" rel="noopener noreferrer" style="color:#94a3b8;text-decoration:none;font-size:0.8rem;">
-                      Formato Reel 9:16 ↗
+                      Formato Reel 9:16 <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
                     </a>
                   </div>
                   <a href="https://actes.lacsq.org/" target="_blank" rel="noopener noreferrer" style="color:#94a3b8;font-size:0.8rem;text-decoration:none;">
-                    Sitio oficial ACTES ↗
+                    Sitio oficial ACTES <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
                   </a>
                 </div>
               </div>
@@ -1791,8 +1793,8 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </div>
         </div>
         <div class="press-card-footer">
-          <a href="https://web.archive.org/web/20261114130611/https://csq.zohobackstage.ca/reseau_actes_2026#/speakers?lang=fr" target="_blank" rel="noopener noreferrer" class="press-read-link">Archivo conferencia (Wayback) ↗</a>
-          <a href="https://actes.lacsq.org/" target="_blank" rel="noopener noreferrer" class="press-read-link" style="margin-top:8px;">Sitio oficial ACTES ↗</a>
+          <a href="https://web.archive.org/web/20261114130611/https://csq.zohobackstage.ca/reseau_actes_2026#/speakers?lang=fr" target="_blank" rel="noopener noreferrer" class="press-read-link">Archivo conferencia (Wayback) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+          <a href="https://actes.lacsq.org/" target="_blank" rel="noopener noreferrer" class="press-read-link" style="margin-top:8px;">Sitio oficial ACTES <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
         </div>
       </article>
 
@@ -1800,7 +1802,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
       <article class="press-card" data-category="press">
         <div class="press-card-header">
           <span class="press-type-pill pill-interview">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="landmark" focusable="false"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
             <span>Reunión parlamentaria</span>
           </span>
           <span class="press-date-tag">6 de noviembre de 2026</span>
@@ -1819,7 +1821,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
           </div>
         </div>
         <div class="press-card-footer">
-          <a href="/blog.html#rencontre-bilaterale-nadine-le-gal-6-novembre-2026" class="press-read-link">Leer informe completo ↗</a>
+          <a href="/blog.html#rencontre-bilaterale-nadine-le-gal-6-novembre-2026" class="press-read-link">Leer informe completo <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
         </div>
       </article>
 
@@ -1835,7 +1837,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
           <a href="https://cal.com/william-guindon/media" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 10px 20px;">
-            <span>Reservar una entrevista (Cal.com) ↗</span>
+            <span>Reservar una entrevista (Cal.com) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
           </a>
           <a href="/es/presse" class="btn btn-ghost" style="padding: 10px 18px;">
             Kit Média &amp; Fiches
@@ -1856,10 +1858,10 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
     </div>
 
     <div class="footer-social-row">
-      <a href="https://www.linkedin.com/in/william-guindon/" target="_blank" rel="me noopener noreferrer" class="footer-social-link">LinkedIn ↗</a>
-      <a href="https://www.facebook.com/williamguindon.officiel" target="_blank" rel="me noopener noreferrer" class="footer-social-link">Facebook ↗</a>
-      <a href="https://www.youtube.com/@william-guindon" target="_blank" rel="me noopener noreferrer" class="footer-social-link">YouTube ↗</a>
-      <a href="https://www.cec.org/fr/communications/registre-des-communications/enfouissement-de-matieres-dangereuses-a-blainville/" target="_blank" rel="noopener noreferrer" class="footer-social-link">Expediente CCA ↗</a>
+      <a href="https://www.linkedin.com/in/william-guindon/" target="_blank" rel="me noopener noreferrer" class="footer-social-link">LinkedIn <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+      <a href="https://www.facebook.com/williamguindon.officiel" target="_blank" rel="me noopener noreferrer" class="footer-social-link">Facebook <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+      <a href="https://www.youtube.com/@william-guindon" target="_blank" rel="me noopener noreferrer" class="footer-social-link">YouTube <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+      <a href="https://www.cec.org/fr/communications/registre-des-communications/enfouissement-de-matieres-dangereuses-a-blainville/" target="_blank" rel="noopener noreferrer" class="footer-social-link">Expediente CCA <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
     </div>
 
     <div class="footer-sitemap-row">
@@ -1874,7 +1876,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
       <a href="/es/privacy">Política de privacidad</a> · 
       <a href="/es/txt">Versión de texto</a> · 
       <a href="/api/">API Publique</a> · 
-      <a href="#accueil">Arriba ↑</a>
+      <a href="#accueil">Arriba <svg class="wg-inline-icon wg-icon" data-wg-icon="arrow-up" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
     </div>
   </div>
 </footer>
@@ -2028,9 +2030,9 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
     // de textos traducidos o de youtubeUrl.
     var badgeDiv = document.createElement('div');
     badgeDiv.className = 'wg-cookie-barrier-badge';
-    badgeDiv.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+    badgeDiv.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="shield-lock" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>';
     var badgeSpan = document.createElement('span');
-    badgeSpan.textContent = t.badge;
+    (window.WGIcons ? window.WGIcons.setLabel(badgeSpan, t.badge) : badgeSpan.textContent = t.badge);
     badgeDiv.appendChild(badgeSpan);
     barrier.appendChild(badgeDiv);
 
@@ -2049,7 +2051,7 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
     var unlockBtn = document.createElement('button');
     unlockBtn.type = 'button';
     unlockBtn.className = 'wg-cookie-btn-unlock';
-    unlockBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+    unlockBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" class="wg-icon" data-wg-icon="play" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>';
     var unlockSpan = document.createElement('span');
     unlockSpan.textContent = t.btnUnlock;
     unlockBtn.appendChild(unlockSpan);

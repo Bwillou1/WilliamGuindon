@@ -850,7 +850,7 @@
                 banner.setAttribute('aria-live', 'polite');
                 const isEn = window.location.pathname.startsWith('/en/');
                 const isEs = window.location.pathname.startsWith('/es/');
-                const badgeText = isEn ? '🏛️ Institutional Probatory Consultation' : (isEs ? '🏛️ Consulta Probatoria Institucional' : '🏛️ Mode Consultation Probatoire Institutionnelle');
+                const badgeText = isEn ? 'Institutional Probatory Consultation' : (isEs ? 'Consulta Probatoria Institucional' : 'Mode Consultation Probatoire Institutionnelle');
                 const bannerDesc = isEn
                   ? 'Certified reading access open for federal agencies (ECCC, SSC, Justice) and Stablex (Republic Services) — CEC SEM-26-003. Bulk download, .wg annotations export, live translation, and blackbox telemetry are disabled under the documentary reciprocity protocol.'
                   : (isEs
@@ -860,7 +860,7 @@
                 const linkHref = isEn ? '/en/reciprocite.html' : (isEs ? '/es/reciprocite.html' : '/reciprocite.html');
 
                 banner.innerHTML = '<div class="institutional-mode-banner-content">' +
-                  '<span class="institutional-mode-badge">' + badgeText + '</span>' +
+                  "<span class=\"institutional-mode-badge\"><svg class=\"wg-icon\" data-wg-icon=\"landmark\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\"/><line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\"/><line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\"/><line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\"/><line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\"/><polygon points=\"12 2 20 7 4 7\"/></svg> " + badgeText + '</span>' +
                   '<span class="institutional-mode-text">' + bannerDesc + '</span>' +
                   '<a href="' + linkHref + '?portail=cce-sem26003&sig=72rsp" class="institutional-mode-link">' + linkLabel + '</a>' +
                   '</div>';
@@ -941,7 +941,7 @@
                 const retUrl = isEn ? '/en/reciprocite.html' : (isEs ? '/es/reciprocite.html' : '/reciprocite.html');
                 const label = isEn ? 'Isolated Legal Consultation' : (isEs ? 'Consulta legal aislada' : 'Consultation légale isolée');
                 const retText = isEn ? '← Return to Portal' : (isEs ? '← Volver al portal' : '← Retourner au portail');
-                bar.innerHTML = '<span>⚖️ <strong>' + label + '</strong> (SEM-26-003)</span><a href="' + retUrl + '?portail=cce-sem26003&transmission=officielle&sig=72rsp">' + retText + '</a>';
+                bar.innerHTML = "<span><svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"scale\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"/><path d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"/><path d=\"M7 21h10\"/><path d=\"M12 3v18\"/><path d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\"/></svg> <strong>" + label + '</strong> (SEM-26-003)</span><a href="' + retUrl + '?portail=cce-sem26003&transmission=officielle&sig=72rsp">' + retText + '</a>';
                 mainWrap.insertBefore(bar, mainWrap.firstChild);
               }
 
@@ -1067,8 +1067,8 @@
 
   // Design limpide outline : Lune (croissant épuré incurvé vers le haut-droit) et Soleil rayonnant coordonné
   // Règle d'usage : Lune en mode clair (pour inviter à passer au noir), Soleil en mode sombre (pour inviter au clair)
-  const moonIcon = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>`;
-  const sunIcon = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`;
+  const moonIcon = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="moon" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+  const sunIcon = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="sun" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
 
   function updateAllThemeButtons(theme) {
     const isDark = theme === 'dark';
@@ -1854,7 +1854,7 @@
           el.style.display = 'none';
           el.classList.remove('is-adapted');
         } else {
-          el.textContent = tzInfo.badgeLabel;
+          (window.WGIcons ? window.WGIcons.setLabel(el, tzInfo.badgeLabel) : el.textContent = tzInfo.badgeLabel);
           el.setAttribute('title', tzInfo.badgeTitle);
           el.setAttribute('aria-label', tzInfo.badgeTitle);
           el.style.display = 'inline-flex';
@@ -1966,9 +1966,9 @@
 
         langDropdown.innerHTML = `
           <button class="nav-dropdown-btn nav-lang-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Langue / Language">
-            <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+            <svg class="svg-icon wg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wg-icon="globe" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
             <span class="current-lang-code">${currentLangUpper}</span>
-            <span>▾</span>
+            <span><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
           </button>
           <div class="nav-dropdown-menu nav-lang-menu" role="menu">
             <span class="nav-dropdown-group-title">Langue / Language</span>
@@ -2052,7 +2052,7 @@
         searchBtn.type = 'button';
         searchBtn.setAttribute('aria-label', 'Recherche instantanée (⌘K)');
         searchBtn.innerHTML = `
-          <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <svg class="svg-icon wg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wg-icon="search" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span class="nav-search-text">Recherche</span>
           <kbd class="nav-search-kbd">⌘K</kbd>
         `;
@@ -2125,7 +2125,8 @@
               const parts = rawText.split(' & ');
               const mainPart = parts[0].trim();
               const rest = parts.slice(1).join(' & ');
-              const hasArrow = rest.includes('▾') || rawText.includes('▾');
+              const arrow = span.querySelector('[data-wg-icon="chevron-down"]');
+              const hasArrow = arrow || rest.includes('▾') || rawText.includes('▾');
               const cleanRest = rest.replace('▾', '').trim();
               span.textContent = mainPart;
               const extraSpan = document.createElement('span');
@@ -2133,7 +2134,12 @@
               extraSpan.textContent = ' & ' + cleanRest;
               span.appendChild(extraSpan);
               if (hasArrow) {
-                span.appendChild(document.createTextNode(' ▾'));
+                if (arrow) span.appendChild(arrow);
+                else {
+                  const arrowSpan = document.createElement('span');
+                  (window.WGIcons ? window.WGIcons.setLabel(arrowSpan, ' ▾') : arrowSpan.textContent = ' ▾');
+                  span.appendChild(arrowSpan);
+                }
               }
             }
           }
@@ -2143,8 +2149,8 @@
 
     // Menu Mobile
     if (headerWrap && nav) {
-      const hamburgerSvg = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>`;
-      const closeSvg = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>`;
+      const hamburgerSvg = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="wg-icon" data-wg-icon="menu" focusable="false" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>`;
+      const closeSvg = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="wg-icon" data-wg-icon="close" focusable="false" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
 
       let menuToggle = headerWrap.querySelector('.menu-toggle');
       if (!menuToggle) {
@@ -2194,28 +2200,28 @@
         const ctaSub = isEn ? 'Citizen petition and advocacy' : (isEs ? 'Petición ciudadana y apoyo' : 'Petición, dons et mobilisation citoyenne'.replace('Petición', 'Pétition'));
 
         const mSvg = {
-          bolt: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-right:3px;"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>`,
-          folder: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"></path></svg>`,
-          news: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path></svg>`,
-          scale: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg>`,
-          cpu: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="5" y="5" rx="2"></rect></svg>`,
-          shield: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path><path d="m9 12 2 2 4-4"></path></svg>`,
-          book: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>`,
-          clock: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`,
-          leaf: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>`,
-          search: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>`,
-          landmark: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"></line><line x1="6" x2="6" y1="18" y2="11"></line><line x1="10" x2="10" y1="18" y2="11"></line><line x1="14" x2="14" y1="18" y2="11"></line><line x1="18" x2="18" y1="18" y2="11"></line><polygon points="12 2 20 7 4 7"></polygon></svg>`,
-          file: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" x2="8" y1="13" y2="13"></line><line x1="16" x2="8" y1="17" y2="17"></line><line x1="10" x2="8" y1="9" y2="9"></line></svg>`,
-          globe: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>`,
-          pen: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg>`,
-          megaphone: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>`,
-          camera: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>`,
-          rss: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>`,
-          heart: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>`,
-          mail: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>`,
-          chat: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`,
-          git: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>`,
-          lock: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`
+          bolt: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-right:3px;" class="wg-icon" data-wg-icon="activity" focusable="false"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
+          folder: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="folder" focusable="false"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>`,
+          news: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="newspaper" focusable="false"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>`,
+          scale: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="scale" focusable="false"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>`,
+          cpu: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="stop" focusable="false"><rect width="14" height="14" x="5" y="5" rx="2"/></svg>`,
+          shield: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="shield-check" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>`,
+          book: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="book-open" focusable="false"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+          clock: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="clock" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+          leaf: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="leaf" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`,
+          search: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="search" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+          landmark: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="landmark" focusable="false"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>`,
+          file: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="file-text" focusable="false"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>`,
+          globe: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="globe" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
+          pen: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="pencil" focusable="false"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>`,
+          megaphone: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="megaphone" focusable="false"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>`,
+          camera: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="camera" focusable="false"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`,
+          rss: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="rss" focusable="false"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>`,
+          heart: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="heart" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+          mail: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="mail" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+          chat: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="message-square" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+          git: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="git-branch" focusable="false"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>`,
+          lock: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="lock" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`
         };
 
         flatNav.innerHTML = `
@@ -2325,7 +2331,7 @@
             <!-- 2. SOUS-PANNEAU : DOSSIER CCE & ENQUÊTES -->
             <div class="mmenu-panel" id="mmenu-dossier">
               <div class="mmenu-sub-header">
-                <button type="button" class="mmenu-back-btn">‹ ${isEn ? 'Back' : (isEs ? 'Volver' : 'Retour')}</button>
+                <button type="button" class="mmenu-back-btn"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Précédent" focusable="false"><path d="m15 18-6-6 6-6"/></svg> ${isEn ? 'Back' : (isEs ? 'Volver' : 'Retour')}</button>
                 <span class="mmenu-panel-heading">${mSvg.folder} ${isEn ? 'Investigation & CEC' : (isEs ? 'Expediente CCE' : 'Dossier CCE & Enquêtes')}</span>
               </div>
               <div class="mmenu-links-list">
@@ -2380,7 +2386,7 @@
             <!-- 3. SOUS-PANNEAU : ACTUALITÉS & PRESSE -->
             <div class="mmenu-panel" id="mmenu-medias">
               <div class="mmenu-sub-header">
-                <button type="button" class="mmenu-back-btn">‹ ${isEn ? 'Back' : (isEs ? 'Volver' : 'Retour')}</button>
+                <button type="button" class="mmenu-back-btn"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Précédent" focusable="false"><path d="m15 18-6-6 6-6"/></svg> ${isEn ? 'Back' : (isEs ? 'Volver' : 'Retour')}</button>
                 <span class="mmenu-panel-heading">${mSvg.news} ${isEn ? 'News & Media' : (isEs ? 'Noticias y Prensa' : 'Actualités & Presse')}</span>
               </div>
               <div class="mmenu-links-list">
@@ -2420,7 +2426,7 @@
             <!-- 4. SOUS-PANNEAU : AUTONOMIE & ÂGISME -->
             <div class="mmenu-panel" id="mmenu-autonomie">
               <div class="mmenu-sub-header">
-                <button type="button" class="mmenu-back-btn">‹ ${isEn ? 'Back' : (isEs ? 'Volver' : 'Retour')}</button>
+                <button type="button" class="mmenu-back-btn"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Précédent" focusable="false"><path d="m15 18-6-6 6-6"/></svg> ${isEn ? 'Back' : (isEs ? 'Volver' : 'Retour')}</button>
                 <span class="mmenu-panel-heading">${mSvg.scale} ${isEn ? 'Autonomy & Ageism' : (isEs ? 'Autonomía y Edadismo' : 'Autonomie & Âgisme')}</span>
               </div>
               <div class="mmenu-links-list">
@@ -2435,7 +2441,7 @@
             <!-- 5. SOUS-PANNEAU : OUTILS, IA & CONTACT -->
             <div class="mmenu-panel" id="mmenu-outils">
               <div class="mmenu-sub-header">
-                <button type="button" class="mmenu-back-btn">‹ ${isEn ? 'Back' : (isEs ? 'Volver' : 'Retour')}</button>
+                <button type="button" class="mmenu-back-btn"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Précédent" focusable="false"><path d="m15 18-6-6 6-6"/></svg> ${isEn ? 'Back' : (isEs ? 'Volver' : 'Retour')}</button>
                 <span class="mmenu-panel-heading">${mSvg.cpu} ${isEn ? 'Tools & AI' : (isEs ? 'Herramientas e IA' : 'Outils, IA & Contact')}</span>
               </div>
               <div class="mmenu-links-list">
@@ -2470,7 +2476,7 @@
             <!-- 6. SOUS-PANNEAU : CHARTES & CADRE LÉGAL -->
             <div class="mmenu-panel" id="mmenu-politiques">
               <div class="mmenu-sub-header">
-                <button type="button" class="mmenu-back-btn">‹ ${isEn ? 'Back' : (isEs ? 'Volver' : 'Retour')}</button>
+                <button type="button" class="mmenu-back-btn"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Précédent" focusable="false"><path d="m15 18-6-6 6-6"/></svg> ${isEn ? 'Back' : (isEs ? 'Volver' : 'Retour')}</button>
                 <span class="mmenu-panel-heading">${mSvg.shield} ${isEn ? 'Charters & Policies' : (isEs ? 'Cartas y Políticas' : 'Chartes & Cadre Légal')}</span>
               </div>
               <div class="mmenu-links-list">
@@ -2726,7 +2732,7 @@
       const badgeState = document.getElementById('cce-live-state');
       if (badgeState) {
         const isEn = document.documentElement.lang.startsWith('en');
-        badgeState.textContent = isEn ? (data.etat_en || data.etat_fr) : data.etat_fr;
+        (window.WGIcons ? window.WGIcons.setLabel(badgeState, isEn ? (data.etat_en || data.etat_fr) : data.etat_fr) : badgeState.textContent = isEn ? (data.etat_en || data.etat_fr) : data.etat_fr);
       }
 
       const syncDateEl = document.getElementById('cce-sync-date');
@@ -2793,8 +2799,8 @@
           try {
             await navigator.clipboard.writeText(url);
             const original = btn.textContent;
-            btn.textContent = 'Lien copié !';
-            setTimeout(() => { btn.textContent = original; }, 2000);
+            (window.WGIcons ? window.WGIcons.setLabel(btn, 'Lien copié !') : btn.textContent = 'Lien copié !');
+            setTimeout(() => { (window.WGIcons ? window.WGIcons.setLabel(btn, original) : btn.textContent = original); }, 2000);
           } catch (_) {}
         }
       });
@@ -2844,18 +2850,18 @@
           </div>
           <div class="bio-player-controls">
             <button type="button" class="bio-btn-ctrl" id="bio-btn-rewind" aria-label="Reculer de 10 secondes">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" x2="5" y1="19" y2="5"></line></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="skip-back" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></svg>
             </button>
             <button type="button" class="bio-btn-ctrl bio-btn-play-pause" id="bio-btn-play-pause" aria-label="Lecture / Pause">
               <span id="bio-play-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="wg-icon" data-wg-icon="play" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
               </span>
             </button>
             <button type="button" class="bio-btn-ctrl" id="bio-btn-forward" aria-label="Avancer de 10 secondes">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" x2="19" y1="5" y2="19"></line></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="skip-forward" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg>
             </button>
             <button type="button" class="bio-btn-ctrl bio-btn-close" id="bio-btn-close" aria-label="Fermer le lecteur">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="close" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
             </button>
           </div>
         </div>
@@ -2964,21 +2970,21 @@
         const fp = ensureFloatingPlayer();
         fp.classList.add('visible');
         const icon = document.getElementById('bio-play-icon');
-        if (icon) icon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect width="4" height="16" x="6" y="4"></rect><rect width="4" height="16" x="14" y="4"></rect></svg>';
+        if (icon) icon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="wg-icon" data-wg-icon="pause" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect width="4" height="16" x="6" y="4"/><rect width="4" height="16" x="14" y="4"/></svg>';
         const audioBtn = document.getElementById('btn-listen-bio');
         if (audioBtn) {
           audioBtn.classList.add('playing');
-          audioBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="4" height="16" x="6" y="4"></rect><rect width="4" height="16" x="14" y="4"></rect></svg> <span>Pause / Arrêter</span>`;
+          audioBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="pause" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect width="4" height="16" x="6" y="4"/><rect width="4" height="16" x="14" y="4"/></svg> <span>Pause / Arrêter</span>`;
         }
       });
 
       bioAudio.addEventListener('pause', () => {
         const icon = document.getElementById('bio-play-icon');
-        if (icon) icon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>';
+        if (icon) icon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="wg-icon" data-wg-icon="play" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>';
         const audioBtn = document.getElementById('btn-listen-bio');
         if (audioBtn) {
           audioBtn.classList.remove('playing');
-          audioBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg> <span>Écouter la biographie</span>`;
+          audioBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="play" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg> <span>Écouter la biographie</span>`;
         }
       });
 
@@ -3007,7 +3013,7 @@
       const audioBtn = document.getElementById('btn-listen-bio');
       if (audioBtn) {
         audioBtn.classList.remove('playing');
-        audioBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg> <span>Écouter la biographie</span>`;
+        audioBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="play" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg> <span>Écouter la biographie</span>`;
       }
     }
 
@@ -3377,7 +3383,7 @@
             <h5 class="notif-item-title">CEC rejects Canada's procedural objection &amp; orders merits response without delay</h5>
             <p class="notif-item-desc">Under CUSMA Art. 24.27(4)(a), the CEC Secretariat rules that OAG Petition 0546 is not a pending proceeding, notes the 60-day deadline has expired, and requests Canada's merits response (Art. 24.27(4)(b)).</p>
             <div class="notif-item-links">
-              <a href="viewer.html?file=${docPrefix}89-pp_en.pdf" class="notif-link-btn notif-link-primary">Read CEC Ruling (PDF) ↗</a>
+              <a href="viewer.html?file=${docPrefix}89-pp_en.pdf" class="notif-link-btn notif-link-primary">Read CEC Ruling (PDF) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
               <a href="communiques.html#communique-2026-11-25-cce-89pp" class="notif-link-btn notif-link-ghost">Press Release</a>
             </div>
           </article>
@@ -3387,7 +3393,7 @@
             <h5 class="notif-item-title">La CCA rechaza la objeción procesal de Canadá y exige respuesta de fondo</h5>
             <p class="notif-item-desc">Conforme al art. 24.27(4)(a) del T-MEC, el Secretariado concluye que la petición BVG 0546 no es un procedimiento pendiente, constata que el plazo de 60 días ya venció y solicita la respuesta de fondo de Canadá.</p>
             <div class="notif-item-links">
-              <a href="viewer.html?file=${docPrefix}89-pp_fr.pdf" class="notif-link-btn notif-link-primary">Leer Notificación CCA (PDF) ↗</a>
+              <a href="viewer.html?file=${docPrefix}89-pp_fr.pdf" class="notif-link-btn notif-link-primary">Leer Notificación CCA (PDF) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
               <a href="communiques.html#communique-2026-11-25-cce-89pp" class="notif-link-btn notif-link-ghost">Comunicado</a>
             </div>
           </article>
@@ -3397,7 +3403,7 @@
             <h5 class="notif-item-title">La CCE rejette l'exception du Canada et le somme (hors délai) de répondre sur le fond</h5>
             <p class="notif-item-desc">En vertu de l'art. 24.27(4)(a) ACEUM, le Secrétariat juge que la pétition BVG 0546 n'est pas une procédure en instance, constate que le délai de 60 jours est écoulé et exige le reste de la réponse officielle du Canada.</p>
             <div class="notif-item-links">
-              <a href="viewer.html?file=${docPrefix}89-pp_fr.pdf" class="notif-link-btn notif-link-primary">Lire la décision CCE (PDF) ↗</a>
+              <a href="viewer.html?file=${docPrefix}89-pp_fr.pdf" class="notif-link-btn notif-link-primary">Lire la décision CCE (PDF) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
               <a href="communiques.html#communique-2026-11-25-cce-89pp" class="notif-link-btn notif-link-ghost">Communiqué officiel</a>
             </div>
           </article>
@@ -3419,7 +3425,7 @@
           document.documentElement.classList.remove('nav-drawer-open');
           if (toggleEl) {
             toggleEl.setAttribute('aria-expanded', 'false');
-            toggleEl.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>`;
+            toggleEl.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="wg-icon" data-wg-icon="menu" focusable="false" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>`;
           }
         }
 
@@ -3490,7 +3496,7 @@
         toast.setAttribute('aria-live', 'polite');
         document.body.appendChild(toast);
       }
-      toast.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${isSuccess ? '#4ade80' : '#f87171'}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${isSuccess ? '<polyline points="20 6 9 17 4 12"/>' : '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'}</svg> <span>${msg}</span></span>`;
+      toast.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;"><svg class="wg-icon" data-wg-icon="${isSuccess ? 'check' : 'alert-circle'}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${isSuccess ? '#4ade80' : '#f87171'}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${isSuccess ? '<polyline points="20 6 9 17 4 12"/>' : '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>'}</svg> <span>${msg}</span></span>`;
       toast.classList.add('visible');
       clearTimeout(toast._timer);
       toast._timer = setTimeout(() => {
@@ -3510,10 +3516,10 @@
           <div class="cce-notif-dialog-card">
             <div class="cce-notif-dialog-header">
               <div style="display:flex;align-items:center;gap:8px;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="bell-notice" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
                 <h3 id="cce-notif-modal-title" style="margin:0;font-size:16px;font-family:var(--font-heading);color:var(--text,#ffffff);"></h3>
               </div>
-              <button type="button" class="cce-notif-dialog-close" aria-label="Fermer la boîte de dialogue">&times;</button>
+              <button type="button" class="cce-notif-dialog-close" aria-label="Fermer la boîte de dialogue"><svg class="wg-inline-icon wg-icon" data-wg-icon="close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
             </div>
             <p id="cce-notif-modal-intro" style="margin:12px 0 8px;font-size:13.5px;color:var(--text-muted,#cbd5e1);line-height:1.45;"></p>
             <div id="cce-notif-modal-body"></div>
@@ -3586,9 +3592,9 @@
           btn.classList.add('subscribed', 'active');
           btn.setAttribute('aria-pressed', 'true');
           if (btn.id === 'btn-enable-notifications' || btn.classList.contains('notif-toggle-btn')) {
-            btn.innerHTML = `<svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Alertes CCE actives</span>`;
+            btn.innerHTML = `<svg class="svg-icon wg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wg-icon="check" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> <span>Alertes CCE actives</span>`;
           } else {
-            btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Alerte 16 oct. activée</span>`;
+            btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="check" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> <span>Alerte 16 oct. activée</span>`;
           }
         } else if (isDenied) {
           btn.classList.remove('subscribed', 'active');
@@ -3611,16 +3617,16 @@
           "Activer les alertes sur iPhone & iPad",
           "Sur iOS (Safari), Apple exige d'ajouter ce site à l'écran d'accueil pour autoriser les notifications Web Push :",
           `<ol style="margin: 12px 0 16px 20px; padding: 0; line-height: 1.6; font-size: 13.5px; color: var(--text, #f9fafb);">
-            <li style="margin-bottom: 8px;">Touchez l'icône de <strong>Partage</strong> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" style="display:inline-block;vertical-align:middle;" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg> (en bas de votre écran).</li>
-            <li style="margin-bottom: 8px;">Faites défiler et sélectionnez <strong>« Sur l'écran d'accueil »</strong> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" style="display:inline-block;vertical-align:middle;" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" x2="12" y1="18" y2="12"></line><line x1="9" x2="15" y1="15" y2="15"></line></svg>.</li>
+            <li style="margin-bottom: 8px;">Touchez l'icône de <strong>Partage</strong> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" style="display:inline-block;vertical-align:middle;" aria-hidden="true" class="wg-icon" data-wg-icon="share" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> (en bas de votre écran).</li>
+            <li style="margin-bottom: 8px;">Faites défiler et sélectionnez <strong>« Sur l'écran d'accueil »</strong> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" style="display:inline-block;vertical-align:middle;" aria-hidden="true" class="wg-icon" data-wg-icon="file-plus" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="12" x2="12" y1="18" y2="12"/><line x1="9" x2="15" y1="15" y2="15"/></svg>.</li>
             <li>Ouvrez l'application ajoutée sur votre écran d'accueil, puis touchez <strong>Alertes CCE</strong> pour confirmer l'activation en un clic.</li>
           </ol>
           <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 8px; padding: 12px; margin-top: 14px;">
             <strong style="color: var(--accent, #10b981); font-size: 13px; display: block; margin-bottom: 4px;">Alternative directe sans installation :</strong>
             <p style="margin: 0 0 10px; font-size: 12.5px; color: var(--text-muted, #9ca3af); line-height: 1.4;">Suivez les alertes officielles et les publications via le flux RSS ouvert sans configuration technique.</p>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <a href="feed.xml" class="btn btn-primary btn-sm" style="font-size: 12px; padding: 6px 14px;" target="_blank" rel="noopener">Flux RSS (feed.xml) ↗</a>
-              <a href="live.html" class="btn btn-ghost btn-sm" style="font-size: 12px; padding: 6px 14px;">Registre en direct ↗</a>
+              <a href="feed.xml" class="btn btn-primary btn-sm" style="font-size: 12px; padding: 6px 14px;" target="_blank" rel="noopener">Flux RSS (feed.xml) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+              <a href="live.html" class="btn btn-ghost btn-sm" style="font-size: 12px; padding: 6px 14px;">Registre en direct <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
             </div>
           </div>`
         );
@@ -3636,8 +3642,8 @@
             Pour être informé de l'échéance CCE du 16 octobre 2026, vous pouvez suivre le flux RSS public ouvert ou consulter le registre interactif en direct.
           </p>
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a href="feed.xml" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Flux RSS officiel ↗</a>
-            <a href="live.html" class="btn btn-ghost btn-sm">Registre CCE (live.html) ↗</a>
+            <a href="feed.xml" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Flux RSS officiel <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+            <a href="live.html" class="btn btn-ghost btn-sm">Registre CCE (live.html) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
           </div>`
         );
         return;
@@ -3651,13 +3657,13 @@
           `<div style="font-size: 13px; line-height: 1.55; color: var(--text, #f9fafb); margin: 12px 0 14px;">
             <p style="margin: 0 0 8px;"><strong>Pour les débloquer :</strong></p>
             <ul style="margin: 0 0 12px 20px; padding: 0;">
-              <li>Sur ordinateur : cliquez sur l'icône de réglages / cadenas <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" style="display:inline-block;vertical-align:middle;" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> à gauche de l'adresse du site dans votre barre d'URL.</li>
+              <li>Sur ordinateur : cliquez sur l'icône de réglages / cadenas <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" style="display:inline-block;vertical-align:middle;" aria-hidden="true" class="wg-icon" data-wg-icon="lock" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> à gauche de l'adresse du site dans votre barre d'URL.</li>
               <li>Réglez « Notifications » sur <strong>« Autoriser »</strong>.</li>
               <li>Rafraîchissez la page et cliquez à nouveau sur Alertes CCE.</li>
             </ul>
             <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
-              <a href="feed.xml" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Suivre via flux RSS ↗</a>
-              <a href="#contact" class="btn btn-ghost btn-sm" onclick="document.getElementById('cce-notif-modal-overlay')?.classList.remove('active');document.body.classList.remove('cce-modal-open');">Nous contacter ↗</a>
+              <a href="feed.xml" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Suivre via flux RSS <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+              <a href="#contact" class="btn btn-ghost btn-sm" onclick="document.getElementById('cce-notif-modal-overlay')?.classList.remove('active');document.body.classList.remove('cce-modal-open');">Nous contacter <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
             </div>
           </div>`
         );
@@ -3735,14 +3741,14 @@
             <div class="cce-notif-dialog-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(5,150,105,0.3);padding-bottom:12px;">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;background:rgba(5,150,105,0.15);color:#059669;flex-shrink:0;">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="check" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>
                 </span>
                 <div>
                   <h3 id="petition-pending-title" style="margin:0;font-size:16px;font-weight:700;color:var(--text,#ffffff);line-height:1.3;">Pétition e-7834 — Autorisation accordée</h3>
                   <span style="font-size:11.5px;color:#059669;font-weight:600;">Parlement du Canada · Chambre des communes</span>
                 </div>
               </div>
-              <button type="button" class="cce-notif-dialog-close" aria-label="Fermer la boîte de dialogue" style="background:transparent;border:none;font-size:26px;line-height:1;color:var(--text-muted,#94a3b8);cursor:pointer;padding:4px 8px;border-radius:6px;">&times;</button>
+              <button type="button" class="cce-notif-dialog-close" aria-label="Fermer la boîte de dialogue" style="background:transparent;border:none;font-size:26px;line-height:1;color:var(--text-muted,#94a3b8);cursor:pointer;padding:4px 8px;border-radius:6px;"><svg class="wg-inline-icon wg-icon" data-wg-icon="close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
             </div>
             <div style="margin:16px 0 14px;font-size:13.5px;line-height:1.6;color:var(--text,#f9fafb);">
               <div style="background:rgba(5,150,105,0.12);border-left:4px solid #059669;padding:10px 14px;border-radius:0 6px 6px 0;margin-bottom:14px;font-size:13px;color:var(--text,#ffffff);">
@@ -3756,8 +3762,8 @@
               </p>
             </div>
             <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.1);padding-top:14px;margin-top:16px;">
-              <a href="e7834.html" style="font-size:12px;padding:7px 12px;border-radius:6px;border:1px solid #059669;color:#34d399;text-decoration:none;display:inline-flex;align-items:center;background:rgba(5,150,105,0.15);font-weight:700;">Dossier officiel e-7834 ↗</a>
-              <a href="https://www.noscommunes.ca/petitions/fr/Petitioner/PetitionDetails?Petition=e-7834" target="_blank" rel="noopener noreferrer" style="font-size:12px;padding:7px 12px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);color:var(--text,#f9fafb);text-decoration:none;display:inline-flex;align-items:center;background:rgba(255,255,255,0.05);">NosCommunes.ca ↗</a>
+              <a href="e7834.html" style="font-size:12px;padding:7px 12px;border-radius:6px;border:1px solid #059669;color:#34d399;text-decoration:none;display:inline-flex;align-items:center;background:rgba(5,150,105,0.15);font-weight:700;">Dossier officiel e-7834 <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+              <a href="https://www.noscommunes.ca/petitions/fr/Petitioner/PetitionDetails?Petition=e-7834" target="_blank" rel="noopener noreferrer" style="font-size:12px;padding:7px 12px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);color:var(--text,#f9fafb);text-decoration:none;display:inline-flex;align-items:center;background:rgba(255,255,255,0.05);">NosCommunes.ca <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
               <button type="button" class="btn-close-pending-modal" style="font-size:12px;padding:7px 18px;border-radius:6px;background:#059669;border:1px solid #047857;font-weight:700;color:#ffffff;cursor:pointer;">Compris</button>
             </div>
           </div>
@@ -3935,7 +3941,7 @@
         try {
           await navigator.clipboard.writeText(textToCopy);
           const originalText = btn.innerHTML;
-          btn.innerHTML = '<svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Copié !</span>';
+          btn.innerHTML = '<svg class="svg-icon wg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wg-icon="check" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> <span>Copié !</span>';
           btn.classList.add('copied');
           setTimeout(() => {
             btn.innerHTML = originalText;
@@ -3996,7 +4002,7 @@
         generateAndDownloadCceIcs();
         
         const originalText = btn.innerHTML;
-        btn.innerHTML = '<span aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Ajouté (.ics téléchargé) !';
+        btn.innerHTML = '<span aria-hidden="true"><svg class="svg-icon wg-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" data-wg-icon="check" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Ajouté (.ics téléchargé) !';
         btn.style.pointerEvents = 'none';
         setTimeout(() => {
           btn.innerHTML = originalText;
@@ -4092,7 +4098,7 @@
       <div class="quick-search-backdrop"></div>
       <div class="quick-search-dialog">
         <div class="quick-search-header">
-          <svg class="svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <svg class="svg-icon wg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wg-icon="search" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input type="text" class="quick-search-input" id="quick-search-input" placeholder="Rechercher sur tout le site (lois, BAPE, CCE, faits, articles)..." autocomplete="off" spellcheck="false" aria-label="Champ de recherche">
           <button type="button" class="quick-search-close-btn" aria-label="Fermer la recherche"><kbd>ESC</kbd></button>
         </div>
@@ -4101,7 +4107,7 @@
         </div>
         <div class="quick-search-footer">
           <div class="pagefind-badge" title="Recherche plein-texte statique ultra-rapide">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="search" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <span>Propulsé par Pagefind</span>
           </div>
           <div style="display:flex;gap:12px;align-items:center;">
@@ -4196,7 +4202,7 @@
 
         const p2 = document.createElement('p');
         p2.className = 'quick-search-empty-sub';
-        p2.textContent = 'Essayez un mot-clé comme BAPE 371, Cadmium, Loi 93, Tourbière, CCE ou 16 octobre.';
+        (window.WGIcons ? window.WGIcons.setLabel(p2, 'Essayez un mot-clé comme BAPE 371, Cadmium, Loi 93, Tourbière, CCE ou 16 octobre.') : p2.textContent = 'Essayez un mot-clé comme BAPE 371, Cadmium, Loi 93, Tourbière, CCE ou 16 octobre.');
 
         emptyDiv.appendChild(p1);
         emptyDiv.appendChild(p2);
@@ -4503,7 +4509,7 @@
       trigger.style.opacity = '0.6';
       trigger.style.pointerEvents = 'none';
       if (trigger.tagName === 'BUTTON' || trigger.tagName === 'A') {
-        trigger.textContent = '🔄 Rechargement...';
+        (window.WGIcons ? window.WGIcons.setLabel(trigger, '🔄 Rechargement...') : trigger.textContent = '🔄 Rechargement...');
       }
       forcePurgeAndReload();
     }
@@ -5174,7 +5180,7 @@
       modal.innerHTML = `<div style="width:min(94vw,720px);max-height:calc(100dvh - 44px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;background:#ffffff;color:#0f172a;border:2px solid #059669;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,0.4);padding:clamp(14px,3vw,28px);display:flex;flex-direction:column;gap:12px;box-sizing:border-box;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
           <span style="display:inline-flex;align-items:center;gap:6px;background:#065f46;color:#ffffff;padding:4px 10px;border-radius:999px;font-size:0.7rem;font-weight:800;letter-spacing:0.03em;text-transform:uppercase;">${badge}</span>
-          <button type="button" id="wg-pet-close-btn" style="padding:6px 12px;border-radius:9px;border:1.5px solid #64748b;background:#f1f5f9;color:#0f172a;font-size:0.82rem;font-weight:700;cursor:pointer;opacity:1;-webkit-appearance:none;appearance:none;">✕ ${closeLabel}</button>
+          <button type="button" id="wg-pet-close-btn" style="padding:6px 12px;border-radius:9px;border:1.5px solid #64748b;background:#f1f5f9;color:#0f172a;font-size:0.82rem;font-weight:700;cursor:pointer;opacity:1;-webkit-appearance:none;appearance:none;"><svg class="wg-inline-icon wg-icon" data-wg-icon="close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Fermer" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> ${closeLabel}</button>
         </div>
         <div style="display:flex;gap:14px;align-items:center;">
           <div style="width:clamp(56px,14vw,84px);height:clamp(56px,14vw,84px);border-radius:14px;overflow:hidden;border:2px solid #059669;flex-shrink:0;">

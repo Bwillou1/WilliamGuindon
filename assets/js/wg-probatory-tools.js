@@ -549,7 +549,7 @@
   function showQuickToast(msg) {
     const existingToast = document.getElementById('viewer-toast') || document.getElementById('drive-toast');
     if (existingToast) {
-      existingToast.textContent = msg;
+      (window.WGIcons ? window.WGIcons.setLabel(existingToast, msg) : existingToast.textContent = msg);
       existingToast.classList.add('visible', 'show');
       setTimeout(() => existingToast.classList.remove('visible', 'show'), 3200);
       return;
@@ -872,15 +872,15 @@
       if (!result) return;
       if (result.status === 'verified') {
         b.classList.add('is-verified');
-        labelSpan.textContent = `${I18N.shaVerifiedShort} · ${result.computedHash.slice(0, 10)}…`;
+        (window.WGIcons ? window.WGIcons.setLabel(labelSpan, `${I18N.shaVerifiedShort} · ${result.computedHash.slice(0, 10)}…`) : labelSpan.textContent = `${I18N.shaVerifiedShort} · ${result.computedHash.slice(0, 10)}…`);
         b.title = `${I18N.shaStatusVerified}\nSHA-256: ${result.computedHash}` + (result.computedSha512 ? `\nSHA-512: ${result.computedSha512.slice(0, 24)}…` : '');
       } else if (result.status === 'computed' && result.computedHash) {
         b.classList.add('is-verified');
-        labelSpan.textContent = `${I18N.shaComputedShort} · ${result.computedHash.slice(0, 10)}…`;
+        (window.WGIcons ? window.WGIcons.setLabel(labelSpan, `${I18N.shaComputedShort} · ${result.computedHash.slice(0, 10)}…`) : labelSpan.textContent = `${I18N.shaComputedShort} · ${result.computedHash.slice(0, 10)}…`);
         b.title = `SHA-256: ${result.computedHash}`;
       } else if (result.status === 'mismatch') {
         b.classList.add('is-mismatch');
-        labelSpan.textContent = I18N.shaMismatchShort;
+        (window.WGIcons ? window.WGIcons.setLabel(labelSpan, I18N.shaMismatchShort) : labelSpan.textContent = I18N.shaMismatchShort);
       }
     });
 
@@ -913,7 +913,7 @@
       dlg.innerHTML = `
         <div class="wg-v3-dialog-header">
           <h3 class="wg-v3-dialog-title">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="shield-lock" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
             <span>${I18N.shaInspectorTitle}</span>
           </h3>
           <button type="button" class="wg-v3-close-btn" data-close-sha aria-label="${I18N.close}">&times;</button>
@@ -952,7 +952,7 @@
       body.innerHTML = '';
       const banner = document.createElement('div');
       banner.className = `wg-sha-banner ${res.status}`;
-      banner.textContent = bannerText;
+      (window.WGIcons ? window.WGIcons.setLabel(banner, bannerText) : banner.textContent = bannerText);
       body.appendChild(banner);
 
       const sha512ComputedLabel =
@@ -1118,7 +1118,7 @@
       dlg.innerHTML = `
         <div class="wg-v3-dialog-header">
           <h3 class="wg-v3-dialog-title">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="link-chain" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             <span>${I18N.citeModalTitle}</span>
           </h3>
           <button type="button" class="wg-v3-close-btn" data-close-cite aria-label="${I18N.close}">&times;</button>
@@ -1405,7 +1405,7 @@
       dlg.innerHTML = `
         <div class="wg-v3-dialog-header">
           <h3 class="wg-v3-dialog-title">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="lock" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <span>${I18N.vaultExportTitle}</span>
           </h3>
           <button type="button" class="wg-v3-close-btn" data-cancel-vault aria-label="${I18N.cancel}">&times;</button>
@@ -1458,7 +1458,7 @@
         const nextType = passEl.type === 'password' ? 'text' : 'password';
         passEl.type = nextType;
         confEl.type = nextType;
-        toggleVis.textContent = nextType === 'password' ? I18N.vaultShowPass : I18N.vaultHidePass;
+        (window.WGIcons ? window.WGIcons.setLabel(toggleVis, nextType === 'password' ? I18N.vaultShowPass : I18N.vaultHidePass) : toggleVis.textContent = nextType === 'password' ? I18N.vaultShowPass : I18N.vaultHidePass);
       });
 
       let settled = false;
@@ -1512,7 +1512,7 @@
       dlg.innerHTML = `
         <div class="wg-v3-dialog-header">
           <h3 class="wg-v3-dialog-title">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="lock" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <span>${I18N.vaultDecryptTitle}</span>
           </h3>
           <button type="button" class="wg-v3-close-btn" data-cancel-dec aria-label="${I18N.cancel}">&times;</button>
@@ -1543,7 +1543,7 @@
       visBtn.addEventListener('click', () => {
         const nextType = passEl.type === 'password' ? 'text' : 'password';
         passEl.type = nextType;
-        visBtn.textContent = nextType === 'password' ? I18N.vaultShowPass : I18N.vaultHidePass;
+        (window.WGIcons ? window.WGIcons.setLabel(visBtn, nextType === 'password' ? I18N.vaultShowPass : I18N.vaultHidePass) : visBtn.textContent = nextType === 'password' ? I18N.vaultShowPass : I18N.vaultHidePass);
       });
 
       let settled = false;
@@ -1882,7 +1882,7 @@
       dlg.setAttribute('aria-label', I18N.cmdkTitle);
       dlg.innerHTML = `
         <div class="wg-cmdk-search-row">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.75" aria-hidden="true" class="wg-icon" data-wg-icon="search" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input id="wg-cmdk-input" type="search" role="combobox" aria-expanded="true" aria-controls="wg-cmdk-results" autocomplete="off" class="wg-cmdk-input" placeholder="${I18N.cmdkPlaceholder}">
           <button type="button" class="wg-v3-close-btn" id="wg-cmdk-close" aria-label="${I18N.close}">&times;</button>
         </div>

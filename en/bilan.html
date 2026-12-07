@@ -34,12 +34,14 @@
 .bilan-stat-note{font-size:.78rem;color:var(--text-muted)}
 .bilan-footer-note{margin:34px 0 56px;padding:18px 22px;border-radius:14px;border:1px solid var(--line,rgba(148,163,184,.24));background:var(--panel,#fff);font-size:.88rem;color:var(--text-muted);line-height:1.65}
 </style>
+  <link rel="stylesheet" href="/assets/css/site-icons.css?v=20261207">
+  <script src="/assets/js/site-icons.js?v=20261207"></script>
 </head>
 <body>
 <main id="main-content">
   <section class="bilan-hero">
     <div class="wrap">
-      <span class="bilan-badge">📊 2026 Report · Synced</span>
+      <span class="bilan-badge"><svg class="wg-inline-icon wg-icon" data-wg-icon="chart-bar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> 2026 Report · Synced</span>
       <h1>2026 Annual Report — From Blainville to International Review</h1>
       <p class="bilan-lead">Public dashboard synced from William Guindon's verified tracking workbook (CEC submission <strong>SEM-26-003</strong>).</p>
       <div class="bilan-synth" id="bilan-synthesis">Loading summary…</div>
@@ -63,7 +65,7 @@
 <footer>
   <div class="wrap" style="padding:28px 0;border-top:1px solid var(--line,rgba(148,163,184,.2));display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.85rem;color:var(--text-muted);">
     <span>© 2026 William Guindon — CC BY-NC-ND 4.0</span>
-    <div><a href="/en/">Home</a> · <a href="/en/registre-cce-sem26003.html">CEC Registry</a> · <a href="#main-content">Top ↑</a></div>
+    <div><a href="/en/">Home</a> · <a href="/en/registre-cce-sem26003.html">CEC Registry</a> · <a href="#main-content">Top <svg class="wg-inline-icon wg-icon" data-wg-icon="arrow-up" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a></div>
   </div>
 </footer>
 
@@ -79,8 +81,8 @@
       var met = document.getElementById('bilan-method');
       var root = document.getElementById('bilan-sections');
       if (syn) syn.textContent = d.synthesis_en || d.synthesis_fr || '';
-      if (upd) upd.textContent = d.updated_at ? new Date(d.updated_at).toLocaleString('en-CA') : '--';
-      if (ver) ver.textContent = d.verdict_en || d.verdict_fr || '--';
+      if (upd) (window.WGIcons ? window.WGIcons.setLabel(upd, d.updated_at ? new Date(d.updated_at).toLocaleString('en-CA') : '--') : upd.textContent = d.updated_at ? new Date(d.updated_at).toLocaleString('en-CA') : '--');
+      if (ver) (window.WGIcons ? window.WGIcons.setLabel(ver, d.verdict_en || d.verdict_fr || '--') : ver.textContent = d.verdict_en || d.verdict_fr || '--');
       if (met) met.textContent = d.method_en || d.method_fr || '';
       if (!root || !Array.isArray(d.sections)) return;
       root.innerHTML = '';
@@ -101,7 +103,7 @@
             '<div class="bilan-stat-label"></div>' +
             '<div class="bilan-stat-note"></div>';
           card.querySelector('.bilan-stat-val').textContent = m.value;
-          card.querySelector('.bilan-stat-label').textContent = m.label_en || m.label_fr;
+          (window.WGIcons ? window.WGIcons.setLabel(card.querySelector('.bilan-stat-label'), m.label_en || m.label_fr) : card.querySelector('.bilan-stat-label').textContent = m.label_en || m.label_fr);
           card.querySelector('.bilan-stat-note').textContent = m.note_en || m.note_fr || '';
           grid.appendChild(card);
         });
@@ -111,7 +113,7 @@
     })
     .catch(function () {
       var syn = document.getElementById('bilan-synthesis');
-      if (syn) syn.textContent = 'Unable to load data/bilan-2026.json right now.';
+      if (syn) (window.WGIcons ? window.WGIcons.setLabel(syn, 'Unable to load data/bilan-2026.json right now.') : syn.textContent = 'Unable to load data/bilan-2026.json right now.');
     });
 })();
 </script>

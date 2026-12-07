@@ -156,6 +156,8 @@ html.e7834-chart-only #e7834-curve-svg {
 .legal-hero-badge { display: inline-flex; width: fit-content; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 9999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; }
 header.site nav { display: flex; align-items: center; gap: 14px; }
 </style>
+  <link rel="stylesheet" href="/assets/css/site-icons.css?v=20261207">
+  <script src="/assets/js/site-icons.js?v=20261207"></script>
 </head>
 
 <body class="legal-page" data-page="policy">
@@ -176,18 +178,18 @@ header.site nav { display: flex; align-items: center; gap: 14px; }
       <img class="brand-mark brand-mark--dark" src="/assets/img/wg-monogram-reversed.svg" alt="" width="28" height="17" aria-hidden="true" style="display: none !important;">
       <span class="brand-text" style="color: var(--text) !important;">William <span style="color: var(--accent) !important;">Guindon</span></span>
     </a>
-    <button class="menu-toggle" aria-label="Toggle navigation menu" type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button>
+    <button class="menu-toggle" aria-label="Toggle navigation menu" type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="wg-icon" data-wg-icon="menu" focusable="false" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
     <nav aria-label="Main navigation">
       <div class="mobile-nav-header">
         <span class="mobile-nav-title">Navigation</span>
         <button class="mobile-menu-close-btn" type="button" aria-label="Close menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="wg-icon" data-wg-icon="close" focusable="false" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           <span>Close</span>
         </button>
       </div>
       <div class="nav-dropdown">
         <button class="nav-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true">
-          <span>CEC &amp; Stablex Case ▾</span>
+          <span>CEC &amp; Stablex Case <svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="nav-dropdown-menu">
           <a href="/en/stablex.html" class="nav-dropdown-item">Stablex Investigation</a>
@@ -271,7 +273,7 @@ header.site nav { display: flex; align-items: center; gap: 14px; }
           </div>
           <div>
             <a href="https://www.noscommunes.ca/petitions/en/Petitioner/PetitionDetails?Petition=e-7834" target="_blank" rel="noopener noreferrer" style="color: #047857; text-decoration: underline; font-weight: 700;">
-              View on House of Commons Portal (NosCommunes.ca) ↗
+              View on House of Commons Portal (NosCommunes.ca) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
             </a>
           </div>
         </div>
@@ -284,7 +286,7 @@ header.site nav { display: flex; align-items: center; gap: 14px; }
             <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#059669;">Live Tracking · Automatic Updates</div>
             <h2 style="margin:4px 0 0; font-size:1.3rem; font-weight:900; color:var(--text);">
               <span id="e7834-live-count">955</span> validated signatures
-              <span style="display:inline-block; margin-left:8px; font-size:0.75rem; font-weight:800; padding:3px 10px; border-radius:9999px; background:#dcfce7; color:#166534;">500+ threshold reached ✓</span>
+              <span style="display:inline-block; margin-left:8px; font-size:0.75rem; font-weight:800; padding:3px 10px; border-radius:9999px; background:#dcfce7; color:#166534;">500+ threshold reached <svg class="wg-inline-icon wg-icon" data-wg-icon="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span>
             </h2>
           </div>
           <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
@@ -296,17 +298,17 @@ header.site nav { display: flex; align-items: center; gap: 14px; }
                 <button type="button" data-range="1" style="padding:3px 10px; border-radius:9999px; border:none; font-size:11px; font-weight:700; cursor:pointer; background:transparent; color:var(--text-muted, #64748b);">24h</button>
               </div>
               <div role="group" aria-label="Zoom controls" style="display:inline-flex; gap:3px; background:var(--bg, #f1f5f9); padding:3px; border-radius:9999px; border:1px solid var(--line, #e2e8f0);">
-                <button type="button" id="e7834-zoom-in" title="Zoom in" aria-label="Zoom in" style="width:24px; height:22px; border-radius:9999px; border:none; font-size:13px; font-weight:800; cursor:pointer; background:transparent; color:var(--text, #0f172a); line-height:1;">+</button>
-                <button type="button" id="e7834-zoom-out" title="Zoom out" aria-label="Zoom out" style="width:24px; height:22px; border-radius:9999px; border:none; font-size:13px; font-weight:800; cursor:pointer; background:transparent; color:var(--text, #0f172a); line-height:1;">−</button>
-                <button type="button" id="e7834-zoom-reset" title="Reset zoom" aria-label="Reset zoom" style="padding:0 8px; height:22px; border-radius:9999px; border:none; font-size:11px; font-weight:700; cursor:pointer; background:transparent; color:var(--text-muted, #64748b); opacity:0.5;">↺</button>
+                <button type="button" id="e7834-zoom-in" title="Zoom in" aria-label="Zoom in" style="width:24px; height:22px; border-radius:9999px; border:none; font-size:13px; font-weight:800; cursor:pointer; background:transparent; color:var(--text, #0f172a); line-height:1;"><svg class="wg-inline-icon wg-icon" data-wg-icon="plus" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+                <button type="button" id="e7834-zoom-out" title="Zoom out" aria-label="Zoom out" style="width:24px; height:22px; border-radius:9999px; border:none; font-size:13px; font-weight:800; cursor:pointer; background:transparent; color:var(--text, #0f172a); line-height:1;"><svg class="wg-inline-icon wg-icon" data-wg-icon="minus" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+                <button type="button" id="e7834-zoom-reset" title="Reset zoom" aria-label="Reset zoom" style="padding:0 8px; height:22px; border-radius:9999px; border:none; font-size:11px; font-weight:700; cursor:pointer; background:transparent; color:var(--text-muted, #64748b); opacity:0.5;"><svg class="wg-inline-icon wg-icon" data-wg-icon="undo" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg></button>
               </div>
-              <button type="button" id="e7834-refresh-btn" title="Refresh live signature count" style="padding:3px 10px; height:28px; border-radius:9999px; border:1px solid rgba(5,150,105,0.35); font-size:11px; font-weight:800; cursor:pointer; background:rgba(16,185,129,0.08); color:#047857;">↻ Refresh</button>
+              <button type="button" id="e7834-refresh-btn" title="Refresh live signature count" style="padding:3px 10px; height:28px; border-radius:9999px; border:1px solid rgba(5,150,105,0.35); font-size:11px; font-weight:800; cursor:pointer; background:rgba(16,185,129,0.08); color:#047857;"><svg class="wg-inline-icon wg-icon" data-wg-icon="refresh" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Refresh</button>
             </div>
             <div id="e7834-live-updated" style="font-size:0.78rem; color:var(--text-muted);">Source: ourcommons.ca · Open until March 31, 2027</div>
           </div>
         </div>
         <div id="e7834-svg-wrap" style="position:relative; width:100%; overflow:hidden; border-radius:12px; background:var(--bg, #f8fafc); border:1px solid var(--line, #e2e8f0); padding:14px 12px 10px; box-sizing:border-box;">
-          <svg id="e7834-curve-svg" viewBox="0 0 680 230" style="width:100%; height:230px; display:block; overflow:visible;" role="img" aria-label="Petition e-7834 signature growth curve"></svg>
+          <svg id="e7834-curve-svg" viewBox="0 0 680 230" style="width:100%; height:230px; display:block; overflow:visible;" role="img" aria-label="Petition e-7834 signature growth curve" data-wg-preserve="visualisation:signatures-petition"></svg>
           <div id="e7834-chart-tip" style="display:none; position:absolute; pointer-events:none; background:#0f172a; color:#f8fafc; font-size:11.5px; font-weight:700; padding:5px 9px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.2); white-space:nowrap; z-index:5;"></div>
         </div>
         <div id="e7834-prov-grid" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; font-size:0.82rem;"></div>
@@ -376,7 +378,7 @@ header.site nav { display: flex; align-items: center; gap: 14px; }
             if (!data || typeof data.count !== 'number') return;
             lastData = data;
             if (countEl) countEl.textContent = String(data.count);
-            if (updEl && data.updatedAt) updEl.textContent = 'Updated: ' + new Date(data.updatedAt).toLocaleString('en-CA', { dateStyle: 'medium', timeStyle: 'short' }) + ' · ourcommons.ca';
+            if (updEl && data.updatedAt) (window.WGIcons ? window.WGIcons.setLabel(updEl, 'Updated: ' + new Date(data.updatedAt).toLocaleString('en-CA', { dateStyle: 'medium', timeStyle: 'short' }) + ' · ourcommons.ca') : updEl.textContent = 'Updated: ' + new Date(data.updatedAt).toLocaleString('en-CA', { dateStyle: 'medium', timeStyle: 'short' }) + ' · ourcommons.ca');
             if (provEl && data.provinces) {
               provEl.innerHTML = Object.entries(data.provinces).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span style="padding:4px 10px;border-radius:9999px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);font-weight:700;">${k}: ${v}</span>`).join('');
             }
@@ -428,7 +430,7 @@ header.site nav { display: flex; align-items: center; gap: 14px; }
               svgEl.querySelectorAll('.e7834-pt').forEach(dot => {
                 dot.addEventListener('mouseenter', () => {
                   const pt = coords[Number(dot.getAttribute('data-idx'))]; if (!pt || !tipEl || !wrapEl) return;
-                  tipEl.textContent = `${pt.count} signatures · ${new Date(pt.ts).toLocaleString('en-CA', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`;
+                  (window.WGIcons ? window.WGIcons.setLabel(tipEl, `${pt.count} signatures · ${new Date(pt.ts).toLocaleString('en-CA', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`) : tipEl.textContent = `${pt.count} signatures · ${new Date(pt.ts).toLocaleString('en-CA', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`);
                   tipEl.style.display = 'block';
                   const rect = wrapEl.getBoundingClientRect(), dotRect = dot.getBoundingClientRect();
                   tipEl.style.left = Math.min(rect.width - 170, Math.max(8, dotRect.left - rect.left - 50)) + 'px';
@@ -451,16 +453,16 @@ header.site nav { display: flex; align-items: center; gap: 14px; }
               try { until = Number(localStorage.getItem(CD_KEY) || 0); } catch (_) {}
               if (until > Date.now()) {
                 refreshBtn.disabled = true;
-                refreshBtn.textContent = `↻ ${Math.ceil((until - Date.now()) / 60000)}m`;
-                setTimeout(() => { refreshBtn.disabled = false; refreshBtn.textContent = '↻ Refresh'; }, 2500);
+                (window.WGIcons ? window.WGIcons.setLabel(refreshBtn, `↻ ${Math.ceil((until - Date.now()) / 60000)}m`) : refreshBtn.textContent = `↻ ${Math.ceil((until - Date.now()) / 60000)}m`);
+                setTimeout(() => { refreshBtn.disabled = false; (window.WGIcons ? window.WGIcons.setLabel(refreshBtn, '↻ Refresh') : refreshBtn.textContent = '↻ Refresh'); }, 2500);
                 return;
               }
-              refreshBtn.disabled = true; refreshBtn.textContent = '↻ …';
+              refreshBtn.disabled = true; (window.WGIcons ? window.WGIcons.setLabel(refreshBtn, '↻ …') : refreshBtn.textContent = '↻ …');
               load(true).then(d => {
                 if (d && d.refreshed) { try { localStorage.setItem(CD_KEY, String(Date.now() + 10 * 60 * 1000)); } catch (_) {} }
                 else if (d && d.cooldown_seconds) { try { localStorage.setItem(CD_KEY, String(Date.now() + d.cooldown_seconds * 1000)); } catch (_) {} }
-                refreshBtn.textContent = (d && d.refreshed) ? '✓ Updated' : (d && d.cooldown_seconds ? `↻ ${Math.ceil(d.cooldown_seconds / 60)}m` : '↻ Refresh');
-                setTimeout(() => { refreshBtn.disabled = false; refreshBtn.textContent = '↻ Refresh'; }, 2500);
+                (window.WGIcons ? window.WGIcons.setLabel(refreshBtn, (d && d.refreshed) ? '✓ Updated' : (d && d.cooldown_seconds ? `↻ ${Math.ceil(d.cooldown_seconds / 60)}m` : '↻ Refresh')) : refreshBtn.textContent = (d && d.refreshed) ? '✓ Updated' : (d && d.cooldown_seconds ? `↻ ${Math.ceil(d.cooldown_seconds / 60)}m` : '↻ Refresh'));
+                setTimeout(() => { refreshBtn.disabled = false; (window.WGIcons ? window.WGIcons.setLabel(refreshBtn, '↻ Refresh') : refreshBtn.textContent = '↻ Refresh'); }, 2500);
               });
             });
           }
@@ -499,7 +501,7 @@ header.site nav { display: flex; align-items: center; gap: 14px; }
             The 5 required adult Canadian citizen supporters verified their identity and officially backed petition e-7834 in the parliamentary registry:
           </p>
           <div style="background: rgba(255,255,255,0.03); padding: 12px 16px; border-radius: 6px; border: 1px solid var(--line); font-size: 0.9rem; color: var(--text); font-weight: 600;">
-            ✓ 5 verified adult Canadian citizens (mandatory statutory requirement fulfilled and confirmed by the registry)
+            <svg class="wg-inline-icon wg-icon" data-wg-icon="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> 5 verified adult Canadian citizens (mandatory statutory requirement fulfilled and confirmed by the registry)
           </div>
         </div>
 
@@ -647,13 +649,13 @@ header.site nav { display: flex; align-items: center; gap: 14px; }
 
         <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px;">
           <a href="https://www.noscommunes.ca/petitions/en/Petitioner/PetitionDetails?Petition=e-7834" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="font-weight: 700; background: #059669; border-color: #047857;">
-            Official Record on NosCommunes.ca (Petition e-7834) ↗
+            Official Record on NosCommunes.ca (Petition e-7834) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
           </a>
           <a href="/en/adultisme.html" class="btn btn-outline-sm" style="font-size: 12px;">
-            Scientific Support &amp; Structural Adultism →
+            Scientific Support &amp; Structural Adultism <svg class="wg-inline-icon wg-icon" data-wg-icon="arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
           <a href="/en/statut-mineur.html" class="btn btn-outline-sm" style="font-size: 12px;">
-            Legal Status of Minors &amp; CEC →
+            Legal Status of Minors &amp; CEC <svg class="wg-inline-icon wg-icon" data-wg-icon="arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </div>
       </div>
@@ -662,7 +664,7 @@ header.site nav { display: flex; align-items: center; gap: 14px; }
       <div style="margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
         <div>Independent legal registry document · <a href="/en/" style="color: var(--accent);">williamguindon.me</a></div>
         <button class="legal-print-button" type="button" aria-label="Print this page">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 14h12v8H6z"></path><path d="M18 12h.01"></path></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" class="wg-icon" data-wg-icon="printer" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
           <span>Print this document</span>
         </button>
       </div>
@@ -678,10 +680,10 @@ header.site nav { display: flex; align-items: center; gap: 14px; }
     </div>
 
     <div class="footer-social-row">
-      <a href="https://www.linkedin.com/in/william-guindon/" target="_blank" rel="me noopener noreferrer" class="footer-social-link">LinkedIn ↗</a>
-      <a href="https://www.facebook.com/williamguindon.officiel" target="_blank" rel="me noopener noreferrer" class="footer-social-link">Facebook ↗</a>
-      <a href="https://www.youtube.com/@william-guindon" target="_blank" rel="me noopener noreferrer" class="footer-social-link">YouTube ↗</a>
-      <a href="https://www.cec.org/submissions/registry-of-submissions/blainville-hazardous-waste-landfill/" target="_blank" rel="noopener noreferrer" class="footer-social-link">CEC Registry ↗</a>
+      <a href="https://www.linkedin.com/in/william-guindon/" target="_blank" rel="me noopener noreferrer" class="footer-social-link">LinkedIn <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+      <a href="https://www.facebook.com/williamguindon.officiel" target="_blank" rel="me noopener noreferrer" class="footer-social-link">Facebook <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+      <a href="https://www.youtube.com/@william-guindon" target="_blank" rel="me noopener noreferrer" class="footer-social-link">YouTube <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+      <a href="https://www.cec.org/submissions/registry-of-submissions/blainville-hazardous-waste-landfill/" target="_blank" rel="noopener noreferrer" class="footer-social-link">CEC Registry <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
     </div>
 
     <div class="footer-sitemap-row">
@@ -690,7 +692,7 @@ header.site nav { display: flex; align-items: center; gap: 14px; }
       <a href="/terms.html">Terms of Use</a> · 
       <a href="/privacy.html">Privacy</a> · 
       <a href="/en/stablex.html">Stablex Case</a> · 
-      <a href="#main-content">Top ↑</a>
+      <a href="#main-content">Top <svg class="wg-inline-icon wg-icon" data-wg-icon="arrow-up" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
     </div>
   </div>
 </footer>

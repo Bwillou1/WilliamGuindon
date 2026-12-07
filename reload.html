@@ -96,6 +96,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://williamguindon.me/assets/img/og-image-1200x630.png?v=20261017">
 <!-- BRANDKIT:END -->
+  <link rel="stylesheet" href="/assets/css/site-icons.css?v=20261207">
+  <script src="/assets/js/site-icons.js?v=20261207"></script>
 </head>
 <body class="dark-theme">
 
@@ -116,7 +118,7 @@
 
       <div style="margin-top:24px;">
         <button type="button" id="btn-force-now" class="btn btn-primary" style="font-size:13px; padding:8px 18px; display:none;">
-          Accéder immédiatement au site ↗
+          Accéder immédiatement au site <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
         </button>
       </div>
     </div>
@@ -176,11 +178,11 @@
 
   async function purgeAll() {
     try {
-      if (statusEl) statusEl.textContent = '1/3 · Purge du stockage de session...';
+      if (statusEl) (window.WGIcons ? window.WGIcons.setLabel(statusEl, '1/3 · Purge du stockage de session...') : statusEl.textContent = '1/3 · Purge du stockage de session...');
       if (fillEl) fillEl.style.width = '30%';
       try { sessionStorage.clear(); } catch (_) {}
 
-      if (statusEl) statusEl.textContent = '2/3 · Nettoyage des caches Service Worker...';
+      if (statusEl) (window.WGIcons ? window.WGIcons.setLabel(statusEl, '2/3 · Nettoyage des caches Service Worker...') : statusEl.textContent = '2/3 · Nettoyage des caches Service Worker...');
       if (fillEl) fillEl.style.width = '60%';
       if ('caches' in window) {
         const keys = await caches.keys();
@@ -191,7 +193,7 @@
         );
       }
 
-      if (statusEl) statusEl.textContent = '3/3 · Réinitialisation des Workers...';
+      if (statusEl) (window.WGIcons ? window.WGIcons.setLabel(statusEl, '3/3 · Réinitialisation des Workers...') : statusEl.textContent = '3/3 · Réinitialisation des Workers...');
       if (fillEl) fillEl.style.width = '90%';
       if (navigator.serviceWorker) {
         const regs = await navigator.serviceWorker.getRegistrations();
@@ -199,13 +201,13 @@
       }
 
       if (fillEl) fillEl.style.width = '100%';
-      if (statusEl) statusEl.textContent = '✓ Cache purgé avec succès. Redirection...';
+      if (statusEl) (window.WGIcons ? window.WGIcons.setLabel(statusEl, '✓ Cache purgé avec succès. Redirection...') : statusEl.textContent = '✓ Cache purgé avec succès. Redirection...');
 
       setTimeout(triggerRedirect, 500);
 
     } catch (err) {
       console.warn('Erreur purge:', err);
-      if (statusEl) statusEl.textContent = 'Rechargement immédiat...';
+      if (statusEl) (window.WGIcons ? window.WGIcons.setLabel(statusEl, 'Rechargement immédiat...') : statusEl.textContent = 'Rechargement immédiat...');
       if (btnNow) btnNow.style.display = 'inline-block';
       setTimeout(triggerRedirect, 800);
     }

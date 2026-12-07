@@ -7,6 +7,9 @@
   },
   "scripts": {
     "test": "node scripts/validate-assets.js && node --test scripts/*.test.js",
+    "icons:check": "node scripts/migrate-site-icons.js",
+    "icons:migrate": "node scripts/migrate-site-icons.js --write",
+    "test:icons": "node --test scripts/site-icons*.test.js",
     "test:unit": "node --test scripts/*.test.js",
     "validate": "node scripts/validate-assets.js",
     "lint": "npx eslint . --config .eslintrc.js --ext .js,.jsx,.ts,.tsx",
@@ -54,7 +57,10 @@
   },
   "homepage": "https://williamguindon.me",
   "devDependencies": {
+    "acorn": "^8.19.0",
     "esbuild": "^0.28.2",
+    "htmlparser2": "^10.1.0",
+    "linkedom": "^0.18.15",
     "nostr-tools": "^2.25.2"
   }
 }

@@ -164,14 +164,14 @@ body.auth-portal-body {
   line-height: 1.5;
 }
 </style>
+  <link rel="stylesheet" href="/assets/css/site-icons.css?v=20261207">
+  <script src="/assets/js/site-icons.js?v=20261207"></script>
 </head>
 <body class="auth-portal-body">
 
 <main class="auth-card">
   <div class="auth-brand" aria-hidden="true">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-    </svg>
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="wg-icon" data-wg-icon="shield-lock" focusable="false" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
   </div>
 
   <h1 class="auth-title">Accréditation officielle</h1>
@@ -187,7 +187,7 @@ body.auth-portal-body {
 
     <button type="submit" id="btn-submit-code" class="btn-auth-submit">
       <span>Valider l'accréditation</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="wg-icon" data-wg-icon="arrow-right" focusable="false" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
     </button>
   </form>
 
@@ -277,7 +277,7 @@ body.auth-portal-body {
           } else {
             document.documentElement.style.visibility = '';
             if (submitBtn) submitBtn.disabled = false;
-            if (feedback) feedback.innerHTML = '<span style="color:#ef4444;font-weight:700;">❌ Clé d\'accès invalide ou non reconnue.</span>';
+            if (feedback) feedback.innerHTML = "<span style=\"color:#ef4444;font-weight:700;\"><svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"x-circle\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/></svg> Clé d'accès invalide ou non reconnue.</span>";
           }
         });
       })
