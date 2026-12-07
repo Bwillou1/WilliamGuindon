@@ -5334,8 +5334,10 @@
           <p style="margin:0;font-size:clamp(0.88rem,1.8vw,0.98rem);line-height:1.5;color:#1e293b;">${desc}</p>
         </div>
         <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
-          <img src="/assets/media/sediments-2026-12-07-1.jpg" alt="Déversement de sédiments constaté le 7 décembre 2026 (vue 1)" style="width:100%;height:170px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;">
-          <img src="/assets/media/sediments-2026-12-07-2.jpg" alt="Déversement de sédiments constaté le 7 décembre 2026 (vue 2)" style="width:100%;height:170px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;">
+          <img src="/assets/media/sediments-2026-12-07-1.jpg" alt="Déversement de sédiments constaté le 7 décembre 2026 (vue 1)" style="width:100%;height:140px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;">
+          <img src="/assets/media/sediments-2026-12-07-2.jpg" alt="Déversement de sédiments constaté le 7 décembre 2026 (vue 2)" style="width:100%;height:140px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;">
+          <img src="/assets/media/sediments-2026-12-07-3.jpg" alt="Déversement de sédiments constaté le 7 décembre 2026 (vue 3)" style="width:100%;height:140px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;">
+          <img src="/assets/media/sediments-2026-12-07-4.jpg" alt="Déversement de sédiments constaté le 7 décembre 2026 (vue 4)" style="width:100%;height:140px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;">
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid #e2e8f0;padding-top:10px;flex-shrink:0;">
           <a id="wg-pet-sign-link" href="${ctaHref}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:11px;background:#b91c1c;color:#ffffff;font-weight:800;font-size:0.92rem;text-decoration:none;box-shadow:0 6px 18px rgba(185,28,28,0.28);flex:1 1 auto;text-align:center;">${cta}</a>
