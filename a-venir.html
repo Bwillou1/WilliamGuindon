@@ -1,0 +1,2758 @@
+<!doctype html>
+<html lang="fr" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>William Guindon — À venir</title>
+    <meta
+      name="description"
+      content="Page d'attente universelle et interactive inspirée du design de williamguindon.me, avec terrain topographique 3D, monogramme WG interactif et statut de publication."
+    />
+    <link rel="canonical" href="https://williamguindon.me/a-venir.html" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content="William Guindon — À venir" />
+    <meta
+      property="og:description"
+      content="Publication imminente sur williamguindon.me — terrain topographique 3D interactif et monogramme WG."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+        /* Authentic williamguindon.me Dark Obsidian Forest Palette */
+        --bg: #0b0f0c;
+        --bg-card: #121814;
+        --bg-surface: rgba(18, 24, 20, 0.92);
+        --bg-elevated: rgba(15, 21, 17, 0.96);
+        --text: #f0f4f1;
+        --text-muted: #9bb0a2;
+        --text-faint: #6c8274;
+        --accent: #22c55e;
+        --accent-deep: #4ade80;
+        --accent-wash: rgba(34, 197, 94, 0.12);
+        --earth: #f59e0b;
+        --earth-wash: rgba(245, 158, 11, 0.12);
+        --line: #1c2620;
+        --line-strong: #2a3930;
+        --monogram-ink: #f0f4f1;
+        --monogram-accent: #22c55e;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        font-family: var(--font-body);
+        background-color: var(--bg);
+        color: var(--text);
+        letter-spacing: 0.008em;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      ::selection {
+        background-color: var(--accent);
+        color: #0b0f0c;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-display);
+        margin: 0;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+        outline-color: var(--accent);
+      }
+
+      button {
+        font-family: inherit;
+        color: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        outline-color: var(--accent);
+      }
+
+      input {
+        font-family: inherit;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .font-mono-tabular {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* 3D Terrain Layer */
+      .terrain-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        user-select: none;
+      }
+
+      .terrain-mount {
+        width: 100%;
+        height: 100%;
+      }
+
+      .terrain-fallback {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 45%, #16241b 0%, #0b0f0c 72%);
+      }
+
+      .terrain-fallback svg {
+        width: 100%;
+        height: 100%;
+        opacity: 0.35;
+      }
+
+      .terrain-vignette {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 68% 60% at 50% 44%,
+          rgba(11, 15, 12, 0.58) 0%,
+          rgba(11, 15, 12, 0.18) 65%,
+          rgba(11, 15, 12, 0.62) 100%
+        );
+      }
+
+      /* Magnetic Desktop Cursor */
+      .magnetic-cursor {
+        pointer-events: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 50;
+        display: none;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 9999px;
+        border: 1px solid var(--line-strong);
+        opacity: 0;
+        transition: opacity 200ms ease;
+        will-change: transform;
+      }
+
+      @media (min-width: 768px) {
+        .magnetic-cursor {
+          display: block;
+        }
+      }
+
+      /* Page Shell */
+      .app-shell {
+        position: relative;
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow-x: hidden;
+      }
+
+      /* Top Navigation Bar (Strict Single-Row 3-Zone) */
+      .top-header {
+        position: relative;
+        z-index: 20;
+        width: 100%;
+        border-bottom: 1px solid var(--line);
+        background-color: var(--bg-surface);
+      }
+
+      .top-header-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 1rem;
+        height: 3.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .top-header-inner {
+          padding: 0 2rem;
+          gap: 2rem;
+        }
+      }
+
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.625rem;
+        font-family: var(--font-display);
+        font-size: 0.875rem;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        color: var(--text);
+        transition: color 150ms ease;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .brand-link:hover {
+        color: var(--accent-deep);
+      }
+
+      .small-wg-mark {
+        width: 1.75rem;
+        height: 1rem;
+        flex-shrink: 0;
+      }
+
+      .lang-nav {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .lang-btn {
+        padding: 0.25rem 0;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+        border-bottom: 2px solid transparent;
+        transition: color 150ms ease, border-color 150ms ease;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+
+      .lang-btn:hover {
+        color: var(--text);
+      }
+
+      .lang-btn.is-active {
+        color: var(--text);
+        border-bottom-color: var(--accent);
+      }
+
+      .portal-btn {
+        display: none;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.375rem 0.875rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--line-strong);
+        background-color: var(--bg-card);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text);
+        transition: border-color 150ms ease, color 150ms ease;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .portal-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent-deep);
+      }
+
+      @media (min-width: 640px) {
+        .portal-btn {
+          display: inline-flex;
+        }
+      }
+
+      /* Main Centerpiece */
+      .main-stage {
+        position: relative;
+        z-index: 10;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1.25rem 3rem;
+        pointer-events: none;
+      }
+
+      @media (min-width: 640px) {
+        .main-stage {
+          padding: 2.5rem 1.25rem 4rem;
+        }
+      }
+
+      .main-stage.dock-open {
+        padding-bottom: 7rem;
+      }
+
+      @media (min-width: 640px) {
+        .main-stage.dock-open {
+          padding-bottom: 8rem;
+        }
+      }
+
+      .center-column {
+        position: relative;
+        width: 100%;
+        max-width: 48rem;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      /* Interactive 3D WG Monogram */
+      .monogram-wrap {
+        pointer-events: auto;
+        margin-bottom: 1.25rem;
+      }
+
+      .monogram-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 8rem;
+        height: 5.5rem;
+        border-radius: 1rem;
+        user-select: none;
+        perspective: 700px;
+      }
+
+      @media (min-width: 640px) {
+        .monogram-box {
+          width: 9rem;
+          height: 6rem;
+        }
+      }
+
+      .monogram-sheen {
+        pointer-events: none;
+        position: absolute;
+        inset: -0.75rem;
+        border-radius: 1.5rem;
+        opacity: 0;
+        transition: opacity 300ms ease;
+        background: radial-gradient(circle at 50% 50%, var(--accent-wash) 0%, transparent 70%);
+      }
+
+      .monogram-box:hover .monogram-sheen {
+        opacity: 1;
+      }
+
+      .monogram-layers {
+        position: relative;
+        width: 7rem;
+        height: 4rem;
+        transform-style: preserve-3d;
+        transition: filter 200ms ease;
+      }
+
+      @media (min-width: 640px) {
+        .monogram-layers {
+          width: 8rem;
+          height: 5rem;
+        }
+      }
+
+      .monogram-box:hover .monogram-layers {
+        filter: brightness(1.1);
+      }
+
+      .monogram-layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .monogram-layer-shadow {
+        opacity: 0.15;
+        transform: translateZ(-10px);
+        transition: opacity 200ms ease;
+      }
+
+      .monogram-box:hover .monogram-layer-shadow {
+        opacity: 0.25;
+      }
+
+      .monogram-layer-ink {
+        transform: translateZ(0px);
+      }
+
+      .monogram-layer-accent {
+        transform: translateZ(14px);
+        transition: transform 200ms ease;
+      }
+
+      .monogram-box:hover .monogram-layer-accent {
+        transform: translateZ(14px) scale(1.015);
+      }
+
+      /* Metadata Kicker */
+      .kicker-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem 0.625rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .kicker-line {
+          font-size: 13px;
+        }
+      }
+
+      .kicker-type {
+        color: var(--accent-deep);
+        font-weight: 600;
+      }
+
+      .kicker-dot {
+        color: var(--text-faint);
+      }
+
+      /* Balanced Display Headline */
+      .hero-headline {
+        font-family: var(--font-display);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        color: var(--text);
+        text-wrap: balance;
+        max-width: 42rem;
+        font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+        line-height: 1.08;
+      }
+
+      /* Editorial Subtitle */
+      .hero-subtitle {
+        margin-top: 1rem;
+        font-size: 0.875rem;
+        line-height: 1.625;
+        color: var(--text-muted);
+        max-width: 36rem;
+      }
+
+      @media (min-width: 640px) {
+        .hero-subtitle {
+          font-size: 1rem;
+        }
+      }
+
+      /* Standby Status Card */
+      .status-slot {
+        margin-top: 1.75rem;
+        width: 100%;
+        pointer-events: auto;
+      }
+
+      .status-card {
+        width: 100%;
+        max-width: 32rem;
+        margin: 0 auto;
+        border: 1px solid var(--line);
+        border-radius: 0.75rem;
+        background-color: var(--bg-surface);
+        padding: 1rem 1.25rem;
+        text-align: left;
+      }
+
+      @media (min-width: 640px) {
+        .status-card {
+          padding: 1.25rem 1.5rem;
+        }
+      }
+
+      .status-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .status-left {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-width: 0;
+      }
+
+      .status-icon-box {
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--line-strong);
+        background-color: var(--accent-wash);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: var(--accent-deep);
+      }
+
+      .status-text-col {
+        min-width: 0;
+      }
+
+      .status-labels {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--accent-deep);
+      }
+
+      .status-label-secondary {
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      .status-detail {
+        margin-top: 0.125rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .status-portal-link {
+        display: none;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        transition: color 150ms ease;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .status-portal-link:hover {
+        color: var(--accent-deep);
+      }
+
+      @media (min-width: 640px) {
+        .status-portal-link {
+          display: inline-flex;
+        }
+      }
+
+      .status-track {
+        margin-top: 1rem;
+        position: relative;
+        height: 0.25rem;
+        width: 100%;
+        border-radius: 9999px;
+        background-color: var(--line);
+        overflow: hidden;
+      }
+
+      @keyframes wg-sweep {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(250%);
+        }
+      }
+
+      .status-sweep {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 40%;
+        border-radius: 9999px;
+        background-color: var(--accent);
+        animation: wg-sweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+
+      /* Direct Contact Actions */
+      .contact-actions {
+        margin-top: 1.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        pointer-events: auto;
+      }
+
+      .email-split {
+        display: inline-flex;
+        align-items: stretch;
+        border-radius: 0.5rem;
+        overflow: hidden;
+        border: 1px solid var(--accent);
+        background-color: var(--accent);
+      }
+
+      .email-primary-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #0b0f0c;
+        transition: filter 150ms ease;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .email-primary-link:hover {
+        filter: brightness(1.05);
+      }
+
+      .email-copy-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.625rem 0.75rem;
+        border-left: 1px solid rgba(11, 15, 12, 0.2);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #0b0f0c;
+        transition: background-color 150ms ease;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+
+      .email-copy-btn:hover {
+        background-color: rgba(11, 15, 12, 0.1);
+      }
+
+      .email-copied-text {
+        display: none;
+      }
+
+      @media (min-width: 640px) {
+        .email-copied-text {
+          display: inline;
+        }
+      }
+
+      .facebook-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--line-strong);
+        background-color: var(--bg-surface);
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text);
+        transition: border-color 150ms ease, color 150ms ease;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .facebook-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent-deep);
+      }
+
+      .facebook-btn .arrow-icon {
+        color: var(--text-faint);
+      }
+
+      /* Bottom Control Dock (Hidden by Default in Cinema Mode) */
+      .control-dock-wrap {
+        position: fixed;
+        bottom: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 30;
+        width: min(940px, calc(100vw - 24px));
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        pointer-events: none;
+      }
+
+      .orbit-hint-pill {
+        margin-bottom: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--line);
+        border-radius: 0.375rem;
+        padding: 0.25rem 0.75rem;
+        pointer-events: auto;
+      }
+
+      .customizer-drawer {
+        margin-bottom: 0.625rem;
+        width: 100%;
+        max-width: 42rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--line-strong);
+        background-color: var(--bg-elevated);
+        padding: 1.25rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+        pointer-events: auto;
+      }
+
+      .customizer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 0.875rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .customizer-title {
+        font-family: var(--font-display);
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .customizer-close-btn {
+        padding: 0.375rem;
+        border-radius: 0.375rem;
+        color: var(--text-muted);
+        transition: color 150ms ease, background-color 150ms ease;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .customizer-close-btn:hover {
+        color: var(--text);
+        background-color: var(--bg-card);
+      }
+
+      .customizer-fields {
+        margin-top: 1rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .field-label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        margin-bottom: 0.375rem;
+      }
+
+      .field-input {
+        width: 100%;
+        border-radius: 0.5rem;
+        border: 1px solid var(--line-strong);
+        background-color: var(--bg-card);
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        color: var(--text);
+      }
+
+      .field-input::placeholder {
+        color: var(--text-faint);
+      }
+
+      .field-input:focus {
+        border-color: var(--accent);
+        outline: none;
+      }
+
+      .customizer-footer {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .edit-tip {
+        font-size: 0.75rem;
+        color: var(--text-faint);
+      }
+
+      .customizer-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .reset-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.375rem 0.75rem;
+        border-radius: 0.375rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        transition: color 150ms ease;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+
+      .reset-btn:hover {
+        color: var(--text);
+      }
+
+      .copy-url-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.375rem 0.875rem;
+        border-radius: 0.375rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background-color: var(--accent);
+        color: #0b0f0c;
+        transition: filter 150ms ease;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+
+      .copy-url-btn:hover {
+        filter: brightness(1.1);
+      }
+
+      .dock-collapse-btn {
+        pointer-events: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.25rem 0.75rem;
+        border-top-left-radius: 0.5rem;
+        border-top-right-radius: 0.5rem;
+        border: 1px solid var(--line);
+        border-bottom: 0;
+        background-color: var(--bg-elevated);
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--text-muted);
+        transition: color 150ms ease;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+
+      .dock-collapse-btn:hover {
+        color: var(--text);
+      }
+
+      .dock-key-hint {
+        font-size: 10px;
+        color: var(--text-faint);
+        margin-left: 0.125rem;
+      }
+
+      .dock-bar {
+        pointer-events: auto;
+        width: 100%;
+        border-radius: 0.75rem;
+        border: 1px solid var(--line);
+        background-color: var(--bg-elevated);
+        padding: 0.5rem 0.75rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      }
+
+      @media (min-width: 640px) {
+        .dock-bar {
+          padding: 0.625rem 1rem;
+        }
+      }
+
+      .dock-bar-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.625rem;
+      }
+
+      @media (min-width: 640px) {
+        .dock-bar-inner {
+          gap: 1rem;
+        }
+      }
+
+      .dock-group {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        background-color: var(--bg);
+        padding: 0.25rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--line);
+      }
+
+      .dock-cam-icon {
+        display: none;
+        color: var(--text-faint);
+        margin: 0 0.375rem;
+        flex-shrink: 0;
+      }
+
+      @media (min-width: 640px) {
+        .dock-cam-icon {
+          display: block;
+        }
+      }
+
+      .dock-seg-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.375rem 0.625rem;
+        border-radius: 0.375rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        border: 1px solid transparent;
+        transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+
+      .dock-seg-btn:hover {
+        color: var(--text);
+      }
+
+      .dock-seg-btn.is-active-mode {
+        background-color: var(--bg-card);
+        color: var(--text);
+        border-color: var(--line-strong);
+      }
+
+      .dock-seg-btn.is-active-mode svg {
+        color: var(--accent);
+      }
+
+      .dock-seg-btn.is-active-cam {
+        background-color: var(--bg-card);
+        color: var(--accent-deep);
+        border-color: var(--line-strong);
+      }
+
+      .dock-right {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-left: auto;
+      }
+
+      .dock-telemetry {
+        display: none;
+        font-size: 11px;
+        color: var(--text-faint);
+        padding-right: 0.5rem;
+        border-right: 1px solid var(--line);
+        white-space: nowrap;
+      }
+
+      @media (min-width: 1024px) {
+        .dock-telemetry.is-visible {
+          display: inline-block;
+        }
+      }
+
+      .dock-telemetry-val {
+        color: var(--text-muted);
+      }
+
+      .dock-customize-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.375rem 0.75rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--line);
+        background-color: var(--bg-card);
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text);
+        transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+
+      .dock-customize-btn:hover {
+        border-color: var(--accent);
+      }
+
+      .dock-customize-btn.is-open {
+        border-color: var(--accent);
+        background-color: var(--accent-wash);
+        color: var(--accent-deep);
+      }
+
+      /* Shared SVG Icon Sizes */
+      .icon-14 {
+        width: 0.875rem;
+        height: 0.875rem;
+        flex-shrink: 0;
+      }
+
+      .icon-16 {
+        width: 1rem;
+        height: 1rem;
+        flex-shrink: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .status-sweep {
+          animation: none;
+          transform: translateX(0);
+          width: 100%;
+          opacity: 0.35;
+        }
+        * {
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Subtle desktop magnetic cursor ring -->
+      <div id="magnetic-cursor" class="magnetic-cursor" aria-hidden="true"></div>
+
+      <!-- Full-Viewport 3D Interactive Topographic Terrain -->
+      <div class="terrain-backdrop">
+        <div id="terrain-mount" class="terrain-mount"></div>
+        <div id="terrain-fallback" class="terrain-fallback hidden">
+          <svg viewBox="0 0 1200 800" fill="none" aria-hidden="true">
+            <ellipse cx="600" cy="420" rx="140" ry="70" stroke="#22c55e" stroke-width="1.2" />
+            <ellipse cx="600" cy="420" rx="235" ry="118" stroke="#22c55e" stroke-width="0.6" />
+            <ellipse cx="600" cy="420" rx="330" ry="166" stroke="#22c55e" stroke-width="1.2" />
+            <ellipse cx="600" cy="420" rx="425" ry="214" stroke="#22c55e" stroke-width="0.6" />
+            <ellipse cx="600" cy="420" rx="520" ry="262" stroke="#22c55e" stroke-width="1.2" />
+            <ellipse cx="600" cy="420" rx="615" ry="310" stroke="#22c55e" stroke-width="0.6" />
+            <ellipse cx="600" cy="420" rx="710" ry="358" stroke="#22c55e" stroke-width="1.2" />
+          </svg>
+        </div>
+        <div class="terrain-vignette" aria-hidden="true"></div>
+      </div>
+
+      <!-- Zone 1–3 Strict Single-Row Top Bar -->
+      <header class="top-header" data-ui-interactive="true">
+        <div class="top-header-inner">
+          <!-- Brand Zone -->
+          <a
+            href="https://williamguindon.me/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor-magnet="true"
+            class="brand-link"
+          >
+            <svg viewBox="221 339 581 345" class="small-wg-mark" aria-hidden="true">
+              <path
+                d="M 794.0 490.0 L 689.0 490.0 L 663.0 531.0 L 663.0 533.0 L 750.0 533.0 L 751.0 534.0 L 751.0 601.0 L 745.0 607.0 L 733.0 615.0 L 719.0 622.0 L 699.0 629.0 L 678.0 633.0 L 655.0 634.0 L 654.0 633.0 L 643.0 633.0 L 642.0 632.0 L 630.0 631.0 L 613.0 626.0 L 592.0 616.0 L 577.0 657.0 L 593.0 665.0 L 620.0 673.0 L 640.0 675.0 L 641.0 676.0 L 680.0 676.0 L 681.0 675.0 L 701.0 673.0 L 717.0 669.0 L 737.0 662.0 L 753.0 654.0 L 777.0 638.0 L 794.0 622.0 Z M 657.0 404.0 L 642.0 405.0 L 631.0 408.0 L 630.0 413.0 L 627.0 418.0 L 626.0 423.0 L 610.0 461.0 L 596.0 499.0 L 578.0 542.0 L 570.0 565.0 L 567.0 570.0 L 566.0 575.0 L 554.0 603.0 L 546.0 626.0 L 543.0 631.0 L 542.0 636.0 L 532.0 659.0 L 539.0 676.0 L 553.0 676.0 L 554.0 675.0 L 555.0 670.0 L 576.0 618.0 L 583.0 597.0 L 609.0 532.0 L 616.0 511.0 L 622.0 498.0 L 631.0 472.0 L 655.0 412.0 Z M 784.0 398.0 L 770.0 385.0 L 755.0 374.0 L 731.0 361.0 L 709.0 353.0 L 677.0 347.0 L 639.0 347.0 L 638.0 348.0 L 624.0 349.0 L 607.0 353.0 L 587.0 360.0 L 571.0 368.0 L 550.0 382.0 L 524.0 408.0 L 510.0 429.0 L 505.0 441.0 L 534.0 511.0 L 535.0 493.0 L 538.0 477.0 L 544.0 460.0 L 553.0 443.0 L 562.0 431.0 L 575.0 418.0 L 587.0 409.0 L 606.0 399.0 L 628.0 392.0 L 638.0 391.0 L 639.0 390.0 L 647.0 390.0 L 648.0 389.0 L 667.0 389.0 L 668.0 390.0 L 688.0 392.0 L 702.0 396.0 L 724.0 406.0 L 740.0 417.0 L 755.0 430.0 Z M 229.0 349.0 L 352.0 676.0 L 362.0 676.0 L 364.0 673.0 L 365.0 668.0 L 368.0 663.0 L 384.0 621.0 L 387.0 616.0 L 409.0 559.0 L 412.0 554.0 L 446.0 468.0 L 449.0 463.0 L 451.0 464.0 L 471.0 515.0 L 474.0 520.0 L 490.0 561.0 L 505.0 595.0 L 511.0 599.0 L 520.0 600.0 L 529.0 596.0 L 533.0 592.0 L 540.0 579.0 L 541.0 574.0 L 543.0 571.0 L 450.0 347.0 L 359.0 569.0 L 357.0 567.0 L 353.0 554.0 L 337.0 514.0 L 335.0 506.0 L 328.0 490.0 L 326.0 482.0 L 295.0 401.0 L 277.0 350.0 L 274.0 348.0 L 271.0 349.0 Z"
+                fill="var(--monogram-ink)"
+              />
+              <path
+                d="M 631.0 407.0 L 618.0 410.0 L 604.0 416.0 L 601.0 419.0 L 584.0 465.0 L 578.0 478.0 L 577.0 483.0 L 574.0 488.0 L 564.0 517.0 L 552.0 545.0 L 552.0 548.0 L 544.0 566.0 L 543.0 572.0 L 537.0 587.0 L 527.0 598.0 L 522.0 600.0 L 512.0 600.0 L 505.0 596.0 L 506.0 601.0 L 508.0 603.0 L 522.0 639.0 L 524.0 641.0 L 529.0 655.0 L 532.0 659.0 Z"
+                fill="var(--monogram-accent)"
+              />
+            </svg>
+            <span id="site-name">William Guindon</span>
+          </a>
+
+          <!-- Language Zone: FR · EN · ES -->
+          <nav aria-label="Langue" class="lang-nav">
+            <button type="button" class="lang-btn is-active" data-lang="fr" data-cursor-magnet="true" aria-pressed="true">fr</button>
+            <button type="button" class="lang-btn" data-lang="en" data-cursor-magnet="true" aria-pressed="false">en</button>
+            <button type="button" class="lang-btn" data-lang="es" data-cursor-magnet="true" aria-pressed="false">es</button>
+          </nav>
+
+          <!-- Action Zone -->
+          <a
+            href="https://williamguindon.me/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor-magnet="true"
+            class="portal-btn"
+          >
+            <span id="header-visit-site">williamguindon.me</span>
+            <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Editorial Centerpiece -->
+      <main id="main-stage" class="main-stage">
+        <div class="center-column">
+          <!-- WG Monogram (fixed at rest, gentle relief and luminosity shift on hover) -->
+          <div class="monogram-wrap">
+            <div id="monogram-box" role="img" aria-label="Monogramme William Guindon" class="monogram-box">
+              <span id="monogram-sheen" class="monogram-sheen" aria-hidden="true"></span>
+              <div id="monogram-layers" class="monogram-layers">
+                <svg viewBox="221 339 581 345" class="monogram-layer monogram-layer-shadow" aria-hidden="true">
+                  <path
+                    d="M 794.0 490.0 L 689.0 490.0 L 663.0 531.0 L 663.0 533.0 L 750.0 533.0 L 751.0 534.0 L 751.0 601.0 L 745.0 607.0 L 733.0 615.0 L 719.0 622.0 L 699.0 629.0 L 678.0 633.0 L 655.0 634.0 L 654.0 633.0 L 643.0 633.0 L 642.0 632.0 L 630.0 631.0 L 613.0 626.0 L 592.0 616.0 L 577.0 657.0 L 593.0 665.0 L 620.0 673.0 L 640.0 675.0 L 641.0 676.0 L 680.0 676.0 L 681.0 675.0 L 701.0 673.0 L 717.0 669.0 L 737.0 662.0 L 753.0 654.0 L 777.0 638.0 L 794.0 622.0 Z M 657.0 404.0 L 642.0 405.0 L 631.0 408.0 L 630.0 413.0 L 627.0 418.0 L 626.0 423.0 L 610.0 461.0 L 596.0 499.0 L 578.0 542.0 L 570.0 565.0 L 567.0 570.0 L 566.0 575.0 L 554.0 603.0 L 546.0 626.0 L 543.0 631.0 L 542.0 636.0 L 532.0 659.0 L 539.0 676.0 L 553.0 676.0 L 554.0 675.0 L 555.0 670.0 L 576.0 618.0 L 583.0 597.0 L 609.0 532.0 L 616.0 511.0 L 622.0 498.0 L 631.0 472.0 L 655.0 412.0 Z M 784.0 398.0 L 770.0 385.0 L 755.0 374.0 L 731.0 361.0 L 709.0 353.0 L 677.0 347.0 L 639.0 347.0 L 638.0 348.0 L 624.0 349.0 L 607.0 353.0 L 587.0 360.0 L 571.0 368.0 L 550.0 382.0 L 524.0 408.0 L 510.0 429.0 L 505.0 441.0 L 534.0 511.0 L 535.0 493.0 L 538.0 477.0 L 544.0 460.0 L 553.0 443.0 L 562.0 431.0 L 575.0 418.0 L 587.0 409.0 L 606.0 399.0 L 628.0 392.0 L 638.0 391.0 L 639.0 390.0 L 647.0 390.0 L 648.0 389.0 L 667.0 389.0 L 668.0 390.0 L 688.0 392.0 L 702.0 396.0 L 724.0 406.0 L 740.0 417.0 L 755.0 430.0 Z M 229.0 349.0 L 352.0 676.0 L 362.0 676.0 L 364.0 673.0 L 365.0 668.0 L 368.0 663.0 L 384.0 621.0 L 387.0 616.0 L 409.0 559.0 L 412.0 554.0 L 446.0 468.0 L 449.0 463.0 L 451.0 464.0 L 471.0 515.0 L 474.0 520.0 L 490.0 561.0 L 505.0 595.0 L 511.0 599.0 L 520.0 600.0 L 529.0 596.0 L 533.0 592.0 L 540.0 579.0 L 541.0 574.0 L 543.0 571.0 L 450.0 347.0 L 359.0 569.0 L 357.0 567.0 L 353.0 554.0 L 337.0 514.0 L 335.0 506.0 L 328.0 490.0 L 326.0 482.0 L 295.0 401.0 L 277.0 350.0 L 274.0 348.0 L 271.0 349.0 Z"
+                    fill="var(--accent)"
+                  />
+                </svg>
+                <svg viewBox="221 339 581 345" class="monogram-layer monogram-layer-ink" aria-hidden="true">
+                  <path
+                    d="M 794.0 490.0 L 689.0 490.0 L 663.0 531.0 L 663.0 533.0 L 750.0 533.0 L 751.0 534.0 L 751.0 601.0 L 745.0 607.0 L 733.0 615.0 L 719.0 622.0 L 699.0 629.0 L 678.0 633.0 L 655.0 634.0 L 654.0 633.0 L 643.0 633.0 L 642.0 632.0 L 630.0 631.0 L 613.0 626.0 L 592.0 616.0 L 577.0 657.0 L 593.0 665.0 L 620.0 673.0 L 640.0 675.0 L 641.0 676.0 L 680.0 676.0 L 681.0 675.0 L 701.0 673.0 L 717.0 669.0 L 737.0 662.0 L 753.0 654.0 L 777.0 638.0 L 794.0 622.0 Z M 657.0 404.0 L 642.0 405.0 L 631.0 408.0 L 630.0 413.0 L 627.0 418.0 L 626.0 423.0 L 610.0 461.0 L 596.0 499.0 L 578.0 542.0 L 570.0 565.0 L 567.0 570.0 L 566.0 575.0 L 554.0 603.0 L 546.0 626.0 L 543.0 631.0 L 542.0 636.0 L 532.0 659.0 L 539.0 676.0 L 553.0 676.0 L 554.0 675.0 L 555.0 670.0 L 576.0 618.0 L 583.0 597.0 L 609.0 532.0 L 616.0 511.0 L 622.0 498.0 L 631.0 472.0 L 655.0 412.0 Z M 784.0 398.0 L 770.0 385.0 L 755.0 374.0 L 731.0 361.0 L 709.0 353.0 L 677.0 347.0 L 639.0 347.0 L 638.0 348.0 L 624.0 349.0 L 607.0 353.0 L 587.0 360.0 L 571.0 368.0 L 550.0 382.0 L 524.0 408.0 L 510.0 429.0 L 505.0 441.0 L 534.0 511.0 L 535.0 493.0 L 538.0 477.0 L 544.0 460.0 L 553.0 443.0 L 562.0 431.0 L 575.0 418.0 L 587.0 409.0 L 606.0 399.0 L 628.0 392.0 L 638.0 391.0 L 639.0 390.0 L 647.0 390.0 L 648.0 389.0 L 667.0 389.0 L 668.0 390.0 L 688.0 392.0 L 702.0 396.0 L 724.0 406.0 L 740.0 417.0 L 755.0 430.0 Z M 229.0 349.0 L 352.0 676.0 L 362.0 676.0 L 364.0 673.0 L 365.0 668.0 L 368.0 663.0 L 384.0 621.0 L 387.0 616.0 L 409.0 559.0 L 412.0 554.0 L 446.0 468.0 L 449.0 463.0 L 451.0 464.0 L 471.0 515.0 L 474.0 520.0 L 490.0 561.0 L 505.0 595.0 L 511.0 599.0 L 520.0 600.0 L 529.0 596.0 L 533.0 592.0 L 540.0 579.0 L 541.0 574.0 L 543.0 571.0 L 450.0 347.0 L 359.0 569.0 L 357.0 567.0 L 353.0 554.0 L 337.0 514.0 L 335.0 506.0 L 328.0 490.0 L 326.0 482.0 L 295.0 401.0 L 277.0 350.0 L 274.0 348.0 L 271.0 349.0 Z"
+                    fill="var(--monogram-ink)"
+                  />
+                </svg>
+                <svg viewBox="221 339 581 345" class="monogram-layer monogram-layer-accent" aria-hidden="true">
+                  <path
+                    d="M 631.0 407.0 L 618.0 410.0 L 604.0 416.0 L 601.0 419.0 L 584.0 465.0 L 578.0 478.0 L 577.0 483.0 L 574.0 488.0 L 564.0 517.0 L 552.0 545.0 L 552.0 548.0 L 544.0 566.0 L 543.0 572.0 L 537.0 587.0 L 527.0 598.0 L 522.0 600.0 L 512.0 600.0 L 505.0 596.0 L 506.0 601.0 L 508.0 603.0 L 522.0 639.0 L 524.0 641.0 L 529.0 655.0 L 532.0 659.0 Z"
+                    fill="var(--monogram-accent)"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Unboxed Metadata Line -->
+          <div class="kicker-line">
+            <span id="kicker-type" class="kicker-type">Document officiel</span>
+            <span aria-hidden="true" class="kicker-dot">·</span>
+            <span id="kicker-status">En préparation</span>
+            <span aria-hidden="true" class="kicker-dot">·</span>
+            <span id="kicker-location">Blainville, Québec</span>
+          </div>
+
+          <!-- Balanced Display Headline -->
+          <h1 id="hero-headline" class="hero-headline">
+            Un dossier majeur arrive très bientôt.
+          </h1>
+
+          <!-- Editorial Subtitle -->
+          <p id="hero-subtitle" class="hero-subtitle">
+            Le document est actuellement en phase finale de vérification et de mise en forme avant sa diffusion publique intégrale.
+          </p>
+
+          <!-- Sober Universal Standby Status Block -->
+          <div class="status-slot">
+            <div class="status-card" data-ui-interactive="true">
+              <div class="status-card-top">
+                <div class="status-left">
+                  <div id="status-mode-icon" class="status-icon-box" aria-hidden="true"></div>
+                  <div class="status-text-col">
+                    <div class="status-labels">
+                      <span id="status-primary">Publication imminente</span>
+                      <span aria-hidden="true" class="kicker-dot">·</span>
+                      <span id="status-secondary" class="status-label-secondary">En préparation</span>
+                    </div>
+                    <p id="status-detail" class="status-detail">
+                      Vérification et mise en ligne en cours
+                    </p>
+                  </div>
+                </div>
+
+                <a
+                  href="https://williamguindon.me/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor-magnet="true"
+                  class="status-portal-link"
+                >
+                  <span id="status-visit-site">williamguindon.me</span>
+                  <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg>
+                </a>
+              </div>
+
+              <div class="status-track" aria-hidden="true">
+                <div class="status-sweep"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Direct Contact Actions: Courriel (+ Copy) & Facebook -->
+          <div class="contact-actions" data-ui-interactive="true">
+            <div class="email-split">
+              <a
+                href="mailto:contact@williamguindon.me"
+                data-cursor-magnet="true"
+                class="email-primary-link"
+              >
+                <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span id="email-label">Écrire par courriel</span>
+              </a>
+              <button
+                id="copy-email-btn"
+                type="button"
+                title="Copier l’adresse"
+                aria-label="Copier l’adresse"
+                data-cursor-magnet="true"
+                class="email-copy-btn"
+              >
+                <span id="copy-email-icon-wrap" aria-hidden="true"></span>
+                <span id="copy-email-feedback" class="email-copied-text hidden">Adresse copiée</span>
+              </button>
+            </div>
+
+            <a
+              href="https://www.facebook.com/williamguindon.officiel"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor-magnet="true"
+              class="facebook-btn"
+            >
+              <svg class="icon-16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13.5 21v-7.6h2.55l.38-2.96H13.5V8.55c0-.86.24-1.44 1.47-1.44h1.57V4.46c-.27-.04-1.2-.12-2.29-.12-2.26 0-3.81 1.38-3.81 3.92v2.18H7.88v2.96h2.56V21h3.06z" />
+              </svg>
+              <span id="facebook-label">Page Facebook</span>
+              <svg class="icon-14 arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </main>
+
+      <!-- Bottom Control Dock (hidden by default in Cinema Mode; press H or use ?edit=1 to reveal) -->
+      <div id="control-dock" class="control-dock-wrap hidden" data-ui-interactive="true">
+        <!-- Orbit Helper Hint -->
+        <div id="orbit-hint-pill" class="orbit-hint-pill hidden">
+          Glissez pour pivoter le relief 3D · Molette pour zoomer
+        </div>
+
+        <!-- Configuration Drawer -->
+        <div id="customizer-drawer" class="customizer-drawer hidden">
+          <div class="customizer-header">
+            <h2 id="customizer-heading" class="customizer-title">Adapter cette page d’attente</h2>
+            <button
+              id="close-customizer-btn"
+              type="button"
+              aria-label="Fermer"
+              class="customizer-close-btn"
+            >
+              <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="customizer-fields">
+            <div>
+              <label id="title-input-label" for="wg-custom-title" class="field-label">
+                Titre personnalisé (optionnel)
+              </label>
+              <input
+                id="wg-custom-title"
+                type="text"
+                maxlength="120"
+                placeholder="Laisser vide pour le titre du mode actif"
+                class="field-input"
+              />
+            </div>
+
+            <div>
+              <label id="subtitle-input-label" for="wg-custom-subtitle" class="field-label">
+                Description personnalisée (optionnel)
+              </label>
+              <input
+                id="wg-custom-subtitle"
+                type="text"
+                maxlength="260"
+                placeholder="Laisser vide pour la description par défaut"
+                class="field-input"
+              />
+            </div>
+          </div>
+
+          <div class="customizer-footer">
+            <span id="customizer-edit-tip" class="edit-tip">
+              Touche H ou ?edit=1 pour afficher ces contrôles
+            </span>
+
+            <div class="customizer-actions">
+              <button id="reset-defaults-btn" type="button" class="reset-btn">
+                <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+                <span id="reset-defaults-label">Réinitialiser</span>
+              </button>
+              <button id="copy-share-url-btn" type="button" class="copy-url-btn">
+                <span id="copy-url-icon-wrap" aria-hidden="true"></span>
+                <span id="copy-share-url-label">Copier le lien public</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapse Button -->
+        <button id="hide-controls-btn" type="button" data-cursor-magnet="true" class="dock-collapse-btn">
+          <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+          <span id="hide-controls-label">Masquer</span>
+          <span class="font-mono-tabular dock-key-hint">(H)</span>
+        </button>
+
+        <!-- Unified Horizontal Bottom Control Dock -->
+        <div class="dock-bar">
+          <div class="dock-bar-inner">
+            <!-- 1. Universal Publication Mode Switcher -->
+            <div class="dock-group">
+              <button type="button" data-mode="document" data-cursor-magnet="true" class="dock-seg-btn is-active-mode">
+                <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                  <path d="M10 9H8" />
+                  <path d="M16 13H8" />
+                  <path d="M16 17H8" />
+                </svg>
+                <span data-mode-label="document">Document</span>
+              </button>
+              <button type="button" data-mode="video" data-cursor-magnet="true" class="dock-seg-btn">
+                <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="18" x="3" y="3" rx="2" />
+                  <path d="M7 3v18" />
+                  <path d="M3 7.5h4" />
+                  <path d="M3 12h18" />
+                  <path d="M3 16.5h4" />
+                  <path d="M17 3v18" />
+                  <path d="M17 7.5h4" />
+                  <path d="M17 16.5h4" />
+                </svg>
+                <span data-mode-label="video">Vidéo</span>
+              </button>
+              <button type="button" data-mode="page" data-cursor-magnet="true" class="dock-seg-btn">
+                <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <path d="M2 12h20" />
+                </svg>
+                <span data-mode-label="page">Nouvelle page</span>
+              </button>
+            </div>
+
+            <!-- 2. 3D Camera Presets -->
+            <div class="dock-group">
+              <svg class="icon-14 dock-cam-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                <circle cx="12" cy="13" r="3" />
+              </svg>
+              <button type="button" data-camera="horizon" data-cursor-magnet="true" class="dock-seg-btn is-active-cam">Horizon</button>
+              <button type="button" data-camera="aerial" data-cursor-magnet="true" class="dock-seg-btn">Aérien</button>
+              <button type="button" data-camera="orbit" data-cursor-magnet="true" class="dock-seg-btn">Orbite</button>
+            </div>
+
+            <!-- 3. Live Terrain Elevation + Configurer -->
+            <div class="dock-right">
+              <span id="dock-telemetry" class="font-mono-tabular dock-telemetry">
+                <span id="dock-elevation-label">Relief</span>
+                <span id="dock-elevation-value" class="dock-telemetry-val">+0.00 m</span>
+              </span>
+
+              <button id="toggle-customizer-btn" type="button" data-cursor-magnet="true" class="dock-customize-btn">
+                <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="21" x2="14" y1="4" y2="4" />
+                  <line x1="10" x2="3" y1="4" y2="4" />
+                  <line x1="21" x2="12" y1="12" y2="12" />
+                  <line x1="8" x2="3" y1="12" y2="12" />
+                  <line x1="21" x2="16" y1="20" y2="20" />
+                  <line x1="12" x2="3" y1="20" y2="20" />
+                  <line x1="14" x2="14" y1="2" y2="6" />
+                  <line x1="8" x2="8" y1="10" y2="14" />
+                  <line x1="16" x2="16" y1="18" y2="22" />
+                </svg>
+                <span id="customize-btn-label">Configurer</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import * as THREE from 'three';
+      import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+      import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+      // =========================================================================
+      // 1. Constants & Trilingual Translations (FR / EN / ES)
+      // =========================================================================
+      const CONTACT_EMAIL = 'contact@williamguindon.me';
+
+      const TRANSLATIONS = {
+        fr: {
+          siteName: 'William Guindon',
+          locationLine: 'Blainville, Québec',
+          kickerStatus: 'En préparation',
+          visitSite: 'williamguindon.me',
+          monogramLabel: 'Monogramme William Guindon',
+          modes: {
+            document: {
+              label: 'Document',
+              kickerType: 'Document officiel',
+              title: 'Un dossier majeur arrive très bientôt.',
+              subtitle:
+                'Le document est actuellement en phase finale de vérification et de mise en forme avant sa diffusion publique intégrale.',
+              statusDetail: 'Vérification et mise en ligne en cours',
+            },
+            video: {
+              label: 'Vidéo',
+              kickerType: 'Production vidéo',
+              title: 'Une nouvelle vidéo arrive prochainement.',
+              subtitle:
+                'Le montage final, le mixage et la préparation de la diffusion sont en cours. Cette page sera mise à jour dès la parution.',
+              statusDetail: 'Montage et encodage en préparation',
+            },
+            page: {
+              label: 'Nouvelle page',
+              kickerType: 'Nouvel espace',
+              title: 'Quelque chose de nouveau se prépare ici.',
+              subtitle:
+                'Cette nouvelle section de williamguindon.me est en cours d’assemblage et ouvrira officiellement très bientôt.',
+              statusDetail: 'Assemblage et validation en cours',
+            },
+          },
+          status: {
+            primaryLabel: 'Publication imminente',
+            secondaryLabel: 'En préparation',
+          },
+          contact: {
+            emailLabel: 'Écrire par courriel',
+            copyEmail: 'Copier l’adresse',
+            copiedEmail: 'Adresse copiée',
+            facebookLabel: 'Page Facebook',
+          },
+          dock: {
+            hideControls: 'Masquer',
+            cameras: {
+              horizon: 'Horizon',
+              aerial: 'Aérien',
+              orbit: 'Orbite',
+            },
+            customizeButton: 'Configurer',
+            closeCustomize: 'Fermer',
+            elevationLabel: 'Relief',
+            orbitHint: 'Glissez pour pivoter le relief 3D · Molette pour zoomer',
+          },
+          customizer: {
+            heading: 'Adapter cette page d’attente',
+            titleLabel: 'Titre personnalisé (optionnel)',
+            titlePlaceholder: 'Laisser vide pour le titre du mode actif',
+            subtitleLabel: 'Description personnalisée (optionnel)',
+            subtitlePlaceholder: 'Laisser vide pour la description par défaut',
+            copyShareUrl: 'Copier le lien public',
+            copiedShareUrl: 'Lien copié',
+            resetDefaults: 'Réinitialiser',
+            editTip: 'Touche H ou ?edit=1 pour afficher ces contrôles',
+          },
+        },
+        en: {
+          siteName: 'William Guindon',
+          locationLine: 'Blainville, Quebec',
+          kickerStatus: 'In preparation',
+          visitSite: 'williamguindon.me',
+          monogramLabel: 'William Guindon monogram',
+          modes: {
+            document: {
+              label: 'Document',
+              kickerType: 'Official document',
+              title: 'A major release is arriving shortly.',
+              subtitle:
+                'The document is undergoing final verification and formatting ahead of its full public publication.',
+              statusDetail: 'Verification and publishing underway',
+            },
+            video: {
+              label: 'Video',
+              kickerType: 'Video premiere',
+              title: 'A new video is coming soon.',
+              subtitle:
+                'Final editing, sound mastering, and release preparation are underway. This page will update as soon as it goes live.',
+              statusDetail: 'Editing and mastering in progress',
+            },
+            page: {
+              label: 'New page',
+              kickerType: 'New section',
+              title: 'Something new is being prepared here.',
+              subtitle:
+                'This new section of williamguindon.me is currently being assembled and will open officially very soon.',
+              statusDetail: 'Assembly and review underway',
+            },
+          },
+          status: {
+            primaryLabel: 'Publishing soon',
+            secondaryLabel: 'In preparation',
+          },
+          contact: {
+            emailLabel: 'Send email',
+            copyEmail: 'Copy address',
+            copiedEmail: 'Address copied',
+            facebookLabel: 'Facebook',
+          },
+          dock: {
+            hideControls: 'Hide',
+            cameras: {
+              horizon: 'Horizon',
+              aerial: 'Aerial',
+              orbit: 'Orbit',
+            },
+            customizeButton: 'Configure',
+            closeCustomize: 'Close',
+            elevationLabel: 'Elevation',
+            orbitHint: 'Drag to orbit the 3D terrain · Scroll to zoom',
+          },
+          customizer: {
+            heading: 'Customize this standby page',
+            titleLabel: 'Custom headline (optional)',
+            titlePlaceholder: 'Leave empty to use the active mode headline',
+            subtitleLabel: 'Custom summary (optional)',
+            subtitlePlaceholder: 'Leave empty to use the default summary',
+            copyShareUrl: 'Copy public link',
+            copiedShareUrl: 'Link copied',
+            resetDefaults: 'Reset',
+            editTip: 'Press H or add ?edit=1 to show these controls',
+          },
+        },
+        es: {
+          siteName: 'William Guindon',
+          locationLine: 'Blainville, Quebec',
+          kickerStatus: 'En preparación',
+          visitSite: 'williamguindon.me',
+          monogramLabel: 'Monograma de William Guindon',
+          modes: {
+            document: {
+              label: 'Documento',
+              kickerType: 'Documento oficial',
+              title: 'Un expediente clave llega muy pronto.',
+              subtitle:
+                'El documento se encuentra en su fase final de verificación y revisión antes de su publicación pública íntegra.',
+              statusDetail: 'Verificación y publicación en curso',
+            },
+            video: {
+              label: 'Video',
+              kickerType: 'Estreno de video',
+              title: 'Un nuevo video estará disponible pronto.',
+              subtitle:
+                'El montaje final y la preparación de la difusión están en curso. Esta página se actualizará al momento del estreno.',
+              statusDetail: 'Edición y masterización en curso',
+            },
+            page: {
+              label: 'Nueva página',
+              kickerType: 'Nuevo espacio',
+              title: 'Algo nuevo se está preparando aquí.',
+              subtitle:
+                'Esta nueva sección de williamguindon.me está en desarrollo y abrirá oficialmente muy pronto.',
+              statusDetail: 'Ensamblaje y revisión en curso',
+            },
+          },
+          status: {
+            primaryLabel: 'Publicación inminente',
+            secondaryLabel: 'En preparación',
+          },
+          contact: {
+            emailLabel: 'Enviar correo',
+            copyEmail: 'Copiar dirección',
+            copiedEmail: 'Dirección copiada',
+            facebookLabel: 'Facebook',
+          },
+          dock: {
+            hideControls: 'Ocultar',
+            cameras: {
+              horizon: 'Horizonte',
+              aerial: 'Aérea',
+              orbit: 'Órbita',
+            },
+            customizeButton: 'Configurar',
+            closeCustomize: 'Cerrar',
+            elevationLabel: 'Relieve',
+            orbitHint: 'Arrastra para rotar el relieve 3D · Rueda para acercar',
+          },
+          customizer: {
+            heading: 'Adaptar esta página de espera',
+            titleLabel: 'Título personalizado (opcional)',
+            titlePlaceholder: 'Dejar vacío para usar el título del modo activo',
+            subtitleLabel: 'Descripción personalizada (opcional)',
+            subtitlePlaceholder: 'Dejar vacío para usar la descripción predeterminada',
+            copyShareUrl: 'Copiar enlace público',
+            copiedShareUrl: 'Enlace copiado',
+            resetDefaults: 'Restablecer',
+            editTip: 'Tecla H o ?edit=1 para mostrar estos controles',
+          },
+        },
+      };
+
+      const MODE_ICON_SVG = {
+        document:
+          '<svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>',
+        video:
+          '<svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg>',
+        page:
+          '<svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>',
+      };
+
+      const COPY_ICON_14 =
+        '<svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+      const CHECK_ICON_14 =
+        '<svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+
+      // =========================================================================
+      // 2. URL Configuration & Application State
+      // =========================================================================
+      const VALID_MODES = new Set(['document', 'video', 'page']);
+      const VALID_LANGS = new Set(['fr', 'en', 'es']);
+      const VALID_CAMERAS = new Set(['horizon', 'aerial', 'orbit']);
+
+      function loadInitialConfig() {
+        const params = new URLSearchParams(window.location.search);
+        const rawMode = params.get('mode');
+        const rawLang = params.get('lang');
+        const rawCamera = params.get('camera');
+        const rawTitle = params.get('title');
+        const rawSubtitle = params.get('subtitle');
+        const rawEdit = params.get('edit');
+
+        return {
+          mode: rawMode && VALID_MODES.has(rawMode) ? rawMode : 'document',
+          lang: rawLang && VALID_LANGS.has(rawLang) ? rawLang : 'fr',
+          camera: rawCamera && VALID_CAMERAS.has(rawCamera) ? rawCamera : 'horizon',
+          customTitle: rawTitle ? rawTitle.slice(0, 120) : '',
+          customSubtitle: rawSubtitle ? rawSubtitle.slice(0, 260) : '',
+          cinemaMode: rawEdit !== '1',
+          customizerOpen: false,
+          emailCopied: false,
+          urlCopied: false,
+        };
+      }
+
+      function buildShareableUrl(cfg) {
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.searchParams.set('mode', cfg.mode);
+        url.searchParams.set('lang', cfg.lang);
+        if (cfg.camera !== 'horizon') {
+          url.searchParams.set('camera', cfg.camera);
+        }
+        if (cfg.customTitle.trim()) {
+          url.searchParams.set('title', cfg.customTitle.trim());
+        }
+        if (cfg.customSubtitle.trim()) {
+          url.searchParams.set('subtitle', cfg.customSubtitle.trim());
+        }
+        return url.toString();
+      }
+
+      const state = loadInitialConfig();
+      const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let reducedMotion = motionQuery.matches;
+
+      // =========================================================================
+      // 3. DOM References & UI Synchronization
+      // =========================================================================
+      const dom = {
+        mainStage: document.getElementById('main-stage'),
+        siteName: document.getElementById('site-name'),
+        headerVisitSite: document.getElementById('header-visit-site'),
+        langButtons: Array.from(document.querySelectorAll('[data-lang]')),
+        monogramBox: document.getElementById('monogram-box'),
+        monogramLayers: document.getElementById('monogram-layers'),
+        monogramSheen: document.getElementById('monogram-sheen'),
+        kickerType: document.getElementById('kicker-type'),
+        kickerStatus: document.getElementById('kicker-status'),
+        kickerLocation: document.getElementById('kicker-location'),
+        heroHeadline: document.getElementById('hero-headline'),
+        heroSubtitle: document.getElementById('hero-subtitle'),
+        statusModeIcon: document.getElementById('status-mode-icon'),
+        statusPrimary: document.getElementById('status-primary'),
+        statusSecondary: document.getElementById('status-secondary'),
+        statusDetail: document.getElementById('status-detail'),
+        statusVisitSite: document.getElementById('status-visit-site'),
+        emailLabel: document.getElementById('email-label'),
+        copyEmailBtn: document.getElementById('copy-email-btn'),
+        copyEmailIconWrap: document.getElementById('copy-email-icon-wrap'),
+        copyEmailFeedback: document.getElementById('copy-email-feedback'),
+        facebookLabel: document.getElementById('facebook-label'),
+        controlDock: document.getElementById('control-dock'),
+        orbitHintPill: document.getElementById('orbit-hint-pill'),
+        customizerDrawer: document.getElementById('customizer-drawer'),
+        customizerHeading: document.getElementById('customizer-heading'),
+        closeCustomizerBtn: document.getElementById('close-customizer-btn'),
+        titleInputLabel: document.getElementById('title-input-label'),
+        customTitleInput: document.getElementById('wg-custom-title'),
+        subtitleInputLabel: document.getElementById('subtitle-input-label'),
+        customSubtitleInput: document.getElementById('wg-custom-subtitle'),
+        customizerEditTip: document.getElementById('customizer-edit-tip'),
+        resetDefaultsBtn: document.getElementById('reset-defaults-btn'),
+        resetDefaultsLabel: document.getElementById('reset-defaults-label'),
+        copyShareUrlBtn: document.getElementById('copy-share-url-btn'),
+        copyUrlIconWrap: document.getElementById('copy-url-icon-wrap'),
+        copyShareUrlLabel: document.getElementById('copy-share-url-label'),
+        hideControlsBtn: document.getElementById('hide-controls-btn'),
+        hideControlsLabel: document.getElementById('hide-controls-label'),
+        modeButtons: Array.from(document.querySelectorAll('[data-mode]')),
+        modeLabels: Array.from(document.querySelectorAll('[data-mode-label]')),
+        cameraButtons: Array.from(document.querySelectorAll('[data-camera]')),
+        dockTelemetry: document.getElementById('dock-telemetry'),
+        dockElevationLabel: document.getElementById('dock-elevation-label'),
+        dockElevationValue: document.getElementById('dock-elevation-value'),
+        toggleCustomizerBtn: document.getElementById('toggle-customizer-btn'),
+        customizeBtnLabel: document.getElementById('customize-btn-label'),
+      };
+
+      function renderUI() {
+        const t = TRANSLATIONS[state.lang];
+        const modeCopy = t.modes[state.mode];
+
+        document.documentElement.lang = state.lang;
+
+        // Top Bar
+        dom.siteName.textContent = t.siteName;
+        dom.headerVisitSite.textContent = t.visitSite;
+        for (const btn of dom.langButtons) {
+          const active = btn.dataset.lang === state.lang;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+
+        // Monogram & Hero Copy
+        dom.monogramBox.setAttribute('aria-label', t.monogramLabel);
+        dom.kickerType.textContent = modeCopy.kickerType;
+        dom.kickerStatus.textContent = t.kickerStatus;
+        dom.kickerLocation.textContent = t.locationLine;
+        dom.heroHeadline.textContent = state.customTitle.trim() || modeCopy.title;
+        dom.heroSubtitle.textContent = state.customSubtitle.trim() || modeCopy.subtitle;
+
+        // Standby Status Card
+        dom.statusModeIcon.innerHTML = MODE_ICON_SVG[state.mode];
+        dom.statusPrimary.textContent = t.status.primaryLabel;
+        dom.statusSecondary.textContent = t.status.secondaryLabel;
+        dom.statusDetail.textContent = modeCopy.statusDetail;
+        dom.statusVisitSite.textContent = t.visitSite;
+
+        // Contact Actions
+        dom.emailLabel.textContent = t.contact.emailLabel;
+        dom.copyEmailBtn.title = state.emailCopied ? t.contact.copiedEmail : t.contact.copyEmail;
+        dom.copyEmailBtn.setAttribute(
+          'aria-label',
+          state.emailCopied ? t.contact.copiedEmail : t.contact.copyEmail
+        );
+        dom.copyEmailIconWrap.innerHTML = state.emailCopied ? CHECK_ICON_14 : COPY_ICON_14;
+        dom.copyEmailFeedback.textContent = t.contact.copiedEmail;
+        dom.copyEmailFeedback.classList.toggle('hidden', !state.emailCopied);
+        dom.facebookLabel.textContent = t.contact.facebookLabel;
+
+        // Main Padding & Control Dock Visibility
+        dom.mainStage.classList.toggle('dock-open', !state.cinemaMode);
+        dom.controlDock.classList.toggle('hidden', state.cinemaMode);
+
+        // Orbit Helper Pill & Customizer Drawer
+        dom.orbitHintPill.textContent = t.dock.orbitHint;
+        dom.orbitHintPill.classList.toggle(
+          'hidden',
+          state.camera !== 'orbit' || state.customizerOpen
+        );
+        dom.customizerDrawer.classList.toggle('hidden', !state.customizerOpen);
+
+        dom.customizerHeading.textContent = t.customizer.heading;
+        dom.closeCustomizerBtn.setAttribute('aria-label', t.dock.closeCustomize);
+        dom.titleInputLabel.textContent = t.customizer.titleLabel;
+        dom.customTitleInput.placeholder = t.customizer.titlePlaceholder;
+        if (dom.customTitleInput.value !== state.customTitle) {
+          dom.customTitleInput.value = state.customTitle;
+        }
+        dom.subtitleInputLabel.textContent = t.customizer.subtitleLabel;
+        dom.customSubtitleInput.placeholder = t.customizer.subtitlePlaceholder;
+        if (dom.customSubtitleInput.value !== state.customSubtitle) {
+          dom.customSubtitleInput.value = state.customSubtitle;
+        }
+        dom.customizerEditTip.textContent = t.customizer.editTip;
+        dom.resetDefaultsLabel.textContent = t.customizer.resetDefaults;
+        dom.copyUrlIconWrap.innerHTML = state.urlCopied ? CHECK_ICON_14 : COPY_ICON_14;
+        dom.copyShareUrlLabel.textContent = state.urlCopied
+          ? t.customizer.copiedShareUrl
+          : t.customizer.copyShareUrl;
+
+        // Dock Bar Controls
+        dom.hideControlsLabel.textContent = t.dock.hideControls;
+        for (const btn of dom.modeButtons) {
+          btn.classList.toggle('is-active-mode', btn.dataset.mode === state.mode);
+        }
+        for (const span of dom.modeLabels) {
+          const m = span.dataset.modeLabel;
+          if (m && t.modes[m]) span.textContent = t.modes[m].label;
+        }
+        for (const btn of dom.cameraButtons) {
+          const cam = btn.dataset.camera;
+          btn.classList.toggle('is-active-cam', cam === state.camera);
+          if (cam && t.dock.cameras[cam]) btn.textContent = t.dock.cameras[cam];
+        }
+
+        dom.dockElevationLabel.textContent = t.dock.elevationLabel;
+        dom.customizeBtnLabel.textContent = t.dock.customizeButton;
+        dom.toggleCustomizerBtn.classList.toggle('is-open', state.customizerOpen);
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const input = document.createElement('input');
+          input.value = text;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          document.body.removeChild(input);
+        }
+      }
+
+      let emailTimer = 0;
+      let urlTimer = 0;
+
+      for (const btn of dom.langButtons) {
+        btn.addEventListener('click', () => {
+          const lang = btn.dataset.lang;
+          if (lang && VALID_LANGS.has(lang)) {
+            state.lang = lang;
+            renderUI();
+          }
+        });
+      }
+
+      dom.copyEmailBtn.addEventListener('click', async () => {
+        await copyText(CONTACT_EMAIL);
+        state.emailCopied = true;
+        renderUI();
+        window.clearTimeout(emailTimer);
+        emailTimer = window.setTimeout(() => {
+          state.emailCopied = false;
+          renderUI();
+        }, 2200);
+      });
+
+      dom.hideControlsBtn.addEventListener('click', () => {
+        state.customizerOpen = false;
+        state.cinemaMode = true;
+        renderUI();
+      });
+
+      dom.toggleCustomizerBtn.addEventListener('click', () => {
+        state.customizerOpen = !state.customizerOpen;
+        renderUI();
+      });
+
+      dom.closeCustomizerBtn.addEventListener('click', () => {
+        state.customizerOpen = false;
+        renderUI();
+      });
+
+      for (const btn of dom.modeButtons) {
+        btn.addEventListener('click', () => {
+          const m = btn.dataset.mode;
+          if (m && VALID_MODES.has(m)) {
+            state.mode = m;
+            renderUI();
+          }
+        });
+      }
+
+      for (const btn of dom.cameraButtons) {
+        btn.addEventListener('click', () => {
+          const cam = btn.dataset.camera;
+          if (cam && VALID_CAMERAS.has(cam)) {
+            state.camera = cam;
+            renderUI();
+          }
+        });
+      }
+
+      dom.customTitleInput.addEventListener('input', (e) => {
+        state.customTitle = e.target.value.slice(0, 120);
+        renderUI();
+      });
+
+      dom.customSubtitleInput.addEventListener('input', (e) => {
+        state.customSubtitle = e.target.value.slice(0, 260);
+        renderUI();
+      });
+
+      dom.resetDefaultsBtn.addEventListener('click', () => {
+        state.mode = 'document';
+        state.camera = 'horizon';
+        state.customTitle = '';
+        state.customSubtitle = '';
+        renderUI();
+      });
+
+      dom.copyShareUrlBtn.addEventListener('click', async () => {
+        await copyText(buildShareableUrl(state));
+        state.urlCopied = true;
+        renderUI();
+        window.clearTimeout(urlTimer);
+        urlTimer = window.setTimeout(() => {
+          state.urlCopied = false;
+          renderUI();
+        }, 2200);
+      });
+
+      // Keyboard shortcut `H` toggles Cinema Mode
+      window.addEventListener('keydown', (e) => {
+        const target = e.target;
+        if (
+          target &&
+          (target.tagName === 'INPUT' ||
+            target.tagName === 'TEXTAREA' ||
+            target.isContentEditable)
+        ) {
+          return;
+        }
+        if (e.key === 'h' || e.key === 'H') {
+          state.cinemaMode = !state.cinemaMode;
+          if (state.cinemaMode) {
+            state.customizerOpen = false;
+          }
+          renderUI();
+        }
+      });
+
+      // =========================================================================
+      // 4. Interactive 3D WG Monogram (Hover-Only Relief & Luminosity Sheen)
+      // =========================================================================
+      const REST_TILT = { rx: 0, ry: 0, glowX: 50, glowY: 50 };
+      const targetTilt = { ...REST_TILT };
+      const currentTilt = { ...REST_TILT };
+      let monoRafId = 0;
+      let monoHovered = false;
+
+      function applyTiltStyle() {
+        dom.monogramLayers.style.transform =
+          `rotateX(${currentTilt.rx.toFixed(2)}deg) rotateY(${currentTilt.ry.toFixed(2)}deg)`;
+        dom.monogramSheen.style.background =
+          `radial-gradient(circle at ${currentTilt.glowX.toFixed(1)}% ${currentTilt.glowY.toFixed(1)}%, var(--accent-wash) 0%, transparent 70%)`;
+      }
+
+      function scheduleMonoSettle() {
+        if (monoRafId) return;
+        const step = () => {
+          const k = 0.14;
+          currentTilt.rx += (targetTilt.rx - currentTilt.rx) * k;
+          currentTilt.ry += (targetTilt.ry - currentTilt.ry) * k;
+          currentTilt.glowX += (targetTilt.glowX - currentTilt.glowX) * k;
+          currentTilt.glowY += (targetTilt.glowY - currentTilt.glowY) * k;
+          applyTiltStyle();
+
+          const settled =
+            !monoHovered &&
+            Math.abs(targetTilt.rx - currentTilt.rx) < 0.04 &&
+            Math.abs(targetTilt.ry - currentTilt.ry) < 0.04;
+
+          if (settled) {
+            Object.assign(currentTilt, REST_TILT);
+            applyTiltStyle();
+            monoRafId = 0;
+            return;
+          }
+          monoRafId = requestAnimationFrame(step);
+        };
+        monoRafId = requestAnimationFrame(step);
+      }
+
+      dom.monogramBox.addEventListener('pointermove', (e) => {
+        if (reducedMotion) return;
+        monoHovered = true;
+        const rect = dom.monogramBox.getBoundingClientRect();
+        const normX = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
+        const normY = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
+        targetTilt.rx = -normY * 8;
+        targetTilt.ry = normX * 10;
+        targetTilt.glowX = 50 + normX * 32;
+        targetTilt.glowY = 50 + normY * 32;
+        scheduleMonoSettle();
+      });
+
+      dom.monogramBox.addEventListener('pointerleave', () => {
+        monoHovered = false;
+        Object.assign(targetTilt, REST_TILT);
+        if (!reducedMotion) {
+          scheduleMonoSettle();
+        }
+      });
+
+      // =========================================================================
+      // 5. Subtle Desktop Magnetic Cursor Ring
+      // =========================================================================
+      const cursorRing = document.getElementById('magnetic-cursor');
+      const finePointerQuery = window.matchMedia('(pointer: fine)');
+      let cursorRafId = 0;
+      let cursorVisible = false;
+      let cursorHovering = false;
+      let cursorClicking = false;
+      let cursorTargetX = window.innerWidth / 2;
+      let cursorTargetY = window.innerHeight / 2;
+      let cursorCurX = cursorTargetX;
+      let cursorCurY = cursorTargetY;
+
+      function startCursorLoop() {
+        if (reducedMotion || !finePointerQuery.matches || cursorRafId) return;
+        const loop = () => {
+          cursorCurX += (cursorTargetX - cursorCurX) * 0.18;
+          cursorCurY += (cursorTargetY - cursorCurY) * 0.18;
+          const scale = cursorClicking ? 0.72 : cursorHovering ? 1.55 : 1;
+          cursorRing.style.transform =
+            `translate3d(${cursorCurX}px, ${cursorCurY}px, 0) translate(-50%, -50%) scale(${scale})`;
+          cursorRing.style.borderColor = cursorHovering
+            ? 'var(--accent)'
+            : 'var(--line-strong)';
+          cursorRafId = requestAnimationFrame(loop);
+        };
+        cursorRafId = requestAnimationFrame(loop);
+      }
+
+      function stopCursorLoop() {
+        if (cursorRafId) {
+          cancelAnimationFrame(cursorRafId);
+          cursorRafId = 0;
+        }
+        cursorVisible = false;
+        cursorRing.style.opacity = '0';
+      }
+
+      window.addEventListener(
+        'pointermove',
+        (e) => {
+          if (reducedMotion || !finePointerQuery.matches) return;
+          cursorTargetX = e.clientX;
+          cursorTargetY = e.clientY;
+          if (!cursorVisible) {
+            cursorVisible = true;
+            cursorCurX = cursorTargetX;
+            cursorCurY = cursorTargetY;
+            cursorRing.style.opacity = '1';
+          }
+          const el = e.target;
+          cursorHovering = Boolean(
+            el && el.closest && el.closest('a, button, input, [data-cursor-magnet="true"]')
+          );
+          if (!cursorRafId) startCursorLoop();
+        },
+        { passive: true }
+      );
+
+      window.addEventListener(
+        'pointerleave',
+        () => {
+          cursorVisible = false;
+          cursorRing.style.opacity = '0';
+        },
+        { passive: true }
+      );
+
+      window.addEventListener(
+        'pointerdown',
+        () => {
+          cursorClicking = true;
+        },
+        { passive: true }
+      );
+
+      window.addEventListener(
+        'pointerup',
+        () => {
+          cursorClicking = false;
+        },
+        { passive: true }
+      );
+
+      motionQuery.addEventListener('change', (e) => {
+        reducedMotion = e.matches;
+        if (reducedMotion) {
+          stopCursorLoop();
+          monoHovered = false;
+          Object.assign(targetTilt, REST_TILT);
+          Object.assign(currentTilt, REST_TILT);
+          applyTiltStyle();
+          if (monoRafId) {
+            cancelAnimationFrame(monoRafId);
+            monoRafId = 0;
+          }
+        } else {
+          startCursorLoop();
+        }
+      });
+
+      // =========================================================================
+      // 6. Full-Viewport 3D Interactive Topographic Terrain (Dark Obsidian Mode)
+      // =========================================================================
+      function sampleBaseElevation(x, z, t) {
+        const s1 = Math.sin(x * 0.145 + t * 0.28) * Math.cos(z * 0.135 - t * 0.21) * 1.45;
+        const s2 = Math.sin(x * 0.27 - z * 0.22 + t * 0.36) * 0.62;
+        const s3 = Math.cos(x * 0.08 + z * 0.11 - t * 0.16) * 0.95;
+        const s4 = Math.sin(x * 0.48 + z * 0.44 - t * 0.42) * 0.21;
+        const radial = Math.sqrt(x * x + z * z);
+        const basin = Math.min(1, radial / 8.5);
+        return (s1 + s2 + s3 + s4) * (0.35 + 0.65 * basin);
+      }
+
+      function detectSoftwareWebGL() {
+        try {
+          const probeCanvas = document.createElement('canvas');
+          const gl = probeCanvas.getContext('webgl2') || probeCanvas.getContext('webgl');
+          if (!gl) return true;
+          const ext = gl.getExtension('WEBGL_debug_renderer_info');
+          const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+          const gpu = String(gl.getParameter(param) || '');
+          const loseCtx = gl.getExtension('WEBGL_lose_context');
+          if (loseCtx) loseCtx.loseContext();
+          return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+        } catch {
+          return true;
+        }
+      }
+
+      function initTerrain3D() {
+        const container = document.getElementById('terrain-mount');
+        const fallbackEl = document.getElementById('terrain-fallback');
+        if (!container) return;
+
+        const isSoftwareGl = detectSoftwareWebGL();
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            antialias: !isSoftwareGl,
+            powerPreference: 'high-performance',
+            alpha: false,
+          });
+        } catch {
+          fallbackEl.classList.remove('hidden');
+          return;
+        }
+
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.08;
+        renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(
+          container.clientWidth || window.innerWidth,
+          container.clientHeight || window.innerHeight
+        );
+        renderer.shadowMap.enabled = !isSoftwareGl;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        const canvas = renderer.domElement;
+        canvas.style.display = 'block';
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        container.appendChild(canvas);
+
+        canvas.addEventListener(
+          'webglcontextlost',
+          (e) => {
+            e.preventDefault();
+            fallbackEl.classList.remove('hidden');
+          },
+          false
+        );
+        canvas.addEventListener(
+          'webglcontextrestored',
+          () => {
+            fallbackEl.classList.add('hidden');
+          },
+          false
+        );
+
+        const DARK_PALETTE = {
+          bg: new THREE.Color('#0b0f0c'),
+          fogDensity: 0.029,
+          valley: new THREE.Color('#0c120e'),
+          mid: new THREE.Color('#131d16'),
+          peak: new THREE.Color('#1d2e22'),
+          line: new THREE.Color('#22c55e'),
+          earth: new THREE.Color('#f59e0b'),
+          hemiSky: new THREE.Color('#b6e0c8'),
+          hemiGround: new THREE.Color('#0d1610'),
+          keyColor: new THREE.Color('#fff1dc'),
+          keyIntensity: 1.45,
+          rimIntensity: 1.15,
+          beaconBase: new THREE.Color('#151d17'),
+          beaconMetal: new THREE.Color('#6f8577'),
+        };
+
+        const scene = new THREE.Scene();
+        scene.background = DARK_PALETTE.bg.clone();
+        scene.fog = new THREE.FogExp2(DARK_PALETTE.bg.getHex(), DARK_PALETTE.fogDensity);
+
+        const pmremGenerator = new THREE.PMREMGenerator(renderer);
+        const envTex = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environment = envTex;
+        pmremGenerator.dispose();
+
+        const camera = new THREE.PerspectiveCamera(
+          46,
+          (container.clientWidth || window.innerWidth) /
+            Math.max(1, container.clientHeight || window.innerHeight),
+          0.1,
+          140
+        );
+        camera.position.set(0, 7.6, 17.5);
+        camera.lookAt(0, 0.1, -2.5);
+
+        const controls = new OrbitControls(camera, canvas);
+        controls.enabled = state.camera === 'orbit';
+        controls.enableDamping = !isSoftwareGl;
+        controls.dampingFactor = 0.06;
+        controls.enablePan = false;
+        controls.minDistance = 7.5;
+        controls.maxDistance = 30;
+        controls.minPolarAngle = 0.18;
+        controls.maxPolarAngle = Math.PI * 0.43;
+        controls.target.set(0, 0.2, -1.2);
+
+        const hemiLight = new THREE.HemisphereLight(
+          DARK_PALETTE.hemiSky.clone(),
+          DARK_PALETTE.hemiGround.clone(),
+          0.95
+        );
+        scene.add(hemiLight);
+
+        const keyLight = new THREE.DirectionalLight(
+          DARK_PALETTE.keyColor.clone(),
+          DARK_PALETTE.keyIntensity
+        );
+        keyLight.position.set(14, 22, 12);
+        if (!isSoftwareGl) {
+          keyLight.castShadow = true;
+          keyLight.shadow.mapSize.set(1024, 1024);
+          keyLight.shadow.camera.left = -18;
+          keyLight.shadow.camera.right = 18;
+          keyLight.shadow.camera.top = 18;
+          keyLight.shadow.camera.bottom = -18;
+          keyLight.shadow.bias = -0.0005;
+          keyLight.shadow.normalBias = 0.02;
+        }
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0x22c55e, DARK_PALETTE.rimIntensity);
+        rimLight.position.set(-16, 10, -18);
+        scene.add(rimLight);
+
+        let ambientTime = 0;
+
+        const terrainUniforms = {
+          uTime: { value: 0 },
+          uCursorPos: { value: new THREE.Vector2(0, 0) },
+          uCursorStrength: { value: 0 },
+          uValleyColor: { value: DARK_PALETTE.valley.clone() },
+          uMidColor: { value: DARK_PALETTE.mid.clone() },
+          uPeakColor: { value: DARK_PALETTE.peak.clone() },
+          uLineColor: { value: DARK_PALETTE.line.clone() },
+          uEarthColor: { value: DARK_PALETTE.earth.clone() },
+        };
+
+        const terrainGeo = new THREE.PlaneGeometry(72, 72, 128, 128);
+        terrainGeo.rotateX(-Math.PI / 2);
+
+        const terrainMat = new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          roughness: 0.82,
+          metalness: 0.06,
+          envMapIntensity: 0.55,
+        });
+
+        terrainMat.onBeforeCompile = (shader) => {
+          Object.assign(shader.uniforms, terrainUniforms);
+
+          shader.vertexShader = shader.vertexShader
+            .replace(
+              '#include <common>',
+              `#include <common>
+              uniform float uTime;
+              uniform vec2 uCursorPos;
+              uniform float uCursorStrength;
+              varying float vElev;
+              varying vec3 vWorldPos;
+
+              float evalTerrain(vec2 p, float t, vec2 cursor, float cursorStr) {
+                float s1 = sin(p.x * 0.145 + t * 0.28) * cos(p.y * 0.135 - t * 0.21) * 1.45;
+                float s2 = sin((p.x * 0.27 - p.y * 0.22) + t * 0.36) * 0.62;
+                float s3 = cos((p.x * 0.08 + p.y * 0.11) - t * 0.16) * 0.95;
+                float s4 = sin(p.x * 0.48 + p.y * 0.44 - t * 0.42) * 0.21;
+                float radial = length(p);
+                float basin = clamp(radial / 8.5, 0.0, 1.0);
+                float h = (s1 + s2 + s3 + s4) * (0.35 + 0.65 * basin);
+
+                // Soft natural gravitational swell under the pointer
+                float dCursor = length(p - cursor);
+                float cursorDome = exp(-dCursor * dCursor * 0.038) * 0.85 * cursorStr;
+                h += cursorDome;
+
+                return h;
+              }
+              `
+            )
+            .replace(
+              '#include <beginnormal_vertex>',
+              `
+              float eps = 0.24;
+              float hL = evalTerrain(position.xz + vec2(-eps, 0.0), uTime, uCursorPos, uCursorStrength);
+              float hR = evalTerrain(position.xz + vec2(eps, 0.0), uTime, uCursorPos, uCursorStrength);
+              float hD = evalTerrain(position.xz + vec2(0.0, -eps), uTime, uCursorPos, uCursorStrength);
+              float hU = evalTerrain(position.xz + vec2(0.0, eps), uTime, uCursorPos, uCursorStrength);
+              vec3 objectNormal = normalize(vec3(hL - hR, 2.0 * eps, hD - hU));
+              `
+            )
+            .replace(
+              '#include <begin_vertex>',
+              `
+              float hCenter = evalTerrain(position.xz, uTime, uCursorPos, uCursorStrength);
+              vec3 transformed = vec3(position.x, position.y + hCenter, position.z);
+              vElev = hCenter;
+              vWorldPos = transformed;
+              `
+            );
+
+          shader.fragmentShader = shader.fragmentShader
+            .replace(
+              '#include <common>',
+              `#include <common>
+              uniform vec3 uValleyColor;
+              uniform vec3 uMidColor;
+              uniform vec3 uPeakColor;
+              uniform vec3 uLineColor;
+              uniform vec3 uEarthColor;
+              uniform vec2 uCursorPos;
+              uniform float uCursorStrength;
+              varying float vElev;
+              varying vec3 vWorldPos;
+              `
+            )
+            .replace(
+              '#include <color_fragment>',
+              `#include <color_fragment>
+              float normElev = clamp((vElev + 2.4) / 4.8, 0.0, 1.0);
+              vec3 baseCol = mix(uValleyColor, uMidColor, smoothstep(0.0, 0.52, normElev));
+              baseCol = mix(baseCol, uPeakColor, smoothstep(0.45, 1.0, normElev));
+
+              float elevFw = max(fwidth(vElev), 0.0025);
+              float minorStep = 0.38;
+              float minorDist = abs(fract(vElev / minorStep + 0.5) - 0.5) * minorStep;
+              float minorLine = 1.0 - smoothstep(elevFw * 0.7, elevFw * 1.85, minorDist);
+
+              float majorStep = 1.52;
+              float majorDist = abs(fract(vElev / majorStep + 0.5) - 0.5) * majorStep;
+              float majorLine = 1.0 - smoothstep(elevFw * 0.9, elevFw * 2.4, majorDist);
+
+              vec2 gridUv = vWorldPos.xz * 0.35;
+              vec2 gridDeriv = max(fwidth(gridUv), vec2(0.002));
+              vec2 gridDist = abs(fract(gridUv - 0.5) - 0.5) / gridDeriv;
+              float gridBase = 1.0 - min(min(gridDist.x, gridDist.y), 1.0);
+
+              float radialFade = 1.0 - smoothstep(14.0, 34.0, length(vWorldPos.xz));
+              float dCursor = length(vWorldPos.xz - uCursorPos);
+              float cursorGlow = exp(-dCursor * 0.18) * uCursorStrength;
+
+              vec3 contourCol = mix(uLineColor, uEarthColor, smoothstep(0.72, 0.98, normElev) * 0.65);
+              float lineAlpha = clamp(
+                (minorLine * (0.20 + cursorGlow * 0.32) +
+                 majorLine * (0.52 + cursorGlow * 0.35) +
+                 gridBase * 0.14) * radialFade,
+                0.0,
+                1.0
+              );
+
+              diffuseColor.rgb = mix(baseCol, contourCol, lineAlpha * 0.92);
+              `
+            )
+            .replace(
+              '#include <emissivemap_fragment>',
+              `#include <emissivemap_fragment>
+              float eFw = max(fwidth(vElev), 0.0025);
+              float eMajor = 1.0 - smoothstep(eFw * 0.9, eFw * 2.5, abs(fract(vElev / 1.52 + 0.5) - 0.5) * 1.52);
+              float eMinor = 1.0 - smoothstep(eFw * 0.7, eFw * 1.9, abs(fract(vElev / 0.38 + 0.5) - 0.5) * 0.38);
+              float eCursor = exp(-length(vWorldPos.xz - uCursorPos) * 0.20) * uCursorStrength;
+              float eFade = 1.0 - smoothstep(12.0, 32.0, length(vWorldPos.xz));
+
+              vec3 contourGlow = uLineColor * (eMajor * 0.28 + eMinor * 0.10 + (eMajor + eMinor) * eCursor * 0.35) * eFade * 0.85;
+              totalEmissiveRadiance += contourGlow;
+              `
+            );
+        };
+
+        const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
+        terrainMesh.receiveShadow = !isSoftwareGl;
+        scene.add(terrainMesh);
+
+        // Composite Multi-Part 3D Topographic Survey Beacon (6-part THREE.Group)
+        const beaconGroup = new THREE.Group();
+        const baseMat = new THREE.MeshStandardMaterial({
+          color: DARK_PALETTE.beaconBase.clone(),
+          roughness: 0.74,
+          metalness: 0.18,
+        });
+        const metalMat = new THREE.MeshStandardMaterial({
+          color: DARK_PALETTE.beaconMetal.clone(),
+          roughness: 0.22,
+          metalness: 0.88,
+        });
+        const accentMat = new THREE.MeshStandardMaterial({
+          color: 0x22c55e,
+          emissive: 0x166534,
+          emissiveIntensity: 0.35,
+          roughness: 0.28,
+          metalness: 0.55,
+        });
+        const crystalMat = new THREE.MeshPhysicalMaterial({
+          color: 0x4ade80,
+          emissive: 0x15803d,
+          emissiveIntensity: 0.25,
+          roughness: 0.14,
+          metalness: 0.15,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.08,
+        });
+
+        const plinthMesh = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 2.05, 0.22, 48), baseMat);
+        plinthMesh.position.y = 0.11;
+        plinthMesh.castShadow = !isSoftwareGl;
+        plinthMesh.receiveShadow = !isSoftwareGl;
+        beaconGroup.add(plinthMesh);
+
+        const azimuthRingGeo = new THREE.TorusGeometry(1.52, 0.045, 16, 64);
+        azimuthRingGeo.rotateX(Math.PI / 2);
+        const azimuthRing = new THREE.Mesh(azimuthRingGeo, metalMat);
+        azimuthRing.position.y = 0.26;
+        beaconGroup.add(azimuthRing);
+
+        const innerRingGeo = new THREE.TorusGeometry(0.95, 0.025, 12, 48);
+        innerRingGeo.rotateX(Math.PI / 2);
+        const innerRing = new THREE.Mesh(innerRingGeo, accentMat);
+        innerRing.position.y = 0.28;
+        beaconGroup.add(innerRing);
+
+        const pinGeo = new THREE.BoxGeometry(0.11, 0.16, 0.34);
+        for (let i = 0; i < 4; i++) {
+          const angle = (i * Math.PI) / 2;
+          const pin = new THREE.Mesh(pinGeo, i === 0 ? accentMat : metalMat);
+          pin.position.set(Math.sin(angle) * 1.52, 0.32, Math.cos(angle) * 1.52);
+          pin.rotation.y = angle;
+          beaconGroup.add(pin);
+        }
+
+        const compassArmGroup = new THREE.Group();
+        compassArmGroup.position.y = 0.38;
+        const armBar = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.05, 1.35), metalMat);
+        armBar.position.z = 0.32;
+        compassArmGroup.add(armBar);
+        const tipGeo = new THREE.ConeGeometry(0.11, 0.32, 4);
+        tipGeo.rotateX(Math.PI / 2);
+        const tipMesh = new THREE.Mesh(tipGeo, accentMat);
+        tipMesh.position.z = 1.08;
+        compassArmGroup.add(tipMesh);
+        beaconGroup.add(compassArmGroup);
+
+        const crystalMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0), crystalMat);
+        crystalMesh.position.y = 0.88;
+        beaconGroup.add(crystalMesh);
+
+        // Soft radial contact shadow grounded underneath the beacon
+        const shadowCanvas = document.createElement('canvas');
+        shadowCanvas.width = 128;
+        shadowCanvas.height = 128;
+        const sCtx = shadowCanvas.getContext('2d');
+        if (sCtx) {
+          const grad = sCtx.createRadialGradient(64, 64, 12, 64, 64, 60);
+          grad.addColorStop(0, 'rgba(0, 0, 0, 0.52)');
+          grad.addColorStop(0.6, 'rgba(0, 0, 0, 0.22)');
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          sCtx.fillStyle = grad;
+          sCtx.fillRect(0, 0, 128, 128);
+        }
+        const contactShadowMat = new THREE.MeshBasicMaterial({
+          map: new THREE.CanvasTexture(shadowCanvas),
+          transparent: true,
+          depthWrite: false,
+          opacity: 0.65,
+          polygonOffset: true,
+          polygonOffsetFactor: -1,
+          polygonOffsetUnits: -1,
+        });
+        const contactShadowGeo = new THREE.PlaneGeometry(5.2, 5.2);
+        contactShadowGeo.rotateX(-Math.PI / 2);
+        const contactShadow = new THREE.Mesh(contactShadowGeo, contactShadowMat);
+        contactShadow.position.y = 0.03;
+        beaconGroup.add(contactShadow);
+
+        beaconGroup.position.set(0, 0, -1.2);
+        scene.add(beaconGroup);
+
+        if (!isSoftwareGl) {
+          renderer.compile(scene, camera);
+        }
+
+        // Interaction & Telemetry State
+        const _vec3A = new THREE.Vector3();
+        const _vec3B = new THREE.Vector3();
+        const _groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+        const _hitPoint = new THREE.Vector3();
+
+        const raycaster = new THREE.Raycaster();
+        const pointerNdc = new THREE.Vector2(0, 0);
+        const targetCursorWorld = new THREE.Vector2(0, -1.2);
+        const currentCursorWorld = new THREE.Vector2(0, -1.2);
+        let pointerActive = false;
+        let currentCursorStrength = 0;
+        let lastTelemetryPush = 0;
+
+        window.addEventListener(
+          'pointermove',
+          (e) => {
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+            pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+            raycaster.setFromCamera(pointerNdc, camera);
+            if (raycaster.ray.intersectPlane(_groundPlane, _hitPoint)) {
+              const clampedX = THREE.MathUtils.clamp(_hitPoint.x, -26, 26);
+              const clampedZ = THREE.MathUtils.clamp(_hitPoint.z, -26, 26);
+              targetCursorWorld.set(clampedX, clampedZ);
+              pointerActive = true;
+
+              const now = performance.now();
+              if (now - lastTelemetryPush > 60) {
+                lastTelemetryPush = now;
+                const elev = sampleBaseElevation(clampedX, clampedZ, ambientTime);
+                dom.dockTelemetry.classList.add('is-visible');
+                dom.dockElevationValue.textContent = `${elev >= 0 ? '+' : ''}${elev.toFixed(2)} m`;
+              }
+            }
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          'pointerleave',
+          () => {
+            pointerActive = false;
+            dom.dockTelemetry.classList.remove('is-visible');
+          },
+          { passive: true }
+        );
+
+        window.addEventListener('resize', () => {
+          const w = container.clientWidth || window.innerWidth;
+          const h = Math.max(1, container.clientHeight || window.innerHeight);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        });
+
+        let lastTime = performance.now();
+        let prevPreset = state.camera;
+        let orbitTransitionActive = false;
+
+        controls.addEventListener('start', () => {
+          orbitTransitionActive = false;
+        });
+
+        function afterDraw(cb) {
+          const gl = renderer.getContext();
+          if (!gl || typeof gl.fenceSync !== 'function') {
+            window.setTimeout(cb, 80);
+            return;
+          }
+          const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+          gl.flush();
+          const poll = () => {
+            const syncState = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+            if (syncState === gl.UNSIGNALED) {
+              window.setTimeout(poll, 5);
+            } else {
+              if (sync) gl.deleteSync(sync);
+              window.setTimeout(cb, 80);
+            }
+          };
+          window.setTimeout(poll, 5);
+        }
+
+        const tick = () => {
+          const now = performance.now();
+          const rawDt = Math.min((now - lastTime) / 1000, 0.1);
+          lastTime = now;
+
+          // Quasi-imperceptible ambient terrain breathing (0.125x), paused on reduced-motion
+          if (!reducedMotion) {
+            ambientTime += rawDt * 0.125;
+          }
+          terrainUniforms.uTime.value = ambientTime;
+
+          // Smooth cursor world tracking
+          if (!reducedMotion) {
+            currentCursorWorld.x = THREE.MathUtils.damp(
+              currentCursorWorld.x,
+              targetCursorWorld.x,
+              3.8,
+              rawDt
+            );
+            currentCursorWorld.y = THREE.MathUtils.damp(
+              currentCursorWorld.y,
+              targetCursorWorld.y,
+              3.8,
+              rawDt
+            );
+            currentCursorStrength = THREE.MathUtils.damp(
+              currentCursorStrength,
+              pointerActive ? 0.75 : 0.14,
+              3.5,
+              rawDt
+            );
+          } else {
+            currentCursorStrength = THREE.MathUtils.damp(currentCursorStrength, 0.0, 6.0, rawDt);
+          }
+          terrainUniforms.uCursorPos.value.copy(currentCursorWorld);
+          terrainUniforms.uCursorStrength.value = currentCursorStrength;
+
+          // Ground the composite 3D beacon to terrain height & gently orient compass
+          const beaconGroundY = sampleBaseElevation(
+            beaconGroup.position.x,
+            beaconGroup.position.z,
+            ambientTime
+          );
+          beaconGroup.position.y = THREE.MathUtils.damp(
+            beaconGroup.position.y,
+            beaconGroundY,
+            8.0,
+            rawDt
+          );
+
+          if (!reducedMotion) {
+            const targetAngle = Math.atan2(
+              currentCursorWorld.x - beaconGroup.position.x,
+              currentCursorWorld.y - beaconGroup.position.z
+            );
+            let angleDiff = targetAngle - compassArmGroup.rotation.y;
+            while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
+            while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
+            compassArmGroup.rotation.y += angleDiff * (1 - Math.exp(-3.2 * rawDt));
+          }
+
+          crystalMesh.rotation.y = ambientTime * 0.35;
+          crystalMesh.position.y = 0.88 + Math.sin(ambientTime * 1.1) * 0.05;
+
+          // Camera choreography across presets
+          const activePreset = state.camera;
+          if (activePreset !== prevPreset) {
+            controls.enabled = activePreset === 'orbit';
+            if (activePreset === 'orbit') {
+              orbitTransitionActive = true;
+            }
+            prevPreset = activePreset;
+          }
+
+          if (activePreset === 'horizon') {
+            const parallaxX = reducedMotion ? 0 : pointerNdc.x * 0.9;
+            const parallaxY = reducedMotion ? 0 : pointerNdc.y * 0.4;
+            _vec3A.set(parallaxX, 7.6 + parallaxY, 17.5);
+            _vec3B.set(parallaxX * 0.16, 0.1, -2.6);
+            camera.position.lerp(_vec3A, 1 - Math.exp(-2.6 * rawDt));
+            controls.target.lerp(_vec3B, 1 - Math.exp(-2.8 * rawDt));
+            camera.lookAt(controls.target);
+          } else if (activePreset === 'aerial') {
+            const parallaxX = reducedMotion ? 0 : pointerNdc.x * 1.05;
+            const parallaxZ = reducedMotion ? 0 : -pointerNdc.y * 0.65;
+            _vec3A.set(parallaxX, 21.5, 9.2 + parallaxZ);
+            _vec3B.set(0, 0, -1.2);
+            camera.position.lerp(_vec3A, 1 - Math.exp(-2.6 * rawDt));
+            controls.target.lerp(_vec3B, 1 - Math.exp(-2.8 * rawDt));
+            camera.lookAt(controls.target);
+          } else {
+            if (orbitTransitionActive) {
+              _vec3A.set(10.5, 11.2, 14.5);
+              _vec3B.set(0, 0.2, -1.2);
+              camera.position.lerp(_vec3A, 1 - Math.exp(-4.0 * rawDt));
+              controls.target.lerp(_vec3B, 1 - Math.exp(-4.0 * rawDt));
+              if (camera.position.distanceTo(_vec3A) < 0.15) {
+                orbitTransitionActive = false;
+              }
+            }
+            controls.update();
+          }
+
+          renderer.render(scene, camera);
+
+          if (isSoftwareGl) {
+            afterDraw(tick);
+          } else {
+            requestAnimationFrame(tick);
+          }
+        };
+
+        tick();
+      }
+
+      // Initialize everything cleanly
+      renderUI();
+      initTerrain3D();
+    </script>
+  </body>
+</html>
