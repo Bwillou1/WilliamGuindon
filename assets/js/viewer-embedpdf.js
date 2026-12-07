@@ -1154,19 +1154,19 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
     wrap.innerHTML = `
       <div class="viewer-image-toolbar" id="viewer-image-toolbar" role="toolbar" aria-label="Commandes de zoom et déplacement">
         <button type="button" class="tool-btn" id="viewer-img-zoom-out" title="Zoom arrière (- ou Molette bas)" aria-label="Zoom arrière">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="search" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
         <button type="button" class="viewer-image-zoom-badge" id="viewer-img-zoom-reset" title="Réinitialiser l'affichage (Double-clic)" aria-label="Niveau de zoom actuel">
           <span id="viewer-img-zoom-val">100%</span>
         </button>
         <button type="button" class="tool-btn" id="viewer-img-zoom-in" title="Zoom avant (+ ou Molette haut)" aria-label="Zoom avant">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="11" x2="11" y1="8" y2="14"></line><line x1="8" x2="14" y1="11" y2="11"></line></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="zoom-in" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
         </button>
         <button type="button" class="tool-btn" id="viewer-img-pan-toggle" title="Mode Déplacer (Main / Glisser)" aria-label="Mode déplacement">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 9 2 12 5 15"></polyline><polyline points="9 5 12 2 15 5"></polyline><polyline points="15 19 12 22 9 19"></polyline><polyline points="19 9 22 12 19 15"></polyline><line x1="2" x2="22" y1="12" y2="12"></line><line x1="12" x2="12" y1="2" y2="22"></line></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="move" focusable="false"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/></svg>
         </button>
         <button type="button" class="tool-btn" id="viewer-img-rotate" title="Pivoter de 90°" aria-label="Pivoter">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="refresh" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
         </button>
       </div>
       <div class="viewer-image-stage" id="viewer-image-stage"></div>
@@ -2282,8 +2282,8 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
           return btn;
         };
 
-        const trashIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>';
-        const eraserIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"></path><path d="M22 21H7"></path><path d="m5 11 9 9"></path></svg>';
+        const trashIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="trash" focusable="false"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>';
+        const eraserIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="eraser" focusable="false"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>';
 
         let wgEraserMode = false;
         const trashBtn = makeIconBtn('wg-shadow-annot-trash', VIEWER_L10N.trashTitle, trashIcon, 'rgba(220,38,38,0.12)');
@@ -2361,7 +2361,7 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
       if (text.includes('documentError') || text.includes('Ouvrir dans le navigateur') || text.includes('Fermer') || text.includes('close')) {
         const dialogParent = btn.closest('[role="dialog"]') || btn.parentElement;
         if (dialogParent && (dialogParent.textContent.includes('Failed to fetch') || dialogParent.textContent.includes('documentError') || dialogParent.textContent.includes('Impossible de charger'))) {
-          btn.textContent = 'Ouvrir avec le lecteur du navigateur';
+          (window.WGIcons ? window.WGIcons.setLabel(btn, 'Ouvrir avec le lecteur du navigateur') : btn.textContent = 'Ouvrir avec le lecteur du navigateur');
           btn.onclick = (e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -2510,11 +2510,13 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
   function openDownloadLicenseModal() {
     const meta = getDocMeta(currentTargetFile);
     if (dom.licenseTitle) dom.licenseTitle.textContent = meta.title;
-    if (dom.licenseBadgePill) dom.licenseBadgePill.textContent = meta.badge || "Pièce Officielle";
+    if (dom.licenseBadgePill) (window.WGIcons ? window.WGIcons.setLabel(dom.licenseBadgePill, meta.badge || "Pièce Officielle") : dom.licenseBadgePill.textContent = meta.badge || "Pièce Officielle");
     if (dom.licenseHash) {
-      dom.licenseHash.textContent = /^[a-f0-9]{64}$/i.test(meta.sha256 || '')
+      (window.WGIcons ? window.WGIcons.setLabel(dom.licenseHash, /^[a-f0-9]{64}$/i.test(meta.sha256 || '')
         ? meta.sha256
-        : (window.WGProbatoryTools ? window.WGProbatoryTools.I18N.shaVerifying : "Calcul SHA-256 en cours…");
+        : (window.WGProbatoryTools ? window.WGProbatoryTools.I18N.shaVerifying : "Calcul SHA-256 en cours…")) : dom.licenseHash.textContent = /^[a-f0-9]{64}$/i.test(meta.sha256 || '')
+        ? meta.sha256
+        : (window.WGProbatoryTools ? window.WGProbatoryTools.I18N.shaVerifying : "Calcul SHA-256 en cours…"));
     }
     if (dom.licenseCitation) dom.licenseCitation.textContent = meta.citation || meta.title;
 
@@ -2647,8 +2649,8 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
     const origCopyHashText = (dom.btnCopyHash.textContent || '').trim() || VIEWER_L10N.copyHash;
     dom.btnCopyHash.addEventListener('click', () => {
       navigator.clipboard.writeText(dom.licenseHash.textContent).then(() => {
-        dom.btnCopyHash.textContent = VIEWER_L10N.copied;
-        setTimeout(() => { dom.btnCopyHash.textContent = origCopyHashText; }, 2000);
+        (window.WGIcons ? window.WGIcons.setLabel(dom.btnCopyHash, VIEWER_L10N.copied) : dom.btnCopyHash.textContent = VIEWER_L10N.copied);
+        setTimeout(() => { (window.WGIcons ? window.WGIcons.setLabel(dom.btnCopyHash, origCopyHashText) : dom.btnCopyHash.textContent = origCopyHashText); }, 2000);
       });
     });
   }
@@ -2657,8 +2659,8 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
     const origCopyCiteText = (dom.btnCopyCitation.textContent || '').trim() || VIEWER_L10N.copy;
     dom.btnCopyCitation.addEventListener('click', () => {
       navigator.clipboard.writeText(dom.licenseCitation.textContent).then(() => {
-        dom.btnCopyCitation.textContent = VIEWER_L10N.copied;
-        setTimeout(() => { dom.btnCopyCitation.textContent = origCopyCiteText; }, 2000);
+        (window.WGIcons ? window.WGIcons.setLabel(dom.btnCopyCitation, VIEWER_L10N.copied) : dom.btnCopyCitation.textContent = VIEWER_L10N.copied);
+        setTimeout(() => { (window.WGIcons ? window.WGIcons.setLabel(dom.btnCopyCitation, origCopyCiteText) : dom.btnCopyCitation.textContent = origCopyCiteText); }, 2000);
       });
     });
   }
@@ -2669,8 +2671,8 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
       const langPrefix = VIEWER_UI_LANG === 'en' ? '/en/' : (VIEWER_UI_LANG === 'es' ? '/es/' : '/');
       const shareUrl = `${window.location.origin}${langPrefix}viewer.html?file=${encodeURIComponent(currentTargetFile)}`;
       navigator.clipboard.writeText(shareUrl).then(() => {
-        dom.btnCopyShareLink.textContent = VIEWER_L10N.linkCopied;
-        setTimeout(() => { dom.btnCopyShareLink.textContent = origShareText; }, 2500);
+        (window.WGIcons ? window.WGIcons.setLabel(dom.btnCopyShareLink, VIEWER_L10N.linkCopied) : dom.btnCopyShareLink.textContent = VIEWER_L10N.linkCopied);
+        setTimeout(() => { (window.WGIcons ? window.WGIcons.setLabel(dom.btnCopyShareLink, origShareText) : dom.btnCopyShareLink.textContent = origShareText); }, 2500);
       });
     });
   }
@@ -2765,7 +2767,7 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
     const meta = getDocMeta(currentTargetFile);
 
     if (dom.translateDocLabel) {
-      dom.translateDocLabel.textContent = meta.title || currentTargetFile;
+      (window.WGIcons ? window.WGIcons.setLabel(dom.translateDocLabel, meta.title || currentTargetFile) : dom.translateDocLabel.textContent = meta.title || currentTargetFile);
     }
 
     // Version officielle bilingue si disponible
@@ -2793,19 +2795,19 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
     if (!textVal || textVal === defaultMetaText) {
       if (officialSummary) {
         if (dom.translateOutput) dom.translateOutput.textContent = officialSummary;
-        if (dom.translateStatus) dom.translateStatus.textContent = `Traduction officielle certifiée (${lang.toUpperCase()})`;
+        if (dom.translateStatus) (window.WGIcons ? window.WGIcons.setLabel(dom.translateStatus, `Traduction officielle certifiée (${lang.toUpperCase()})`) : dom.translateStatus.textContent = `Traduction officielle certifiée (${lang.toUpperCase()})`);
       } else {
         if (dom.translateOutput) {
-          dom.translateOutput.textContent = `Titre : ${meta.title}\n\nCitation : ${meta.citation || 'SEM-26-003'}\n\n💡 Cliquez sur « Traduire sur Google Traduction ↗ » ci-dessous pour traduire ce document ou un extrait sélectionné.`;
+          (window.WGIcons ? window.WGIcons.setLabel(dom.translateOutput, `Titre : ${meta.title}\n\nCitation : ${meta.citation || 'SEM-26-003'}\n\n💡 Cliquez sur « Traduire sur Google Traduction ↗ » ci-dessous pour traduire ce document ou un extrait sélectionné.`) : dom.translateOutput.textContent = `Titre : ${meta.title}\n\nCitation : ${meta.citation || 'SEM-26-003'}\n\n💡 Cliquez sur « Traduire sur Google Traduction ↗ » ci-dessous pour traduire ce document ou un extrait sélectionné.`);
         }
-        if (dom.translateStatus) dom.translateStatus.textContent = `Notice (${lang.toUpperCase()})`;
+        if (dom.translateStatus) (window.WGIcons ? window.WGIcons.setLabel(dom.translateStatus, `Notice (${lang.toUpperCase()})`) : dom.translateStatus.textContent = `Notice (${lang.toUpperCase()})`);
       }
     } else {
       // Extrait sélectionné personnalisé
       if (dom.translateOutput) {
-        dom.translateOutput.textContent = `Extrait sélectionné (${textVal.length} caractères) :\n"${textVal}"\n\n👉 Cliquez ci-dessous sur « Traduire sur Google Traduction ↗ » ou « DeepL ↗ » pour ouvrir la traduction instantanée de ce passage sans aucune limite de taille.\n\n${officialSummary ? ('---\nNotice officielle du document :\n' + officialSummary) : ''}`;
+        (window.WGIcons ? window.WGIcons.setLabel(dom.translateOutput, `Extrait sélectionné (${textVal.length} caractères) :\n"${textVal}"\n\n👉 Cliquez ci-dessous sur « Traduire sur Google Traduction ↗ » ou « DeepL ↗ » pour ouvrir la traduction instantanée de ce passage sans aucune limite de taille.\n\n${officialSummary ? ('---\nNotice officielle du document :\n' + officialSummary) : ''}`) : dom.translateOutput.textContent = `Extrait sélectionné (${textVal.length} caractères) :\n"${textVal}"\n\n👉 Cliquez ci-dessous sur « Traduire sur Google Traduction ↗ » ou « DeepL ↗ » pour ouvrir la traduction instantanée de ce passage sans aucune limite de taille.\n\n${officialSummary ? ('---\nNotice officielle du document :\n' + officialSummary) : ''}`);
       }
-      if (dom.translateStatus) dom.translateStatus.textContent = `Extrait personnalisé (${lang.toUpperCase()})`;
+      if (dom.translateStatus) (window.WGIcons ? window.WGIcons.setLabel(dom.translateStatus, `Extrait personnalisé (${lang.toUpperCase()})`) : dom.translateStatus.textContent = `Extrait personnalisé (${lang.toUpperCase()})`);
     }
 
     // Mise à jour des liens externes sécurisés
@@ -2842,7 +2844,7 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
         }
       } else {
         if (dom.translateStatus) {
-          dom.translateStatus.textContent = 'Aucun texte sélectionné au curseur';
+          (window.WGIcons ? window.WGIcons.setLabel(dom.translateStatus, 'Aucun texte sélectionné au curseur') : dom.translateStatus.textContent = 'Aucun texte sélectionné au curseur');
           setTimeout(() => {
             updateTranslateModal();
           }, 2000);
@@ -2855,13 +2857,13 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
     dom.btnTranslateAction.addEventListener('click', async () => {
       const textToTranslate = (dom.textToTranslate && dom.textToTranslate.value.trim()) || '';
       if (!textToTranslate) {
-        if (dom.translateStatus) dom.translateStatus.textContent = 'Veuillez saisir ou sélectionner du texte à traduire.';
+        if (dom.translateStatus) (window.WGIcons ? window.WGIcons.setLabel(dom.translateStatus, 'Veuillez saisir ou sélectionner du texte à traduire.') : dom.translateStatus.textContent = 'Veuillez saisir ou sélectionner du texte à traduire.');
         return;
       }
 
       const targetLang = (dom.selectTranslateLang && dom.selectTranslateLang.value) || 'en';
-      if (dom.translateStatus) dom.translateStatus.textContent = `Traduction automatique (${targetLang.toUpperCase()}) via Google Traduction…`;
-      if (dom.translateOutput) dom.translateOutput.textContent = 'Traduction en cours…';
+      if (dom.translateStatus) (window.WGIcons ? window.WGIcons.setLabel(dom.translateStatus, `Traduction automatique (${targetLang.toUpperCase()}) via Google Traduction…`) : dom.translateStatus.textContent = `Traduction automatique (${targetLang.toUpperCase()}) via Google Traduction…`);
+      if (dom.translateOutput) (window.WGIcons ? window.WGIcons.setLabel(dom.translateOutput, 'Traduction en cours…') : dom.translateOutput.textContent = 'Traduction en cours…');
       try {
         const gtxUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(textToTranslate)}`;
         const gtxRes = await fetch(gtxUrl);
@@ -2871,14 +2873,14 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
             const gtxTrans = gtxData[0].map(s => s[0]).join('');
             if (gtxTrans && gtxTrans.trim()) {
               if (dom.translateOutput) dom.translateOutput.textContent = gtxTrans.trim();
-              if (dom.translateStatus) dom.translateStatus.textContent = `Traduction automatique (${targetLang.toUpperCase()})`;
+              if (dom.translateStatus) (window.WGIcons ? window.WGIcons.setLabel(dom.translateStatus, `Traduction automatique (${targetLang.toUpperCase()})`) : dom.translateStatus.textContent = `Traduction automatique (${targetLang.toUpperCase()})`);
               return;
             }
           }
         }
         throw new Error('Service de traduction indisponible');
       } catch (err) {
-        if (dom.translateStatus) dom.translateStatus.textContent = 'Erreur lors de la traduction';
+        if (dom.translateStatus) (window.WGIcons ? window.WGIcons.setLabel(dom.translateStatus, 'Erreur lors de la traduction') : dom.translateStatus.textContent = 'Erreur lors de la traduction');
         if (dom.translateOutput) dom.translateOutput.textContent = `Impossible d'obtenir la traduction automatique (${err.message}). Veuillez utiliser les liens directs vers Google Traduction ou DeepL ci-dessous.`;
       }
     });
@@ -2979,8 +2981,8 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
     dom.btnTranslateCopy.addEventListener('click', () => {
       if (!dom.translateOutput || !dom.translateOutput.textContent) return;
       navigator.clipboard.writeText(dom.translateOutput.textContent).then(() => {
-        dom.btnTranslateCopy.textContent = VIEWER_L10N.copied;
-        setTimeout(() => { dom.btnTranslateCopy.textContent = origTranslateCopyText; }, 2000);
+        (window.WGIcons ? window.WGIcons.setLabel(dom.btnTranslateCopy, VIEWER_L10N.copied) : dom.btnTranslateCopy.textContent = VIEWER_L10N.copied);
+        setTimeout(() => { (window.WGIcons ? window.WGIcons.setLabel(dom.btnTranslateCopy, origTranslateCopyText) : dom.btnTranslateCopy.textContent = origTranslateCopyText); }, 2000);
       });
     });
   }
@@ -3077,7 +3079,7 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
 
     const badgeEl = document.createElement('div');
     badgeEl.style.cssText = 'display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(245,158,11,0.18);border:1px solid #f59e0b;color:#fcd34d;font-weight:700;font-size:12px;margin-bottom:14px;';
-    badgeEl.textContent = '⚠️ ' + copy.badge;
+    (window.WGIcons ? window.WGIcons.setLabel(badgeEl, '⚠️ ' + copy.badge) : badgeEl.textContent = '⚠️ ' + copy.badge);
 
     const hEl = document.createElement('h2');
     hEl.style.cssText = 'font-size:20px;font-weight:700;line-height:1.35;margin:0 0 10px;color:#ffffff;';
@@ -3281,7 +3283,7 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
       const banner = document.createElement('div');
       banner.className = 'deep-link-citation-banner';
       const txt = document.createElement('span');
-      txt.textContent = `${window.WGProbatoryTools.I18N.citeBannerLabel.replace('{page}', String(dlInfo.page))} : « ${dlInfo.quote.slice(0, 90)}${dlInfo.quote.length > 90 ? '…' : ''} »`;
+      (window.WGIcons ? window.WGIcons.setLabel(txt, `${window.WGProbatoryTools.I18N.citeBannerLabel.replace('{page}', String(dlInfo.page))} : « ${dlInfo.quote.slice(0, 90)}${dlInfo.quote.length > 90 ? '…' : ''} »`) : txt.textContent = `${window.WGProbatoryTools.I18N.citeBannerLabel.replace('{page}', String(dlInfo.page))} : « ${dlInfo.quote.slice(0, 90)}${dlInfo.quote.length > 90 ? '…' : ''} »`);
       const goBtn = document.createElement('a');
       const langPrefix = VIEWER_UI_LANG === 'en' ? '/en/' : (VIEWER_UI_LANG === 'es' ? '/es/' : '/');
       const precUrl = new URL(`${langPrefix}lecteur.html`, window.location.origin);
@@ -3291,7 +3293,7 @@ import EmbedPDF from '../vendor/embedpdf/embedpdf.js';
       precUrl.searchParams.set('mode', 'custom');
       goBtn.href = precUrl.pathname + precUrl.search + `#page=${dlInfo.page}`;
       goBtn.style.cssText = 'color:#6ee7b7;font-weight:700;white-space:nowrap;text-decoration:underline;';
-      goBtn.textContent = window.WGProbatoryTools.I18N.citeBannerOpenPrecision;
+      (window.WGIcons ? window.WGIcons.setLabel(goBtn, window.WGProbatoryTools.I18N.citeBannerOpenPrecision) : goBtn.textContent = window.WGProbatoryTools.I18N.citeBannerOpenPrecision);
       banner.appendChild(txt);
       banner.appendChild(goBtn);
       if (dom.container && dom.container.parentElement) {

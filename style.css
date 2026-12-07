@@ -404,7 +404,7 @@ ul.vision li:hover {
   border-color: var(--accent);
 }
 ul.vision li::before {
-  content: "→ ";
+  content: ""; display: inline-block; width: 1em; height: 1em; background-color: currentColor; -webkit-mask: url("/assets/icons/arrow-right.svg") center / contain no-repeat; mask: url("/assets/icons/arrow-right.svg") center / contain no-repeat;
   color: var(--accent);
   font-weight: 800;
   margin-right: 8px;
@@ -8810,17 +8810,24 @@ html.nav-drawer-open .ai-modal-overlay,
   gap: 6px;
 }
 .ai-traffic-toggle-text {
+  display: inline-flex; align-items: center; gap: 0.25em;
   font-size: 11px;
   font-weight: 600;
   color: var(--text-muted);
   text-decoration: underline;
   cursor: pointer;
 }
+.ai-traffic-toggle-text::before {
+  content: ""; display: inline-block; width: 1em; height: 1em; background-color: currentColor; -webkit-mask: url("/assets/icons/chevron-down.svg") center / contain no-repeat; mask: url("/assets/icons/chevron-down.svg") center / contain no-repeat; order: 1;
+}
+.ai-traffic-alert[open] .ai-traffic-toggle-text::before {
+  -webkit-mask-image: url("/assets/icons/chevron-up.svg"); mask-image: url("/assets/icons/chevron-up.svg");
+}
 .ai-traffic-toggle-text::after {
-  content: "Détails ▾";
+  content: "Détails";
 }
 .ai-traffic-alert[open] .ai-traffic-toggle-text::after {
-  content: "Réduire ▴";
+  content: "Réduire";
 }
 .ai-traffic-alert-content {
   margin-top: 6px;

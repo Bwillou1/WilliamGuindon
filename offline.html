@@ -409,6 +409,8 @@
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/css/site-icons.css?v=20261207">
+  <script src="/assets/js/site-icons.js?v=20261207"></script>
 </head>
 <body>
 
@@ -419,7 +421,7 @@
       <div class="hero-emblem-wrap">
         <!-- Plante carnivore de tourbière (Sarracenia purpurea & Drosera) -->
         <div class="hero-botanical-art" title="Flore protégée de la Grande Tourbière de Blainville (Sarracénie pourpre)" aria-hidden="true">
-          <svg width="44" height="54" viewBox="0 0 44 54" fill="none" stroke="currentColor">
+          <svg width="44" height="54" viewBox="0 0 44 54" fill="none" stroke="currentColor" data-wg-preserve="illustration:sarracenie">
             <!-- Urne principale Sarracénie -->
             <path d="M14 48 C 14 36, 11 26, 8 16 C 7 12, 10 9, 14 9 C 18 9, 21 12, 19 18 C 17 28, 18 38, 19 48" stroke="var(--botanical-stroke)" stroke-width="1.8" stroke-linecap="round"/>
             <!-- Opercule (capuchon) de l'urne -->
@@ -437,7 +439,7 @@
 
         <!-- Monogramme officiel WG -->
         <div class="monogram-box" aria-hidden="true">
-          <svg class="monogram-svg" viewBox="221 339 581 345" width="92" height="55">
+          <svg class="monogram-svg" viewBox="221 339 581 345" width="92" height="55" data-wg-preserve="logo:monogramme-wg">
             <g class="path-accent">
               <path d="M 631.0 407.0 L 618.0 410.0 L 604.0 416.0 L 601.0 419.0 L 584.0 465.0 L 578.0 478.0 L 577.0 483.0 L 574.0 488.0 L 564.0 517.0 L 552.0 545.0 L 552.0 548.0 L 544.0 566.0 L 543.0 572.0 L 537.0 587.0 L 527.0 598.0 L 522.0 600.0 L 512.0 600.0 L 505.0 596.0 L 506.0 601.0 L 508.0 603.0 L 522.0 639.0 L 524.0 641.0 L 529.0 655.0 L 532.0 659.0 Z"/>
             </g>
@@ -449,19 +451,7 @@
 
         <!-- Fiole d'échantillonnage d'eau & analyses chimiques (lixiviats / cadmium) -->
         <div class="hero-flask-art" title="Surveillance toxicologique et analyses d'eau indépendantes" aria-hidden="true">
-          <svg width="44" height="54" viewBox="0 0 44 54" fill="none" stroke="currentColor">
-            <!-- Col de la fiole -->
-            <path d="M19 6 L25 6 M20 6 L20 18 L10 38 C 8 42, 10 48, 16 48 L28 48 C 34 48, 36 42, 34 38 L24 18 L24 6" stroke="var(--flask-stroke)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Liquide et ménisque -->
-            <path d="M12 34 C 16 32, 28 36, 32 34 L33 39 C 33 45, 30 47, 26 47 L18 47 C 14 47, 11 45, 11 39 Z" fill="var(--flask-fluid)"/>
-            <!-- Graduations de laboratoire -->
-            <line x1="21" y1="23" x2="25" y2="23" stroke="var(--botanical-accent)" stroke-width="1.2"/>
-            <line x1="18" y1="28" x2="23" y2="28" stroke="var(--botanical-accent)" stroke-width="1.2"/>
-            <line x1="15" y1="33" x2="21" y2="33" stroke="var(--botanical-accent)" stroke-width="1.2"/>
-            <!-- Bulles d'analyse -->
-            <circle cx="22" cy="40" r="1.5" fill="var(--botanical-accent)"/>
-            <circle cx="26" cy="37" r="1" fill="var(--botanical-accent)"/>
-          </svg>
+          <svg width="44" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="wg-icon" data-wg-icon="flask" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
         </div>
       </div>
 
@@ -477,10 +467,10 @@
 
       <div class="actions-grid">
         <a href="https://wg.s.gy/miroirs" class="btn btn-primary">
-          Consulter les miroirs et les archives <span aria-hidden="true">↗</span>
+          Consulter les miroirs et les archives <span aria-hidden="true"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
         </a>
         <a href="https://www.cec.org/fr/communications/registre-des-communications/enfouissement-de-matieres-dangereuses-a-blainville/" class="btn btn-reload">
-          Consulter le registre officiel de la CCE <span aria-hidden="true">↗</span>
+          Consulter le registre officiel de la CCE <span aria-hidden="true"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
         </a>
         <a href="/dossier-journalistes.html?offline=1" class="btn btn-reload" id="btn-offline-docs" hidden>
           Consulter les documents enregistrés sur cet appareil
@@ -500,9 +490,7 @@
 
       <div class="notice-box" id="notice-box" role="status" aria-live="polite">
         <div class="notice-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          </svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="wg-icon" data-wg-icon="shield-lock" focusable="false" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
         </div>
         <div class="notice-text" id="notice-text">
           <strong>Stockage local :</strong> vérification des documents enregistrés sur cet appareil…
@@ -523,10 +511,10 @@
       document.querySelector('h1').textContent = 'Site temporairement indisponible';
       document.getElementById('subtitle-msg').textContent = 'Le portail est momentanément inaccessible. Vous pouvez consulter les autres points d’accès et les archives pendant son rétablissement.';
       document.getElementById('status-pill').className = 'status-pill is-emergency';
-      document.getElementById('status-text').textContent = 'Information temporaire';
+      (window.WGIcons ? window.WGIcons.setLabel(document.getElementById('status-text'), 'Information temporaire') : document.getElementById('status-text').textContent = 'Information temporaire');
       document.getElementById('notice-box').hidden = true;
       document.getElementById('emergency-panel').classList.add('is-active');
-      document.getElementById('reload-btn-label').textContent = 'Retourner au site principal';
+      (window.WGIcons ? window.WGIcons.setLabel(document.getElementById('reload-btn-label'), 'Retourner au site principal') : document.getElementById('reload-btn-label').textContent = 'Retourner au site principal');
     } else {
       var missingDoc = urlParams.get('doc');
       if (missingDoc || urlParams.get('missing') === '1') {
@@ -621,7 +609,7 @@
       var pill = document.getElementById('status-pill');
       button.disabled = true;
       pill.className = 'status-pill is-checking';
-      status.textContent = 'Vérification de la connexion…';
+      (window.WGIcons ? window.WGIcons.setLabel(status, 'Vérification de la connexion…') : status.textContent = 'Vérification de la connexion…');
       var controller = new AbortController();
       var timeout = setTimeout(function() { controller.abort(); }, 3000);
       // Les requêtes HEAD ne sont pas interceptées par le service worker du site.
@@ -629,13 +617,13 @@
         .then(function(response) {
           if (!response.ok || response.redirected || (response.headers.get('content-type') || '').includes('text/html')) throw new Error('Serveur indisponible');
           pill.className = 'status-pill is-online';
-          status.textContent = 'Connexion au serveur détectée';
-          document.getElementById('reload-btn-label').textContent = 'Retourner à l’accueil';
+          (window.WGIcons ? window.WGIcons.setLabel(status, 'Connexion au serveur détectée') : status.textContent = 'Connexion au serveur détectée');
+          (window.WGIcons ? window.WGIcons.setLabel(document.getElementById('reload-btn-label'), 'Retourner à l’accueil') : document.getElementById('reload-btn-label').textContent = 'Retourner à l’accueil');
           button.onclick = function() { window.location.href = '/'; };
         })
         .catch(function() {
           pill.className = 'status-pill is-offline';
-          status.textContent = 'Connexion au site indisponible';
+          (window.WGIcons ? window.WGIcons.setLabel(status, 'Connexion au site indisponible') : status.textContent = 'Connexion au site indisponible');
         })
         .finally(function() { clearTimeout(timeout); button.disabled = false; });
     }

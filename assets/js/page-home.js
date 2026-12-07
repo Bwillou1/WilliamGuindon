@@ -29,12 +29,12 @@
         const current = Math.floor(progress * target);
         
         const unit = isM2 ? ' m²' : suffix;
-        el.textContent = current.toLocaleString('fr-CA').replace(/\s/g, ' ') + unit;
+        (window.WGIcons ? window.WGIcons.setLabel(el, current.toLocaleString('fr-CA').replace(/\s/g, ' ') + unit) : el.textContent = current.toLocaleString('fr-CA').replace(/\s/g, ' ') + unit);
         
         if (progress < 1) {
           requestAnimationFrame(step);
         } else {
-          el.textContent = target.toLocaleString('fr-CA').replace(/\s/g, ' ') + unit;
+          (window.WGIcons ? window.WGIcons.setLabel(el, target.toLocaleString('fr-CA').replace(/\s/g, ' ') + unit) : el.textContent = target.toLocaleString('fr-CA').replace(/\s/g, ' ') + unit);
         }
       }
       
@@ -252,8 +252,8 @@
         btn.addEventListener('click', (e) => {
           e.preventDefault();
           const isPlaying = btn.getAttribute('data-playing') === 'true';
-          const playSvg = '<svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>';
-          const pauseSvg = '<svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
+          const playSvg = '<svg class="svg-icon wg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" data-wg-icon="play" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polygon points="6 3 20 12 6 21 6 3"/></svg>';
+          const pauseSvg = '<svg class="svg-icon wg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" data-wg-icon="pause" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect width="4" height="16" x="6" y="4"/><rect width="4" height="16" x="14" y="4"/></svg>';
           audioBtns.forEach(b => {
             b.setAttribute('data-playing', 'false');
             b.innerHTML = playSvg;
@@ -457,14 +457,14 @@
         floatingPlayer.setAttribute('aria-label', 'Lecteur audio biographique');
 
         floatingPlayer.innerHTML = `
-          <button type="button" class="bio-player-btn-circle" id="bio-audio-rewind" aria-label="Reculer de 10 secondes">↺ 10s</button>
-          <button type="button" class="bio-player-btn-circle bio-player-btn-main" id="bio-audio-play-pause" aria-label="Pause">⏸</button>
-          <button type="button" class="bio-player-btn-circle" id="bio-audio-forward" aria-label="Avancer de 10 secondes">10s ↻</button>
+          <button type="button" class="bio-player-btn-circle" id="bio-audio-rewind" aria-label="Reculer de 10 secondes"><svg class="wg-inline-icon wg-icon" data-wg-icon="undo" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg> 10s</button>
+          <button type="button" class="bio-player-btn-circle bio-player-btn-main" id="bio-audio-play-pause" aria-label="Pause"><svg class="wg-inline-icon wg-icon" data-wg-icon="pause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="4" height="16" x="6" y="4"/><rect width="4" height="16" x="14" y="4"/></svg></button>
+          <button type="button" class="bio-player-btn-circle" id="bio-audio-forward" aria-label="Avancer de 10 secondes">10s <svg class="wg-inline-icon wg-icon" data-wg-icon="refresh" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button>
           <div class="bio-player-info">
             <span class="bio-player-title"><span class="bio-player-live-dot"></span> Biographie audio</span>
             <span class="bio-player-timer" id="bio-audio-time">00:00 / 06:10</span>
           </div>
-          <button type="button" class="bio-player-close" id="bio-audio-close" aria-label="Fermer le lecteur audio">✕</button>
+          <button type="button" class="bio-player-close" id="bio-audio-close" aria-label="Fermer le lecteur audio"><svg class="wg-inline-icon wg-icon" data-wg-icon="close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
         `;
         document.body.appendChild(floatingPlayer);
 
@@ -523,7 +523,7 @@
           currentActiveCueEl = null;
         }
         btnAudioRead.innerHTML = `
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M11 5L6 9H2v6h4l5 4V5zM19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="volume" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
           <span>Écouter la biographie</span>
         `;
       }
@@ -555,17 +555,17 @@
           audio.addEventListener('play', () => {
             document.body.classList.add('bio-reading-active');
             floatingPlayer.classList.add('visible');
-            if (playPauseBtn) playPauseBtn.textContent = '⏸';
+            if (playPauseBtn) (window.WGIcons ? window.WGIcons.setLabel(playPauseBtn, '⏸') : playPauseBtn.textContent = '⏸');
             btnAudioRead.innerHTML = `
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="pause" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect width="4" height="16" x="6" y="4"/><rect width="4" height="16" x="14" y="4"/></svg>
               <span>Pause audio</span>
             `;
           });
 
           audio.addEventListener('pause', () => {
-            if (playPauseBtn) playPauseBtn.textContent = '▶';
+            if (playPauseBtn) (window.WGIcons ? window.WGIcons.setLabel(playPauseBtn, '▶') : playPauseBtn.textContent = '▶');
             btnAudioRead.innerHTML = `
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 3l14 9-14 9V3z"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="play" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
               <span>Reprendre la lecture</span>
             `;
           });
@@ -739,20 +739,20 @@
             <p class="yt-info-text">Retrouvez les vidéos documentaires, prises de parole publiques et entrevues consacrées au dossier SEM-26-003 et à la préservation de la Grande Tourbière de Blainville.</p>
             <div class="yt-quick-links">
               <a href="https://youtube.com/shorts/WbJj7S6M4Ic?si=mNZ8IlDWraSfEVkX" target="_blank" rel="noopener noreferrer" class="yt-quick-item" style="border-left: 3px solid #dc2626;">
-                <span class="yt-quick-title" style="font-weight: 700; color: #dc2626;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block; vertical-align:text-bottom; margin-right:4px;"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>Déclaration aux journalistes (Short)</span>
-                <span class="yt-quick-arrow" aria-hidden="true">↗</span>
+                <span class="yt-quick-title" style="font-weight: 700; color: #dc2626;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block; vertical-align:text-bottom; margin-right:4px;" class="wg-icon" data-wg-icon="video-call" focusable="false"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2"/></svg>Déclaration aux journalistes (Short)</span>
+                <span class="yt-quick-arrow" aria-hidden="true"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
               </a>
               <a href="https://www.youtube.com/watch?v=lC7uBOXQsQs&amp;t=30s" target="_blank" rel="noopener noreferrer" class="yt-quick-item">
                 <span class="yt-quick-title">Entrevue TVBL — Dossier Stablex</span>
-                <span class="yt-quick-arrow" aria-hidden="true">↗</span>
+                <span class="yt-quick-arrow" aria-hidden="true"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
               </a>
               <a href="https://www.youtube.com/watch?v=jegYlVFOW2Y&amp;t=6s" target="_blank" rel="noopener noreferrer" class="yt-quick-item">
                 <span class="yt-quick-title">Conseil de Blainville — Période de questions</span>
-                <span class="yt-quick-arrow" aria-hidden="true">↗</span>
+                <span class="yt-quick-arrow" aria-hidden="true"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
               </a>
               <a href="https://www.youtube.com/playlist?list=PLfwkPEn8BO1s" target="_blank" rel="noopener noreferrer" class="yt-quick-item">
                 <span class="yt-quick-title">Conseil de Blainville — Playlist complète</span>
-                <span class="yt-quick-arrow" aria-hidden="true">↗</span>
+                <span class="yt-quick-arrow" aria-hidden="true"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
               </a>
             </div>
           </div>
@@ -823,7 +823,7 @@
         .then(meta => {
           satImg.src = '/blainville_latest.png?_t=' + Date.now();
           if (meta.updated_at && satLabel) {
-            satLabel.textContent = 'Capture Sentinel-2 · ' + meta.updated_at;
+            (window.WGIcons ? window.WGIcons.setLabel(satLabel, 'Capture Sentinel-2 · ' + meta.updated_at) : satLabel.textContent = 'Capture Sentinel-2 · ' + meta.updated_at);
           }
         })
         .catch(() => {});

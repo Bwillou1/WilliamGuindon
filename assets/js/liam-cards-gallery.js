@@ -14,7 +14,7 @@
     // Widgets embarqués (météo, e-7834) : mêmes relevés et replis que le clavardage.
     if (typeof cards.hydrate==='function') cards.hydrate(gallery,language.value);
   }
-  function say(text) { if (status) status.textContent=text; }
+  function say(text) { if (status) (window.WGIcons ? window.WGIcons.setLabel(status, text) : status.textContent = text); }
   function copyValue(value,doneLabel) {
     const finish=()=>say(doneLabel);
     try {

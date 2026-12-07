@@ -1,13 +1,5 @@
 import React from 'react';
-import {
-  Palette,
-  Zap,
-  Radio,
-  Volume2,
-  VolumeX,
-  Maximize2,
-  Minimize2,
-} from 'lucide-react';
+import { UiIcon } from './UiIcon';
 import { CosmicTheme } from '../types';
 
 interface ControlsDockProps {
@@ -54,7 +46,7 @@ export const ControlsDock: React.FC<ControlsDockProps> = ({
         className="relative p-2.5 rounded-full text-white/70 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
         aria-label="Cycle Palette"
       >
-        <Palette className="w-4 h-4" />
+        <UiIcon name="sun" className="w-4 h-4" />
         <span
           className="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full ring-1 ring-black"
           style={{
@@ -75,7 +67,7 @@ export const ControlsDock: React.FC<ControlsDockProps> = ({
         }`}
         aria-label="Toggle Warp Speed"
       >
-        <Zap className="w-4 h-4" />
+        <UiIcon name="zap" className="w-4 h-4" />
       </button>
 
       {/* Cosmic Shockwave Pulse Button */}
@@ -86,7 +78,7 @@ export const ControlsDock: React.FC<ControlsDockProps> = ({
         className="p-2.5 rounded-full text-white/70 hover:text-white hover:bg-white/10 active:scale-95 transition-all hover:shadow-[0_0_10px_rgba(255,255,255,0.2)]"
         aria-label="Trigger Shockwave"
       >
-        <Radio className="w-4 h-4" />
+        <UiIcon name="radio" className="w-4 h-4" />
       </button>
 
       <div className="w-[1px] h-4 bg-white/10 mx-0.5" />
@@ -104,9 +96,9 @@ export const ControlsDock: React.FC<ControlsDockProps> = ({
         aria-label="Toggle Ambient Audio"
       >
         {isAudioActive ? (
-          <Volume2 className="w-4 h-4" />
+          <UiIcon name="volume" className="w-4 h-4" />
         ) : (
-          <VolumeX className="w-4 h-4 opacity-50" />
+          <UiIcon name="volume-mute" className="w-4 h-4 opacity-50" />
         )}
       </button>
 
@@ -119,9 +111,9 @@ export const ControlsDock: React.FC<ControlsDockProps> = ({
         aria-label="Toggle Fullscreen"
       >
         {isFullscreen ? (
-          <Minimize2 className="w-4 h-4" />
+          <UiIcon name="minimize" className="w-4 h-4" />
         ) : (
-          <Maximize2 className="w-4 h-4" />
+          <UiIcon name="maximize" className="w-4 h-4" />
         )}
       </button>
     </div>

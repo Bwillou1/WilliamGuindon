@@ -569,6 +569,8 @@
     letter-spacing: 0.02em;
   }
 </style>
+  <link rel="stylesheet" href="/assets/css/site-icons.css?v=20261207">
+  <script src="/assets/js/site-icons.js?v=20261207"></script>
 </head>
 
 <body>
@@ -584,7 +586,7 @@
       <span class="brand-text" style="color: var(--text) !important;">William <span style="color: var(--accent) !important;">Guindon</span></span>
     </a>
     <button class="menu-toggle" aria-label="Ouvrir le menu de navigation" type="button">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="wg-icon" data-wg-icon="menu" focusable="false" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
     </button>
     <nav aria-label="Navigation principale">
       <!-- Menu injecté dynamiquement par theme-core.js et navbar.js -->
@@ -648,11 +650,11 @@
       <span style="font-size: 11.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-right: 8px;">Format :</span>
       <div class="kit-format-tabs" role="tablist">
         <button type="button" class="kit-tab-btn is-active js-format-btn" data-format="story" role="tab" aria-selected="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="smartphone" focusable="false"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
           <span>Story (9:16)</span>
         </button>
         <button type="button" class="kit-tab-btn js-format-btn" data-format="post" role="tab" aria-selected="false">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="layout-grid" focusable="false"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
           <span>Publication Feed (4:5)</span>
         </button>
       </div>
@@ -687,25 +689,25 @@
       <div class="kit-actions-grid">
         <!-- Bouton Partager (Web Share API Mobile avec fichier) -->
         <button type="button" class="btn-kit btn-kit-story" id="btn-share-mobile">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="share" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
           <span id="btn-share-text">Partager dans ma Story</span>
         </button>
 
         <!-- Bouton Copier le texte -->
         <button type="button" class="btn-kit btn-kit-copy" id="btn-copy-text">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="copy" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span id="btn-copy-label">Copier le texte</span>
         </button>
 
         <!-- Bouton Télécharger l'image HD -->
         <a href="/assets/media/kit-partage/story-partage-fr.png" download="story-partage-williamguindon-fr.png" class="btn-kit btn-kit-download" id="btn-download-img">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="download" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
           <span id="btn-download-label">Télécharger le visuel HD</span>
         </a>
 
         <!-- Bouton Ouvrir Facebook -->
         <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.noscommunes.ca%2Fpetitions%2Fen%2FPetition%2FSign%2Fe-7834" target="_blank" rel="noopener noreferrer" class="btn-kit btn-kit-fb" id="btn-open-fb">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-wg-preserve="logo:facebook"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
           <span id="btn-open-fb-text">Open Facebook</span>
           <span class="btn-kit-badge-fb" id="btn-fb-followers">2,243 followers</span>
         </a>
@@ -745,7 +747,7 @@
     <div class="kit-petition-right">
       <a href="https://www.noscommunes.ca/petitions/en/Petition/Sign/e-7834" target="_blank" rel="noopener noreferrer" class="btn-petition-direct" id="pet-btn">
         <span id="pet-btn-text">Sign on Parlement du Canada (e-7834)</span>
-        <span aria-hidden="true">↗</span>
+        <span aria-hidden="true"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
       </a>
       <span class="kit-petition-sync-note" id="pet-sync-note">Updated every minute · Zero third-party cookies</span>
     </div>
@@ -754,7 +756,7 @@
 </main>
 
 <div class="kit-toast" id="kit-toast" role="status" aria-live="polite">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="check" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>
   <span id="kit-toast-msg">Texte copié dans le presse-papier !</span>
 </div>
 
@@ -863,7 +865,7 @@
 
   function showToast(msg) {
     if (!toastEl) return;
-    toastMsg.textContent = msg;
+    (window.WGIcons ? window.WGIcons.setLabel(toastMsg, msg) : toastMsg.textContent = msg);
     toastEl.classList.add('is-active');
     setTimeout(() => {
       toastEl.classList.remove('is-active');
@@ -885,10 +887,10 @@
 
     if (isStory) {
       frameEl.classList.remove('format-post');
-      badgeEl.textContent = 'STORY 9:16';
+      (window.WGIcons ? window.WGIcons.setLabel(badgeEl, 'STORY 9:16') : badgeEl.textContent = 'STORY 9:16');
     } else {
       frameEl.classList.add('format-post');
-      badgeEl.textContent = 'FEED 4:5';
+      (window.WGIcons ? window.WGIcons.setLabel(badgeEl, 'FEED 4:5') : badgeEl.textContent = 'FEED 4:5');
     }
 
     // Texte
@@ -897,11 +899,11 @@
     // Boutons & Titres
     document.getElementById('kit-title').textContent = data.heroTitle;
     document.getElementById('kit-lead').textContent = data.heroLead;
-    document.getElementById('btn-copy-label').textContent = data.btnCopy;
-    document.getElementById('btn-download-label').textContent = data.btnDownload;
-    document.getElementById('btn-share-text').textContent = data.btnShare;
+    (window.WGIcons ? window.WGIcons.setLabel(document.getElementById('btn-copy-label'), data.btnCopy) : document.getElementById('btn-copy-label').textContent = data.btnCopy);
+    (window.WGIcons ? window.WGIcons.setLabel(document.getElementById('btn-download-label'), data.btnDownload) : document.getElementById('btn-download-label').textContent = data.btnDownload);
+    (window.WGIcons ? window.WGIcons.setLabel(document.getElementById('btn-share-text'), data.btnShare) : document.getElementById('btn-share-text').textContent = data.btnShare);
     const fbBtnLabel = document.getElementById('btn-open-fb-text');
-    if (fbBtnLabel) fbBtnLabel.textContent = data.btnFb;
+    if (fbBtnLabel) (window.WGIcons ? window.WGIcons.setLabel(fbBtnLabel, data.btnFb) : fbBtnLabel.textContent = data.btnFb);
 
     // Mise à jour de la bannière pétition multilingue
     const pI18n = PET_I18N[currentLang] || PET_I18N.en;
@@ -913,12 +915,12 @@
     const petBtnText = document.getElementById('pet-btn-text');
     const petSyncNote = document.getElementById('pet-sync-note');
 
-    if (petLiveLabel) petLiveLabel.textContent = pI18n.live;
-    if (petGoalBadge) petGoalBadge.textContent = pI18n.goalBadge;
+    if (petLiveLabel) (window.WGIcons ? window.WGIcons.setLabel(petLiveLabel, pI18n.live) : petLiveLabel.textContent = pI18n.live);
+    if (petGoalBadge) (window.WGIcons ? window.WGIcons.setLabel(petGoalBadge, pI18n.goalBadge) : petGoalBadge.textContent = pI18n.goalBadge);
     if (petTitle) petTitle.textContent = pI18n.title;
     if (petDesc) petDesc.textContent = pI18n.desc;
-    if (petSigLabel) petSigLabel.textContent = pI18n.sigLabel;
-    if (petBtnText) petBtnText.textContent = pI18n.btnText;
+    if (petSigLabel) (window.WGIcons ? window.WGIcons.setLabel(petSigLabel, pI18n.sigLabel) : petSigLabel.textContent = pI18n.sigLabel);
+    if (petBtnText) (window.WGIcons ? window.WGIcons.setLabel(petBtnText, pI18n.btnText) : petBtnText.textContent = pI18n.btnText);
     if (petSyncNote) petSyncNote.textContent = pI18n.syncNote;
 
     // Rafraîchir les valeurs numériques avec le bon format de locale
@@ -1105,7 +1107,7 @@
     const badgeEl = document.getElementById('btn-fb-followers');
     if (badgeEl) {
       const unit = currentLang === 'en' ? 'followers' : (currentLang === 'es' ? 'seguidores' : 'abonnés');
-      badgeEl.textContent = `${fbAbonnes.toLocaleString(localeStr)} ${unit}`;
+      (window.WGIcons ? window.WGIcons.setLabel(badgeEl, `${fbAbonnes.toLocaleString(localeStr)} ${unit}`) : badgeEl.textContent = `${fbAbonnes.toLocaleString(localeStr)} ${unit}`);
     }
   }
 

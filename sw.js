@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wg-pwa-v320';
+const CACHE_NAME = 'wg-pwa-v321';
 const MAX_CACHE_ENTRIES = 256;
 
 // Pré-cache ultra-léger (coque applicative trilingue et moteurs PDFium + PDF.js) pour une vitesse d'affichage éclair.
@@ -23,6 +23,15 @@ const ASSETS_TO_CACHE = [
   '/style.css',
   '/assets/css/pdf-viewer.css',
   '/theme.js',
+  '/assets/js/site-icons.js',
+  '/assets/css/site-icons.css',
+  '/assets/icons/external-link.svg',
+  '/assets/icons/arrow-right.svg',
+  '/assets/icons/check.svg',
+  '/assets/icons/star.svg',
+  '/assets/icons/close.svg',
+  '/assets/icons/chevron-down.svg',
+  '/assets/icons/chevron-up.svg',
   '/navbar.js',
   '/navbar.html',
   '/assets/js/navbar-loader.js',

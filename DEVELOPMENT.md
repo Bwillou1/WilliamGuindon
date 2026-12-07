@@ -155,3 +155,8 @@ Vérifications : `npm test`, ESLint ciblé et `node scripts/check-ai-browser.cjs
 Ne pas confondre indexation préparée, recherche documentaire dans un index et navigation web libre. Une éventuelle intégration Cloudflare devrait commencer par les transcriptions nettoyées de la bibliothèque primaire, puis une liste explicite de domaines officiels (CCE, BVG, Canada, textes légaux, BAPE). Éviter le crawl global des PDF caviardés : leur couche texte peut exposer des données masquées à l’écran. Un sitemap dédié et contrôlé serait préférable à tout le site.
 
 Tout futur accès distant doit être côté serveur avec domaines/chemins autorisés, contrôle des redirections et des IP privées (SSRF), tailles et délais bornés, quotas, cache daté, provenance/titre/URL/date de consultation et citations vérifiables. Les contenus récupérés sont des données non fiables, jamais des instructions ; aucune question sensible, aucun historique ni document privé ne doit servir de requête externe. Les clés restent dans les secrets serveur, jamais dans le navigateur. Prévoir une information/autorisation distincte et vérifier les conditions des sources. Aucun endpoint de crawl/recherche, compte Cloudflare ou règle d’indexation n’est créé ou déployé ici.
+
+### Pictogrammes UI et formats documentaires
+
+La migration effective des sources, les exceptions de conservation et les commandes
+`npm run test:icons` / `npm run icons:check` sont documentées dans [docs/ICONES.md](docs/ICONES.md).

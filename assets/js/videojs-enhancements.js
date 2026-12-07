@@ -34,14 +34,21 @@
     if (document.getElementById('wg-vjs-cue-style')) return;
     const style = document.createElement('style');
     style.id = 'wg-vjs-cue-style';
-    style.textContent = [
+    (window.WGIcons ? window.WGIcons.setLabel(style, [
       'video::cue {',
       '  background-color: rgba(6, 20, 14, 0.88);',
       '  color: #f8fafc;',
       '  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);',
       '  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;',
       '}',
-    ].join('\n');
+    ].join('\n')) : style.textContent = [
+      'video::cue {',
+      '  background-color: rgba(6, 20, 14, 0.88);',
+      '  color: #f8fafc;',
+      '  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);',
+      '  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;',
+      '}',
+    ].join('\n'));
     (document.head || document.documentElement).appendChild(style);
   }
 

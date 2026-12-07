@@ -64,20 +64,21 @@
   }
 
   function aiIcon(name) {
+    const iconNames = {"mail":"mail","chat":"message-square","link":"link-chain","external":"external-link","file":"file-text","tree":"tree-pine","shield":"shield-check","trash":"trash","expand":"maximize","light":"lightbulb","reasoning":"brain"};
     const paths = {
-      mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
-      chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
-      link: '<path d="m10 13 4-4M8 15l-1 1a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m2 1 1-1a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0"/>',
-      external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/>',
-      file: '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/>',
-      tree: '<path d="m12 2 6 8h-3l5 7H4l5-7H6l6-8ZM12 17v5"/>',
-      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>',
-      trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
-      expand: '<path d="m8 8-4 4 4 4m8-8 4 4-4 4M4 12h16"/>',
-      light: '<path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 3H9c0-1 0-2-1-3Z"/>',
-      reasoning: '<path d="M12 4a3 3 0 0 0-5-1 4 4 0 0 0-3 6 4 4 0 0 0 0 7 4 4 0 0 0 8 3V4Zm0 0a3 3 0 0 1 5-1 4 4 0 0 1 3 6 4 4 0 0 1 0 7 4 4 0 0 1-8 3M7 8l2 2m8-2-2 2M7 16l2-2m8 2-2-2"/>'
-    };
-    return `<svg class="ai-ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[name] || paths.shield}</svg>`;
+  "mail": "<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/>",
+  "chat": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>",
+  "link": "<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>",
+  "external": "<path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/>",
+  "file": "<path d=\"M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z\"/><polyline points=\"14 2 14 8 20 8\"/><line x1=\"16\" x2=\"8\" y1=\"13\" y2=\"13\"/><line x1=\"16\" x2=\"8\" y1=\"17\" y2=\"17\"/><line x1=\"10\" x2=\"8\" y1=\"9\" y2=\"9\"/>",
+  "tree": "<path d=\"m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z\"/><path d=\"M12 22v-3\"/>",
+  "shield": "<path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10\"/><path d=\"m9 12 2 2 4-4\"/>",
+  "trash": "<path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/>",
+  "expand": "<polyline points=\"15 3 21 3 21 9\"/><polyline points=\"9 21 3 21 3 15\"/><line x1=\"21\" x2=\"14\" y1=\"3\" y2=\"10\"/><line x1=\"3\" x2=\"10\" y1=\"21\" y2=\"14\"/>",
+  "light": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>",
+  "reasoning": "<path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\"/><path d=\"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z\"/><path d=\"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4\"/>"
+};
+    return `<svg class="ai-ui-icon wg-icon" data-wg-icon="${iconNames[name] || iconNames.shield}" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[name] || paths.shield}</svg>`;
   }
 
   // Les media queries du site doivent suivre la place restante, pas la largeur
@@ -139,7 +140,7 @@
           '<strong>Votre responsabilité et sources primaires :</strong> Vous restez responsable de l’utilisation, de la vérification et de la diffusion des réponses. L’IA peut se tromper : consultez les documents originaux et les sources primaires citées avant toute décision. Une réponse ne constitue ni la position officielle de William Guindon ni un avis professionnel.',
           '<strong>Aucun fichier ni donnée sensible :</strong> L’envoi de fichiers est désactivé. Ne saisissez aucun renseignement personnel, médical ou document confidentiel (utilisez la messagerie chiffrée <em>Session</em> pour toute pièce sensible).'
         ],
-        policyLinksHtml: 'Lire : <a href="/terms.html" target="_blank" rel="noopener noreferrer">Conditions d’utilisation ↗</a> · <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Politique de confidentialité ↗</a> · <a href="/ia-ethique.html#exclusion-assistant-ia" target="_blank" rel="noopener noreferrer">Charte d’éthique IA ↗</a>',
+        policyLinksHtml: "Lire : <a href=\"/terms.html\" target=\"_blank\" rel=\"noopener noreferrer\">Conditions d’utilisation <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a> · <a href=\"/privacy.html\" target=\"_blank\" rel=\"noopener noreferrer\">Politique de confidentialité <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a> · <a href=\"/ia-ethique.html#exclusion-assistant-ia\" target=\"_blank\" rel=\"noopener noreferrer\">Charte d’éthique IA <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a>",
         policyAcceptBtn: "J'ai lu et j'accepte — Utiliser avec discernement",
         sendConsentHtml: 'En envoyant, vous acceptez les <a href="/terms.html" target="_blank" rel="noopener noreferrer">conditions</a>, la <a href="/privacy.html" target="_blank" rel="noopener noreferrer">politique de confidentialité</a> et la <a href="/ia-ethique.html#exclusion-assistant-ia" target="_blank" rel="noopener noreferrer">charte IA</a>. Vérifiez les sources primaires ; vous restez responsable de l’utilisation des réponses.',
         linksIntro: 'Explorez le dossier complet avec vos outils externes grâce au prompt officiel anti-hallucination et aux fichiers sources ouverts :',
@@ -204,7 +205,7 @@
           '<strong>Your responsibility and primary sources:</strong> You remain responsible for using, checking and sharing the answers. AI can make mistakes: consult the original documents and cited primary sources before making a decision. An answer is neither an official statement by William Guindon nor professional advice.',
           '<strong>No file uploads or sensitive data:</strong> File imports are disabled. Never submit personal, medical, or confidential records here (use encrypted <em>Session</em> for sensitive disclosures).'
         ],
-        policyLinksHtml: 'Read: <a href="/en/terms.html" target="_blank" rel="noopener noreferrer">Terms of Use ↗</a> · <a href="/en/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy ↗</a> · <a href="/en/ia-ethique.html#exclusion-assistant-ia" target="_blank" rel="noopener noreferrer">AI Ethics Charter ↗</a>',
+        policyLinksHtml: "Read: <a href=\"/en/terms.html\" target=\"_blank\" rel=\"noopener noreferrer\">Terms of Use <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a> · <a href=\"/en/privacy.html\" target=\"_blank\" rel=\"noopener noreferrer\">Privacy Policy <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a> · <a href=\"/en/ia-ethique.html#exclusion-assistant-ia\" target=\"_blank\" rel=\"noopener noreferrer\">AI Ethics Charter <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a>",
         policyAcceptBtn: 'I have read and accept — Use with care',
         sendConsentHtml: 'By sending, you accept the <a href="/en/terms.html" target="_blank" rel="noopener noreferrer">terms</a>, <a href="/en/privacy.html" target="_blank" rel="noopener noreferrer">privacy policy</a>, and <a href="/en/ia-ethique.html#exclusion-assistant-ia" target="_blank" rel="noopener noreferrer">AI charter</a>. Check primary sources; you remain responsible for how you use the answers.',
         linksIntro: 'Explore the complete evidentiary record with external tools using our anti-hallucination prompt and open data files:',
@@ -269,7 +270,7 @@
           '<strong>Su responsabilidad y las fuentes primarias:</strong> Usted es responsable del uso, la verificación y la difusión de las respuestas. La IA puede equivocarse: consulte los documentos originales y las fuentes primarias citadas antes de tomar decisiones. Una respuesta no constituye una posición oficial de William Guindon ni asesoramiento profesional.',
           '<strong>Sin archivos ni datos sensibles:</strong> La importación de archivos está bloqueada. No envíe datos personales ni documentos confidenciales (use <em>Session</em> cifrado para información sensible).'
         ],
-        policyLinksHtml: 'Leer: <a href="/es/terms.html" target="_blank" rel="noopener noreferrer">Condiciones de uso ↗</a> · <a href="/es/privacy.html" target="_blank" rel="noopener noreferrer">Política de privacidad ↗</a> · <a href="/es/ia-ethique.html#exclusion-assistant-ia" target="_blank" rel="noopener noreferrer">Carta ética de IA ↗</a>',
+        policyLinksHtml: "Leer: <a href=\"/es/terms.html\" target=\"_blank\" rel=\"noopener noreferrer\">Condiciones de uso <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a> · <a href=\"/es/privacy.html\" target=\"_blank\" rel=\"noopener noreferrer\">Política de privacidad <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a> · <a href=\"/es/ia-ethique.html#exclusion-assistant-ia\" target=\"_blank\" rel=\"noopener noreferrer\">Carta ética de IA <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a>",
         policyAcceptBtn: 'He leído y acepto — Usar con criterio',
         sendConsentHtml: 'Al enviar, acepta las <a href="/es/terms.html" target="_blank" rel="noopener noreferrer">condiciones</a>, la <a href="/es/privacy.html" target="_blank" rel="noopener noreferrer">política de privacidad</a> y la <a href="/es/ia-ethique.html#exclusion-assistant-ia" target="_blank" rel="noopener noreferrer">carta de IA</a>. Verifique las fuentes primarias; usted es responsable del uso de las respuestas.',
         linksIntro: 'Explore el expediente completo con herramientas externas utilizando nuestro prompt oficial y archivos abiertos:',
@@ -1148,9 +1149,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
       floatingBtn.setAttribute('title', t.fabLabel);
       floatingBtn.innerHTML = `
         <div class="ai-bubble-inner">
-          <svg class="ai-bubble-chat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-          </svg>
+          <svg class="ai-bubble-chat-icon wg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wg-icon="message-circle" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
           <span class="ai-bubble-pulse" aria-hidden="true"></span>
         </div>
       `;
@@ -1277,11 +1276,11 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
 
       text = text.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\)/g, (m, label, url) => {
         const ext = /^https?:\/\//i.test(url) ? ' target="_blank" rel="noopener noreferrer"' : '';
-        return `<a href="${url}"${ext} style="color:var(--accent,#166534); text-decoration:underline;">${label} ↗</a>`;
+        return `<a href="${url}"${ext} style="color:var(--accent,#166534); text-decoration:underline;">${label} <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>`;
       });
       text = text.replace(/(href=")?(https?:\/\/[^\s<]+)/g, function (match, p1, p2) {
         if (p1) return match;
-        return '<a href="' + p2 + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent,#10b981); text-decoration:underline;">' + p2 + ' ↗</a>';
+        return '<a href="' + p2 + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent,#10b981); text-decoration:underline;">' + p2 + " <svg class=\"wg-inline-icon wg-icon\" data-wg-icon=\"external-link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/></svg></a>";
       });
 
       text = text.replace(/((?:^\|[^\n]+\|\r?\n?)+)/gm, function (tableBlock) {
@@ -1552,7 +1551,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
         const btns = directives.navs.slice(0, 3).map(key => {
           const item = NAV_TAG_ALLOWLIST[key];
           const label = liamText(lang, item.fr, item.en, item.es);
-          return `<a class="liam-nav-pill" href="${escapeHtmlPlain(item.href)}">${escapeHtmlPlain(label)} ↗</a>`;
+          return `<a class="liam-nav-pill" href="${escapeHtmlPlain(item.href)}">${escapeHtmlPlain(label)} <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>`;
         }).join('');
         chunks.push(`<div class="liam-nav-actions">${btns}</div>`);
       }
@@ -1620,7 +1619,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
           ADD_TAGS: ['details', 'summary'], ADD_ATTR: ['target', 'rel', 'style', 'open', 'class']
         });
         target.querySelectorAll('.ai-thinking-summary > span:first-child').forEach(label => {
-          label.textContent = t.thinkingTitle;
+          (window.WGIcons ? window.WGIcons.setLabel(label, t.thinkingTitle) : label.textContent = t.thinkingTitle);
         });
       } else if (typeof item.text === 'string' && item.text.trim()) {
         // formatAiResponse échappe tout HTML brut (&<>'") avant de convertir le Markdown en balises sûres.
@@ -2021,7 +2020,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
         banner = document.createElement('div');
         banner.id = 'ai-offline-banner';
         banner.style.cssText = 'background:rgba(234,179,8,0.12);border:1px solid rgba(234,179,8,0.3);color:#fef08a;font-size:12px;padding:6px 12px;border-radius:8px;margin:4px 0;display:flex;align-items:center;gap:6px;';
-        banner.textContent = t.offlineNotice;
+        (window.WGIcons ? window.WGIcons.setLabel(banner, t.offlineNotice) : banner.textContent = t.offlineNotice);
         const tabChat = aiModal.querySelector('#ai-tab-chat');
         if (tabChat) tabChat.insertBefore(banner, tabChat.firstChild);
       }
@@ -2040,7 +2039,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
 
       const pillsHtml = t.pills.map((item) => `
         <button type="button" class="ai-pill-btn" data-q="${escapeHtmlPlain(item.q)}">
-          <svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <svg class="svg-icon wg-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" data-wg-icon="shield-lock" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
           ${escapeHtmlPlain(item.label)}
         </button>
       `).join('');
@@ -2071,12 +2070,12 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
                 <button class="ai-tab-btn" data-tab="models" role="tab" aria-selected="false">${escapeHtmlPlain(t.tabLinks)}</button>
               </div>
               <button type="button" class="ai-header-icon-btn ai-expand-btn" id="ai-expand-width-btn" title="${escapeHtmlPlain(t.expandBtnTitle)}" aria-label="${escapeHtmlPlain(t.expandBtnTitle)}">${aiIcon('expand')}</button>
-              <button type="button" class="ai-header-icon-btn" id="ai-mcp-connect-btn" title="${escapeHtmlPlain(liamText(siteLang,'Connecter à mon IA (MCP)','Connect to my AI (MCP)','Conectar a mi IA (MCP)'))}" aria-label="${escapeHtmlPlain(liamText(siteLang,'Connecter à mon IA (MCP)','Connect to my AI (MCP)','Conectar a mi IA (MCP)'))}"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></button>
+              <button type="button" class="ai-header-icon-btn" id="ai-mcp-connect-btn" title="${escapeHtmlPlain(liamText(siteLang,'Connecter à mon IA (MCP)','Connect to my AI (MCP)','Conectar a mi IA (MCP)'))}" aria-label="${escapeHtmlPlain(liamText(siteLang,'Connecter à mon IA (MCP)','Connect to my AI (MCP)','Conectar a mi IA (MCP)'))}"><svg class="svg-icon wg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wg-icon="plug-mcp" focusable="false"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></button>
               <button type="button" class="ai-header-icon-btn" id="ai-show-policy-btn" title="${escapeHtmlPlain(t.policyBtnTitle)}" aria-label="${escapeHtmlPlain(t.policyBtnTitle)}">${aiIcon('shield')}</button>
-              <a href="/assistant-parametres.html" class="ai-header-icon-btn" title="${escapeHtmlPlain(liamText(siteLang,'Paramètres','Settings','Ajustes'))}" aria-label="${escapeHtmlPlain(liamText(siteLang,'Paramètres','Settings','Ajustes'))}" style="text-decoration:none;"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></a>
-              <button type="button" class="ai-header-icon-btn" id="ai-new-chat-btn" title="${escapeHtmlPlain(liamText(siteLang,'Nouveau clavardage','New chat','Nuevo chat'))}" aria-label="${escapeHtmlPlain(liamText(siteLang,'Nouveau clavardage','New chat','Nuevo chat'))}"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+              <a href="/assistant-parametres.html" class="ai-header-icon-btn" title="${escapeHtmlPlain(liamText(siteLang,'Paramètres','Settings','Ajustes'))}" aria-label="${escapeHtmlPlain(liamText(siteLang,'Paramètres','Settings','Ajustes'))}" style="text-decoration:none;"><svg class="svg-icon wg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wg-icon="settings" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg></a>
+              <button type="button" class="ai-header-icon-btn" id="ai-new-chat-btn" title="${escapeHtmlPlain(liamText(siteLang,'Nouveau clavardage','New chat','Nuevo chat'))}" aria-label="${escapeHtmlPlain(liamText(siteLang,'Nouveau clavardage','New chat','Nuevo chat'))}"><svg class="svg-icon wg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wg-icon="plus" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
               <button type="button" class="ai-header-icon-btn" id="ai-clear-history-btn" title="${escapeHtmlPlain(t.clearBtnTitle)}" aria-label="${escapeHtmlPlain(t.clearBtnTitle)}">${aiIcon('trash')}</button>
-              <button class="ai-modal-close" aria-label="${escapeHtmlPlain(t.closeBtnLabel)}" style="width:28px;height:28px;"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+              <button class="ai-modal-close" aria-label="${escapeHtmlPlain(t.closeBtnLabel)}" style="width:28px;height:28px;"><svg class="svg-icon wg-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" data-wg-icon="close" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
             </div>
           </div>
 
@@ -2134,7 +2133,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
               <div id="ai-mcp-panel" style="display:none;margin-bottom:14px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(5,150,105,0.45);background:rgba(5,150,105,0.06);">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
                   <strong style="font-size:13px;">${escapeHtmlPlain(liamText(siteLang,'Connecter le serveur MCP à mon IA','Connect MCP server to my AI','Conectar servidor MCP a mi IA'))}</strong>
-                  <button type="button" id="ai-mcp-panel-close" class="ai-copy-btn" style="padding:3px 8px;font-size:11px;">✕</button>
+                  <button type="button" id="ai-mcp-panel-close" class="ai-copy-btn" style="padding:3px 8px;font-size:11px;"><svg class="wg-inline-icon wg-icon" data-wg-icon="close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Fermer" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
                 </div>
                 <p style="margin:0 0 8px;font-size:11.5px;line-height:1.45;opacity:0.9;">${escapeHtmlPlain(liamText(siteLang,'Lecture seule · Protocole MCP v2.0 (tools, resources, prompts) · CC BY-NC-ND 4.0 · ISNI 0000-0005-3171-9103.','Read-only · MCP v2.0 (tools, resources, prompts) · CC BY-NC-ND 4.0 · ISNI 0000-0005-3171-9103.','Solo lectura · MCP v2.0 (tools, resources, prompts) · CC BY-NC-ND 4.0 · ISNI 0000-0005-3171-9103.'))}</p>
                 <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
@@ -2159,11 +2158,11 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
               <div class="ai-prompt-box">
                 <div class="ai-prompt-header">
                   <span class="ai-prompt-title">
-                    <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                    <svg class="svg-icon wg-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" data-wg-icon="file-text" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
                     ${escapeHtmlPlain(t.promptBoxTitle)}
                   </span>
                   <button type="button" class="ai-copy-btn js-copy-ai-prompt" aria-label="${escapeHtmlPlain(t.copyBtn)}">
-                    <svg class="svg-icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <svg class="svg-icon wg-icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" data-wg-icon="copy" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                     <span class="js-copy-prompt-icon">${escapeHtmlPlain(t.copyBtn)}</span>
                   </button>
                 </div>
@@ -2186,7 +2185,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
                   <div class="ai-model-header">
                     <div class="ai-model-icon">${aiIcon('light')}</div>
                     <div class="ai-model-info">
-                      <div class="ai-model-name">Viro AI Chat ↗</div>
+                      <div class="ai-model-name">Viro AI Chat <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></div>
                       <div class="ai-model-desc">Clavardez avec des modèles externes en y collant le prompt officiel ci-dessus.</div>
                     </div>
                   </div>
@@ -2196,7 +2195,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
                   <div class="ai-model-header">
                     <div class="ai-model-icon">${aiIcon('tree')}</div>
                     <div class="ai-model-info">
-                      <div class="ai-model-name">Recherche Ecosia ↗</div>
+                      <div class="ai-model-name">Recherche Ecosia <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></div>
                       <div class="ai-model-desc">Moteur écologique &amp; indexation web sur l'actualité à Blainville.</div>
                     </div>
                   </div>
@@ -2206,16 +2205,16 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
               <div class="ai-section-title">${escapeHtmlPlain(t.sectionExports)}</div>
               <div class="ai-models-grid">
                 <a href="/data/ai-documents/dossier-principal.txt" class="ai-model-card" target="_blank" rel="noopener noreferrer">
-                  <div class="ai-model-header"><div class="ai-model-icon">${aiIcon('file')}</div><div class="ai-model-info"><div class="ai-model-name">${escapeHtmlPlain(t.textLibraryTitle)} ↗</div><div class="ai-model-desc">${escapeHtmlPlain(t.textLibraryDesc)}</div></div></div>
+                  <div class="ai-model-header"><div class="ai-model-icon">${aiIcon('file')}</div><div class="ai-model-info"><div class="ai-model-name">${escapeHtmlPlain(t.textLibraryTitle)} <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></div><div class="ai-model-desc">${escapeHtmlPlain(t.textLibraryDesc)}</div></div></div>
                 </a>
                 <a href="/data/ai-documents/catalogue.txt" class="ai-model-card" target="_blank" rel="noopener noreferrer">
-                  <div class="ai-model-header"><div class="ai-model-icon">${aiIcon('file')}</div><div class="ai-model-info"><div class="ai-model-name">${escapeHtmlPlain(t.textCatalogueTitle)} ↗</div><div class="ai-model-desc">${escapeHtmlPlain(t.textCatalogueDesc)}</div></div></div>
+                  <div class="ai-model-header"><div class="ai-model-icon">${aiIcon('file')}</div><div class="ai-model-info"><div class="ai-model-name">${escapeHtmlPlain(t.textCatalogueTitle)} <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></div><div class="ai-model-desc">${escapeHtmlPlain(t.textCatalogueDesc)}</div></div></div>
                 </a>
                 <a href="/llms-full.txt" class="ai-model-card" target="_blank" rel="noopener noreferrer">
                   <div class="ai-model-header">
                     <div class="ai-model-icon">${aiIcon('file')}</div>
                     <div class="ai-model-info">
-                      <div class="ai-model-name">Fichier Source llms-full.txt ↗</div>
+                      <div class="ai-model-name">Fichier Source llms-full.txt <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></div>
                       <div class="ai-model-desc">Corpus de référence élargi : textes, chronologie et synthèses à vérifier dans les sources.</div>
                     </div>
                   </div>
@@ -2225,7 +2224,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
                   <div class="ai-model-header">
                     <div class="ai-model-icon">${aiIcon('file')}</div>
                     <div class="ai-model-info">
-                      <div class="ai-model-name">Fichier Standard llms.txt ↗</div>
+                      <div class="ai-model-name">Fichier Standard llms.txt <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></div>
                       <div class="ai-model-desc">Index documentaire standardisé, URLs officielles et empreintes SHA-256.</div>
                     </div>
                   </div>
@@ -2269,13 +2268,13 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
       }
       if (mcpCopyUrlBtn) {
         mcpCopyUrlBtn.addEventListener('click', async () => {
-          try { await navigator.clipboard.writeText('https://williamguindon.me/mcp'); mcpCopyUrlBtn.textContent = '✓ Copié'; setTimeout(() => { mcpCopyUrlBtn.textContent = liamText(siteLang,"Copier l'URL",'Copy URL','Copiar URL'); }, 1800); } catch (_) {}
+          try { await navigator.clipboard.writeText('https://williamguindon.me/mcp'); (window.WGIcons ? window.WGIcons.setLabel(mcpCopyUrlBtn, '✓ Copié') : mcpCopyUrlBtn.textContent = '✓ Copié'); setTimeout(() => { (window.WGIcons ? window.WGIcons.setLabel(mcpCopyUrlBtn, liamText(siteLang,"Copier l'URL",'Copy URL','Copiar URL')) : mcpCopyUrlBtn.textContent = liamText(siteLang,"Copier l'URL",'Copy URL','Copiar URL')); }, 1800); } catch (_) {}
         });
       }
       if (mcpCopyJsonBtn) {
         mcpCopyJsonBtn.addEventListener('click', async () => {
           const jEl = aiModal.querySelector('#ai-mcp-json-code');
-          try { await navigator.clipboard.writeText(jEl ? jEl.textContent : '{"mcpServers":{"sem-26-003-greffe":{"url":"https://williamguindon.me/mcp"}}}'); mcpCopyJsonBtn.textContent = '✓ JSON copié'; setTimeout(() => { mcpCopyJsonBtn.textContent = liamText(siteLang,'Copier JSON (Claude / ChatGPT / Mistral)','Copy JSON (Claude / ChatGPT / Mistral)','Copiar JSON (Claude / ChatGPT / Mistral)'); }, 1800); } catch (_) {}
+          try { await navigator.clipboard.writeText(jEl ? jEl.textContent : '{"mcpServers":{"sem-26-003-greffe":{"url":"https://williamguindon.me/mcp"}}}'); (window.WGIcons ? window.WGIcons.setLabel(mcpCopyJsonBtn, '✓ JSON copié') : mcpCopyJsonBtn.textContent = '✓ JSON copié'); setTimeout(() => { (window.WGIcons ? window.WGIcons.setLabel(mcpCopyJsonBtn, liamText(siteLang,'Copier JSON (Claude / ChatGPT / Mistral)','Copy JSON (Claude / ChatGPT / Mistral)','Copiar JSON (Claude / ChatGPT / Mistral)')) : mcpCopyJsonBtn.textContent = liamText(siteLang,'Copier JSON (Claude / ChatGPT / Mistral)','Copy JSON (Claude / ChatGPT / Mistral)','Copiar JSON (Claude / ChatGPT / Mistral)')); }, 1800); } catch (_) {}
         });
       }
       const clearHistoryBtn = aiModal.querySelector('#ai-clear-history-btn');
@@ -2619,7 +2618,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
             banner = document.createElement('div');
             banner.id = 'liam-mod-banner';
             banner.className = 'liam-moderation-banner';
-            banner.textContent = msg;
+            (window.WGIcons ? window.WGIcons.setLabel(banner, msg) : banner.textContent = msg);
             chatBox.appendChild(banner);
             scrollChatToBottom();
           }
@@ -2655,18 +2654,18 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
         if (sendBtn) {
           sendBtn.disabled = true;
           let remaining = seconds;
-          sendBtn.textContent = t.waitBtn(remaining);
+          (window.WGIcons ? window.WGIcons.setLabel(sendBtn, t.waitBtn(remaining)) : sendBtn.textContent = t.waitBtn(remaining));
 
           if (cooldownInterval) clearInterval(cooldownInterval);
           cooldownInterval = setInterval(() => {
             remaining -= 1;
             if (remaining > 0) {
-              sendBtn.textContent = t.waitBtn(remaining);
+              (window.WGIcons ? window.WGIcons.setLabel(sendBtn, t.waitBtn(remaining)) : sendBtn.textContent = t.waitBtn(remaining));
             } else {
               clearInterval(cooldownInterval);
               cooldownInterval = null;
               sendBtn.disabled = false;
-              sendBtn.textContent = t.sendBtn;
+              (window.WGIcons ? window.WGIcons.setLabel(sendBtn, t.sendBtn) : sendBtn.textContent = t.sendBtn);
               isBusy = false;
               if (userInput) userInput.focus({preventScroll:true});
             }
@@ -2771,7 +2770,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
         isBusy = true;
         if (sendBtn) {
           sendBtn.disabled = true;
-          sendBtn.textContent = t.sendingBtn;
+          (window.WGIcons ? window.WGIcons.setLabel(sendBtn, t.sendingBtn) : sendBtn.textContent = t.sendingBtn);
         }
         if (userInput) {
           userInput.value = '';
@@ -2806,7 +2805,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
           hydrateWeatherWidgets(localBubble);
           saveNativeChatMessage('bot',cardPlain,'',cardDescriptors,true);
           isBusy=false;
-          if (sendBtn) {sendBtn.disabled=false;sendBtn.textContent=t.sendBtn;}
+          if (sendBtn) {sendBtn.disabled=false;(window.WGIcons ? window.WGIcons.setLabel(sendBtn, t.sendBtn) : sendBtn.textContent = t.sendBtn);}
           if (userInput) {userInput.disabled=false;userInput.focus({preventScroll:true});}
           if (clearHistoryBtn) clearHistoryBtn.disabled=false;
           scrollChatToBottom();
@@ -2827,13 +2826,13 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
         answerBody.textContent = pendingReplyHint;
         let retryAt = 0;
         const refreshRetry = () => {
-          routeStatus.textContent = formatPriorityRetry(retryAt);
+          (window.WGIcons ? window.WGIcons.setLabel(routeStatus, formatPriorityRetry(retryAt)) : routeStatus.textContent = formatPriorityRetry(retryAt));
         };
         const routeTimer = setInterval(refreshRetry, 1000);
         let lastStreamRenderAt = 0;
         const updateProgress = partial => {
           reasoningBody.textContent = partial.reasoning || t.thinkingStatus;
-          routeBadge.textContent = t.profiles[partial.profile] || t.profiles.priority;
+          (window.WGIcons ? window.WGIcons.setLabel(routeBadge, t.profiles[partial.profile] || t.profiles.priority) : routeBadge.textContent = t.profiles[partial.profile] || t.profiles.priority);
           retryAt = partial.retryAt || 0;
           refreshRetry();
           if (!partial.answer) {
@@ -2904,7 +2903,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
             }
             const directivesMarkup = await renderLiamDirectivesHtml(directives, cardLang);
             plainAnswer = res.answer;
-            routeBadge.textContent = t.profiles[res.profile] || t.profiles.priority;
+            (window.WGIcons ? window.WGIcons.setLabel(routeBadge, t.profiles[res.profile] || t.profiles.priority) : routeBadge.textContent = t.profiles[res.profile] || t.profiles.priority);
             reasoningBody.textContent = res.reasoning || t.reasoningUnavailable;
             answerBody.innerHTML = formatAiResponse(res.answer);
             if (res.finishReason === 'length') {
@@ -2938,7 +2937,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
           scrollChatToBottom();
         } finally {
           clearInterval(routeTimer);
-          routeStatus.textContent = retryAt - Date.now() > 300000 ? formatPriorityRetry(retryAt) : retryAt > Date.now() ? t.retryNextHint : '';
+          (window.WGIcons ? window.WGIcons.setLabel(routeStatus, retryAt - Date.now() > 300000 ? formatPriorityRetry(retryAt) : retryAt > Date.now() ? t.retryNextHint : '') : routeStatus.textContent = retryAt - Date.now() > 300000 ? formatPriorityRetry(retryAt) : retryAt > Date.now() ? t.retryNextHint : '');
           if (clearHistoryBtn) clearHistoryBtn.disabled = false;
           botBubble.setAttribute('aria-busy', 'false');
           if (userInput) userInput.disabled = false;
@@ -2965,7 +2964,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
         }
         const bubble=button.closest('.ai-chat-bubble');
         const status=bubble && bubble.querySelector('.liam-action-status');
-        const setStatus=message=>{if(status) status.textContent=message;};
+        const setStatus=message=>{if(status) (window.WGIcons ? window.WGIcons.setLabel(status, message) : status.textContent = message);};
         if (action==='load-umap') {
           const box=button.closest('.liam-map-consent');
           if (box) {
@@ -3110,7 +3109,7 @@ Cite exact sources (document title, URL, date, and filing reference) for every f
       if (isWebArchiveOrMirror()) {
         if (sendBtn) {
           sendBtn.disabled = true;
-          sendBtn.textContent = t.archiveDisabledBtn;
+          (window.WGIcons ? window.WGIcons.setLabel(sendBtn, t.archiveDisabledBtn) : sendBtn.textContent = t.archiveDisabledBtn);
           sendBtn.style.pointerEvents = 'none';
           sendBtn.style.opacity = '0.4';
         }

@@ -379,6 +379,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://williamguindon.me/assets/img/og-image-1200x630.png?v=20261017">
 <!-- BRANDKIT:END -->
+  <link rel="stylesheet" href="/assets/css/site-icons.css?v=20261207">
+  <script src="/assets/js/site-icons.js?v=20261207"></script>
 </head>
 
 <body>
@@ -387,9 +389,9 @@
 <header class="editor-topbar">
   <div class="topbar-left">
     <div class="brand-badge">
-      <span>🌿</span> William Guindon · <strong>GrapesJS Studio</strong>
+      <span><svg class="wg-inline-icon wg-icon" data-wg-icon="leaf" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span> William Guindon · <strong>GrapesJS Studio</strong>
     </div>
-    <span class="status-badge" id="auth-status-indicator">🔒 Accès Restreint</span>
+    <span class="status-badge" id="auth-status-indicator"><svg class="wg-inline-icon wg-icon" data-wg-icon="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Accès Restreint</span>
   </div>
 
   <div class="topbar-center">
@@ -408,19 +410,19 @@
         <option value="canevas-vierge">Page Vierge (Nouveau modèle)</option>
       </select>
     </div>
-    <button type="button" class="btn" id="btn-load-page" title="Charger cette page dans l'éditeur">↻ Charger</button>
+    <button type="button" class="btn" id="btn-load-page" title="Charger cette page dans l'éditeur"><svg class="wg-inline-icon wg-icon" data-wg-icon="refresh" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Charger</button>
   </div>
 
   <div class="topbar-right">
-    <button type="button" class="btn btn-icon-only" id="btn-undo" title="Annuler (Ctrl+Z)">↶</button>
-    <button type="button" class="btn btn-icon-only" id="btn-redo" title="Rétablir (Ctrl+Y)">↷</button>
-    <button type="button" class="btn" id="btn-toggle-preview" title="Basculer l'aperçu plein écran">👁️ Aperçu</button>
-    <button type="button" class="btn" id="btn-view-code" title="Consulter ou exporter le code HTML/CSS">💻 Code</button>
-    <button type="button" class="btn" id="btn-download-html" title="Télécharger le fichier HTML complet">📥 Exporter</button>
+    <button type="button" class="btn btn-icon-only" id="btn-undo" title="Annuler (Ctrl+Z)"><svg class="wg-inline-icon wg-icon" data-wg-icon="undo" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg></button>
+    <button type="button" class="btn btn-icon-only" id="btn-redo" title="Rétablir (Ctrl+Y)"><svg class="wg-inline-icon wg-icon" data-wg-icon="redo" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg></button>
+    <button type="button" class="btn" id="btn-toggle-preview" title="Basculer l'aperçu plein écran"><svg class="wg-inline-icon wg-icon" data-wg-icon="eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Aperçu</button>
+    <button type="button" class="btn" id="btn-view-code" title="Consulter ou exporter le code HTML/CSS"><svg class="wg-inline-icon wg-icon" data-wg-icon="code-brackets" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Code</button>
+    <button type="button" class="btn" id="btn-download-html" title="Télécharger le fichier HTML complet"><svg class="wg-inline-icon wg-icon" data-wg-icon="download" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Exporter</button>
     <button type="button" class="btn btn-primary" id="btn-save-github" title="Publier directement les modifications sur GitHub">
-      <span>💾</span> <span id="btn-save-text">Publier sur GitHub</span>
+      <span><svg class="wg-inline-icon wg-icon" data-wg-icon="hard-drive" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span> <span id="btn-save-text">Publier sur GitHub</span>
     </button>
-    <button type="button" class="btn btn-danger btn-icon-only" id="btn-lock" title="Verrouiller la session">🔒</button>
+    <button type="button" class="btn btn-danger btn-icon-only" id="btn-lock" title="Verrouiller la session"><svg class="wg-inline-icon wg-icon" data-wg-icon="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
   </div>
 </header>
 
@@ -432,13 +434,13 @@
 <!-- Écran de verrouillage / Authentification -->
 <div class="editor-lock-screen" id="editor-lock-screen">
   <div class="lock-card">
-    <div class="lock-icon">🔒</div>
+    <div class="lock-icon"><svg class="wg-inline-icon wg-icon" data-wg-icon="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
     <h1>Studio GrapesJS — William Guindon</h1>
     <p>Éditeur visuel professionnel avec intégration directe au dépôt GitHub <strong>Bwillou1/WilliamGuindon</strong>. Authentification requise pour publier.</p>
 
     <!-- Encart d'information Cloudflare Access -->
     <div class="cf-access-notice" style="margin-bottom:16px; padding:10px 14px; border-radius:8px; background:rgba(34,197,94,0.08); border:1px solid rgba(34,197,94,0.25); font-size:13px; color:var(--text); display:flex; align-items:center; gap:8px; text-align:left;">
-      <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:var(--accent);fill:none;flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+      <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:var(--accent);fill:none;flex-shrink:0;" class="wg-icon" data-wg-icon="shield-lock" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
       <span><strong>Accès protégé par Cloudflare Access.</strong> L'ancien mot de passe maître est supprimé.</span>
     </div>
 
@@ -456,7 +458,7 @@
 
     <div class="lock-passkey-box" id="lock-passkey-container">
       <button type="button" class="btn" id="btn-unlock-passkey" style="width:100%; justify-content:center;">
-        🔑 Déverrouiller via Touch ID / Face ID
+        <svg class="wg-inline-icon wg-icon" data-wg-icon="key" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg> Déverrouiller via Touch ID / Face ID
       </button>
     </div>
 
@@ -492,7 +494,7 @@
   function showToast(msg, isSuccess = true) {
     const toast = document.getElementById("editor-toast");
     if (!toast) return;
-    toast.textContent = msg;
+    (window.WGIcons ? window.WGIcons.setLabel(toast, msg) : toast.textContent = msg);
     toast.style.borderColor = isSuccess ? "var(--accent)" : "var(--danger)";
     toast.style.display = "block";
     setTimeout(() => { toast.style.display = "none"; }, 5000);
@@ -589,7 +591,7 @@
       content: `
         <div class="signature-block" style="display:flex; flex-direction:column; align-items:flex-end; margin:32px 0;">
           <div class="signature-draw-box is-signed" style="position:relative; width:190px; height:107px;">
-            <svg class="signature-svg-animated is-signed" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 338" width="190" height="107" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img" style="display:block; color:#10b981; fill:currentColor;">
+            <svg class="signature-svg-animated is-signed" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 338" width="190" height="107" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img" style="display:block; color:#10b981; fill:currentColor;" data-wg-preserve="signature:william-guindon">
               <g transform="translate(0,338) scale(0.1,-0.1)" fill="currentColor" stroke="none">
                 <path d="M2804 3359 c-16 -26 34 -75 186 -184 150 -107 400 -298 396 -303 -3 -2 -61 1 -128 7 -68 7 -211 18 -319 25 l-196 12 -154 86 c-315 176 -514 249 -557 206 -35 -35 1 -72 188 -194 l135 -89 -210 -6 c-312 -10 -753 -57 -1215 -130 -500 -79 -828 -199 -895 -330 -68 -131 63 -272 585 -630 107 -73 278 -191 380 -261 102 -70 277 -190 390 -267 113 -77 273 -187 355 -245 83 -58 315 -217 516 -355 201 -137 434 -299 517 -360 304 -223 478 -331 535 -331 83 0 66 76 -59 271 -247 384 -323 487 -457 621 -48 48 -82 88 -74 88 29 0 404 -249 602 -400 111 -85 297 -212 382 -264 18 -10 53 11 53 32 0 9 -102 118 -227 240 -146 143 -214 216 -188 201 49 -28 371 -243 560 -375 266 -185 383 -247 424 -225 38 21 21 86 -50 185 -26 35 -185 210 -401 441 -31 33 -55 62 -52 64 6 6 274 -158 399 -244 554 -383 748 -505 798 -505 84 1 64 93 -57 253 -73 98 -347 376 -466 474 -140 114 -192 156 -246 195 -28 21 -90 78 -137 129 -47 50 -91 88 -96 84 -18 -10 -13 -37 12 -63 21 -23 18 -23 -41 7 -72 36 -210 91 -229 91 -21 0 -27 -48 -9 -75 42 -64 163 -172 526 -471 379 -312 402 -328 438 -292 25 25 9 54 -90 162 -56 61 -120 131 -142 155 l-41 45 60 -51 c187 -159 488 -504 462 -529 -5 -5 -397 254 -575 380 -235 167 -486 314 -607 356 -57 20 -95 12 -95 -18 0 -29 23 -57 241 -292 236 -254 332 -371 317 -385 -5 -5 -198 122 -393 259 -309 217 -578 387 -673 423 -51 19 -75 11 -80 -29 -2 -19 16 -41 95 -113 54 -49 130 -121 168 -159 l70 -70 -80 61 c-249 188 -651 424 -747 439 -31 5 -38 3 -48 -17 -12 -21 -3 -32 158 -188 207 -202 296 -310 419 -511 22 -36 64 -105 95 -155 57 -94 84 -155 68 -155 -15 0 -269 167 -430 283 -142 101 -372 257 -695 470 -88 58 -236 159 -330 224 -266 186 -539 379 -670 473 -66 47 -248 173 -405 280 -157 106 -331 227 -388 267 -126 91 -267 223 -293 275 l-20 39 22 39 c64 114 375 223 854 300 532 85 896 125 1267 136 l218 7 62 -39 c116 -71 452 -306 578 -404 218 -169 311 -248 480 -405 227 -211 246 -233 130 -151 -484 341 -679 437 -680 335 0 -21 82 -104 255 -259 77 -68 169 -152 205 -186 161 -152 233 -212 248 -207 11 5 5 15 -26 42 -22 20 -166 152 -320 294 -245 225 -307 287 -286 287 14 0 118 -59 189 -108 323 -224 604 -431 795 -586 103 -83 105 -84 124 -66 14 14 17 24 10 38 -12 25 -546 545 -709 691 -258 231 -534 445 -866 673 l-54 38 55 0 c30 0 72 -4 93 -9 68 -16 485 -274 997 -617 368 -245 506 -324 571 -324 64 0 76 45 33 126 -70 131 -356 437 -612 653 -171 145 -148 148 51 8 56 -40 174 -120 262 -177 281 -183 396 -229 445 -180 19 19 21 30 17 68 -5 50 -54 126 -184 289 -40 51 -73 94 -73 97 0 5 34 11 112 20 46 5 47 5 165 -86 657 -510 697 -538 769 -538 44 0 57 20 52 80 l-5 49 87 -92 c189 -200 501 -564 572 -667 l17 -25 0 42 c1 39 -7 52 -86 150 -117 146 -324 381 -522 593 -90 96 -183 198 -207 225 -23 28 -96 113 -162 190 -197 231 -545 552 -590 543 -8 -2 -20 -11 -26 -21 -9 -15 4 -33 99 -124 400 -388 509 -500 584 -599 76 -103 141 -209 141 -233 0 -9 -5 -9 -21 0 -22 11 -609 451 -664 497 l-30 25 68 -7 c56 -6 68 -5 73 8 13 35 -14 46 -115 46 l-97 0 -109 81 c-245 182 -489 331 -571 349 -44 10 -72 -9 -59 -38 6 -11 95 -107 198 -214 l189 -193 -128 -3 c-70 -1 -171 1 -223 6 l-96 9 -280 185 c-154 101 -320 210 -370 241 -88 55 -169 84 -181 66z m1176 -252 c144 -96 329 -230 330 -239 0 -5 -35 -8 -78 -8 l-77 0 -175 176 c-188 189 -188 196 0 71z m-1739 2 c41 -17 139 -65 219 -108 l144 -76 -63 -3 -64 -3 -154 102 c-138 92 -174 119 -160 119 3 0 38 -14 78 -31z m1258 -235 c14 -12 -19 -1 -35 12 -18 14 -18 14 6 3 14 -6 27 -13 29 -15z m-414 -43 c61 -6 172 -13 249 -17 l138 -7 121 -101 c156 -130 385 -352 499 -485 88 -101 158 -199 158 -221 0 -25 -149 63 -545 325 -240 158 -620 396 -757 474 -32 18 -58 34 -58 37 0 7 76 5 195 -5z m1155 -172 c106 -141 175 -252 160 -257 -16 -6 -117 44 -225 110 -102 63 -392 253 -410 269 -5 6 70 8 185 7 l195 -3 95 -126z m-108 -1583 c68 -44 206 -191 263 -280 19 -28 -389 286 -490 379 l-50 46 112 -56 c62 -30 136 -70 165 -89z"/>
                 <path d="M4324 2742 c-6 -4 -13 -15 -17 -24 -7 -21 12 -37 313 -258 229 -168 574 -439 845 -665 262 -218 501 -405 519 -405 4 0 6 19 4 42 -3 41 -7 46 -114 133 -61 49 -192 158 -290 241 -347 292 -687 559 -1007 792 -198 145 -228 161 -253 144z"/>
@@ -602,7 +604,7 @@
     });
 
     bm.add('wg-cce-card', {
-      label: `<div><span style="font-size:18px;">⚖️</span><br><strong>Dossier CCE SEM-26-003</strong></div>`,
+      label: `<div><span style="font-size:18px;"><svg class="wg-inline-icon wg-icon" data-wg-icon="scale" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span><br><strong>Dossier CCE SEM-26-003</strong></div>`,
       category: 'William Guindon Officiel',
       content: `
         <div style="background:#111813; border:1px solid #1f2922; border-left:4px solid #22c55e; border-radius:12px; padding:24px; margin:24px 0;">
@@ -615,18 +617,18 @@
     });
 
     bm.add('wg-alert-box', {
-      label: `<div><span style="font-size:18px;">⚠️</span><br><strong>Alerte Écologique</strong></div>`,
+      label: `<div><span style="font-size:18px;"><svg class="wg-inline-icon wg-icon" data-wg-icon="warning-triangle" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><br><strong>Alerte Écologique</strong></div>`,
       category: 'William Guindon Officiel',
       content: `
         <div style="background:rgba(239, 68, 68, 0.08); border:1px solid rgba(239, 68, 68, 0.3); border-radius:10px; padding:18px 20px; margin:20px 0; color:#f0f4f1;">
-          <h4 style="color:#f87171; margin-bottom:8px; font-size:1.1rem; display:flex; align-items:center; gap:8px;">⚠️ Alerte d'Intérêt Public</h4>
+          <h4 style="color:#f87171; margin-bottom:8px; font-size:1.1rem; display:flex; align-items:center; gap:8px;"><svg class="wg-inline-icon wg-icon" data-wg-icon="warning-triangle" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Alerte d'Intérêt Public</h4>
           <p style="font-size:0.92rem; line-height:1.55; color:#cbd5e1;">Description des enjeux prioritaires ou des révélations documentées relatives au dossier de la Grande Tourbière de Blainville.</p>
         </div>
       `
     });
 
     bm.add('wg-quote-official', {
-      label: `<div><span style="font-size:18px;">💬</span><br><strong>Citation Officielle</strong></div>`,
+      label: `<div><span style="font-size:18px;"><svg class="wg-inline-icon wg-icon" data-wg-icon="message-square" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><br><strong>Citation Officielle</strong></div>`,
       category: 'William Guindon Officiel',
       content: `
         <blockquote style="border-left:4px solid #22c55e; padding:16px 24px; margin:28px 0; background:rgba(17, 24, 19, 0.6); border-radius:0 12px 12px 0;">
@@ -641,13 +643,13 @@
       category: 'William Guindon Officiel',
       content: `
         <a href="index.html#contact" class="btn-primary" style="display:inline-flex; align-items:center; gap:8px; padding:12px 24px; background:linear-gradient(135deg, #10b981, #059669); color:#ffffff; font-weight:700; text-decoration:none; border-radius:8px; box-shadow:0 4px 14px rgba(16, 185, 129, 0.35);">
-          Consulter le dossier officiel ↗
+          Consulter le dossier officiel <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
         </a>
       `
     });
 
     bm.add('wg-columns-2', {
-      label: `<div><span style="font-size:18px;">⬛⬛</span><br><strong>Grille 2 Colonnes</strong></div>`,
+      label: `<div><span style="font-size:18px;"><svg class="wg-inline-icon wg-icon" data-wg-icon="square" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/></svg><svg class="wg-inline-icon wg-icon" data-wg-icon="square" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></span><br><strong>Grille 2 Colonnes</strong></div>`,
       category: 'Mise en page',
       content: `
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; margin:24px 0;">
@@ -853,7 +855,7 @@ ${html}
 
     const statusBadge = document.getElementById("auth-status-indicator");
     if (statusBadge) {
-      statusBadge.textContent = "🟢 Session active (@Bwillou1)";
+      (window.WGIcons ? window.WGIcons.setLabel(statusBadge, "🟢 Session active (@Bwillou1)") : statusBadge.textContent = "🟢 Session active (@Bwillou1)");
       statusBadge.classList.remove("unauth");
     }
 
@@ -879,7 +881,7 @@ ${html}
 
     const statusBadge = document.getElementById("auth-status-indicator");
     if (statusBadge) {
-      statusBadge.textContent = "🔒 Accès Restreint";
+      (window.WGIcons ? window.WGIcons.setLabel(statusBadge, "🔒 Accès Restreint") : statusBadge.textContent = "🔒 Accès Restreint");
       statusBadge.classList.add("unauth");
     }
 
@@ -908,7 +910,7 @@ ${html}
 
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = "Vérification en cours auprès de GitHub...";
+      (window.WGIcons ? window.WGIcons.setLabel(submitBtn, "Vérification en cours auprès de GitHub...") : submitBtn.textContent = "Vérification en cours auprès de GitHub...");
     }
 
     try {
@@ -925,7 +927,7 @@ ${html}
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Déverrouiller le Studio GrapesJS";
+        (window.WGIcons ? window.WGIcons.setLabel(submitBtn, "Déverrouiller le Studio GrapesJS") : submitBtn.textContent = "Déverrouiller le Studio GrapesJS");
       }
     }
   }

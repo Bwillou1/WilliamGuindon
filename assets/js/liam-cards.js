@@ -2,20 +2,21 @@
 (function(){
   'use strict';
   function aiIcon(name) {
+    const iconNames = {"mail":"mail","chat":"message-square","link":"link-chain","external":"external-link","file":"file-text","tree":"tree-pine","shield":"shield-check","trash":"trash","expand":"maximize","light":"lightbulb","reasoning":"brain"};
     const paths = {
-      mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
-      chat: '<path d="M21 11a8 8 0 0 1-8 8H7l-4 3V7a4 4 0 0 1 4-4h6a8 8 0 0 1 8 8Z"/><path d="M7 9h10M7 13h7"/>',
-      link: '<path d="m10 13 4-4M8 15l-1 1a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m2 1 1-1a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0"/>',
-      external: '<path d="M15 3h6v6M10 14 21 3M21 14v7H3V3h7"/>',
-      file: '<path d="M14 2H5v20h14V7l-5-5Z"/><path d="M14 2v6h5M8 12h8M8 16h8"/>',
-      tree: '<path d="m12 2 6 8h-3l5 7H4l5-7H6l6-8ZM12 17v5"/>',
-      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m8 12 3 3 5-6"/>',
-      trash: '<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>',
-      expand: '<path d="m8 8-4 4 4 4m8-8 4 4-4 4M4 12h16"/>',
-      light: '<path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 3H9c0-1 0-2-1-3Z"/>',
-      reasoning: '<path d="M12 4a3 3 0 0 0-5-1 4 4 0 0 0-3 6 4 4 0 0 0 0 7 4 4 0 0 0 8 3V4Zm0 0a3 3 0 0 1 5-1 4 4 0 0 1 3 6 4 4 0 0 1 0 7 4 4 0 0 1-8 3M7 8l2 2m8-2-2 2M7 16l2-2m8 2-2-2"/>'
-    };
-    return `<svg class="ai-ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[name] || paths.shield}</svg>`;
+  "mail": "<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/>",
+  "chat": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>",
+  "link": "<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>",
+  "external": "<path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" x2=\"21\" y1=\"14\" y2=\"3\"/>",
+  "file": "<path d=\"M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z\"/><polyline points=\"14 2 14 8 20 8\"/><line x1=\"16\" x2=\"8\" y1=\"13\" y2=\"13\"/><line x1=\"16\" x2=\"8\" y1=\"17\" y2=\"17\"/><line x1=\"10\" x2=\"8\" y1=\"9\" y2=\"9\"/>",
+  "tree": "<path d=\"m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z\"/><path d=\"M12 22v-3\"/>",
+  "shield": "<path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10\"/><path d=\"m9 12 2 2 4-4\"/>",
+  "trash": "<path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/>",
+  "expand": "<polyline points=\"15 3 21 3 21 9\"/><polyline points=\"9 21 3 21 3 15\"/><line x1=\"21\" x2=\"14\" y1=\"3\" y2=\"10\"/><line x1=\"3\" x2=\"10\" y1=\"21\" y2=\"14\"/>",
+  "light": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>",
+  "reasoning": "<path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\"/><path d=\"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z\"/><path d=\"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4\"/>"
+};
+    return `<svg class="ai-ui-icon wg-icon" data-wg-icon="${iconNames[name] || iconNames.shield}" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[name] || paths.shield}</svg>`;
   }
 
   function normalizeForSearch(str) {
@@ -300,7 +301,7 @@
           +`<button type="button" class="liam-row-copy" data-liam-copy="${esc(row.href)}" data-label="${copyLabel}" data-label-done="${esc(liamText(lang,'✓ Copié','✓ Copied','✓ Copiado'))}" data-label-fail="${esc(liamText(lang,'Copie indisponible','Copy unavailable','Copia no disponible'))}">${copyLabel}</button>`
           +`</span></div></div>`;
       } else if (row.href) {
-        body=`<a href="${esc(row.href)}">${content}<span class="liam-card-src" aria-hidden="true">${checkLabel}↗</span></a>`;
+        body=`<a href="${esc(row.href)}">${content}<span class="liam-card-src" aria-hidden="true">${checkLabel}<svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span></a>`;
       } else if (row.action) {
         body=`<button type="button" data-liam-action="${esc(row.action)}" data-liam-value="${esc(row.value)}">${content}<span aria-hidden="true">›</span></button>`;
       } else {
@@ -310,11 +311,11 @@
     }).join('');
     const list=id==='timeline'?'ol':'ul';
     const liveWidget = id==='e7834'
-      ? `<div class="liam-e7834-widget" data-e7834-widget style="margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:var(--stitch-wash,#f0fdf4);border:1px solid var(--stitch-outline,#bbf7d0);"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;font-weight:700;color:var(--stitch-primary,#166534);"><span data-e7834-count>955+ ${escapeLiamText(liamText(lang,'signatures validées','validated signatures','firmas validadas'))}</span><span>${escapeLiamText(liamText(lang,'Seuil 500 ✓','500+ reached ✓','Umbral 500 ✓'))}</span></div><svg data-e7834-svg viewBox="0 0 320 74" style="width:100%;height:74px;display:block;" role="img" aria-label="e-7834"></svg></div>`
+      ? `<div class="liam-e7834-widget" data-e7834-widget style="margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:var(--stitch-wash,#f0fdf4);border:1px solid var(--stitch-outline,#bbf7d0);"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;font-weight:700;color:var(--stitch-primary,#166534);"><span data-e7834-count>955+ ${escapeLiamText(liamText(lang,'signatures validées','validated signatures','firmas validadas'))}</span><span>${escapeLiamText(liamText(lang,'Seuil 500','500+ reached','Umbral 500'))} <svg class="wg-icon" data-wg-icon="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span></div><svg data-e7834-svg viewBox="0 0 320 74" style="width:100%;height:74px;display:block;" role="img" aria-label="e-7834" data-wg-preserve="visualisation:signatures-petition"></svg></div>`
       : (id==='weather'
         ? `<div class="liam-weather-widget" data-weather-widget style="margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:var(--stitch-wash,#f0fdf4);border:1px solid var(--stitch-outline,#bbf7d0);font-size:12px;line-height:1.45;"><div data-weather-current style="font-weight:700;color:var(--stitch-primary,#166534);margin-bottom:6px;">${escapeLiamText(liamText(lang,'Chargement météo Tourbière de Blainville…','Loading Blainville Peatland weather…','Cargando clima de Turbera de Blainville…'))}</div><div data-weather-grid style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div></div>`
         : '');
-    return `<section class="liam-card liam-card--${esc(id)} liam-card--v${card.variant}" data-liam-card="${esc(id)}"><div class="liam-card-heading">${aiIcon(card.icon)}<h3>${esc(card.title)}</h3></div><p class="liam-card-intro">${esc(card.intro)}</p>${liveWidget}<${list} class="liam-card-rows">${rows}</${list}>${card.note?`<p class="liam-card-note">${esc(card.note)}</p>`:''}${card.more?`<a class="liam-card-more" href="${esc(card.more)}">${esc(liamText(lang,'Chronologie complète','Full chronology','Cronología completa'))} ↗</a>`:''}</section>`;
+    return `<section class="liam-card liam-card--${esc(id)} liam-card--v${card.variant}" data-liam-card="${esc(id)}"><div class="liam-card-heading">${aiIcon(card.icon)}<h3>${esc(card.title)}</h3></div><p class="liam-card-intro">${esc(card.intro)}</p>${liveWidget}<${list} class="liam-card-rows">${rows}</${list}>${card.note?`<p class="liam-card-note">${esc(card.note)}</p>`:''}${card.more?`<a class="liam-card-more" href="${esc(card.more)}">${esc(liamText(lang,'Chronologie complète','Full chronology','Cronología completa'))} <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>`:''}</section>`;
   }
 
   let liamWeatherCache=null, liamWeatherCacheAt=0;
@@ -416,8 +417,8 @@
   function renderLiamTools(lang) {
     const speakLabel = escapeLiamText(liamText(lang,'Écouter la réponse','Listen to reply','Escuchar respuesta'));
     const copyLabel = escapeLiamText(liamText(lang,'Copier la réponse','Copy reply','Copiar respuesta'));
-    const speakerSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
-    const copySvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>';
+    const speakerSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="volume" focusable="false"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+    const copySvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="copy" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
     return `<div role="group" class="liam-tools" aria-label="${escapeLiamText(liamText(lang,'Outils Liam','Liam tools','Herramientas Liam'))}"><button type="button" class="liam-tool-icon" data-liam-action="speak" title="${speakLabel}" aria-label="${speakLabel}">${speakerSvg}</button><button type="button" class="liam-tool-icon" data-liam-action="copy-reply" title="${copyLabel}" aria-label="${copyLabel}">${copySvg}</button><button type="button" data-liam-action="card" data-liam-value="capabilities">${escapeLiamText(liamText(lang,'Ce que Liam peut faire','What Liam can do','Qué puede hacer Liam'))}</button><button type="button" data-liam-action="card" data-liam-value="privacy">${escapeLiamText(liamText(lang,'Confidentialité du chat','Chat privacy','Privacidad del chat'))}</button><span class="liam-action-status" role="status"></span></div>`;
   }
 

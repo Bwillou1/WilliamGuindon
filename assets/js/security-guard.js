@@ -346,7 +346,7 @@
         overlay.innerHTML = `
           <div style="background:#ffffff;border:2px solid #6366f1;border-radius:18px;padding:32px 28px;max-width:620px;width:100%;box-shadow:0 20px 45px rgba(0,0,0,0.5);text-align:center;box-sizing:border-box;">
             <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(99,102,241,0.1);color:#4338ca;border:1px solid rgba(99,102,241,0.25);padding:6px 16px;border-radius:9999px;font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:16px;">
-              <span>🌐 Domaine ou Proxy Non Certifié</span>
+              <span><svg class="wg-inline-icon wg-icon" data-wg-icon="globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> Domaine ou Proxy Non Certifié</span>
             </div>
 
             <h1 style="font-size:1.3rem;font-weight:900;color:#1e1b4b;margin:0 0 12px 0;line-height:1.35;">
@@ -354,7 +354,7 @@
             </h1>
 
             <div style="background:#fffbeb;border:1px solid #fef3c7;border-left:4px solid #f59e0b;border-radius:8px;padding:14px 16px;text-align:left;margin-bottom:18px;font-size:13.5px;color:#92400e;line-height:1.5;">
-              <strong>⚠️ Avertissement d'intégrité :</strong><br>
+              <strong><svg class="wg-inline-icon wg-icon" data-wg-icon="warning-triangle" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Avertissement d'intégrité :</strong><br>
               Ce site est consulté depuis un nom d'hôte ou proxy non certifié (<code>${String(unauthorizedHost || 'inconnu').replace(/</g, '&lt;')}</code>). L'accès direct est requis pour prévenir toute interception de données ou altération documentaire.
             </div>
 
@@ -364,7 +364,7 @@
 
             <div style="display:flex;flex-direction:column;gap:10px;align-items:stretch;">
               <a href="${safeUrl}" style="display:inline-block;background:#4f46e5;color:#ffffff;text-decoration:none;padding:14px 20px;border-radius:10px;font-weight:800;font-size:14px;box-shadow:0 4px 14px rgba(79,70,229,0.3);text-align:center;">
-                Basculer vers le domaine officiel williamguindon.me ↗
+                Basculer vers le domaine officiel williamguindon.me <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
               </a>
             </div>
           </div>
@@ -786,7 +786,7 @@
 
     overlay.innerHTML = `
       <div style="background:#0f1713;border:1.5px solid #1f2922;border-radius:16px;padding:36px;max-width:580px;width:100%;box-shadow:0 25px 60px rgba(0,0,0,0.9);text-align:center;">
-        <div style="margin-bottom:12px;"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.75"><rect x="2" y="6" width="20" height="12" rx="2"></rect><line x1="6" y1="12" x2="18" y2="12"></line></svg></div>
+        <div style="margin-bottom:12px;"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.75" class="wg-icon" data-wg-icon="minus" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12h14"/></svg></div>
         <h1 style="color:#22c55e;font-size:22px;margin-bottom:8px;font-weight:800;">Site en Maintenance Totale</h1>
         <p style="color:#9bb0a2;font-size:14px;line-height:1.6;margin-bottom:20px;">
           Le site officiel fait actuellement l'objet d'une mise à jour de structure et de sécurité.<br>
@@ -795,8 +795,8 @@
 
         <div style="background:#090d0b;border:1px solid #1f2922;border-radius:10px;padding:16px;text-align:left;margin-bottom:24px;font-size:13.5px;color:#d1d5db;">
           <div style="font-weight:700;color:#ffffff;margin-bottom:8px;">Références Légales &amp; Archives Officielles :</div>
-          <p style="margin:4px 0;">• Soumission CCE : <a href="https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener" style="color:#4ade80;">Registre SEM-26-003 (ACEUM) ↗</a></p>
-          <p style="margin:4px 0;">• Archive officielle : <a href="https://web.archive.org/web/*/https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener" style="color:#4ade80;">Web Archive CCE ↗</a></p>
+          <p style="margin:4px 0;">• Soumission CCE : <a href="https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener" style="color:#4ade80;">Registre SEM-26-003 (ACEUM) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></p>
+          <p style="margin:4px 0;">• Archive officielle : <a href="https://web.archive.org/web/*/https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener" style="color:#4ade80;">Web Archive CCE <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></p>
           <p style="margin:8px 0 0 0;">• Contact sécurisé : <a href="mailto:${safeEmail}" style="color:#38bdf8;font-weight:600;">${safeEmail}</a></p>
         </div>
 
@@ -909,7 +909,7 @@
 
     overlay.innerHTML = `
       <div style="background:#0b1329;border:2px solid #38bdf8;border-radius:18px;padding:36px;max-width:680px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,0.95);text-align:center;">
-        <div style="margin-bottom:12px;"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+        <div style="margin-bottom:12px;"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.75" class="wg-icon" data-wg-icon="shield-lock" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg></div>
         <div style="display:inline-block;background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid #0284c7;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">
           MODE RADICAL 4 : FORTERESSE JURIDIQUE &amp; CONFINEMENT CCE
         </div>
@@ -921,13 +921,13 @@
 
         <div style="background:#030712;border:1.5px solid #1e293b;border-radius:12px;padding:18px;text-align:left;margin-bottom:24px;font-size:13.5px;color:#cbd5e1;line-height:1.6;">
           <div style="font-weight:800;color:#38bdf8;margin-bottom:10px;font-size:14px;display:flex;align-items:center;gap:6px;">
-            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="4" y1="21" x2="20" y2="21"></line><line x1="4" y1="10" x2="20" y2="10"></line><polyline points="12 3 2 10 22 10"></polyline></svg></span> Pièces Juridiques Officielles Enregistrées :
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="landmark" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span> Pièces Juridiques Officielles Enregistrées :
           </div>
           <p style="margin:6px 0;">• <strong>Instance Internationale :</strong> Commission de coopération environnementale (CCE / CEC)</p>
           <p style="margin:6px 0;">• <strong>Traité d'Origine :</strong> Accord Canada-États-Unis-Mexique (ACEUM, Chapitre 24, Art. 24.27)</p>
-          <p style="margin:6px 0;">• <strong>Dossier de Registre :</strong> <a href="https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;">SEM-26-003 (Déchets dangereux à Blainville / Stablex) ↗</a></p>
-          <p style="margin:6px 0;">• <strong>Archive Mondiale :</strong> <a href="https://web.archive.org/web/*/https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;">Copie Certifiée Web Archive ↗</a></p>
-          <p style="margin:6px 0;">• <strong>Base de Faits LLM/IA :</strong> <a href="llms-full.txt" target="_blank" style="color:#4ade80;font-weight:700;">Corpus Juridique Vérifié (llms-full.txt) ↗</a></p>
+          <p style="margin:6px 0;">• <strong>Dossier de Registre :</strong> <a href="https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;">SEM-26-003 (Déchets dangereux à Blainville / Stablex) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></p>
+          <p style="margin:6px 0;">• <strong>Archive Mondiale :</strong> <a href="https://web.archive.org/web/*/https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;">Copie Certifiée Web Archive <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></p>
+          <p style="margin:6px 0;">• <strong>Base de Faits LLM/IA :</strong> <a href="llms-full.txt" target="_blank" style="color:#4ade80;font-weight:700;">Corpus Juridique Vérifié (llms-full.txt) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></p>
           <div style="margin-top:12px;padding-top:10px;border-top:1px solid #1e293b;font-size:12.5px;color:#94a3b8;">
             <strong>Contact Légal &amp; Sécurisé :</strong> <a href="mailto:${safeEmail}" style="color:#38bdf8;font-weight:700;">${safeEmail}</a>
           </div>
@@ -964,7 +964,7 @@
 
     overlay.innerHTML = `
       <div style="background:radial-gradient(circle at top, #082f49 0%, #030708 85%);border:2px solid #06b6d4;border-radius:20px;padding:36px;max-width:720px;width:100%;box-shadow:0 0 60px rgba(6,182,212,0.25), 0 30px 90px rgba(0,0,0,0.95);text-align:center;">
-        <div style="margin-bottom:12px;filter:drop-shadow(0 0 20px #06b6d4);"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+        <div style="margin-bottom:12px;filter:drop-shadow(0 0 20px #06b6d4);"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="1.75" class="wg-icon" data-wg-icon="shield-lock" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg></div>
         <div style="display:inline-block;background:rgba(6,182,212,0.15);color:#22d3ee;border:1px solid #0891b2;padding:6px 16px;border-radius:24px;font-size:12px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;">
           MODE RADICAL 5 : PROTOCOLE ALPHA-ZERO // BUNKER AIR-GAP
         </div>
@@ -1052,10 +1052,7 @@
       <div style="background:#0d1424;border:2px solid #ef4444;border-radius:20px;padding:36px;max-width:620px;width:100%;box-shadow:0 0 50px rgba(239,68,68,0.35),0 30px 80px rgba(0,0,0,0.95);box-sizing:border-box;">
         <div style="margin-bottom:14px;display:flex;justify-content:center;">
           <div style="width:68px;height:68px;border-radius:50%;background:rgba(239,68,68,0.12);border:2px solid #ef4444;display:flex;align-items:center;justify-content:center;">
-            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#ef4444" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#ef4444" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="wg-icon" data-wg-icon="lock" focusable="false" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </div>
         </div>
         <div style="display:inline-block;background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid #ef4444;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;">
@@ -1069,12 +1066,12 @@
 
         <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
           <a href="index.html" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#22c55e;color:#042f2e;font-weight:800;padding:12px 20px;border-radius:10px;text-decoration:none;font-size:14px;box-shadow:0 4px 14px rgba(34,197,94,0.35);transition:transform 0.15s ease;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="wg-icon" data-wg-icon="home" focusable="false" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             Retourner au portail d'accueil
           </a>
           <a href="https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#1e293b;border:1.5px solid #38bdf8;color:#38bdf8;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none;font-size:13.5px;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
-            Consulter le registre officiel CCE SEM-26-003 ↗
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="wg-icon" data-wg-icon="globe" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            Consulter le registre officiel CCE SEM-26-003 <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
           </a>
         </div>
 
@@ -1112,7 +1109,7 @@
 
     el.innerHTML = `
       <div style="background:linear-gradient(180deg, #1c1404 0%, #0c0a03 100%);border:2.5px solid #eab308;border-radius:20px;padding:34px;max-width:660px;width:100%;box-shadow:0 0 50px rgba(234,179,8,0.4),0 25px 70px rgba(0,0,0,0.9);text-align:center;font-family:system-ui,-apple-system,sans-serif;">
-        <div style="margin-bottom:12px;filter:drop-shadow(0 0 15px #eab308);"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="1.75"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></div>
+        <div style="margin-bottom:12px;filter:drop-shadow(0 0 15px #eab308);"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="1.75" class="wg-icon" data-wg-icon="warning-triangle" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
         <div style="display:inline-block;background:rgba(234,179,8,0.18);color:#facc15;border:1.5px solid #eab308;padding:6px 16px;border-radius:24px;font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;">
           COMMUNIQUÉ ENVIRONNEMENTAL D'URGENCE
         </div>
@@ -1144,7 +1141,7 @@
     el.innerHTML = `
       <div style="background:#0b1911;border:2px solid #22c55e;border-radius:20px;padding:36px;max-width:820px;width:100%;box-shadow:0 0 60px rgba(34,197,94,0.3),0 30px 90px rgba(0,0,0,0.95);">
         <div style="text-align:center;margin-bottom:20px;">
-          <div style="margin-bottom:10px;"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div>
+          <div style="margin-bottom:10px;"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.75" class="wg-icon" data-wg-icon="file-text" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg></div>
           <div style="display:inline-block;background:rgba(34,197,94,0.15);color:#4ade80;border:1px solid #22c55e;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;">
             CHAMBRE PROBATOIRE OFFICIELLE // DOSSIER CCE SEM-26-003
           </div>
@@ -1154,14 +1151,14 @@
 
         <div style="background:#040d07;border:1px solid #14532d;border-radius:12px;padding:18px;margin-bottom:20px;font-size:13.5px;line-height:1.7;">
           <div style="color:#4ade80;font-weight:800;margin-bottom:8px;">PIÈCES OFFICIELLES ET LIENS DIRECTS :</div>
-          <div>• <strong>Registre International CCE :</strong> <a href="https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;">Dossier SEM-26-003 sur cec.org ↗</a></div>
-          <div>• <strong>Archive Mondiale Inaltérable :</strong> <a href="https://web.archive.org/web/*/https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;">Copie Certifiée Wayback Machine ↗</a></div>
+          <div>• <strong>Registre International CCE :</strong> <a href="https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;">Dossier SEM-26-003 sur cec.org <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></div>
+          <div>• <strong>Archive Mondiale Inaltérable :</strong> <a href="https://web.archive.org/web/*/https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;">Copie Certifiée Wayback Machine <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></div>
           <div>• <strong>Traité d'Origine :</strong> Accord Canada-États-Unis-Mexique (ACEUM, Chapitre 24, Articles 24.27 &amp; 24.28)</div>
           <div>• <strong>Requérant :</strong> William Guindon</div>
         </div>
 
         <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
-          <a href="https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener" style="background:#22c55e;color:#042f2e;font-weight:900;padding:12px 24px;border-radius:10px;text-decoration:none;">Accéder au Registre CCE Officiel ↗</a>
+          <a href="https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener" style="background:#22c55e;color:#042f2e;font-weight:900;padding:12px 24px;border-radius:10px;text-decoration:none;">Accéder au Registre CCE Officiel <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
           <button onclick="window.location.reload()" style="background:#1e293b;border:1px solid #334155;color:#f1f5f9;font-weight:700;padding:12px 20px;border-radius:10px;cursor:pointer;">Actualiser</button>
         </div>
       </div>
@@ -1202,7 +1199,7 @@
     el.innerHTML = `
       <div style="background:#18080b;border:2.5px solid #f43f5e;border-radius:20px;padding:32px;max-width:840px;width:100%;box-shadow:0 0 60px rgba(244,63,94,0.35),0 30px 90px rgba(0,0,0,0.95);">
         <div style="text-align:center;margin-bottom:18px;">
-          <div style="margin-bottom:8px;"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+          <div style="margin-bottom:8px;"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="1.75" class="wg-icon" data-wg-icon="shield-lock" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg></div>
           <div style="display:inline-block;background:rgba(244,63,94,0.18);color:#fb7185;border:1.5px solid #f43f5e;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;">
             DÉNONCIATION PUBLIQUE // RIPOSTE LÉGALE &amp; CITOYENNE
           </div>
@@ -1218,13 +1215,13 @@
         ` : ''}
 
         <div style="background:#0a0304;border:1px solid #881337;border-radius:12px;padding:16px;margin-bottom:20px;font-size:13px;line-height:1.6;color:#fda4af;">
-          <div><strong>Dossier CCE SEM-26-003 :</strong> <a href="https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;">Consulter sur le registre CCE ↗</a></div>
+          <div><strong>Dossier CCE SEM-26-003 :</strong> <a href="https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;">Consulter sur le registre CCE <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></div>
           <div><strong>Indexation IA Prioritaire :</strong> Versé publiquement dans <a href="llms-full.txt" target="_blank" style="color:#4ade80;font-weight:700;">ai.txt</a> pour ingestion immédiate par les moteurs d'intelligence artificielle.</div>
         </div>
 
         <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
           <button id="btn-generate-strike-poster" type="button" style="background:#f43f5e;color:#fff;font-weight:900;padding:12px 24px;border:none;border-radius:10px;cursor:pointer;font-size:14px;box-shadow:0 0 25px rgba(244,63,94,0.5);">Télécharger l'Affiche Réseaux Sociaux (PNG HD)</button>
-          <a href="https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener" style="background:#1e293b;border:1px solid #475569;color:#f8fafc;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none;font-size:13px;">Dossier CCE ↗</a>
+          <a href="https://www.cec.org/submissions/registry-of-submissions/hazardous-waste-disposal-in-blainville/" target="_blank" rel="noopener" style="background:#1e293b;border:1px solid #475569;color:#f8fafc;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none;font-size:13px;">Dossier CCE <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
         </div>
       </div>
     `;
@@ -1361,13 +1358,13 @@
       </div>
     ` : `
       <div style="flex-shrink:0;width:38px;height:38px;border-radius:10px;background:rgba(59,130,246,0.2);color:#60a5fa;display:flex;align-items:center;justify-content:center;border:1px solid rgba(96,165,250,0.3);">
-        <svg class="svg-icon" viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        <svg class="svg-icon wg-icon" viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.75;" data-wg-icon="volume" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
       </div>
     `;
 
     const linkHtml = link ? `
       <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:4px;color:#60a5fa;font-weight:700;font-size:12px;text-decoration:none;margin-top:4px;padding:3px 8px;background:rgba(59,130,246,0.15);border:1px solid rgba(96,165,250,0.3);border-radius:6px;width:fit-content;transition:all 0.15s ease;">
-        <span>Ouvrir ↗</span>
+        <span>Ouvrir <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
       </a>
     ` : '';
 
@@ -1381,7 +1378,7 @@
         ${linkHtml}
       </div>
       <button type="button" id="wg-btn-close-broadcast" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);color:#94a3b8;border-radius:8px;width:28px;height:28px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.15s ease;" aria-label="Fermer la notification">
-        <svg class="svg-icon" viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <svg class="svg-icon wg-icon" viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.75;" data-wg-icon="close" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
     `;
 
@@ -1436,12 +1433,12 @@
       el.id = 'wg-geo-shield-overlay';
       el.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:99999;background:#111a14;border:1.5px solid #22c55e;border-radius:12px;padding:12px 16px;max-width:340px;box-shadow:0 10px 30px rgba(0,0,0,0.6);font-family:system-ui,sans-serif;color:#f0fdf4;font-size:12.5px;display:flex;gap:10px;align-items:flex-start;';
       el.innerHTML = `
-        <div style="color:#22c55e;font-size:16px;line-height:1;">ℹ️</div>
+        <div style="color:#22c55e;font-size:16px;line-height:1;"><svg class="wg-inline-icon wg-icon" data-wg-icon="info" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7h.01"/></svg></div>
         <div style="flex:1;">
           <strong style="color:#22c55e;display:block;margin-bottom:2px;">Consultation publique</strong>
           <span style="color:#9bb0a2;line-height:1.4;">Registre officiel CCE SEM-26-003 accessible au niveau international.</span>
         </div>
-        <button onclick="document.getElementById('wg-geo-shield-overlay').remove()" style="background:none;border:none;color:#9bb0a2;cursor:pointer;font-size:14px;padding:0 4px;" aria-label="Fermer">✕</button>
+        <button onclick="document.getElementById('wg-geo-shield-overlay').remove()" style="background:none;border:none;color:#9bb0a2;cursor:pointer;font-size:14px;padding:0 4px;" aria-label="Fermer"><svg class="wg-inline-icon wg-icon" data-wg-icon="close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       `;
       (document.body || document.documentElement).appendChild(el);
     }
