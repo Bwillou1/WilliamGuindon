@@ -1,137 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <script>(function(){try{if(!window.history||!window.history.replaceState)return;var s=window.location.search,h=window.location.hash;if(!s&&(!h||h.indexOf('?')===-1))return;var u=new URL(window.location.href);var t=new Set(['fbclid','fbadid','gclid','gbraid','wbraid','_ga','_gl','igshid','twclid','ttclid','msclkid','mc_cid','mc_eid','yclid','dclid','ref_src','gad_source','gclsrc']);var isT=function(k){var l=(k||'').toLowerCase();return l.indexOf('utm_')===0||l.indexOf('fb_')===0||l.indexOf('_aem')===0||t.has(l);};var c=false;if(s){var r=[];u.searchParams.forEach(function(_,k){if(isT(k))r.push(k);});if(r.length){for(var i=0;i<r.length;i++)u.searchParams.delete(r[i]);c=true;}}if(h&&h.indexOf('?')!==-1){var p=u.hash.split('?'),b=p[0],hp=new URLSearchParams(p.slice(1).join('?')),hr=[];hp.forEach(function(_,k){if(isT(k))hr.push(k);});if(hr.length){for(var j=0;j<hr.length;j++)hp.delete(hr[j]);var q=hp.toString();u.hash=b+(q?'?'+q:'');c=true;}}if(c){var ns=u.searchParams.toString();window.history.replaceState(null,'',u.pathname+(ns?'?'+ns:'')+u.hash);}}catch(_){}})();</script>
-  <script src="assets/js/security-guard.js" defer></script>
-  <script src="assets/js/theme-core.js?v=20261204-v153" defer></script>
-  <script src="assets/js/anticapture.js" defer></script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://googletagmanager.com https://*.google-analytics.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://williamguindon.me; font-src 'self' data:; connect-src 'self' https://oai.endpoints.kepler.ai.cloud.ovh.net https://williamguindon.me https://*.google-analytics.com https://cloudflareinsights.com; object-src 'none';">
-  <meta name="robots" content="index, follow">
-  <title>Liam Assistant · SEM-26-003 — William Guindon</title>
-  <meta name="description" content="Assistant documentaire plein écran Liam pour explorer le dossier CCE SEM-26-003, la Grande Tourbière de Blainville et les pièces officielles.">
-  <link rel="canonical" href="https://williamguindon.me/assistant.html">
-  <link rel="stylesheet" href="style.css?v=20261204-stitch3">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <style>
-    html, body.assistant-body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
-    .assistant-workspace { width: 100%; height: 100dvh; display: flex; flex-direction: column; }
-    .assistant-page-main { flex: 1; width: 100%; height: 100%; min-height: 0; display: flex; }
-    .assistant-page-shell { width: 100% !important; max-width: none !important; height: 100% !important; max-height: none !important; min-height: 0 !important; flex: 1; }
-    .assistant-desktop-rail { display: none; }
-    @media (min-width: 960px) {
-      .assistant-workspace {
-        width: 100%;
-        max-width: none;
-        padding: 16px;
-        box-sizing: border-box;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 340px;
-        gap: 16px;
-        height: 100dvh;
-      }
-      .assistant-page-shell {
-        border-radius: 16px !important;
-        border: 1px solid var(--stitch-outline, #e2e8f0) !important;
-        overflow: hidden;
-      }
-      .assistant-desktop-rail {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-        overflow-y: auto;
-      }
-    }
-  </style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Liam Assistant · SEM-26-003",
-    "url": "https://williamguindon.me/assistant.html",
-    "description": "Assistant documentaire plein écran pour le dossier CCE SEM-26-003."
-  }
-  </script>
-  <link rel="stylesheet" href="/assets/css/site-icons.css?v=20261207">
-  <script src="/assets/js/site-icons.js?v=20261207"></script>
-</head>
-<body class="assistant-body">
-  <div class="assistant-workspace">
-    <main id="assistant-page-root" class="assistant-page-main" aria-label="Liam Assistant"></main>
-
-    <aside class="assistant-desktop-rail" aria-label="Repères et sources du dossier">
-      <section class="assistant-rail-card">
-        <div class="assistant-rail-eyebrow">Suivi en direct · CCE</div>
-        <h2 class="assistant-rail-title">Dossier SEM-26-003</h2>
-        <div id="rail-live-timer" class="assistant-rail-timer">Calcul du délai fédéral…</div>
-        <p id="rail-live-status" class="assistant-rail-desc">Notification CCE 89/PP (25 nov. 2026) : exception du Canada rejetée · étape 4 / 10 (40 %).</p>
-        <div class="assistant-rail-links">
-          <a href="/live.html">Moniteur en direct <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
-          <a href="/apercu.html">Fiche technique <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
-        </div>
-      </section>
-
-      <section class="assistant-rail-card">
-        <div class="assistant-rail-eyebrow">Cartes sans IA (instantané)</div>
-        <div class="assistant-rail-chips">
-          <button type="button" data-rail-card="live" data-rail-cmd="/direct">/direct</button>
-          <button type="button" data-rail-card="evidence" data-rail-cmd="/pieces">/pieces</button>
-          <button type="button" data-rail-card="peatland" data-rail-cmd="/tourbiere">/tourbiere</button>
-          <button type="button" data-rail-card="e7834" data-rail-cmd="/e7834">/e7834</button>
-          <button type="button" data-rail-card="contact" data-rail-cmd="/contact">/contact</button>
-          <button type="button" data-rail-card="press" data-rail-cmd="/presse">/presse</button>
-          <button type="button" data-rail-card="laws" data-rail-cmd="/lois">/lois</button>
-          <button type="button" data-rail-card="timeline" data-rail-cmd="/chronologie">/chronologie</button>
-        </div>
-      </section>
-
-      <section class="assistant-rail-card">
-        <div class="assistant-rail-eyebrow">Sources primaires</div>
-        <ul class="assistant-rail-list">
-          <li><a href="/dossier-journalistes.html">Dossier journalistes (222 pièces) <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></li>
-          <li><a href="/registre-cce-sem26003.html">Registre officiel SEM-26-003 <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></li>
-          <li><a href="/llms.txt">Index documentaire llms.txt <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></li>
-          <li><a href="/llms-full.txt">Corpus intégral llms-full.txt <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></li>
-          <li><a href="/assistant-parametres.html">Paramètres &amp; confidentialité <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></li>
-        </ul>
-      </section>
-    </aside>
-  </div>
-
-  <script src="assets/js/chat-ai.js?v=20261205-cards2" defer></script>
-  <script>
-    (function () {
-      const timerEl = document.getElementById('rail-live-timer');
-      const statusEl = document.getElementById('rail-live-status');
-      const deadlineMs = Date.parse('2026-10-16T23:59:59-04:00');
-      function tick() {
-        if (!timerEl) return;
-        const diff = Math.max(0, Date.now() - deadlineMs);
-        const days = Math.floor(diff / 86400000);
-        const hours = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-        const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-        const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-        timerEl.textContent = `+${days} j ${hours} h ${mins} m ${secs} s hors délai`;
-      }
-      tick();
-      setInterval(tick, 1000);
-
-      fetch('/status.json', { cache: 'default' })
-        .then(r => r.ok ? r.json() : null)
-        .then(data => {
-          if (data && data.etat_fr && statusEl) (window.WGIcons ? window.WGIcons.setLabel(statusEl, data.etat_fr) : statusEl.textContent = data.etat_fr);
-        })
-        .catch(() => {});
-
-      document.querySelectorAll('[data-rail-card]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (typeof window.WGLiamSendCard === 'function') {
-            window.WGLiamSendCard(btn.getAttribute('data-rail-cmd'), btn.getAttribute('data-rail-card'));
-          }
-        });
-      });
-    })();
-  </script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liam Assistant · À venir — William Guindon</title>
+    <meta
+      name="description"
+      content="L'assistant Liam sera perfectionné prochainement sur williamguindon.me."
+    />
+    <link rel="canonical" href="https://williamguindon.me/assistant.html" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta http-equiv="refresh" content="0; url=/a-venir.html?mode=page" />
+    <script>
+      window.location.replace('/a-venir.html?mode=page');
+    </script>
+  </head>
+  <body style="background:#0b0f0c;color:#f0f4f1;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;">
+    <p>Redirection vers <a href="/a-venir.html?mode=page" style="color:#4ade80;">la page À venir</a>…</p>
+  </body>
 </html>

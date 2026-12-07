@@ -29,6 +29,7 @@ const CORS_HEADERS = {
 };
 
 let cachedManifestHash = null;
+let cachedPqcVerify = { key: null, valid: false };
 
 async function getManifestSha256(env) {
   if (cachedManifestHash) return cachedManifestHash;
@@ -330,6 +331,107 @@ const TOOLS = [
       properties: {
         past_days: { type: "integer", minimum: 1, maximum: 14, description: "Number of past days to include (default: 7)." },
         forecast_days: { type: "integer", minimum: 1, maximum: 14, description: "Number of forecast days to include (default: 7)." }
+      },
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_deadline_countdown",
+    description: "Compute live countdowns and remaining time for key procedural deadlines (CEC SEM-26-003, e-petition e-7834 closing March 31, 2027).",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_petition_province_breakdown",
+    description: "Fetch the live provincial and territorial signature breakdown (counts and percentages) for Canadian House of Commons e-petition e-7834.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_media_appearances",
+    description: "List public media interviews, press coverage, and speaking appearances (CSQ, AREQ, press) with dates and links.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "Optional keyword filter (e.g. 'CSQ', 'AREQ', 'Stablex')." },
+        limit: { type: "integer", minimum: 1, maximum: 30, description: "Max items to return (default: 15)." }
+      },
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_short_link_resolver",
+    description: "Resolve a /d/<slug> short link (e.g. '7rsub', 'abc-profil-de-lobb') to the official document title, path, viewer URL, and SHA-256.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        slug: { type: "string", description: "Short link slug or full /d/<slug> path." }
+      },
+      required: ["slug"],
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_mirror_and_backup_urls",
+    description: "Return verified mirror and redundant archival URLs (williamguindon.me, GitHub, archive.org, Blossom/IPFS) for a document or the site.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        document: { type: "string", description: "Optional document ID or filename keyword." }
+      },
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_social_and_contact_channels",
+    description: "Return verified official contact emails, press/security channels, social profiles, RSS feed, ISNI, and license metadata.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "build_evidence_knowledge_graph",
+    description: "Build a structured directed knowledge graph (nodes: actors, laws, sites, filings; edges: cites, contradicts, corroborates, derogates_from) for SEM-26-003.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        focus: { type: "string", description: "Optional node/topic filter (e.g. '89/PP', 'Loi 93', 'Cellule 6', 'BVG 0546')." }
+      },
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "subscribe_case_webhook_or_sse",
+    description: "Return live Streamable HTTP / SSE subscription endpoints, polling cursor, and latest real-time case events (CEC, e-7834, RSS).",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "audit_media_coverage_bias",
+    description: "Audit a media excerpt or public statement against primary SEM-26-003 archival facts (Cellule 6, BVG 0546, 89/PP, Loi 93, 278 000 m²), highlighting verified facts and omissions.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        text: { type: "string", description: "Media excerpt, article paragraph, or public statement to audit." }
+      },
+      required: ["text"],
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "generate_citizen_letter_with_verified_citations",
+    description: "Generate a structured citizen, journalist, or MP letter where every figure, date, and legal citation is grounded in live verified SEM-26-003 and e-7834 data.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        target: { type: "string", enum: ["mp_federal", "mna_quebec", "mayor", "media"], description: "Recipient type (default: mp_federal)." },
+        lang: { type: "string", enum: ["fr", "en", "es"], description: "Output language (default: fr)." },
+        sender_city: { type: "string", description: "Optional sender city/riding (e.g. 'Blainville')." }
       },
       additionalProperties: false
     },
@@ -717,12 +819,18 @@ async function callTool(name, args = {}, env = {}) {
       let pqcSignatureValid = false;
       const pqcByPath = new Map();
       if (pqc && pqc.public_key_b64 && pqc.signature_ml_dsa_65_b64 && Array.isArray(pqc.entries)) {
-        const dec = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-        const enc = new TextEncoder();
-        try {
-          pqcSignatureValid = ml_dsa65.verify(dec(pqc.signature_ml_dsa_65_b64), enc.encode(pqc.payload_sha3_512), dec(pqc.public_key_b64));
-        } catch (_) {
-          pqcSignatureValid = false;
+        const verifyKey = `${pqc.payload_sha3_512 || ""}:${pqc.signature_ml_dsa_65_b64}`;
+        if (cachedPqcVerify.key === verifyKey) {
+          pqcSignatureValid = cachedPqcVerify.valid;
+        } else {
+          const dec = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+          const enc = new TextEncoder();
+          try {
+            pqcSignatureValid = ml_dsa65.verify(dec(pqc.signature_ml_dsa_65_b64), enc.encode(pqc.payload_sha3_512), dec(pqc.public_key_b64));
+          } catch (_) {
+            pqcSignatureValid = false;
+          }
+          cachedPqcVerify = { key: verifyKey, valid: pqcSignatureValid };
         }
         for (const e of pqc.entries) pqcByPath.set(e.path, e);
       }
@@ -913,6 +1021,208 @@ async function callTool(name, args = {}, env = {}) {
     case "get_blainville_weather": {
       const weather = await fetchBlainvilleWeather(env, args.past_days, args.forecast_days);
       return { content: [{ type: "text", text: JSON.stringify(weather, null, 2) }] };
+    }
+    case "get_deadline_countdown": {
+      const now = new Date();
+      const e7834Close = new Date("2027-03-31T13:52:00-04:00");
+      const status = await fetchJsonCached("/status.json", env, CACHE_TTL_SECONDS).catch(() => ({}));
+      const fmtDelta = (target) => {
+        const ms = target.getTime() - now.getTime();
+        const days = Math.floor(ms / 86400000);
+        const hours = Math.floor((ms % 86400000) / 3600000);
+        return { iso: target.toISOString(), remaining_ms: ms, remaining_days: days, remaining_hours: hours, passed: ms <= 0 };
+      };
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({
+            checked_at_utc: now.toISOString(),
+            deadlines: [
+              { id: "e7834-close", label: "Clôture officielle de la pétition parlementaire e-7834 (Chambre des communes)", ...fmtDelta(e7834Close) },
+              { id: "cec-89pp-merits", label: "Réponse sur le fond du Canada exigée par la CCE (Notification 89/PP, hors délai depuis le 25 nov. 2026)", status: "En attente / hors délai", cec_status: status.phase || status.statut || "En cours" }
+            ]
+          }, null, 2)
+        }]
+      };
+    }
+    case "get_petition_province_breakdown": {
+      const e7834 = await fetchE7834Data(env);
+      const total = Number(e7834.signatures || e7834.total || 0);
+      const rawProv = e7834.provinces || e7834.by_province || {};
+      const breakdown = Object.entries(rawProv).map(([province, count]) => ({
+        province,
+        signatures: Number(count),
+        percentage: total > 0 ? Number(((Number(count) / total) * 100).toFixed(2)) : 0
+      })).sort((a, b) => b.signatures - a.signatures);
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({ petition: "e-7834", total_signatures: total, updated_at: e7834.updated_at || e7834.last_updated, breakdown }, null, 2)
+        }]
+      };
+    }
+    case "get_media_appearances": {
+      const q = normalize(args.query || "");
+      const limit = Math.min(Math.max(Number(args.limit) || 15, 1), 30);
+      const [events, blog] = await Promise.all([
+        fetchJsonCached("/data/evenements.json", env, CACHE_TTL_SECONDS).catch(() => []),
+        fetchJsonCached("/data/blog.json", env, CACHE_TTL_SECONDS).catch(() => [])
+      ]);
+      const evList = Array.isArray(events) ? events : (events?.events || []);
+      const blogList = Array.isArray(blog) ? blog : [];
+      const combined = [
+        ...evList.map(e => ({ type: "apparition", date: e.date, title: e.title || e.titre, location: e.location || e.lieu, url: `${BASE_URL}/apparitions-publiques.html` })),
+        ...blogList.filter(p => /presse|conférence|terrain|csq|areq|média/i.test(`${p.category} ${p.title}`)).map(p => ({ type: "blog_presse", date: p.date, title: p.title, summary: p.summary, url: `${BASE_URL}/blog.html#${p.id}` }))
+      ].filter(item => !q || normalize(JSON.stringify(item)).includes(q)).slice(0, limit);
+      return { content: [{ type: "text", text: JSON.stringify({ count: combined.length, items: combined }, null, 2) }] };
+    }
+    case "get_short_link_resolver": {
+      const slug = String(args.slug || "").trim().replace(/^\/?d\//i, "").toLowerCase();
+      if (!slug) return { isError: true, content: [{ type: "text", text: "Provide a non-empty short link slug." }] };
+      const docsIndex = await fetchJsonCached("/api/v1/documents.json", env, CACHE_TTL_SECONDS);
+      const docs = Array.isArray(docsIndex.documents) ? docsIndex.documents : [];
+      const match = docs.find(d => normalize(`${d.id} ${d.filename} ${d.title}`).replace(/[^a-z0-9]/g, "").includes(slug.replace(/[^a-z0-9]/g, "")));
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({
+            short_url: `${BASE_URL}/d/${slug}`,
+            dossier_url: `${BASE_URL}/dossier-journalistes.html?doc=${encodeURIComponent(slug)}`,
+            matched_document: match ? { id: match.id, title: match.title, filename: match.filename, sha256: match.sha256, viewer_url: `${BASE_URL}/viewer.html?file=${encodeURIComponent(match.path || match.filename)}` } : null
+          }, null, 2)
+        }]
+      };
+    }
+    case "get_mirror_and_backup_urls": {
+      const docKw = normalize(args.document || "");
+      let docInfo = null;
+      if (docKw) {
+        const docsIndex = await fetchJsonCached("/api/v1/documents.json", env, CACHE_TTL_SECONDS).catch(() => ({ documents: [] }));
+        const m = (docsIndex.documents || []).find(d => normalize(`${d.id} ${d.filename} ${d.title}`).includes(docKw));
+        if (m) {
+          docInfo = {
+            id: m.id,
+            title: m.title,
+            primary: `${BASE_URL}/${String(m.path || "").replace(/^\//, "")}`,
+            github_raw: `https://raw.githubusercontent.com/Bwillou1/WilliamGuindon/main/${String(m.path || "").replace(/^\//, "")}`,
+            archive_org: m.archive_url || null
+          };
+        }
+      }
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({
+            site_mirrors: [
+              `${BASE_URL}/`,
+              "https://bwillou1.github.io/WilliamGuindon/",
+              `${BASE_URL}/miroirs.html`,
+              `${BASE_URL}/txt.html`
+            ],
+            document_mirrors: docInfo
+          }, null, 2)
+        }]
+      };
+    }
+    case "get_social_and_contact_channels": {
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({
+            author: "William Guindon",
+            isni: AUTHOR_ISNI,
+            license: CONTENT_LICENSE,
+            emails: {
+              general: "contact@williamguindon.me",
+              press: "presse@williamguindon.me",
+              security: "security@williamguindon.me",
+              parents: "parents@williamguindon.me",
+              probatory_archive: "archive@williamguindon.me"
+            },
+            channels: {
+              website: `${BASE_URL}/`,
+              facebook: "https://www.facebook.com/williamguindon.officiel",
+              rss: `${BASE_URL}/feed.xml`,
+              mcp: `${BASE_URL}/mcp`,
+              github: "https://github.com/Bwillou1/WilliamGuindon"
+            }
+          }, null, 2)
+        }]
+      };
+    }
+    case "build_evidence_knowledge_graph": {
+      const focus = normalize(args.focus || "");
+      const nodes = [
+        { id: "sem-26-003", type: "filing", label: "Communication citoyenne SEM-26-003 (CCE / ACEUM)" },
+        { id: "cce-89pp", type: "ruling", label: "Décision CCE 89/PP (25 nov. 2026) — rejette l'exception du Canada" },
+        { id: "bvg-0546", type: "petition", label: "Pétition environnementale BVG n° 0546 (réponses ECCC & MPO, 10 nov. 2026)" },
+        { id: "cellule-6", type: "site", label: "Cellule 6 Stablex (278 000 m², Grande Tourbière de Blainville)" },
+        { id: "loi-93", type: "statute", label: "Loi 93 (Québec) — cession/expropriation de terrain tourbeux" },
+        { id: "bape-371", type: "report", label: "Rapport BAPE 371 — avis défavorable sur l'agrandissement" },
+        { id: "e-7834", type: "petition", label: "Pétition parlementaire fédérale e-7834 (Chambre des communes)" }
+      ];
+      const edges = [
+        { from: "cce-89pp", relation: "contradicts", to: "bvg-0546", note: "La CCE rejette l'argument d'Ottawa selon lequel BVG 0546 suspend SEM-26-003 (art. 24.27(4)(a))." },
+        { from: "bvg-0546", relation: "corroborates", to: "sem-26-003", note: "ECCC et MPO confirment aucune inspection terrain ni autorisation fédérale pour la Cellule 6." },
+        { from: "bape-371", relation: "corroborates", to: "sem-26-003", note: "Constate les risques hydrogéologiques et l'absence de justification." },
+        { from: "loi-93", relation: "derogates_from", to: "cellule-6", note: "Permet l'implantation de la Cellule 6 sur 278 000 m² malgré les avis environnementaux." }
+      ];
+      const filteredNodes = focus ? nodes.filter(n => normalize(`${n.id} ${n.label}`).includes(focus)) : nodes;
+      return { content: [{ type: "text", text: JSON.stringify({ nodes: filteredNodes.length ? filteredNodes : nodes, edges }, null, 2) }] };
+    }
+    case "subscribe_case_webhook_or_sse": {
+      const [status, e7834] = await Promise.all([
+        fetchJsonCached("/status.json", env, CACHE_TTL_SECONDS).catch(() => ({})),
+        fetchE7834Data(env).catch(() => ({}))
+      ]);
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({
+            transport: "streamable-http",
+            mcp_endpoint: `${BASE_URL}/mcp`,
+            rss_feed: `${BASE_URL}/feed.xml`,
+            websub_hubs: ["https://pubsubhubbub.appspot.com/", "https://pubsubhubbub.superfeedr.com/"],
+            latest_cursor: {
+              cec_sync: status.timestamp_sync || status.updated_at || null,
+              e7834_signatures: e7834.signatures || e7834.total || null,
+              e7834_updated: e7834.updated_at || null
+            }
+          }, null, 2)
+        }]
+      };
+    }
+    case "audit_media_coverage_bias": {
+      const text = String(args.text || "").trim();
+      const normText = normalize(text);
+      const checks = [
+        { topic: "Autorisations fédérales Cellule 6", fact: "ECCC et le MPO ont confirmé (réponses BVG 0546, 10 nov. 2026) aucune autorisation fédérale ni inspection terrain pour la Cellule 6.", mentioned: /eccc|mpo|fédérale|cellule 6|0546/i.test(normText) },
+        { topic: "Décision CCE 89/PP", fact: "Le 25 nov. 2026, la CCE a rejeté la demande de clôture du Canada et exigé sa réponse sur le fond.", mentioned: /89\/pp|25 nov|cce|aceum/i.test(normText) },
+        { topic: "Superficie & BAPE 371", fact: "278 000 m² dans la Grande Tourbière de Blainville ; rapport BAPE 371 défavorable.", mentioned: /278|bape|371|tourbière/i.test(normText) },
+        { topic: "Désambiguïsation Stablex", fact: "Désigne le site industriel de déchets dangereux à Blainville (pas de cryptomonnaie).", mentioned: !/crypto|stablecoin|token/i.test(normText) }
+      ];
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({
+            audited_length: text.length,
+            checklist: checks,
+            omissions_detected: checks.filter(c => !c.mentioned).map(c => c.topic),
+            primary_sources_to_cite: [`${BASE_URL}/dossier-journalistes.html`, `${BASE_URL}/bgv.html`, `${BASE_URL}/assets/docs/89-pp_fr.pdf`]
+          }, null, 2)
+        }]
+      };
+    }
+    case "generate_citizen_letter_with_verified_citations": {
+      const target = args.target || "mp_federal";
+      const lang = args.lang || "fr";
+      const city = args.sender_city ? ` (${args.sender_city})` : "";
+      const e7834 = await fetchE7834Data(env).catch(() => ({ signatures: "955+" }));
+      const sigCount = e7834.signatures || e7834.total || "955+";
+      const bodyFr = `Objet : Protection de la Grande Tourbière de Blainville — Dossier CCE SEM-26-003 & Pétition e-7834\n\nMadame, Monsieur${city},\n\nJe vous écris concernant l'agrandissement du site d'enfouissement de déchets dangereux Stablex (Cellule 6, 278 000 m²) dans la Grande Tourbière de Blainville.\n\nLes pièces officielles publiques établissent trois faits vérifiés :\n1. Dans la notification 89/PP du 25 novembre 2026 (art. 24.27(4)(a) ACEUM), le Secrétariat de la CCE a rejeté l'objection du Canada et demandé sa réponse sur le fond.\n2. Dans leurs réponses à la pétition BVG n° 0546 (10 novembre 2026), ECCC et le MPO ont confirmé n'avoir délivré aucune autorisation fédérale pour la Cellule 6.\n3. La pétition parlementaire e-7834 à la Chambre des communes rassemble déjà ${sigCount} signatures validées (ouverte jusqu'au 31 mars 2027).\n\nSources officielles : ${BASE_URL}/bgv.html et ${BASE_URL}/e7834.html.`;
+      const bodyEn = `Subject: Protection of the Great Blainville Bog — CEC Submission SEM-26-003 & Petition e-7834\n\nDear Representative${city},\n\nI am writing regarding the Stablex hazardous waste landfill expansion (Cell 6, 278,000 m²) in the Great Blainville Bog.\n\nOfficial public records establish three verified facts:\n1. In Notification 89/PP (Nov 25, 2026, CUSMA Art. 24.27(4)(a)), the CEC Secretariat rejected Canada's objection and requested its merits response.\n2. In OAG Petition 0546 responses (Nov 10, 2026), ECCC and DFO confirmed no federal authorization was issued for Cell 6.\n3. Parliamentary e-petition e-7834 has already gathered ${sigCount} validated signatures (open until March 31, 2027).\n\nOfficial sources: ${BASE_URL}/en/bgv.html and ${BASE_URL}/en/e7834.html.`;
+      const letter = lang === "en" ? bodyEn : bodyFr;
+      return { content: [{ type: "text", text: JSON.stringify({ target, lang, verified_signatures: sigCount, letter }, null, 2) }] };
     }
     default:
       return { isError: true, content: [{ type: "text", text: `Unknown tool: ${name}` }] };

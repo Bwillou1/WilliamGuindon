@@ -95,3 +95,9 @@ par ce test local.
   build Vite de l’expérience cosmique réussis.
 - La suite générale conserve 10 échecs préexistants de `chat-ai-ovh.test.js` ; ne pas
   interpréter les tests d’icônes réussis comme une suite générale entièrement verte.
+
+Lors de la synchronisation finale avec `main`, la redirection récente d’`assistant.html`
+vers la page d’attente a été conservée. Les pictogrammes de la nouvelle page `a-venir.html`
+ont été harmonisés, en préservant son terrain topographique, son monogramme et le logo
+Facebook. Après synchronisation : audit de 254 ressources sans migration restante,
+12 tests d’icônes réussis et validation des assets réussie.
