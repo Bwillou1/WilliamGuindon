@@ -3447,6 +3447,42 @@
         notifBody.insertAdjacentHTML('afterbegin', mcpAlertHtml);
       }
 
+      if (notifBody && !notifBody.innerHTML.includes('alerte-deversement-sediments')) {
+        const docLang = (document.documentElement.lang || 'fr').toLowerCase();
+        const sedAlertHtml = docLang.startsWith('en') ? `
+          <article class="notif-item">
+            <div class="notif-item-tag">December 7, 2026 · URGENT FIELD ALERT</div>
+            <h5 class="notif-item-title">Sediment discharge observed — Do not approach</h5>
+            <p class="notif-item-desc">Sediment discharge observed today, Monday, December 7, 2026. Nobody should approach the area or the water. Federal authorities, the government, and Stablex have been notified.</p>
+            <div class="notif-item-links">
+              <a href="blog.html#post-2026-12-07-alerte-deversement-sediments" class="notif-link-btn notif-link-primary">View alert &amp; photos ↗</a>
+              <a href="contact.html" class="notif-link-btn notif-link-ghost">Contact / Press</a>
+            </div>
+          </article>
+        ` : (docLang.startsWith('es') ? `
+          <article class="notif-item">
+            <div class="notif-item-tag">7 de diciembre de 2026 · ALERTA URGENTE</div>
+            <h5 class="notif-item-title">Vertido de sedimentos constatado — No acercarse</h5>
+            <p class="notif-item-desc">Se constató un vertido de sedimentos hoy lunes 7 de diciembre de 2026. Nadie debe acercarse a la zona ni al agua. Las autoridades federales, el gobierno y Stablex han sido notificados.</p>
+            <div class="notif-item-links">
+              <a href="blog.html#post-2026-12-07-alerte-deversement-sediments" class="notif-link-btn notif-link-primary">Ver alerta y fotos ↗</a>
+              <a href="contact.html" class="notif-link-btn notif-link-ghost">Contacto / Prensa</a>
+            </div>
+          </article>
+        ` : `
+          <article class="notif-item">
+            <div class="notif-item-tag">7 décembre 2026 · ALERTE TERRAIN URGENTE</div>
+            <h5 class="notif-item-title">Déversement de sédiments constaté — ne pas s'approcher</h5>
+            <p class="notif-item-desc">Déversement de sédiments constaté aujourd'hui lundi 7 décembre 2026. Personne ne doit s'approcher du secteur ni des eaux. Les autorités fédérales, le gouvernement et Stablex ont été avisés.</p>
+            <div class="notif-item-links">
+              <a href="blog.html#post-2026-12-07-alerte-deversement-sediments" class="notif-link-btn notif-link-primary">Voir l'alerte &amp; photos ↗</a>
+              <a href="contact.html" class="notif-link-btn notif-link-ghost">Contact / Presse</a>
+            </div>
+          </article>
+        `);
+        notifBody.insertAdjacentHTML('afterbegin', sedAlertHtml);
+      }
+
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         
@@ -3859,6 +3895,42 @@
 
     // Initialiser l'état visuel de tous les boutons dès le chargement
     updateNotifButtonsState();
+
+    // Notification appareil pour l'alerte déversement de sédiments (7 décembre 2026)
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try {
+        if (!localStorage.getItem('wg_sediments_notif_20261207_fired')) {
+          localStorage.setItem('wg_sediments_notif_20261207_fired', 'true');
+          const lang = (document.documentElement.lang || 'fr').toLowerCase();
+          const nTitle = lang.startsWith('en')
+            ? '[FIELD ALERT] Sediment discharge — Dec 7, 2026'
+            : (lang.startsWith('es') ? '[ALERTA] Vertido de sedimentos — 7 dic. 2026' : '[ALERTE TERRAIN] Déversement de sédiments — 7 déc. 2026');
+          const nBody = lang.startsWith('en')
+            ? 'Nobody should approach the area or the water. Federal authorities, the government, and Stablex have been notified.'
+            : (lang.startsWith('es')
+              ? 'Nadie debe acercarse a la zona ni al agua. Las autoridades federales, el gobierno y Stablex han sido notificados.'
+              : "Personne ne doit s'approcher du secteur ni des eaux. Les autorités fédérales, le gouvernement et Stablex ont été avisés.");
+          const nOpts = {
+            body: nBody,
+            icon: '/icon-192.png',
+            badge: '/favicon.svg',
+            image: '/assets/media/sediments-2026-12-07-1.jpg',
+            tag: 'sediments-2026-12-07',
+            requireInteraction: true,
+            data: { url: '/blog.html#post-2026-12-07-alerte-deversement-sediments' }
+          };
+          if ('serviceWorker' in navigator && navigator.serviceWorker.ready) {
+            navigator.serviceWorker.ready.then(reg => {
+              if (reg && reg.showNotification) {
+                reg.showNotification(nTitle, nOpts);
+              }
+            }).catch(() => {});
+          } else {
+            new Notification(nTitle, nOpts);
+          }
+        }
+      } catch (_) {}
+    }
 
     // Vérification automatique au chargement si l'échéance du 16 octobre 2026 est atteinte
     if ('Notification' in window && Notification.permission === 'granted' && Date.now() >= TARGET_16_OCT) {
