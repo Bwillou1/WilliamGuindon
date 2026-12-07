@@ -778,7 +778,7 @@
           <div>
             <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:#34d399;">Pétition parlementaire e-7834 · Direct (10 min)</div>
             <h2 style="margin:4px 0 0; font-size:1.25rem; font-weight:900; color:#ffffff;">
-              <span id="live-e7834-count">528</span> signatures validées
+              <span id="live-e7834-count">955</span> signatures validées
               <span style="display:inline-block; margin-left:8px; font-size:11px; font-weight:800; padding:3px 10px; border-radius:9999px; background:rgba(16,185,129,0.2); color:#6ee7b7; border:1px solid rgba(16,185,129,0.4);">Seuil 500 dépassé ✓</span>
             </h2>
           </div>
@@ -817,7 +817,7 @@
               +'<text x="'+(last.x-8).toFixed(1)+'" y="'+Math.max(12,last.y-8).toFixed(1)+'" text-anchor="end" fill="#6ee7b7" font-size="11" font-weight="800">'+last.count+'</text>';
           }
         }
-        draw({count:528,history:[{ts:Date.parse('2026-12-01T18:52:00Z'),count:0},{ts:Date.now(),count:528}]});
+        draw({count:955,history:[{ts:Date.parse('2026-12-01T18:52:00Z'),count:0},{ts:Date.now(),count:955}]});
         fetch('/api/e7834-stats',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.ok)draw(d);}).catch(function(){});
       })();
       </script>

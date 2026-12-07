@@ -310,7 +310,7 @@
     }).join('');
     const list=id==='timeline'?'ol':'ul';
     const liveWidget = id==='e7834'
-      ? `<div class="liam-e7834-widget" data-e7834-widget style="margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:var(--stitch-wash,#f0fdf4);border:1px solid var(--stitch-outline,#bbf7d0);"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;font-weight:700;color:var(--stitch-primary,#166534);"><span data-e7834-count>528+ ${escapeLiamText(liamText(lang,'signatures validées','validated signatures','firmas validadas'))}</span><span>${escapeLiamText(liamText(lang,'Seuil 500 ✓','500+ reached ✓','Umbral 500 ✓'))}</span></div><svg data-e7834-svg viewBox="0 0 320 74" style="width:100%;height:74px;display:block;" role="img" aria-label="e-7834"></svg></div>`
+      ? `<div class="liam-e7834-widget" data-e7834-widget style="margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:var(--stitch-wash,#f0fdf4);border:1px solid var(--stitch-outline,#bbf7d0);"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;font-weight:700;color:var(--stitch-primary,#166534);"><span data-e7834-count>955+ ${escapeLiamText(liamText(lang,'signatures validées','validated signatures','firmas validadas'))}</span><span>${escapeLiamText(liamText(lang,'Seuil 500 ✓','500+ reached ✓','Umbral 500 ✓'))}</span></div><svg data-e7834-svg viewBox="0 0 320 74" style="width:100%;height:74px;display:block;" role="img" aria-label="e-7834"></svg></div>`
       : (id==='weather'
         ? `<div class="liam-weather-widget" data-weather-widget style="margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:var(--stitch-wash,#f0fdf4);border:1px solid var(--stitch-outline,#bbf7d0);font-size:12px;line-height:1.45;"><div data-weather-current style="font-weight:700;color:var(--stitch-primary,#166534);margin-bottom:6px;">${escapeLiamText(liamText(lang,'Chargement météo Tourbière de Blainville…','Loading Blainville Peatland weather…','Cargando clima de Turbera de Blainville…'))}</div><div data-weather-grid style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div></div>`
         : '');
@@ -395,7 +395,7 @@
       if (liamE7834Cache && Date.now() - liamE7834CacheAt < 120000) {
         paint(liamE7834Cache);
       } else {
-        const fallback = { count: 528, history: [{ ts: Date.parse('2026-12-01T18:52:00Z'), count: 0 }, { ts: Date.now(), count: 528 }] };
+        const fallback = { count: 955, history: [{ ts: Date.parse('2026-12-01T18:52:00Z'), count: 0 }, { ts: Date.now(), count: 955 }] };
         let settled = false;
         const done = (data) => { if (settled) return; settled = true; paint(data || fallback); };
         try {
