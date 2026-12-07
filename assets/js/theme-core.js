@@ -5188,47 +5188,48 @@
       if (navigator.webdriver || /bot|crawler|spider|gptbot|chatgpt|claudebot|anthropic|perplexity|googlebot|bingbot|slurp|duckduckbot|yandex|baidu|headless|playwright|puppeteer|lighthouse|curl|wget/i.test(navigator.userAgent || '')) return;
       const p = window.location.pathname || '';
       if (p.includes('viewer.html') || p.includes('lecteur.html') || p.includes('offline.html') || p.includes('dossier-journalistes.html') || p.includes('console-admin.html') || p.includes('admin.html') || p.includes('assistant')) return;
-      if (localStorage.getItem('wg_petition_e7834_dismissed') === '1' || document.cookie.includes('wg_pet_e7834_ok=1')) return;
+      if (localStorage.getItem('wg_alert_sediments_2026_12_07_dismissed') === '1' || document.cookie.includes('wg_alert_sed_20261207=1')) return;
       if (document.getElementById('wg-petition-e7834-modal')) return;
 
       const isEn = p.startsWith('/en/');
       const isEs = p.startsWith('/es/');
-      const url = isEn
-        ? 'https://www.noscommunes.ca/petitions/en/Petition/Sign/e-7834'
-        : 'https://www.noscommunes.ca/petitions/fr/Petition/Sign/e-7834';
-      const badge = isEn ? 'Official Parliamentary Petition · e-7834' : (isEs ? 'Petición Parlamentaria Oficial · e-7834' : 'Pétition parlementaire officielle · e-7834');
-      const title = isEn ? 'Take 1 minute to sign a petition that gives a voice' : (isEs ? 'Tómese 1 minuto para firmar una petición que da voz' : 'Prenez 1 minute pour signer une pétition qui donne une voix');
+      const badge = isEn
+        ? 'Urgent Field Alert · Monday, December 7, 2026'
+        : (isEs ? 'Alerta Urgente en Terreno · Lunes 7 de diciembre de 2026' : 'Alerte urgente terrain · Lundi 7 décembre 2026');
+      const title = isEn
+        ? 'Sediment Discharge — Do Not Approach the Area'
+        : (isEs ? 'Vertido de sedimentos — No acercarse a la zona' : 'Déversement de sédiments — Ne pas s’approcher');
       const desc = isEn
-        ? 'Official House of Commons petition <strong>e-7834</strong> is now open. Your signature gives a direct citizen voice and requires an official federal response in Parliament.'
+        ? 'A <strong>sediment discharge</strong> was observed today, <strong>Monday, December 7, 2026</strong>. <strong>Nobody should approach the site or the water.</strong> Federal authorities, the government, and Stablex have been notified.'
         : (isEs
-          ? 'La petición oficial <strong>e-7834</strong> ante la Cámara de los Comunes de Canadá ya está abierta. Su firma da voz ciudadana directa y exige una respuesta oficial del gobierno federal.'
-          : 'La pétition officielle <strong>e-7834</strong> est ouverte à la Chambre des communes du Canada. Votre signature donne une voix citoyenne directe et oblige le gouvernement fédéral à déposer une réponse officielle au Parlement.');
-      const cta = isEn ? 'Sign Petition e-7834 ↗' : (isEs ? 'Firmar la petición e-7834 ↗' : 'Signer la pétition e-7834 ↗');
+          ? 'Se constató un <strong>vertido de sedimentos</strong> hoy, <strong>lunes 7 de diciembre de 2026</strong>. <strong>Nadie debe acercarse a la zona ni al agua.</strong> Las autoridades federales, el gobierno y Stablex han sido notificados.'
+          : 'Un <strong>déversement de sédiments</strong> a été constaté aujourd’hui, <strong>lundi 7 décembre 2026</strong>. <strong>Personne ne doit s’approcher du secteur ni des eaux.</strong> Les autorités fédérales, le gouvernement et Stablex ont été avisés.');
+      const ctaHref = isEn ? '/en/contact.html' : (isEs ? '/es/contact.html' : '/contact.html');
+      const cta = isEn ? 'Contact / Press & Authorities ↗' : (isEs ? 'Contacto / Prensa y Autoridades ↗' : 'Contacter / Presse & Autorités ↗');
       const closeLabel = isEn ? 'Close' : (isEs ? 'Cerrar' : 'Fermer');
-      const note = isEn ? 'Will not appear again once closed.' : (isEs ? 'No volverá a mostrarse al cerrarla.' : "Ne s'affichera plus une fois fermé.");
+      const note = isEn ? 'Temporary safety notice — will not reappear once closed.' : (isEs ? 'Aviso temporal de seguridad — no volverá a mostrarse al cerrarlo.' : "Avis temporaire de sécurité — ne s'affichera plus une fois fermé.");
 
       const modal = document.createElement('div');
       modal.id = 'wg-petition-e7834-modal';
       modal.setAttribute('role', 'dialog');
       modal.setAttribute('aria-modal', 'true');
       modal.setAttribute('aria-labelledby', 'wg-pet-title');
-      modal.style.cssText = 'display:flex;position:fixed;inset:0;width:100%;height:100dvh;box-sizing:border-box;z-index:2147483000;background:rgba(15,23,42,0.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(24px,env(safe-area-inset-bottom));';
-      modal.innerHTML = `<div style="width:min(94vw,720px);max-height:calc(100dvh - 44px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;background:#ffffff;color:#0f172a;border:2px solid #059669;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,0.4);padding:clamp(14px,3vw,28px);display:flex;flex-direction:column;gap:12px;box-sizing:border-box;">
+      modal.style.cssText = 'display:flex;position:fixed;inset:0;width:100%;height:100dvh;box-sizing:border-box;z-index:2147483000;background:rgba(15,23,42,0.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(24px,env(safe-area-inset-bottom));';
+      modal.innerHTML = `<div style="width:min(94vw,720px);max-height:calc(100dvh - 44px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;background:#ffffff;color:#0f172a;border:2.5px solid #dc2626;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,0.45);padding:clamp(14px,3vw,26px);display:flex;flex-direction:column;gap:12px;box-sizing:border-box;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <span style="display:inline-flex;align-items:center;gap:6px;background:#065f46;color:#ffffff;padding:4px 10px;border-radius:999px;font-size:0.7rem;font-weight:800;letter-spacing:0.03em;text-transform:uppercase;">${badge}</span>
-          <button type="button" id="wg-pet-close-btn" style="padding:6px 12px;border-radius:9px;border:1.5px solid #64748b;background:#f1f5f9;color:#0f172a;font-size:0.82rem;font-weight:700;cursor:pointer;opacity:1;-webkit-appearance:none;appearance:none;"><svg class="wg-inline-icon wg-icon" data-wg-icon="close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Fermer" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> ${closeLabel}</button>
+          <span style="display:inline-flex;align-items:center;gap:6px;background:#b91c1c;color:#ffffff;padding:4px 10px;border-radius:999px;font-size:0.72rem;font-weight:800;letter-spacing:0.03em;text-transform:uppercase;">${badge}</span>
+          <button type="button" id="wg-pet-close-btn" style="padding:6px 12px;border-radius:9px;border:1.5px solid #64748b;background:#f1f5f9;color:#0f172a;font-size:0.82rem;font-weight:700;cursor:pointer;opacity:1;-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;gap:6px;"><svg class="wg-inline-icon wg-icon" data-wg-icon="close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Fermer" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> ${closeLabel}</button>
         </div>
-        <div style="display:flex;gap:14px;align-items:center;">
-          <div style="width:clamp(56px,14vw,84px);height:clamp(56px,14vw,84px);border-radius:14px;overflow:hidden;border:2px solid #059669;flex-shrink:0;">
-            <img src="/assets/media/william-guindon.webp" alt="William Guindon" width="84" height="84" style="width:100%;height:100%;object-fit:cover;object-position:50% 15%;transform:scale(1.3);transform-origin:50% 20%;">
-          </div>
-          <div style="flex:1;min-width:0;">
-            <h2 id="wg-pet-title" style="margin:0 0 6px;font-size:clamp(1.05rem,2.3vw,1.55rem);line-height:1.22;color:#065f46;">${title}</h2>
-            <p style="margin:0;font-size:clamp(0.84rem,1.8vw,0.95rem);line-height:1.45;color:#1e293b;">${desc}</p>
-          </div>
+        <div style="flex:1;min-width:0;">
+          <h2 id="wg-pet-title" style="margin:0 0 8px;font-size:clamp(1.1rem,2.4vw,1.5rem);line-height:1.22;color:#991b1b;">${title}</h2>
+          <p style="margin:0;font-size:clamp(0.88rem,1.8vw,0.98rem);line-height:1.5;color:#1e293b;">${desc}</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
+          <img src="/assets/media/sediments-2026-12-07-1.jpg" alt="Déversement de sédiments constaté le 7 décembre 2026 (vue 1)" style="width:100%;height:170px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;">
+          <img src="/assets/media/sediments-2026-12-07-2.jpg" alt="Déversement de sédiments constaté le 7 décembre 2026 (vue 2)" style="width:100%;height:170px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;">
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid #e2e8f0;padding-top:10px;flex-shrink:0;">
-          <a id="wg-pet-sign-link" href="${url}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:11px;background:#059669;color:#ffffff;font-weight:800;font-size:0.95rem;text-decoration:none;box-shadow:0 6px 18px rgba(5,150,105,0.3);flex:1 1 auto;text-align:center;">${cta}</a>
+          <a id="wg-pet-sign-link" href="${ctaHref}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:11px;background:#b91c1c;color:#ffffff;font-weight:800;font-size:0.92rem;text-decoration:none;box-shadow:0 6px 18px rgba(185,28,28,0.28);flex:1 1 auto;text-align:center;">${cta}</a>
           <span style="font-size:0.75rem;color:#64748b;">${note}</span>
         </div>
       </div>`;
@@ -5237,8 +5238,8 @@
       const closeBtn = document.getElementById('wg-pet-close-btn');
       const signLink = document.getElementById('wg-pet-sign-link');
       function dismiss() {
-        try { localStorage.setItem('wg_petition_e7834_dismissed', '1'); } catch (_) {}
-        try { document.cookie = 'wg_pet_e7834_ok=1; path=/; max-age=31536000; SameSite=Lax'; } catch (_) {}
+        try { localStorage.setItem('wg_alert_sediments_2026_12_07_dismissed', '1'); } catch (_) {}
+        try { document.cookie = 'wg_alert_sed_20261207=1; path=/; max-age=604800; SameSite=Lax'; } catch (_) {}
         modal.remove();
       }
       closeBtn.addEventListener('click', dismiss);
