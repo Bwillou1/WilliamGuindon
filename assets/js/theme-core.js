@@ -1938,6 +1938,43 @@
       `;
 
       headerSite.parentNode.insertBefore(banner, headerSite);
+
+      // Bandeau d'alerte temporaire 1 semaine (7 -> 14 déc. 2026) — Déversement de sédiments
+      const SEDIMENTS_ALERT_EXPIRES_TS = Date.parse('2026-12-14T23:59:59-05:00');
+      if (Date.now() < SEDIMENTS_ALERT_EXPIRES_TS && !document.getElementById('wg-sediments-top-banner')) {
+        const sedBar = document.createElement('aside');
+        sedBar.id = 'wg-sediments-top-banner';
+        sedBar.className = 'site-deadline-topbar notranslate';
+        sedBar.setAttribute('translate', 'no');
+        sedBar.setAttribute('role', 'alert');
+        sedBar.style.cssText = 'background:#991b1b;color:#ffffff;border-bottom:2px solid #fca5a5;';
+        const sedHref = isEnBanner ? '/en/communiques.html#communique-2026-12-07-sediments' : (isEsBanner ? '/es/communiques.html#communique-2026-12-07-sediments' : '/communiques.html#communique-2026-12-07-sediments');
+        const sedCase = isEnBanner ? 'FIELD ALERT · DEC 7' : (isEsBanner ? 'ALERTA · 7 DIC.' : 'ALERTE TERRAIN · 7 DÉC.');
+        const sedMsg = isEnBanner
+          ? 'Sediment discharge observed — Do not approach · Federal authorities, government &amp; Stablex notified'
+          : (isEsBanner ? 'Vertido de sedimentos — No acercarse · Autoridades federales, gobierno y Stablex notificados'
+            : 'Déversement de sédiments — Ne pas s’approcher · Autorités fédérales, gouvernement et Stablex avisés');
+        const sedCta = isEnBanner ? 'Press Release' : (isEsBanner ? 'Comunicado' : 'Communiqué');
+        sedBar.innerHTML = `
+          <div class="wrap site-deadline-topbar-wrap">
+            <div class="site-deadline-left">
+              <span class="site-deadline-dot" style="background:#fef08a;box-shadow:0 0 0 4px rgba(254,240,138,0.28);" aria-hidden="true"></span>
+              <span class="site-deadline-text" style="color:#ffffff;">
+                <strong class="site-deadline-case" style="color:#fef08a;">${sedCase}</strong>
+                <span class="site-deadline-sep" style="color:#fca5a5;">·</span>
+                <span class="site-deadline-phase" style="color:#ffffff;">${sedMsg}</span>
+              </span>
+            </div>
+            <div class="site-deadline-right">
+              <a href="${sedHref}" class="site-deadline-link" style="color:#fef08a;font-weight:800;">
+                <span>${sedCta}</span>
+                <span class="site-deadline-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        `;
+        headerSite.parentNode.insertBefore(sedBar, banner);
+      }
       updateTimezoneBadges();
       if (typeof updatePrecisionCountdown === 'function') {
         updatePrecisionCountdown();
@@ -5260,22 +5297,9 @@
       if (navigator.webdriver || /bot|crawler|spider|gptbot|chatgpt|claudebot|anthropic|perplexity|googlebot|bingbot|slurp|duckduckbot|yandex|baidu|headless|playwright|puppeteer|lighthouse|curl|wget/i.test(navigator.userAgent || '')) return;
       const p = window.location.pathname || '';
       if (p.includes('viewer.html') || p.includes('lecteur.html') || p.includes('offline.html') || p.includes('dossier-journalistes.html') || p.includes('console-admin.html') || p.includes('admin.html') || p.includes('assistant')) return;
+      if (Date.now() >= Date.parse('2026-12-14T23:59:59-05:00')) return;
       const isEn = p.startsWith('/en/');
       const isEs = p.startsWith('/es/');
-      if (!document.getElementById('wg-sediments-top-banner') && document.body) {
-        const bar = document.createElement('div');
-        bar.id = 'wg-sediments-top-banner';
-        bar.setAttribute('role', 'alert');
-        bar.style.cssText = 'background:#991b1b;color:#ffffff;padding:8px 14px;text-align:center;font-size:0.86rem;font-weight:700;line-height:1.35;border-bottom:2px solid #fca5a5;position:relative;z-index:9999;';
-        const barHref = isEn ? '/en/communiques.html#communique-2026-12-07-sediments' : (isEs ? '/es/communiques.html#communique-2026-12-07-sediments' : '/communiques.html#communique-2026-12-07-sediments');
-        const barTxt = isEn
-          ? 'URGENT ALERT (Dec 7, 2026): Sediment discharge observed — Do not approach the area or water. Federal authorities, government &amp; Stablex notified.'
-          : (isEs ? 'ALERTA URGENTE (7 dic. 2026): Vertido de sedimentos — No acercarse a la zona ni al agua. Autoridades federales, gobierno y Stablex notificados.'
-            : "ALERTE URGENTE (7 déc. 2026) : Déversement de sédiments — Ne pas s'approcher du secteur ni des eaux. Autorités fédérales, gouvernement et Stablex avisés.");
-        const barBtn = isEn ? 'Press Release ↗' : (isEs ? 'Comunicado ↗' : 'Communiqué ↗');
-        bar.innerHTML = `<span>${barTxt}</span> <a href="${barHref}" style="color:#fef08a;text-decoration:underline;margin-left:8px;white-space:nowrap;">${barBtn}</a>`;
-        document.body.prepend(bar);
-      }
       if (localStorage.getItem('wg_alert_sediments_2026_12_07_dismissed') === '1' || document.cookie.includes('wg_alert_sed_20261207=1')) return;
       if (document.getElementById('wg-petition-e7834-modal')) return;
       const badge = isEn
