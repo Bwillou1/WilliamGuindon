@@ -901,6 +901,8 @@ body.dvopen .sheet{box-shadow:none;width:100%;min-height:0;margin:0;page-break-a
 <!-- BRANDKIT:END -->
   <link rel="stylesheet" href="/assets/css/site-icons.css?v=20261207">
   <script src="/assets/js/site-icons.js?v=20261207"></script>
+  <link rel="stylesheet" href="/assets/vendor/videojs/videojs-skin.css">
+  <script src="/assets/vendor/videojs/videojs-player.min.js" defer></script>
 </head>
 <body>
 <div class="app">
@@ -1164,7 +1166,7 @@ body.dvopen .sheet{box-shadow:none;width:100%;min-height:0;margin:0;page-break-a
       s.removeAttribute('tabindex');
       s.removeAttribute('aria-label');
       s.removeAttribute('onclick');
-      s.innerHTML = '<video controls autoplay playsinline preload="metadata" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:10px;background:#000;" poster="assets/media/tourbiere-hero-3d.webp"><source src="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Intervention_Blainville_lac_Fauvel.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la lecture vidéo HTML5 native.</video>';
+      s.innerHTML = '<video-player style="position:absolute;top:0;left:0;width:100%;height:100%;display:block;"><video-skin style="width:100%;height:100%;display:block;border-radius:10px;overflow:hidden;"><video autoplay playsinline preload="metadata" style="width:100%;height:100%;border:0;background:#000;" poster="assets/media/tourbiere-hero-3d.webp"><source src="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Intervention_Blainville_lac_Fauvel.mp4" type="video/mp4"></video></video-skin></video-player>';
     };
   </script>
   <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">

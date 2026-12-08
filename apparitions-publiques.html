@@ -1275,6 +1275,34 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
     <!-- SECTION 1 : CARTES DE COUVERTURE MÉDIATIQUE (STYLE OFFICIEL DU SITE) -->
     <section class="press-grid-layout" id="press-cards-grid" aria-label="Grille des articles et passages médiatiques">
 
+      <!-- ITEM : APPARITION MÉDIATIQUE À VENIR (JANVIER 2027 — CONFIDENTIEL) -->
+      <article class="press-card press-card-upcoming" data-category="press">
+        <div class="press-card-header">
+          <span class="press-logo-link" aria-label="Média à venir (sous embargo)" style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;background:rgba(16,185,129,0.1);color:#065f46;font-size:0.78rem;font-weight:700;border:1px solid rgba(16,185,129,0.28);">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="lock" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Média à venir</span>
+          </span>
+          <div class="press-meta-header">
+            <span class="press-type-pill pill-interview">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="lock" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Sous embargo</span>
+            </span>
+            <span class="press-status-badge"><svg class="wg-inline-icon wg-icon" data-wg-icon="hourglass" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg> À paraître · Janvier 2027</span>
+          </div>
+        </div>
+        <div class="press-card-body">
+          <h2 class="press-headline">
+            Apparition médiatique à venir — Parution en janvier 2027
+          </h2>
+          <p class="press-excerpt">
+            Une nouvelle apparition médiatique consacrée à la Grande Tourbière de Blainville et au dossier SEM-26-003 paraîtra en janvier 2027. Par respect pour l'exclusivité éditoriale du média concerné, aucune information sur le média, le format ou les modalités de diffusion n'est dévoilée avant la parution officielle.
+          </p>
+        </div>
+        <div class="press-card-footer">
+          <span class="press-upcoming-note">Parution prévue : janvier 2027 • Détails sous embargo jusqu'à diffusion</span>
+        </div>
+      </article>
+
       <!-- ITEM : AGENCE SCIENCE-PRESSE (28 OCTOBRE 2026) -->
       <article class="press-card" data-category="press">
         <div class="press-card-header">
@@ -1398,10 +1426,13 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
                   <button type="button" class="wg-dialog-close" aria-label="Fermer le lecteur">Fermer <svg class="wg-inline-icon wg-icon" data-wg-icon="close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
                 </div>
                 <div class="wg-video-player-container">
-                  <video controls playsinline preload="metadata" poster="/assets/media/william-guindon.webp" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;border-radius:8px;">
-                    <source src="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Entrevue_TVBL_William_Guindon_juillet.mp4" type="video/mp4">
-                    Votre navigateur ne prend pas en charge la lecture vidéo HTML5 native.
-                  </video>
+                  <video-player style="position:absolute;inset:0;width:100%;height:100%;display:block;">
+                    <video-skin style="width:100%;height:100%;display:block;border-radius:8px;overflow:hidden;">
+                      <video playsinline preload="metadata" poster="/assets/media/william-guindon.webp" style="width:100%;height:100%;border:0;background:#000;">
+                        <source src="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Entrevue_TVBL_William_Guindon_juillet.mp4" type="video/mp4">
+                      </video>
+                    </video-skin>
+                  </video-player>
                 </div>
                 <div class="wg-dialog-footer" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:8px;border-top:1px solid rgba(148,163,184,.2);font-size:0.86rem;flex-wrap:wrap;gap:8px;">
                   <div style="display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;">
@@ -1463,10 +1494,13 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
                   <button type="button" class="wg-dialog-close" aria-label="Fermer le lecteur">Fermer <svg class="wg-inline-icon wg-icon" data-wg-icon="close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
                 </div>
                 <div class="wg-video-player-container">
-                  <video controls playsinline preload="metadata" poster="/assets/media/grande-tourbiere-couverture.webp" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;border-radius:8px;">
-                    <source src="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Intervention_Blainville_lac_Fauvel.mp4" type="video/mp4">
-                    Votre navigateur ne prend pas en charge la lecture vidéo HTML5 native.
-                  </video>
+                  <video-player style="position:absolute;inset:0;width:100%;height:100%;display:block;">
+                    <video-skin style="width:100%;height:100%;display:block;border-radius:8px;overflow:hidden;">
+                      <video playsinline preload="metadata" poster="/assets/media/grande-tourbiere-couverture.webp" style="width:100%;height:100%;border:0;background:#000;">
+                        <source src="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Intervention_Blainville_lac_Fauvel.mp4" type="video/mp4">
+                      </video>
+                    </video-skin>
+                  </video-player>
                 </div>
                 <div class="wg-dialog-footer" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:8px;border-top:1px solid rgba(148,163,184,.2);font-size:0.86rem;flex-wrap:wrap;gap:8px;">
                   <div style="display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;">
@@ -1895,10 +1929,13 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
                   <button type="button" class="wg-dialog-close" aria-label="Fermer le lecteur">Fermer <svg class="wg-inline-icon wg-icon" data-wg-icon="close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
                 </div>
                 <div class="wg-video-player-container">
-                  <video controls playsinline preload="metadata" poster="/assets/media/grande-tourbiere-lever-soleil.webp" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;border-radius:8px;">
-                    <source src="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Montage_ACTES_HD.mp4" type="video/mp4">
-                    Votre navigateur ne prend pas en charge la lecture vidéo HTML5 native.
-                  </video>
+                  <video-player style="position:absolute;inset:0;width:100%;height:100%;display:block;">
+                    <video-skin style="width:100%;height:100%;display:block;border-radius:8px;overflow:hidden;">
+                      <video playsinline preload="metadata" poster="/assets/media/grande-tourbiere-lever-soleil.webp" style="width:100%;height:100%;border:0;background:#000;">
+                        <source src="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Montage_ACTES_HD.mp4" type="video/mp4">
+                      </video>
+                    </video-skin>
+                  </video-player>
                 </div>
                 <div class="wg-dialog-footer" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:8px;border-top:1px solid rgba(148,163,184,.2);font-size:0.86rem;flex-wrap:wrap;gap:8px;">
                   <div style="display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;">
