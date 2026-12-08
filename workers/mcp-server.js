@@ -1868,10 +1868,78 @@ function renderLiamCardsAppHtml(initialPayload) {
         c4.appendChild(l4); grid.appendChild(c4);
       }
       render(data);
+      function postSize() {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              jsonrpc: '2.0',
+              method: 'ui/notifications/size-changed',
+              params: {
+                width: Math.ceil(document.documentElement.scrollWidth || 600),
+                height: Math.ceil(document.body.scrollHeight || 340)
+              }
+            }, '*');
+          }
+        } catch (_) {}
+      }
+      postSize();
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({
+            jsonrpc: '2.0',
+            id: 'app-init-1',
+            method: 'ui/initialize',
+            params: {
+              appInfo: { name: 'liam-cards', version: '1.0.0' },
+              appCapabilities: {},
+              protocolVersion: '2026-01-26'
+            }
+          }, '*');
+        }
+      } catch (_) {}
       window.addEventListener('message', function (ev) {
         var m = ev && ev.data;
-        if (m && m.method === 'ui/notifications/tool-result' && m.params && m.params.structuredContent) {
+        if (!m || typeof m !== 'object') return;
+        if (m.id === 'app-init-1' && m.result !== undefined) {
+          try {
+            window.parent.postMessage({
+              jsonrpc: '2.0',
+              method: 'ui/notifications/initialized',
+              params: {}
+            }, '*');
+            postSize();
+          } catch (_) {}
+          return;
+        }
+        if (m.method === 'ui/initialize' && m.id !== undefined) {
+          try {
+            window.parent.postMessage({
+              jsonrpc: '2.0',
+              id: m.id,
+              result: {
+                protocolVersion: (m.params && m.params.protocolVersion) || '2026-01-26',
+                appInfo: { name: 'liam-cards', version: '1.0.0' },
+                appCapabilities: {}
+              }
+            }, '*');
+            window.parent.postMessage({
+              jsonrpc: '2.0',
+              method: 'ui/notifications/initialized',
+              params: {}
+            }, '*');
+            postSize();
+          } catch (_) {}
+          return;
+        }
+        if ((m.method === 'ping' || m.method === 'ui/resource-teardown') && m.id !== undefined) {
+          try {
+            window.parent.postMessage({ jsonrpc: '2.0', id: m.id, result: {} }, '*');
+          } catch (_) {}
+          return;
+        }
+        if (m.method === 'ui/notifications/tool-result' && m.params && m.params.structuredContent) {
           render(m.params.structuredContent);
+          postSize();
         }
       });
     })();
