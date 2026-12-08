@@ -880,7 +880,7 @@
           const geojson = await geoRes.json();
 
           const stage = document.createElement('div');
-          stage.className = 'wg-map-stage wg-map-dark';
+          stage.className = 'wg-map-stage';
           const canvas = document.createElement('div');
           canvas.className = 'wg-map-canvas';
           const toolbar = document.createElement('div');
@@ -978,12 +978,12 @@
 
           const btnTheme = document.createElement('button');
           btnTheme.type = 'button';
-          btnTheme.className = 'wg-map-pill active';
-          btnTheme.textContent = 'Thème sombre';
+          btnTheme.className = 'wg-map-pill';
+          btnTheme.textContent = 'Mode sombre';
           btnTheme.onclick = () => {
             const isDark = stage.classList.toggle('wg-map-dark');
             btnTheme.classList.toggle('active', isDark);
-            btnTheme.textContent = isDark ? 'Thème sombre' : 'Plan clair';
+            btnTheme.textContent = isDark ? 'Plan clair' : 'Mode sombre';
           };
           toolbar.appendChild(btnTheme);
 
