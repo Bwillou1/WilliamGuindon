@@ -8,7 +8,7 @@
 [![CI Status](https://img.shields.io/badge/CI-V%C3%A9rification%20Int%C3%A8gre-2ea44f?style=flat-square)](.github/workflows/ci.yml)
 [![AI Ready](https://img.shields.io/badge/AI%20Protocol-llms.txt%20%7C%20WebMCP-8a2be2?style=flat-square)](https://williamguindon.me/llms.txt)
 [![Langues](https://img.shields.io/badge/Langues-FR%20%7C%20EN%20%7C%20ES-555?style=flat-square)](https://williamguindon.me)
-[![Install MCP Server](https://img.shields.io/badge/Install_MCP_Server-william_guindon_mcp-a85507?style=flat-square)](https://install.apicommons.org/?config=eyJuYW1lIjoiV2lsbGlhbSBHdWluZG9uIE1DUCIsImRlc2NyaXB0aW9uIjoiQWNjw6hzIGF1eCBkb3NzaWVycyBlbnZpcm9ubmVtZW50YXV4LCBkb2N1bWVudHMgcHVibGljcyBldCB2w6lyaWZpY2F0aW9ucyBjcnlwdG9ncmFwaGlxdWVzIGRlIFdpbGxpYW0gR3VpbmRvbi4iLCJyZW1vdGUiOnsidHlwZSI6Imh0dHAiLCJ1cmwiOiJodHRwczovL3dpbGxpYW1ndWluZG9uLm1lL21jcCJ9fQ)
+[![Install MCP Server](https://img.shields.io/badge/Install_MCP_Server-william_guindon_mcp-a85507?style=flat-square)](https://wg.s.gy/install-mcp)
 
 [![Add to Cursor](https://img.shields.io/badge/Add_to_Cursor-0b1220?style=flat-square)](https://cursor.com/en/install-mcp?name=william-guindon-mcp&config=eyJ1cmwiOiJodHRwczovL3dpbGxpYW1ndWluZG9uLm1lL21jcCJ9)
 [![Add to VS Code](https://img.shields.io/badge/Add_to_VS_Code-0b1220?style=flat-square)](https://vscode.dev/redirect/mcp/install?name=william-guindon-mcp&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fwilliamguindon.me%2Fmcp%22%7D)
