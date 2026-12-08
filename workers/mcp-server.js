@@ -1264,6 +1264,17 @@ async function callTool(name, args = {}, env = {}) {
                 blog_url: sedBlog ? `${BASE_URL}/blog.html#${sedBlog.id}` : `${BASE_URL}/blog.html#post-2026-12-07-alerte-deversement-sediments`,
                 video_url: "https://drive.google.com/file/d/1EANrPEy9NVAnmsX0zM-2bZDjJ5nYGxyj/view",
                 photos: sedPhotos
+              },
+              {
+                id: "incident-2026-06-18-sediments",
+                date: "2026-06-18",
+                location: "Blainville (Québec)",
+                title: "Déversement de sédiments constaté le 18 juin 2026",
+                url: `${BASE_URL}/deversements.html#incident-2026-06-18-sediments`,
+                photos: [
+                  `${BASE_URL}/assets/media/sediments-2026-06-18-1.jpg`,
+                  `${BASE_URL}/assets/media/sediments-2026-06-18-2.jpg`
+                ]
               }
             ]
           }, null, 2)
@@ -1330,6 +1341,15 @@ async function readResource(uri, env = {}) {
                 notified_authorities: ["ECCC / CNUE-NEEC", "MPO", "Gouvernement du Québec", "Stablex"],
                 photos_credit: "Citoyen de Blainville",
                 video_url: "https://drive.google.com/file/d/1EANrPEy9NVAnmsX0zM-2bZDjJ5nYGxyj/view"
+              },
+              {
+                id: "incident-2026-06-18-sediments",
+                date: "2026-06-18",
+                title: "Déversement de sédiments constaté le 18 juin 2026",
+                photos: [
+                  `${BASE_URL}/assets/media/sediments-2026-06-18-1.jpg`,
+                  `${BASE_URL}/assets/media/sediments-2026-06-18-2.jpg`
+                ]
               }
             ]
           }, null, 2)
