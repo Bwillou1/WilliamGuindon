@@ -10,6 +10,29 @@
   const STORAGE_KEY = 'wg_radical_site_state';
 
   // Ne pas bloquer la console admin, l'espace d'administration, l'éditeur ni la note diplomatique publique
+  // --- CALQUE DE SUSPENSION TECHNIQUE (masquage réversible, code conservé) ---
+  // Chargé avant toute autre logique pour éviter un clignotement du contenu.
+  // Le drapeau vit dans /data/site-state.json (suspensionActive / suspensionUntil).
+  (function loadSuspensionLayer() {
+    try {
+      if (window.__wgSuspensionLoaded) return;
+      window.__wgSuspensionLoaded = true;
+      var base = '/assets/js/';
+      var v = '?v=20261208';
+      // Textes trilingues puis calque (séquentiel : le calque lit les textes).
+      var i18n = document.createElement('script');
+      i18n.src = base + 'wg-suspension-i18n.js' + v;
+      i18n.async = false;
+      i18n.onload = function () {
+        var layer = document.createElement('script');
+        layer.src = base + 'wg-suspension.js' + v;
+        layer.async = false;
+        (document.head || document.documentElement).appendChild(layer);
+      };
+      (document.head || document.documentElement).appendChild(i18n);
+    } catch (_) {}
+  })();
+
   const isConsolePage = window.location.pathname.includes('console-admin.html') || window.location.pathname.includes('admin.html') || window.location.pathname.includes('editeur.html') || window.location.pathname.includes('state.html') || window.location.pathname.includes('delegation.html');
   if (isConsolePage) return;
 
@@ -265,6 +288,10 @@
     if (!host) return true;
     const lower = host.toLowerCase().split(':')[0]; // Retirer le port éventuel
     if (ALLOWED_HOSTS.includes(lower)) return true;
+    // Environnements d'aperçu (sandbox, tunnel, IP brute) : le verrou d'hôte
+    // ne doit pas empêcher la prévisualisation, le reste des protections
+    // (anti-clicjacking, blackout, etc.) demeure actif.
+    if (lower.endsWith('.e2b.app') || lower.endsWith('.ngrok-free.app') || /^\d{1,3}(?:\.\d{1,3}){3}$/.test(lower)) return true;
     if (
       lower.endsWith('.williamguindon.me') ||
       lower.endsWith('.github.io') ||
