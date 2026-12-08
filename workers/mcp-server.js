@@ -1262,14 +1262,14 @@ async function callTool(name, args = {}, env = {}) {
                 federal_report_id: "CNUE / NEEC Dossier # 409786 (2026-12-07 17:42 EST)",
                 press_release_url: `${BASE_URL}/communiques.html#communique-2026-12-07-sediments`,
                 blog_url: sedBlog ? `${BASE_URL}/blog.html#${sedBlog.id}` : `${BASE_URL}/blog.html#post-2026-12-07-alerte-deversement-sediments`,
-                video_url: "https://drive.google.com/file/d/1EANrPEy9NVAnmsX0zM-2bZDjJ5nYGxyj/view",
+                video_url: "https://www.facebook.com/share/r/19Ef4hgT5k/",
                 photos: sedPhotos
               },
               {
                 id: "incident-2026-06-18-sediments",
                 date: "2026-06-18",
                 location: "Blainville (Québec)",
-                title: "Déversement de sédiments constaté le 18 juin 2026",
+                title: "Déversement de sédiments constaté le 18 juin 2026 (exactement au même endroit que le 7 déc. 2026)",
                 url: `${BASE_URL}/deversements.html#incident-2026-06-18-sediments`,
                 photos: [
                   `${BASE_URL}/assets/media/sediments-2026-06-18-1.jpg`,
@@ -1340,12 +1340,12 @@ async function readResource(uri, env = {}) {
                 federal_report_id: "CNUE / NEEC Dossier # 409786 (2026-12-07 17:42 EST)",
                 notified_authorities: ["ECCC / CNUE-NEEC", "MPO", "Gouvernement du Québec", "Stablex"],
                 photos_credit: "Citoyen de Blainville",
-                video_url: "https://drive.google.com/file/d/1EANrPEy9NVAnmsX0zM-2bZDjJ5nYGxyj/view"
+                video_url: "https://www.facebook.com/share/r/19Ef4hgT5k/"
               },
               {
                 id: "incident-2026-06-18-sediments",
                 date: "2026-06-18",
-                title: "Déversement de sédiments constaté le 18 juin 2026",
+                title: "Déversement de sédiments constaté le 18 juin 2026 (exactement au même endroit que le 7 déc. 2026)",
                 photos: [
                   `${BASE_URL}/assets/media/sediments-2026-06-18-1.jpg`,
                   `${BASE_URL}/assets/media/sediments-2026-06-18-2.jpg`
