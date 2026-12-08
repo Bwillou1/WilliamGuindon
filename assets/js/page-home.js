@@ -764,7 +764,7 @@
       btnLoadYt.addEventListener('click', loadYouTubeEmbed);
     }
 
-    // 7. Façade Click-to-Load interactive pour la carte SIG uMap
+    // 7. Carte interactive SIG locale (Leaflet v1.9.4 + /data/sem-26-003-carte.geojson, avec repli uMap)
     const mapFacade = document.getElementById('map-facade');
     const mapPlaceholder = document.getElementById('map-placeholder');
     const btnLoadMap = document.getElementById('btn-load-map');
@@ -772,16 +772,8 @@
     if (mapFacade && mapPlaceholder) {
       const uMapSrc = "https://umap.osm.ch/fr/map/soumission-sem-26-003-grande-tourbiere-de-blainvil_15672?scaleControl=false&miniMap=false&scrollWheelZoom=false&zoomControl=true&editMode=disabled&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=none&captionBar=false&captionMenus=true&locateControl=null#13/45.6872/-73.8545";
 
-      function loadMapIframe() {
+      function loadUmapFallback() {
         if (mapFacade.querySelector('iframe')) return;
-
-        mapPlaceholder.style.opacity = '0.6';
-        mapPlaceholder.style.pointerEvents = 'none';
-        if (btnLoadMap) {
-          btnLoadMap.innerHTML = '<span>Chargement de la carte SIG en cours...</span>';
-          btnLoadMap.style.opacity = '0.8';
-        }
-
         const iframe = document.createElement('iframe');
         iframe.style.cssText = 'width:100%;height:100%;min-height:480px;border:0;display:block;';
         iframe.allowFullscreen = true;
@@ -789,25 +781,253 @@
         iframe.title = "Carte interactive SIG uMap OpenStreetMap — Grande Tourbière de Blainville et Lacs Fauvel (SEM-26-003)";
         iframe.loading = 'eager';
         iframe.src = uMapSrc;
-
-        iframe.onload = () => {
-          if (mapPlaceholder) mapPlaceholder.remove();
-        };
-
+        iframe.onload = () => { if (mapPlaceholder) mapPlaceholder.remove(); };
         mapFacade.appendChild(iframe);
       }
 
-      mapPlaceholder.addEventListener('click', loadMapIframe);
+      function ensureLeafletAssets() {
+        return new Promise((resolve, reject) => {
+          if (window.L && typeof window.L.map === 'function') return resolve(window.L);
+          if (!document.getElementById('wg-leaflet-css')) {
+            const link = document.createElement('link');
+            link.id = 'wg-leaflet-css';
+            link.rel = 'stylesheet';
+            link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+            link.crossOrigin = '';
+            document.head.appendChild(link);
+          }
+          if (!document.getElementById('wg-leaflet-custom-css')) {
+            const st = document.createElement('style');
+            st.id = 'wg-leaflet-custom-css';
+            st.textContent = `
+              .wg-map-stage { position: relative; width: 100%; height: 100%; min-height: 480px; background: #0b1410; }
+              .wg-map-canvas { width: 100%; height: 100%; min-height: 480px; z-index: 1; }
+              .wg-map-dark .leaflet-tile-pane { filter: invert(92%) hue-rotate(180deg) brightness(95%) contrast(92%) saturate(85%); }
+              .wg-map-dark .leaflet-control-attribution { background: rgba(11, 15, 12, 0.78) !important; color: #9eb3a5 !important; }
+              .wg-map-dark .leaflet-control-attribution a { color: #4ade80 !important; }
+              .wg-map-toolbar { position: absolute; top: 12px; left: 54px; right: 12px; z-index: 450; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; pointer-events: none; }
+              .wg-map-toolbar > * { pointer-events: auto; }
+              .wg-map-pill { cursor: pointer; font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(34, 197, 94, 0.38); background: rgba(11, 18, 14, 0.86); color: #f0f4f1; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 4px 14px rgba(0,0,0,0.32); transition: border-color 0.15s ease, transform 0.15s ease; }
+              .wg-map-pill:hover { border-color: #22c55e; transform: translateY(-1px); }
+              .wg-map-pill.active { background: #059669; border-color: #34d399; color: #ffffff; }
+              .wg-map-legend { position: absolute; bottom: 26px; left: 12px; z-index: 450; max-width: min(320px, calc(100% - 24px)); padding: 10px 12px; border-radius: 12px; background: rgba(11, 18, 14, 0.88); color: #f0f4f1; border: 1px solid rgba(255,255,255,0.14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 12px; line-height: 1.4; box-shadow: 0 10px 26px rgba(0,0,0,0.4); }
+              .wg-map-legend-title { font-weight: 800; color: #4ade80; margin-bottom: 4px; font-size: 12px; }
+              .wg-popup-card { min-width: 210px; max-width: 280px; font-family: system-ui, -apple-system, sans-serif; }
+              .wg-popup-badge { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 7px; border-radius: 999px; margin-bottom: 6px; color: #fff; }
+              .wg-popup-title { font-size: 14px; font-weight: 800; margin: 0 0 6px; color: #0f172a; line-height: 1.3; }
+              .wg-popup-desc { font-size: 12.5px; line-height: 1.45; color: #334155; margin: 0; white-space: pre-line; }
+            `;
+            document.head.appendChild(st);
+          }
+          const existing = document.getElementById('wg-leaflet-js');
+          if (existing) {
+            existing.addEventListener('load', () => resolve(window.L));
+            existing.addEventListener('error', reject);
+            return;
+          }
+          const script = document.createElement('script');
+          script.id = 'wg-leaflet-js';
+          script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+          script.crossOrigin = '';
+          script.onload = () => (window.L ? resolve(window.L) : reject(new Error('Leaflet missing')));
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+      }
+
+      function buildPopupDom(props, color) {
+        const wrap = document.createElement('div');
+        wrap.className = 'wg-popup-card';
+        const groupLabel = props.groupe || props.type_felt || props.city || 'SEM-26-003';
+        const badge = document.createElement('span');
+        badge.className = 'wg-popup-badge';
+        badge.style.background = color || '#059669';
+        badge.textContent = String(groupLabel);
+        const title = document.createElement('h4');
+        title.className = 'wg-popup-title';
+        title.textContent = String(props.name || props.title || 'Point d’intérêt SEM-26-003');
+        wrap.append(badge, title);
+        if (props.description) {
+          const desc = document.createElement('p');
+          desc.className = 'wg-popup-desc';
+          desc.textContent = String(props.description);
+          wrap.appendChild(desc);
+        } else if (props.street) {
+          const addr = document.createElement('p');
+          addr.className = 'wg-popup-desc';
+          addr.textContent = [props.housenumber, props.street, props.city, props.state].filter(Boolean).join(', ');
+          wrap.appendChild(addr);
+        }
+        return wrap;
+      }
+
+      async function loadLocalGeoJsonMap() {
+        if (mapFacade.dataset.mapLoaded === '1') return;
+        mapFacade.dataset.mapLoaded = '1';
+
+        mapPlaceholder.style.opacity = '0.75';
+        mapPlaceholder.style.pointerEvents = 'none';
+        if (btnLoadMap) {
+          btnLoadMap.innerHTML = '<span>Chargement de la carte SIG locale...</span>';
+        }
+
+        try {
+          const [L, geoRes] = await Promise.all([
+            ensureLeafletAssets(),
+            fetch('/data/sem-26-003-carte.geojson', { cache: 'default' })
+          ]);
+          if (!geoRes.ok) throw new Error('GeoJSON HTTP ' + geoRes.status);
+          const geojson = await geoRes.json();
+
+          const stage = document.createElement('div');
+          stage.className = 'wg-map-stage wg-map-dark';
+          const canvas = document.createElement('div');
+          canvas.className = 'wg-map-canvas';
+          const toolbar = document.createElement('div');
+          toolbar.className = 'wg-map-toolbar';
+          const legend = document.createElement('div');
+          legend.className = 'wg-map-legend';
+          stage.append(canvas, toolbar, legend);
+          mapFacade.appendChild(stage);
+          if (mapPlaceholder) mapPlaceholder.remove();
+
+          const map = L.map(canvas, {
+            center: [45.6872, -73.8545],
+            zoom: 13,
+            scrollWheelZoom: false
+          });
+
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap (ODbL) · Dossier SEM-26-003'
+          }).addTo(map);
+
+          const groupLayers = new Map();
+          const allFeatures = Array.isArray(geojson.features) ? geojson.features : [];
+
+          function getColor(feature) {
+            const p = feature.properties || {};
+            return p.couleur || (p._umap_options && p._umap_options.color) || '#10b981';
+          }
+
+          function getGroupName(feature) {
+            const p = feature.properties || {};
+            return String(p.groupe || p.type_felt || (feature.geometry && feature.geometry.type === 'Point' ? 'Points clés' : 'Zones & tracés'));
+          }
+
+          allFeatures.forEach((feature) => {
+            const grp = getGroupName(feature);
+            if (!groupLayers.has(grp)) groupLayers.set(grp, []);
+            groupLayers.get(grp).push(feature);
+          });
+
+          const activeGroups = new Set(groupLayers.keys());
+          const geoLayer = L.geoJSON(geojson, {
+            filter: (feature) => activeGroups.has(getGroupName(feature)),
+            style: (feature) => {
+              const color = getColor(feature);
+              const isPoly = feature.geometry && feature.geometry.type === 'Polygon';
+              return {
+                color,
+                weight: isPoly ? 2.5 : 3.5,
+                opacity: 0.95,
+                fillColor: color,
+                fillOpacity: isPoly ? 0.22 : 0.1
+              };
+            },
+            pointToLayer: (feature, latlng) => {
+              const color = getColor(feature);
+              return L.circleMarker(latlng, {
+                radius: 8,
+                fillColor: color,
+                color: '#ffffff',
+                weight: 2,
+                opacity: 1,
+                fillOpacity: 0.92
+              });
+            },
+            onEachFeature: (feature, layer) => {
+              const props = feature.properties || {};
+              const color = getColor(feature);
+              if (props.name) {
+                layer.bindTooltip(String(props.name), { direction: 'top', opacity: 0.94 });
+              }
+              layer.bindPopup(() => buildPopupDom(props, color), { maxWidth: 300 });
+              layer.on('mouseover', () => {
+                if (typeof layer.setStyle === 'function') {
+                  layer.setStyle({ weight: 4, fillOpacity: 0.36 });
+                }
+              });
+              layer.on('mouseout', () => geoLayer.resetStyle(layer));
+            }
+          }).addTo(map);
+
+          function refreshLayer() {
+            geoLayer.clearLayers();
+            const filtered = allFeatures.filter((f) => activeGroups.has(getGroupName(f)));
+            geoLayer.addData({ type: 'FeatureCollection', features: filtered });
+          }
+
+          // Toolbar controls: Center Blainville, Dark/Light theme, Group filters
+          const btnCenter = document.createElement('button');
+          btnCenter.type = 'button';
+          btnCenter.className = 'wg-map-pill';
+          btnCenter.textContent = 'Centrer · Blainville';
+          btnCenter.onclick = () => map.setView([45.6872, -73.8545], 13, { animate: true });
+          toolbar.appendChild(btnCenter);
+
+          const btnTheme = document.createElement('button');
+          btnTheme.type = 'button';
+          btnTheme.className = 'wg-map-pill active';
+          btnTheme.textContent = 'Thème sombre';
+          btnTheme.onclick = () => {
+            const isDark = stage.classList.toggle('wg-map-dark');
+            btnTheme.classList.toggle('active', isDark);
+            btnTheme.textContent = isDark ? 'Thème sombre' : 'Plan clair';
+          };
+          toolbar.appendChild(btnTheme);
+
+          groupLayers.forEach((items, grp) => {
+            const pill = document.createElement('button');
+            pill.type = 'button';
+            pill.className = 'wg-map-pill active';
+            pill.textContent = grp + ' (' + items.length + ')';
+            pill.onclick = () => {
+              if (activeGroups.has(grp)) {
+                if (activeGroups.size > 1) activeGroups.delete(grp);
+              } else {
+                activeGroups.add(grp);
+              }
+              pill.classList.toggle('active', activeGroups.has(grp));
+              refreshLayer();
+            };
+            toolbar.appendChild(pill);
+          });
+
+          const legendTitle = document.createElement('div');
+          legendTitle.className = 'wg-map-legend-title';
+          legendTitle.textContent = 'Carte SIG locale · SEM-26-003 (' + allFeatures.length + ' entités)';
+          const legendSub = document.createElement('div');
+          legendSub.textContent = 'Cliquez sur un point ou une zone pour lire les détails du dossier.';
+          legend.append(legendTitle, legendSub);
+
+          setTimeout(() => map.invalidateSize(), 120);
+        } catch (_) {
+          loadUmapFallback();
+        }
+      }
+
+      mapPlaceholder.addEventListener('click', loadLocalGeoJsonMap);
       if (btnLoadMap) {
         btnLoadMap.addEventListener('click', (e) => {
           e.stopPropagation();
-          loadMapIframe();
+          loadLocalGeoJsonMap();
         });
       }
       mapPlaceholder.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          loadMapIframe();
+          loadLocalGeoJsonMap();
         }
       });
     }
