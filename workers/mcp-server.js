@@ -2,9 +2,10 @@ import { ml_dsa65 } from "@noble/post-quantum/ml-dsa.js";
 
 const BASE_URL = "https://williamguindon.me";
 const PROTOCOL_VERSION = "2025-03-26";
+const SUPPORTED_PROTOCOL_VERSIONS = ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26"];
 const SERVER_INFO = {
   name: "william-guindon-mcp",
-  version: "2.0.0"
+  version: "2.1.0"
 };
 
 const AUTHOR_ISNI = "0000-0005-3171-9103";
@@ -476,7 +477,8 @@ const TOOLS = [
         location: { type: "string", description: "Exact location, street, or sector in Blainville (optional)." },
         reporter_name: { type: "string", description: "Name of the witness (optional)." },
         reporter_contact: { type: "string", description: "Phone or email of the witness (optional)." },
-        lang: { type: "string", enum: ["fr", "en"], description: "Language for the draft email ('fr' or 'en')." }
+        lang: { type: "string", enum: ["fr", "en"], description: "Language for the draft email ('fr' or 'en')." },
+        interactive_mrtr: { type: "boolean", description: "Optional MCP 2026-07-28 MRTR flag: if true and observation is missing, returns InputRequiredResult." }
       },
       additionalProperties: false
     },
@@ -1322,9 +1324,39 @@ async function callTool(name, args = {}, env = {}) {
     }
     case "prepare_spill_report": {
       const lang = args.lang === "en" ? "en" : "fr";
-      const observation = String(args.observation || "").trim() || (lang === "en" ? "[Describe what was observed: sediment discharge, turbid water, odor, etc.]" : "[Décrire ce qui a été observé : déversement de sédiments, eau trouble, odeur, etc.]");
-      const dateTime = String(args.date_time || "").trim() || (lang === "en" ? "[Date and time of observation]" : "[Date et heure de l'observation]");
-      const location = String(args.location || "").trim() || (lang === "en" ? "[Exact location near Stablex / Great Blainville Bog]" : "[Lieu précis près de Stablex / Grande Tourbière de Blainville]");
+      const inputResp = args.inputResponses && typeof args.inputResponses === "object" ? args.inputResponses : {};
+      const rawObs = String(inputResp.observation ?? args.observation ?? "").trim();
+      const rawDateTime = String(inputResp.date_time ?? args.date_time ?? "").trim();
+      const rawLocation = String(inputResp.location ?? args.location ?? "").trim();
+
+      // MCP 2026-07-28 Multi Round-Trip Requests (MRTR) opt-in
+      if (args.interactive_mrtr === true && !rawObs) {
+        return {
+          status: "input_required",
+          inputRequired: {
+            message: lang === "en"
+              ? "Please provide what you observed near Stablex / Great Blainville Bog so we can prepare the report."
+              : "Veuillez préciser ce que vous avez observé près de Stablex / Grande Tourbière de Blainville pour préparer le signalement.",
+            fields: [
+              { name: "observation", type: "string", required: true, description: lang === "en" ? "What was observed" : "Description de l'observation" },
+              { name: "location", type: "string", required: false, description: lang === "en" ? "Exact location" : "Lieu précis" },
+              { name: "date_time", type: "string", required: false, description: lang === "en" ? "Date and time" : "Date et heure" }
+            ]
+          },
+          content: [{
+            type: "text",
+            text: JSON.stringify({
+              status: "input_required",
+              protocol: "MCP-2026-07-28-MRTR",
+              missing: ["observation"]
+            }, null, 2)
+          }]
+        };
+      }
+
+      const observation = rawObs || (lang === "en" ? "[Describe what was observed: sediment discharge, turbid water, odor, etc.]" : "[Décrire ce qui a été observé : déversement de sédiments, eau trouble, odeur, etc.]");
+      const dateTime = rawDateTime || (lang === "en" ? "[Date and time of observation]" : "[Date et heure de l'observation]");
+      const location = rawLocation || (lang === "en" ? "[Exact location near Stablex / Great Blainville Bog]" : "[Lieu précis près de Stablex / Grande Tourbière de Blainville]");
       const reporterName = String(args.reporter_name || "").trim() || (lang === "en" ? "[Full Name]" : "[Prénom Nom]");
       const reporterContact = String(args.reporter_contact || "").trim() || (lang === "en" ? "[Phone / Email]" : "[Téléphone / Courriel]");
 
@@ -1339,6 +1371,7 @@ async function callTool(name, args = {}, env = {}) {
         : `Bonjour,\n\nJe souhaite signaler une observation environnementale à proximité du site Stablex / Grande Tourbière de Blainville (référence : communication citoyenne CCE SEM-26-003 et registre des déversements ${BASE_URL}/deversements.html).\n\n- Date et heure : ${dateTime}\n- Lieu précis : ${location}\n- Observation : ${observation}\n\nMerci de prendre acte de ce signalement et d'évaluer si une inspection immédiate s'impose. Des photos ou vidéos peuvent être jointes au besoin.\n\nCordialement,\n${reporterName}\n${reporterContact}`;
 
       const mailtoUrl = `mailto:${encodeURIComponent(to.join(","))}?cc=${encodeURIComponent(cc.join(","))}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const melccfpFormUrl = "https://www.environnement.gouv.qc.ca/formulaires/Plainte/signalement_validation_p1.asp";
 
       return {
         content: [{
@@ -1349,7 +1382,7 @@ async function callTool(name, args = {}, env = {}) {
               : "Ne vous approchez pas du secteur ni des eaux.",
             official_channels: {
               urgence_environnement_quebec_24_7: "1-866-694-5454",
-              melccfp_online_report_form: "https://www.environnement.gouv.qc.ca/formulaires/Plainte/signalement_validation_p1.asp",
+              melccfp_online_report_form: melccfpFormUrl,
               ville_de_blainville: "450-434-5254",
               cec_sem_unit_email: "sem@cec.org",
               quebec_environment_minister_email: "ministre@environnement.gouv.qc.ca",
@@ -1357,6 +1390,14 @@ async function callTool(name, args = {}, env = {}) {
               probatory_archive_copy: "archive@williamguindon.me",
               spills_registry_url: `${BASE_URL}/deversements.html`,
               action_page_url: `${BASE_URL}/agir.html`
+            },
+            elicitation_url_mode: {
+              mode: "url",
+              message: lang === "en"
+                ? "Complete the official Quebec MELCCFP environmental report form out-of-band without sharing personal details with the AI client."
+                : "Remplissez le formulaire officiel du MELCCFP hors bande sans transmettre vos renseignements personnels au client IA.",
+              url: melccfpFormUrl,
+              mailto_url: mailtoUrl
             },
             email_draft: {
               to,
@@ -1366,8 +1407,8 @@ async function callTool(name, args = {}, env = {}) {
               mailto_url: mailtoUrl
             },
             agent_instructions: lang === "en"
-              ? "1. Share the safety notice first. 2. For an active spill, urge the user to call Urgence Environnement Québec (1-866-694-5454) and/or file via the MELCCFP online form. 3. Show the email_draft to the user and ask for confirmation before sending. If your AI client has an email-sending tool (e.g. Gmail/Outlook), send it upon user confirmation; otherwise provide the mailto_url and copyable text."
-              : "1. Rappeler d'abord la consigne de sécurité. 2. Pour un déversement actif, recommander d'appeler immédiatement Urgence Environnement Québec (1-866-694-5454) et/ou de remplir le formulaire officiel du MELCCFP. 3. Présenter le brouillon (email_draft) à l'utilisateur pour confirmation : si votre client IA possède un outil d'envoi de courriel (ex. Gmail/Outlook), l'envoyer après confirmation ; sinon fournir le lien mailto_url et le texte prêt à copier."
+              ? "1. Share the safety notice first. 2. For an active spill, urge the user to call Urgence Environnement Québec (1-866-694-5454) and/or open the out-of-band MELCCFP form (elicitation_url_mode.url). 3. Show the email_draft to the user and ask for confirmation before sending. If your AI client has an email-sending tool (e.g. Gmail/Outlook), send it upon user confirmation; otherwise provide the mailto_url and copyable text."
+              : "1. Rappeler d'abord la consigne de sécurité. 2. Pour un déversement actif, recommander d'appeler immédiatement Urgence Environnement Québec (1-866-694-5454) et/ou d'ouvrir hors bande le formulaire officiel MELCCFP (elicitation_url_mode.url). 3. Présenter le brouillon (email_draft) à l'utilisateur pour confirmation : si votre client IA possède un outil d'envoi de courriel (ex. Gmail/Outlook), l'envoyer après confirmation ; sinon fournir le lien mailto_url et le texte prêt à copier."
           }, null, 2)
         }]
       };
@@ -1479,21 +1520,32 @@ async function handleJsonRpc(msg, env = {}) {
 
   try {
     switch (method) {
-      case "initialize":
+      case "initialize": {
+        const requestedVer = params && typeof params.protocolVersion === "string" ? params.protocolVersion : PROTOCOL_VERSION;
+        const negotiatedVer = SUPPORTED_PROTOCOL_VERSIONS.includes(requestedVer) ? requestedVer : PROTOCOL_VERSION;
+        const capabilities = {
+          tools: { listChanged: false },
+          resources: { subscribe: true, listChanged: false },
+          prompts: { listChanged: false }
+        };
+        if (negotiatedVer === "2026-07-28") {
+          capabilities.elicitation = { url: {} };
+          capabilities.experimental = {
+            mrtr: { supported: true },
+            subscriptionsListen: { supported: true }
+          };
+        }
         return {
           jsonrpc: "2.0",
           id,
           result: {
-            protocolVersion: PROTOCOL_VERSION,
-            capabilities: {
-              tools: { listChanged: false },
-              resources: { subscribe: false, listChanged: false },
-              prompts: { listChanged: false }
-            },
+            protocolVersion: negotiatedVer,
+            capabilities,
             serverInfo: SERVER_INFO,
-            instructions: `Read-only public MCP v2.0 server for William Guindon's documentary archive (CEC SEM-26-003, Stablex Blainville, Grande Tourbière de Blainville) and e-petition e-7834. License: ${CONTENT_LICENSE} · ISNI: ${AUTHOR_ISNI}.`
+            instructions: `Read-only public MCP server (v2.1, compatible ${negotiatedVer}) for William Guindon's documentary archive (CEC SEM-26-003, Stablex Blainville, Grande Tourbière de Blainville) and e-petition e-7834. License: ${CONTENT_LICENSE} · ISNI: ${AUTHOR_ISNI}.`
           }
         };
+      }
       case "ping":
         return { jsonrpc: "2.0", id, result: {} };
       case "tools/list":
@@ -1503,8 +1555,50 @@ async function handleJsonRpc(msg, env = {}) {
           return { jsonrpc: "2.0", id, error: { code: -32602, message: "Missing tool name" } };
         }
         await recordTelemetry(env, "tool", params.name);
-        const result = await callTool(params.name, params.arguments || {}, env);
+        const toolArgs = Object.assign({}, params.arguments || {});
+        if (params.inputResponses && typeof params.inputResponses === "object") {
+          toolArgs.inputResponses = params.inputResponses;
+        }
+        const result = await callTool(params.name, toolArgs, env);
         return { jsonrpc: "2.0", id, result };
+      }
+      case "resources/subscribe": {
+        const uri = params && typeof params.uri === "string" ? params.uri : "";
+        if (!uri) return { jsonrpc: "2.0", id, error: { code: -32602, message: "Missing resource uri" } };
+        return {
+          jsonrpc: "2.0",
+          id,
+          result: {
+            subscriptionId: `sub-${Date.now().toString(36)}`,
+            uri,
+            status: "subscribed",
+            feedUrl: `${BASE_URL}/feed.xml`,
+            statusUrl: `${BASE_URL}/status.json`
+          }
+        };
+      }
+      case "resources/unsubscribe":
+        return { jsonrpc: "2.0", id, result: { status: "unsubscribed" } };
+      case "subscriptions/listen": {
+        const topics = Array.isArray(params && params.topics) && params.topics.length
+          ? params.topics
+          : ["sem26003://statut-live", "sem26003://deversements", "sem26003://chronologie"];
+        const subscriptionId = `listen-${Date.now().toString(36)}`;
+        return {
+          jsonrpc: "2.0",
+          id,
+          result: {
+            subscriptionId,
+            topics,
+            status: "listening",
+            pollingHintSeconds: 300,
+            endpoints: {
+              rssFeed: `${BASE_URL}/feed.xml`,
+              cecStatus: `${BASE_URL}/status.json`,
+              spillsRegistry: `${BASE_URL}/deversements.html`
+            }
+          }
+        };
       }
       case "resources/list":
         return { jsonrpc: "2.0", id, result: { resources: RESOURCES } };
