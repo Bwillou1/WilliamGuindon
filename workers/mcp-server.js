@@ -80,6 +80,13 @@ const PROMPTS = [
     name: "resume-grand-public",
     description: "Vulgarise le dossier SEM-26-003 et la protection de la Grande Tourbière de Blainville sans jargon juridique.",
     arguments: []
+  },
+  {
+    name: "signaler-incident-stablex",
+    description: "Prépare un signalement citoyen complet (coordonnées officielles, urgence 24/7 et brouillon de courriel prêt à envoyer par l'agent) lorsqu'un témoin observe un déversement ou incident près de Stablex / Grande Tourbière de Blainville.",
+    arguments: [
+      { name: "observation", description: "Ce qui a été observé (ex. eau trouble, déversement de sédiments, odeur, travaux).", required: false }
+    ]
   }
 ];
 
@@ -144,6 +151,21 @@ function getPromptMessages(name, args = {}) {
           }
         ]
       };
+    case "signaler-incident-stablex": {
+      const obs = args.observation ? `Observation rapportée par le témoin : « ${args.observation} ».` : "Demande au témoin ce qu'il a observé (lieu précis, date/heure, nature de l'incident, photos/vidéos éventuelles).";
+      return {
+        description: "Prépare un signalement environnemental avec les coordonnées officielles et un brouillon de courriel prêt à être envoyé par l'IA du témoin.",
+        messages: [
+          {
+            role: "user",
+            content: {
+              type: "text",
+              text: `${EDITORIAL_GUARDRAILS}\n\nUn citoyen souhaite signaler un incident ou déversement constaté près de Stablex / Grande Tourbière de Blainville.\n${obs}\nAppelle immédiatement l'outil \`prepare_spill_report\` pour obtenir les coordonnées officielles vérifiées (Urgence Environnement 1-866-694-5454, formulaire MELCCFP, Ville de Blainville 450-434-5254, CCE sem@cec.org, contact@williamguindon.me et archive@williamguindon.me) et un brouillon de courriel structuré.\nRappelle d'abord la consigne de sécurité (ne pas s'approcher du secteur ni des eaux). Présente ensuite le brouillon à l'utilisateur pour confirmation : si ton client IA dispose d'un outil d'envoi de courriel (ex. Gmail), propose de l'envoyer après sa confirmation ; sinon, fournis-lui le lien mailto et le texte prêt à copier.`
+            }
+          }
+        ]
+      };
+    }
     default:
       return null;
   }
@@ -441,6 +463,23 @@ const TOOLS = [
     name: "get_spills_and_field_incidents",
     description: "Fetch the public registry of documented spills and field incidents (https://williamguindon.me/deversements), including the Dec 7, 2026 sediment discharge, ECCC CNUE/NEEC Report #409786, citizen photos, and safety notice.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "prepare_spill_report",
+    description: "Return verified official emergency contacts (Urgence Environnement Québec 1-866-694-5454, MELCCFP form, Blainville 450-434-5254, CEC sem@cec.org, contact@williamguindon.me, archive@williamguindon.me) and a ready-to-send email draft when a user reports seeing a spill or incident near Stablex / Grande Tourbière de Blainville. AI clients with email tools can present the draft for user confirmation and send it.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        observation: { type: "string", description: "What the witness observed (e.g. sediment discharge, turbid water, odor, unauthorized work)." },
+        date_time: { type: "string", description: "Date and time of observation (optional)." },
+        location: { type: "string", description: "Exact location, street, or sector in Blainville (optional)." },
+        reporter_name: { type: "string", description: "Name of the witness (optional)." },
+        reporter_contact: { type: "string", description: "Phone or email of the witness (optional)." },
+        lang: { type: "string", enum: ["fr", "en"], description: "Language for the draft email ('fr' or 'en')." }
+      },
+      additionalProperties: false
+    },
     annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
   }
 ];
@@ -1277,6 +1316,58 @@ async function callTool(name, args = {}, env = {}) {
                 ]
               }
             ]
+          }, null, 2)
+        }]
+      };
+    }
+    case "prepare_spill_report": {
+      const lang = args.lang === "en" ? "en" : "fr";
+      const observation = String(args.observation || "").trim() || (lang === "en" ? "[Describe what was observed: sediment discharge, turbid water, odor, etc.]" : "[Décrire ce qui a été observé : déversement de sédiments, eau trouble, odeur, etc.]");
+      const dateTime = String(args.date_time || "").trim() || (lang === "en" ? "[Date and time of observation]" : "[Date et heure de l'observation]");
+      const location = String(args.location || "").trim() || (lang === "en" ? "[Exact location near Stablex / Great Blainville Bog]" : "[Lieu précis près de Stablex / Grande Tourbière de Blainville]");
+      const reporterName = String(args.reporter_name || "").trim() || (lang === "en" ? "[Full Name]" : "[Prénom Nom]");
+      const reporterContact = String(args.reporter_contact || "").trim() || (lang === "en" ? "[Phone / Email]" : "[Téléphone / Courriel]");
+
+      const to = ["contact@williamguindon.me"];
+      const cc = ["sem@cec.org", "ministre@environnement.gouv.qc.ca", "archive@williamguindon.me"];
+      const subject = lang === "en"
+        ? `Environmental Incident Report — Stablex / Great Blainville Bog (SEM-26-003)`
+        : `Signalement d'incident environnemental — Stablex / Grande Tourbière de Blainville (SEM-26-003)`;
+
+      const body = lang === "en"
+        ? `Hello,\n\nI am reporting an environmental observation near the Stablex site / Great Blainville Bog (reference: CEC citizen submission SEM-26-003 and spills registry ${BASE_URL}/en/deversements.html).\n\n- Date and time: ${dateTime}\n- Exact location: ${location}\n- Observation: ${observation}\n\nPlease log this report and verify whether immediate inspection is required. Photos or videos can be attached if available.\n\nSincerely,\n${reporterName}\n${reporterContact}`
+        : `Bonjour,\n\nJe souhaite signaler une observation environnementale à proximité du site Stablex / Grande Tourbière de Blainville (référence : communication citoyenne CCE SEM-26-003 et registre des déversements ${BASE_URL}/deversements.html).\n\n- Date et heure : ${dateTime}\n- Lieu précis : ${location}\n- Observation : ${observation}\n\nMerci de prendre acte de ce signalement et d'évaluer si une inspection immédiate s'impose. Des photos ou vidéos peuvent être jointes au besoin.\n\nCordialement,\n${reporterName}\n${reporterContact}`;
+
+      const mailtoUrl = `mailto:${encodeURIComponent(to.join(","))}?cc=${encodeURIComponent(cc.join(","))}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({
+            safety_notice: lang === "en"
+              ? "Do not approach the area or the water."
+              : "Ne vous approchez pas du secteur ni des eaux.",
+            official_channels: {
+              urgence_environnement_quebec_24_7: "1-866-694-5454",
+              melccfp_online_report_form: "https://www.environnement.gouv.qc.ca/formulaires/Plainte/signalement_validation_p1.asp",
+              ville_de_blainville: "450-434-5254",
+              cec_sem_unit_email: "sem@cec.org",
+              quebec_environment_minister_email: "ministre@environnement.gouv.qc.ca",
+              william_guindon_contact: "contact@williamguindon.me",
+              probatory_archive_copy: "archive@williamguindon.me",
+              spills_registry_url: `${BASE_URL}/deversements.html`,
+              action_page_url: `${BASE_URL}/agir.html`
+            },
+            email_draft: {
+              to,
+              cc,
+              subject,
+              body,
+              mailto_url: mailtoUrl
+            },
+            agent_instructions: lang === "en"
+              ? "1. Share the safety notice first. 2. For an active spill, urge the user to call Urgence Environnement Québec (1-866-694-5454) and/or file via the MELCCFP online form. 3. Show the email_draft to the user and ask for confirmation before sending. If your AI client has an email-sending tool (e.g. Gmail/Outlook), send it upon user confirmation; otherwise provide the mailto_url and copyable text."
+              : "1. Rappeler d'abord la consigne de sécurité. 2. Pour un déversement actif, recommander d'appeler immédiatement Urgence Environnement Québec (1-866-694-5454) et/ou de remplir le formulaire officiel du MELCCFP. 3. Présenter le brouillon (email_draft) à l'utilisateur pour confirmation : si votre client IA possède un outil d'envoi de courriel (ex. Gmail/Outlook), l'envoyer après confirmation ; sinon fournir le lien mailto_url et le texte prêt à copier."
           }, null, 2)
         }]
       };
