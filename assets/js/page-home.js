@@ -848,10 +848,17 @@
         title.textContent = String(props.name || props.title || 'Point d’intérêt SEM-26-003');
         wrap.append(badge, title);
         if (props.description) {
-          const desc = document.createElement('p');
-          desc.className = 'wg-popup-desc';
-          desc.textContent = String(props.description);
-          wrap.appendChild(desc);
+          const cleanDesc = String(props.description)
+            .replace(/<br\s*\/?>/gi, '\n')
+            .replace(/<[^>]+>/g, '')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim();
+          if (cleanDesc) {
+            const desc = document.createElement('p');
+            desc.className = 'wg-popup-desc';
+            desc.textContent = cleanDesc;
+            wrap.appendChild(desc);
+          }
         } else if (props.street) {
           const addr = document.createElement('p');
           addr.className = 'wg-popup-desc';
@@ -880,14 +887,12 @@
           const geojson = await geoRes.json();
 
           const stage = document.createElement('div');
-          stage.className = 'wg-map-stage';
+          stage.className = 'wg-map-stage wg-map-dark';
           const canvas = document.createElement('div');
           canvas.className = 'wg-map-canvas';
           const toolbar = document.createElement('div');
           toolbar.className = 'wg-map-toolbar';
-          const legend = document.createElement('div');
-          legend.className = 'wg-map-legend';
-          stage.append(canvas, toolbar, legend);
+          stage.append(canvas, toolbar);
           mapFacade.appendChild(stage);
           if (mapPlaceholder) mapPlaceholder.remove();
 
@@ -968,48 +973,13 @@
             geoLayer.addData({ type: 'FeatureCollection', features: filtered });
           }
 
-          // Toolbar controls: Center Blainville, Dark/Light theme, Group filters
+          // Toolbar control: Center Blainville only
           const btnCenter = document.createElement('button');
           btnCenter.type = 'button';
           btnCenter.className = 'wg-map-pill';
           btnCenter.textContent = 'Centrer · Blainville';
           btnCenter.onclick = () => map.setView([45.6872, -73.8545], 13, { animate: true });
           toolbar.appendChild(btnCenter);
-
-          const btnTheme = document.createElement('button');
-          btnTheme.type = 'button';
-          btnTheme.className = 'wg-map-pill';
-          btnTheme.textContent = 'Mode sombre';
-          btnTheme.onclick = () => {
-            const isDark = stage.classList.toggle('wg-map-dark');
-            btnTheme.classList.toggle('active', isDark);
-            btnTheme.textContent = isDark ? 'Plan clair' : 'Mode sombre';
-          };
-          toolbar.appendChild(btnTheme);
-
-          groupLayers.forEach((items, grp) => {
-            const pill = document.createElement('button');
-            pill.type = 'button';
-            pill.className = 'wg-map-pill active';
-            pill.textContent = grp + ' (' + items.length + ')';
-            pill.onclick = () => {
-              if (activeGroups.has(grp)) {
-                if (activeGroups.size > 1) activeGroups.delete(grp);
-              } else {
-                activeGroups.add(grp);
-              }
-              pill.classList.toggle('active', activeGroups.has(grp));
-              refreshLayer();
-            };
-            toolbar.appendChild(pill);
-          });
-
-          const legendTitle = document.createElement('div');
-          legendTitle.className = 'wg-map-legend-title';
-          legendTitle.textContent = 'Carte SIG locale · SEM-26-003 (' + allFeatures.length + ' entités)';
-          const legendSub = document.createElement('div');
-          legendSub.textContent = 'Cliquez sur un point ou une zone pour lire les détails du dossier.';
-          legend.append(legendTitle, legendSub);
 
           setTimeout(() => map.invalidateSize(), 120);
         } catch (_) {
