@@ -149,7 +149,7 @@ Un code de sortie à zéro n'est pas une réussite quand le contenu est faux.
 5. Ne pas toucher à `data/site-state.json` (66 interrupteurs de sécurité) ni au mécanisme
    d'authentification de `console-admin.html` / `admin.html` sans instruction explicite.
 6. `status.json` est **généré** par `sync-cec.js` : ne jamais l'éditer à la main.
-
+7. Ne jamais créer, modifier, supprimer ou repasser en Draft les GitHub Releases (notamment la release video set le tag videos).
 ---
 
 ## 8. Conventions
