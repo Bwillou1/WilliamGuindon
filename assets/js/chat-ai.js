@@ -12,13 +12,206 @@
   }
 
   // Masquage temporaire et réversible de l'assistant Liam (limite OVHcloud AI Endpoints à 1 req/an).
-  // Passer à false (ou ajouter ?liam=1 dans l'URL pour tester) pour réactiver instantanément.
+  // La bulle IA reste visible pour donner accès au serveur MCP gratuit et aux prompts officiels.
+  // Passer à false (ou ajouter ?liam=1 dans l'URL pour tester) pour réactiver Liam instantanément.
   const LIAM_WIDGET_HIDDEN = true;
   let forceLiamVisible = false;
   try {
     forceLiamVisible = new URLSearchParams(window.location.search).get('liam') === '1';
   } catch (_) {}
   if (LIAM_WIDGET_HIDDEN && !forceLiamVisible) {
+    const p = (window.location.pathname || '').toLowerCase();
+    const htmlLang = (document.documentElement && document.documentElement.lang ? document.documentElement.lang : '').toLowerCase();
+    const lang = (p === '/en' || p.startsWith('/en/') || htmlLang.startsWith('en'))
+      ? 'en'
+      : ((p === '/es' || p.startsWith('/es/') || htmlLang.startsWith('es')) ? 'es' : 'fr');
+
+    const copyByLang = {
+      fr: {
+        fabLabel: 'Serveur MCP gratuit & Prompts IA (Liam en pause)',
+        badge: 'Assistant Liam en pause · MCP actif',
+        title: 'Liam est temporairement en pause — toutes nos excuses',
+        body: 'Notre fournisseur gratuit de modèle IA (OVHcloud AI Endpoints) a réduit son accès anonyme à 1 requête par année. Nous cherchons activement une façon de remettre Liam en ligne. En attendant, vous pouvez utiliser gratuitement notre serveur MCP public et nos prompts officiels dans votre propre IA (Claude, ChatGPT, Cursor, Antigravity).',
+        mcpTitle: 'Serveur MCP public (gratuit, sans clé API)',
+        copyBtn: 'Copier la config MCP',
+        copiedBtn: 'Config copiée !',
+        promptsTitle: 'Prompts & base documentaire IA',
+        spillNote: 'Nouveau dans le MCP : dites à votre IA si vous observez un déversement près de Stablex — l’outil prepare_spill_report prépare les coordonnées officielles et le courriel.',
+        links: [
+          { label: 'Espace IA & MCP', href: '/ai.html' },
+          { label: 'llms.txt', href: '/llms.txt' },
+          { label: 'llms-full.txt', href: '/llms-full.txt' },
+          { label: 'ai.txt', href: '/ai.txt' },
+          { label: 'Déversements', href: '/deversements.html' },
+          { label: 'Registre CCE', href: '/registre-cce-sem26003.html' }
+        ],
+        closeLabel: 'Fermer'
+      },
+      en: {
+        fabLabel: 'Free MCP Server & AI Prompts (Liam paused)',
+        badge: 'Liam Assistant paused · MCP active',
+        title: 'Liam is temporarily paused — our sincere apologies',
+        body: 'Our free AI endpoint provider (OVHcloud AI Endpoints) reduced its anonymous tier to 1 request per year. We are actively looking for a way to bring Liam back online. Meanwhile, you can use our free public MCP server and official prompts in your own AI client (Claude, ChatGPT, Cursor, Antigravity).',
+        mcpTitle: 'Public MCP Server (free, no API key)',
+        copyBtn: 'Copy MCP config',
+        copiedBtn: 'Config copied!',
+        promptsTitle: 'Official AI Prompts & Knowledge Base',
+        spillNote: 'New in MCP: tell your AI if you witness a spill near Stablex — prepare_spill_report provides official emergency contacts and a ready-to-send email draft.',
+        links: [
+          { label: 'AI & MCP Hub', href: '/en/ai.html' },
+          { label: 'llms.txt', href: '/llms.txt' },
+          { label: 'llms-full.txt', href: '/llms-full.txt' },
+          { label: 'ai.txt', href: '/ai.txt' },
+          { label: 'Spills Registry', href: '/en/deversements.html' },
+          { label: 'CEC Registry', href: '/en/registre-cce-sem26003.html' }
+        ],
+        closeLabel: 'Close'
+      },
+      es: {
+        fabLabel: 'Servidor MCP gratuito y Prompts IA (Liam en pausa)',
+        badge: 'Asistente Liam en pausa · MCP activo',
+        title: 'Liam está en pausa temporal — nuestras disculpas',
+        body: 'Nuestro proveedor gratuito de modelos IA (OVHcloud AI Endpoints) redujo su nivel anónimo a 1 solicitud por año. Buscamos activamente una forma de reactivar a Liam. Mientras tanto, puede usar gratis nuestro servidor MCP público y nuestros prompts oficiales en su propia IA (Claude, ChatGPT, Cursor, Antigravity).',
+        mcpTitle: 'Servidor MCP público (gratuito, sin clave API)',
+        copyBtn: 'Copiar config MCP',
+        copiedBtn: '¡Config copiada!',
+        promptsTitle: 'Prompts oficiales y base documental IA',
+        spillNote: 'Nuevo en MCP: informe a su IA si observa un derrame cerca de Stablex — prepare_spill_report entrega los contactos oficiales y un borrador de correo.',
+        links: [
+          { label: 'Espacio IA y MCP', href: '/es/ai.html' },
+          { label: 'llms.txt', href: '/llms.txt' },
+          { label: 'llms-full.txt', href: '/llms-full.txt' },
+          { label: 'ai.txt', href: '/ai.txt' },
+          { label: 'Derrames', href: '/es/deversements.html' },
+          { label: 'Registro CCA', href: '/es/registre-cce-sem26003.html' }
+        ],
+        closeLabel: 'Cerrar'
+      }
+    };
+    const txt = copyByLang[lang] || copyByLang.fr;
+
+    function initMcpBubble() {
+      if (!document.body) return;
+      if (!document.getElementById('wg-mcp-pause-styles')) {
+        const st = document.createElement('style');
+        st.id = 'wg-mcp-pause-styles';
+        st.textContent = `
+          .wg-mcp-modal-overlay { position: fixed; inset: 0; z-index: 100020; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(4, 9, 6, 0.72); backdrop-filter: blur(6px); }
+          .wg-mcp-modal-overlay.active { display: flex; }
+          .wg-mcp-modal-card { width: 100%; max-width: 540px; max-height: 90dvh; overflow-y: auto; border-radius: 18px; padding: 22px; background: var(--bg-card, #111814); color: var(--text, #f0f4f1); border: 1px solid rgba(34, 197, 94, 0.35); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); font-family: system-ui, -apple-system, sans-serif; }
+          .wg-mcp-modal-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+          .wg-mcp-badge { display: inline-block; font-size: 12px; font-weight: 700; color: #22c55e; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35); border-radius: 999px; padding: 4px 10px; }
+          .wg-mcp-close { cursor: pointer; background: transparent; border: 1px solid rgba(148, 163, 184, 0.35); color: inherit; border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 600; }
+          .wg-mcp-title { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.35; }
+          .wg-mcp-body { margin: 0 0 14px; font-size: 0.92rem; line-height: 1.55; opacity: 0.9; }
+          .wg-mcp-label { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #4ade80; margin: 0 0 6px; }
+          .wg-mcp-box { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+          .wg-mcp-url { flex: 1 1 220px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; padding: 9px 11px; border-radius: 10px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(148, 163, 184, 0.25); overflow-x: auto; white-space: nowrap; }
+          .wg-mcp-copy { cursor: pointer; border: 1px solid rgba(34, 197, 94, 0.5); background: rgba(34, 197, 94, 0.16); color: #4ade80; border-radius: 10px; padding: 9px 13px; font-size: 0.85rem; font-weight: 700; }
+          .wg-mcp-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+          .wg-mcp-link { display: inline-flex; align-items: center; padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.32); text-decoration: none; color: inherit; font-size: 0.83rem; font-weight: 600; }
+          .wg-mcp-link:hover { border-color: #22c55e; color: #4ade80; }
+          .wg-mcp-note { margin: 0; font-size: 0.82rem; line-height: 1.45; opacity: 0.82; border-top: 1px solid rgba(148, 163, 184, 0.2); padding-top: 10px; }
+        `;
+        document.head.appendChild(st);
+      }
+
+      let btn = document.querySelector('.floating-ai-btn');
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.className = 'floating-ai-btn';
+        btn.type = 'button';
+        btn.setAttribute('aria-label', txt.fabLabel);
+        btn.setAttribute('title', txt.fabLabel);
+        btn.innerHTML = '<div class="ai-bubble-inner"><svg class="ai-bubble-chat-icon wg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wg-icon="message-circle" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span class="ai-bubble-pulse" aria-hidden="true"></span></div>';
+        document.body.appendChild(btn);
+      }
+
+      const overlay = document.createElement('div');
+      overlay.className = 'wg-mcp-modal-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', txt.title);
+
+      const card = document.createElement('div');
+      card.className = 'wg-mcp-modal-card';
+
+      const top = document.createElement('div');
+      top.className = 'wg-mcp-modal-top';
+      const badge = document.createElement('span');
+      badge.className = 'wg-mcp-badge';
+      badge.textContent = txt.badge;
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'wg-mcp-close';
+      closeBtn.textContent = txt.closeLabel;
+      top.append(badge, closeBtn);
+
+      const h2 = document.createElement('h2');
+      h2.className = 'wg-mcp-title';
+      h2.textContent = txt.title;
+
+      const bodyP = document.createElement('p');
+      bodyP.className = 'wg-mcp-body';
+      bodyP.textContent = txt.body;
+
+      const mcpLbl = document.createElement('div');
+      mcpLbl.className = 'wg-mcp-label';
+      mcpLbl.textContent = txt.mcpTitle;
+
+      const mcpBox = document.createElement('div');
+      mcpBox.className = 'wg-mcp-box';
+      const mcpUrl = document.createElement('code');
+      mcpUrl.className = 'wg-mcp-url';
+      mcpUrl.textContent = 'https://williamguindon.me/mcp';
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'wg-mcp-copy';
+      copyBtn.textContent = txt.copyBtn;
+      mcpBox.append(mcpUrl, copyBtn);
+
+      const promptsLbl = document.createElement('div');
+      promptsLbl.className = 'wg-mcp-label';
+      promptsLbl.textContent = txt.promptsTitle;
+
+      const linksWrap = document.createElement('div');
+      linksWrap.className = 'wg-mcp-links';
+      txt.links.forEach((item) => {
+        const a = document.createElement('a');
+        a.className = 'wg-mcp-link';
+        a.href = item.href;
+        a.textContent = item.label;
+        linksWrap.appendChild(a);
+      });
+
+      const noteP = document.createElement('p');
+      noteP.className = 'wg-mcp-note';
+      noteP.textContent = txt.spillNote;
+
+      card.append(top, h2, bodyP, mcpLbl, mcpBox, promptsLbl, linksWrap, noteP);
+      overlay.appendChild(card);
+      document.body.appendChild(overlay);
+
+      const closeModal = () => overlay.classList.remove('active');
+      btn.addEventListener('click', () => overlay.classList.add('active'));
+      closeBtn.addEventListener('click', closeModal);
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+      copyBtn.addEventListener('click', async () => {
+        const cfg = JSON.stringify({ mcpServers: { 'william-guindon': { type: 'streamable-http', url: 'https://williamguindon.me/mcp' } } }, null, 2);
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(cfg);
+          copyBtn.textContent = txt.copiedBtn;
+          setTimeout(() => { copyBtn.textContent = txt.copyBtn; }, 2200);
+        } catch (_) {}
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initMcpBubble);
+    } else {
+      initMcpBubble();
+    }
     return;
   }
 
