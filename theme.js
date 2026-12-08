@@ -16,7 +16,7 @@
   }
 
   loadScript('/assets/js/theme-core.js?v=20261203-v152');
-  loadScript('/assets/js/chat-ai.js?v=20261208-mcp-short');
+  loadScript('/assets/js/chat-ai.js?v=20261208-mcp-onsite');
   loadScript('/assets/js/anticapture.js?v=20260925-v5');
   loadScript('/assets/js/wg-blackbox.js?v=20261117-v5');
 
