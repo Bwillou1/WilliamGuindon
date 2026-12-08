@@ -1510,16 +1510,18 @@ async function readResource(uri, env = {}) {
       return { contents: [{ uri, mimeType: "text/plain", text: await fetchText("/llms.txt", env, CACHE_TTL_SECONDS) }] };
     case "ui://sem26003/liam-cards-v2.html":
     case "ui://sem26003/liam-cards.html": {
-      const [status, e7834] = await Promise.all([
+      const [status, e7834, cardsCss, cardsJs] = await Promise.all([
         fetchJsonCached("/status.json", env, CACHE_TTL_SECONDS).catch(() => null),
-        fetchE7834Data(env).catch(() => null)
+        fetchE7834Data(env).catch(() => null),
+        fetchText("/assets/css/liam-cards.css", env, CACHE_TTL_SECONDS).catch(() => ""),
+        fetchText("/assets/js/liam-cards.js", env, CACHE_TTL_SECONDS).catch(() => "")
       ]);
       const payload = buildLiamCardsPayload(status, e7834, "all");
       return {
         contents: [{
           uri,
           mimeType: "text/html;profile=mcp-app",
-          text: renderLiamCardsAppHtml(payload),
+          text: renderLiamCardsAppHtml(payload, cardsCss, cardsJs),
           _meta: {
             ui: {
               prefersBorder: false,
@@ -1793,90 +1795,80 @@ function buildLiamCardsPayload(status, e7834, focus = "all") {
   };
 }
 
-function renderLiamCardsAppHtml(initialPayload) {
+function renderLiamCardsAppHtml(initialPayload, cardsCss = "", cardsJs = "") {
   const safeJson = JSON.stringify(initialPayload).replace(/</g, "\\u003c");
+  const safeCss = String(cardsCss || "").replace(/<\/style>/gi, "<\\/style>");
+  const safeJs = String(cardsJs || "").replace(/<\/script>/gi, "<\\/script>");
   return `<!doctype html>
-<html lang="fr">
+<html lang="fr" class="dark">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Cartes Liam · SEM-26-003</title>
 <style>
-  :root { color-scheme: dark light; --bg:#0b0f0c; --card:#121a15; --line:#24352b; --text:#f0f4f1; --muted:#9eb3a5; --accent:#22c55e; --warn:#f59e0b; }
-  @media (prefers-color-scheme: light) { :root { --bg:#f8faf9; --card:#ffffff; --line:#d9e5dd; --text:#102116; --muted:#476352; --accent:#15803d; --warn:#b45309; } }
+  :root {
+    color-scheme: dark light;
+    --bg: #0b0f0c;
+    --bg-card: #121a15;
+    --card: #121a15;
+    --line: #24352b;
+    --text: #f0f4f1;
+    --text-color: #f0f4f1;
+    --text-muted: #9eb3a5;
+    --muted: #9eb3a5;
+    --accent: #22c55e;
+    --accent-color: #22c55e;
+    --warn: #f59e0b;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f8faf9;
+      --bg-card: #ffffff;
+      --card: #ffffff;
+      --line: #d9e5dd;
+      --text: #102116;
+      --text-color: #102116;
+      --text-muted: #476352;
+      --muted: #476352;
+      --accent: #15803d;
+      --accent-color: #15803d;
+      --warn: #b45309;
+    }
+  }
   * { box-sizing: border-box; }
-  body { margin:0; padding:14px; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); }
-  .head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
-  .title { font-size:15px; font-weight:800; margin:0; }
-  .badge { font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(34,197,94,0.14); color:var(--accent); border:1px solid rgba(34,197,94,0.35); }
-  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:10px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:6px; }
-  .card.highlight { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
-  .card.warn { border-color:rgba(245,158,11,0.55); }
-  .k { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--accent); }
-  .warn .k { color:var(--warn); }
-  .v { font-size:13px; line-height:1.45; }
-  .big { font-size:22px; font-weight:800; color:var(--accent); }
-  .links { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
-  a.btn { display:inline-block; font-size:12px; font-weight:600; color:var(--text); text-decoration:none; padding:5px 9px; border-radius:8px; border:1px solid var(--line); }
-  a.btn:hover { border-color:var(--accent); color:var(--accent); }
+  body { margin: 0; padding: 14px; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+  .app-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .app-title { font-size: 15px; font-weight: 800; margin: 0; }
+  .app-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .app-lang-btn, .app-pill { cursor: pointer; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-card); color: var(--text); }
+  .app-lang-btn.active, .app-pill.active { border-color: var(--accent); color: var(--accent); background: rgba(34, 197, 94, 0.14); }
+  .app-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .app-fallback-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .app-fallback-k { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+  .app-fallback-v { font-size: 13px; line-height: 1.45; }
+  a.btn { display: inline-block; font-size: 12px; font-weight: 600; color: var(--text); text-decoration: none; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--line); }
 </style>
+<style>${safeCss}</style>
 </head>
 <body>
-  <div class="head">
-    <h1 class="title">Cartes Liam · Dossier CCE SEM-26-003</h1>
-    <span class="badge">MCP App · Données en direct</span>
+  <div class="app-head">
+    <h1 class="app-title">Cartes Liam · Dossier CCE SEM-26-003</h1>
+    <div class="app-controls">
+      <button type="button" class="app-lang-btn active" data-lang="fr">FR</button>
+      <button type="button" class="app-lang-btn" data-lang="en">EN</button>
+      <button type="button" class="app-lang-btn" data-lang="es">ES</button>
+    </div>
   </div>
-  <div id="grid" class="grid"></div>
+  <div id="pills" class="app-pills"></div>
+  <div id="grid" class="app-grid"></div>
+  <script>${safeJs}</script>
   <script>
     (function () {
       var data = ${safeJson};
-      function el(tag, cls, text) {
-        var n = document.createElement(tag);
-        if (cls) n.className = cls;
-        if (text !== undefined) n.textContent = text;
-        return n;
-      }
-      function render(d) {
-        var grid = document.getElementById('grid');
-        if (!grid || !d) return;
-        grid.innerHTML = '';
-        var f = d.focus || 'all';
+      var currentLang = 'fr';
+      var activeFilter = 'all';
 
-        var c1 = el('section', 'card' + (f === 'cec' ? ' highlight' : ''));
-        c1.append(el('div', 'k', 'Statut CCE · ' + (d.cec && d.cec.dossier || 'SEM-26-003')));
-        c1.append(el('div', 'v', (d.cec && d.cec.summary) || ''));
-        var l1 = el('div', 'links');
-        var a1 = el('a', 'btn', 'Registre CCE'); a1.href = d.cec.url; a1.target = '_blank'; a1.rel = 'noopener noreferrer';
-        l1.appendChild(a1); c1.appendChild(l1); grid.appendChild(c1);
-
-        var c2 = el('section', 'card' + (f === 'e7834' ? ' highlight' : ''));
-        c2.append(el('div', 'k', 'Pétition parlementaire e-7834'));
-        var sig = d.petition_e7834 && d.petition_e7834.signatures !== null ? (d.petition_e7834.signatures + ' signatures') : 'Compteur en direct';
-        c2.append(el('div', 'big', sig));
-        c2.append(el('div', 'v', 'Ouverte jusqu’au 31 mars 2027'));
-        var l2 = el('div', 'links');
-        var a2 = el('a', 'btn', 'Page e-7834'); a2.href = d.petition_e7834.url; a2.target = '_blank'; a2.rel = 'noopener noreferrer';
-        l2.appendChild(a2); c2.appendChild(l2); grid.appendChild(c2);
-
-        var c3 = el('section', 'card warn' + (f === 'deversements' ? ' highlight' : ''));
-        c3.append(el('div', 'k', 'Déversements & Sécurité'));
-        c3.append(el('div', 'v', d.spills.latest_incident));
-        c3.append(el('div', 'v', 'Consigne : ' + d.spills.safety_notice + ' · Urgence : ' + d.spills.emergency_phone));
-        var l3 = el('div', 'links');
-        var a3 = el('a', 'btn', 'Registre déversements'); a3.href = d.spills.registry_url; a3.target = '_blank'; a3.rel = 'noopener noreferrer';
-        l3.appendChild(a3); c3.appendChild(l3); grid.appendChild(c3);
-
-        var c4 = el('section', 'card' + (f === 'pieces' ? ' highlight' : ''));
-        c4.append(el('div', 'k', 'Pièces probatoires PDF'));
-        var l4 = el('div', 'links');
-        (d.pieces || []).forEach(function (p) {
-          var a = el('a', 'btn', p.label); a.href = p.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-          l4.appendChild(a);
-        });
-        c4.appendChild(l4); grid.appendChild(c4);
-      }
-      render(data);
       function postSize() {
         try {
           if (window.parent && window.parent !== window) {
@@ -1884,14 +1876,94 @@ function renderLiamCardsAppHtml(initialPayload) {
               jsonrpc: '2.0',
               method: 'ui/notifications/size-changed',
               params: {
-                width: Math.ceil(document.documentElement.scrollWidth || 600),
-                height: Math.ceil(document.body.scrollHeight || 340)
+                width: Math.ceil(document.documentElement.scrollWidth || 680),
+                height: Math.ceil(document.body.scrollHeight || 480)
               }
             }, '*');
           }
         } catch (_) {}
       }
-      postSize();
+
+      function normalizeLinks(root) {
+        if (!root) return;
+        root.querySelectorAll('a[href]').forEach(function (a) {
+          var href = a.getAttribute('href') || '';
+          if (href.startsWith('/') && !href.startsWith('//')) {
+            a.setAttribute('href', 'https://williamguindon.me' + href);
+          } else if (href && !href.startsWith('http') && !href.startsWith('mailto:') && !href.startsWith('#')) {
+            a.setAttribute('href', 'https://williamguindon.me/' + href);
+          }
+          if (!href.startsWith('mailto:') && !href.startsWith('#')) {
+            a.setAttribute('target', '_blank');
+            a.setAttribute('rel', 'noopener noreferrer');
+          }
+        });
+      }
+
+      function renderCards() {
+        var grid = document.getElementById('grid');
+        var pills = document.getElementById('pills');
+        if (!grid || !pills) return;
+
+        var api = window.WGLiamCards;
+        if (api && Array.isArray(api.ids) && typeof api.render === 'function') {
+          pills.innerHTML = '';
+          var allBtn = document.createElement('button');
+          allBtn.type = 'button';
+          allBtn.className = 'app-pill' + (activeFilter === 'all' ? ' active' : '');
+          allBtn.textContent = (currentLang === 'en' ? 'All (' : (currentLang === 'es' ? 'Todas (' : 'Toutes (')) + api.ids.length + ')';
+          allBtn.onclick = function () { activeFilter = 'all'; renderCards(); };
+          pills.appendChild(allBtn);
+
+          api.ids.forEach(function (id) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'app-pill' + (activeFilter === id ? ' active' : '');
+            b.textContent = '/' + id;
+            b.onclick = function () { activeFilter = id; renderCards(); };
+            pills.appendChild(b);
+          });
+
+          var idsToShow = activeFilter === 'all' ? api.ids : [activeFilter];
+          grid.innerHTML = idsToShow.map(function (id) {
+            return '<div class="app-card-slot">' + api.render(id, currentLang, 0) + '</div>';
+          }).join('');
+
+          if (typeof api.hydrate === 'function') {
+            try { api.hydrate(grid); } catch (_) {}
+          }
+          normalizeLinks(grid);
+          postSize();
+          return;
+        }
+
+        // Repli minimal si WGLiamCards n'a pas pu être chargé
+        grid.innerHTML = '';
+        var c = document.createElement('section');
+        c.className = 'app-fallback-card';
+        var k = document.createElement('div');
+        k.className = 'app-fallback-k';
+        k.textContent = 'SEM-26-003 · CCE';
+        var v = document.createElement('div');
+        v.className = 'app-fallback-v';
+        v.textContent = (data && data.cec && data.cec.summary) || '';
+        c.append(k, v);
+        grid.appendChild(c);
+        postSize();
+      }
+
+      document.querySelectorAll('.app-lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentLang = btn.getAttribute('data-lang') || 'fr';
+          document.querySelectorAll('.app-lang-btn').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          renderCards();
+        });
+      });
+
+      renderCards();
+
       window.addEventListener('message', function (ev) {
         var m = ev && ev.data;
         if (!m || typeof m !== 'object') return;
@@ -1933,8 +2005,11 @@ function renderLiamCardsAppHtml(initialPayload) {
           return;
         }
         if (m.method === 'ui/notifications/tool-result' && m.params && m.params.structuredContent) {
-          render(m.params.structuredContent);
-          postSize();
+          data = m.params.structuredContent;
+          if (data.focus && data.focus !== 'all' && window.WGLiamCards && window.WGLiamCards.ids.indexOf(data.focus) !== -1) {
+            activeFilter = data.focus;
+          }
+          renderCards();
         }
       });
       try {
