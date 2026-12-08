@@ -212,7 +212,7 @@
       const isMediaPlayingInCarousel = () => {
         if (!carouselWrapper) return false;
         if (isTouching) return true;
-        if (carouselWrapper.querySelector('spotify-audio')) return true;
+        if (carouselWrapper.querySelector('spotify-audio, .cbc-spotify-embed')) return true;
         const medias = carouselWrapper.querySelectorAll('video, audio');
         for (let i = 0; i < medias.length; i++) {
           if (!medias[i].paused && !medias[i].ended) return true;
