@@ -462,7 +462,13 @@ const TOOLS = [
   },
   {
     name: "get_spills_and_field_incidents",
-    description: "Fetch the public registry of documented spills and field incidents (https://williamguindon.me/deversements), including the Dec 7, 2026 sediment discharge, ECCC CNUE/NEEC Report #409786, citizen photos, and safety notice.",
+    description: "Fetch the public registry of documented spills and field incidents (https://williamguindon.me/deversements), including the Dec 7, 2026 sediment discharge (ECCC CNUE/NEEC #409786), Apr 14, 2026 Urgence-Environnement #301886321 (Locke Head Creek), Mar–Apr 2026 Lake Fauvel fish mortality, Aug 21, 2025 >1,300 L spill (Bureau Veritas 17/17 metals), Feb 11, 2013 fire, May 23, 2012 nitric acid leak, FCSI 06875001 (Camp Bouchard), and BAPE 1992–2023 chronology.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_watershed_lab_results",
+    description: "Fetch verified WaterShed Monitoring laboratory and hydrogeological results (Dr. Sonja Behmel, Oct–Nov 2025 station FS-STB-2 and June 10, 2026 ICP-MS Université de Montréal), Dec 2023 citizen sampling (320x CVAC cadmium), Aug 21, 2025 Bureau Veritas (17/17 metals), and Stablex's stated counter-position.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
@@ -1346,6 +1352,15 @@ async function callTool(name, args = {}, env = {}) {
                 photos: sedPhotos
               },
               {
+                id: "incident-2026-07-02-nuit",
+                date: "2026-07-02",
+                location: "Blainville (Québec)",
+                title: "Photographie nocturne du 2 juillet 2026",
+                url: `${BASE_URL}/deversements.html#incident-2026-07-02-nuit`,
+                video_url: "https://www.facebook.com/share/r/19Ef4hgT5k/",
+                photos: [`${BASE_URL}/assets/media/deversement-2026-07-02-nuit.png`]
+              },
+              {
                 id: "incident-2026-06-18-sediments",
                 date: "2026-06-18",
                 location: "Blainville (Québec)",
@@ -1355,7 +1370,115 @@ async function callTool(name, args = {}, env = {}) {
                   `${BASE_URL}/assets/media/sediments-2026-06-18-1.jpg`,
                   `${BASE_URL}/assets/media/sediments-2026-06-18-2.jpg`
                 ]
+              },
+              {
+                id: "incident-2026-04-14-urgence-env",
+                date: "2026-04-14",
+                location: "755, boulevard Industriel, Blainville (Québec) — Ruisseau Locke Head",
+                title: "Déversement de produits pétroliers — Huile hydraulique (Urgence-Environnement #301886321, Catégorie 1)",
+                url: `${BASE_URL}/deversements.html#incident-2026-04-14-urgence-env`,
+                photos: [`${BASE_URL}/assets/media/urgence-env-2026-04-14-301886321.jpg`]
+              },
+              {
+                id: "incident-2026-03-13-lac-fauvel",
+                date: "2026-03-13 / 2026-04-15",
+                location: "Lac Fauvel, Blainville (Québec)",
+                title: "Épisode de mortalité piscicole au lac Fauvel (cyprinidés, centrarchidés, grands brochets)",
+                factual_notice: "La cause de la mortalité n'est pas établie par ces éléments. Il ne faut donc pas attribuer automatiquement ces décès à Stablex.",
+                url: `${BASE_URL}/deversements.html#incident-2026-03-13-lac-fauvel`,
+                photos: [`${BASE_URL}/assets/media/mortalite-poissons-lac-fauvel-2026.jpg`]
+              },
+              {
+                id: "incident-2025-08-21-deversement",
+                date: "2025-08-21",
+                location: "Blainville (Québec)",
+                title: "Déversement rapporté de plus de 1 300 litres — Analyses Bureau Veritas : 17 métaux détectés sur 17 recherchés",
+                url: `${BASE_URL}/deversements.html#incident-2025-08-21-deversement`,
+                photos: [
+                  `${BASE_URL}/assets/media/deversement-camion-stablex-2025.jpg`,
+                  `${BASE_URL}/assets/media/deversement-police-stablex-radio-canada.jpg`
+                ]
+              },
+              {
+                id: "incident-2013-02-11-incendie",
+                date: "2013-02-11",
+                location: "Blainville (Québec)",
+                title: "Incendie impliquant des matières dangereuses et des métaux lourds",
+                source_url: "https://ici.radio-canada.ca/article/info/1800784/blainville-incendie-stablex-environnement-matieres-dangereuses",
+                url: `${BASE_URL}/deversements.html#incident-2013-02-11-incendie`
+              },
+              {
+                id: "incident-2012-05-23-acide-nitrique",
+                date: "2012-05-23",
+                location: "Blainville (Québec)",
+                title: "Fuite d'acide nitrique — Fumée jaunâtre",
+                url: `${BASE_URL}/deversements.html#incident-2012-05-23-acide-nitrique`,
+                photos: [`${BASE_URL}/assets/media/fuite-acide-nitrique-2012-05-23.jpg`]
               }
+            ],
+            federal_contaminated_site: {
+              id: "06875001",
+              name: "Camp Bouchard, ancien dépôt de munitions",
+              reporting_organization: "Défense nationale",
+              site_status: "Actif",
+              classification: "Priorité d'intervention faible",
+              property_number: "06875",
+              url: `${BASE_URL}/deversements.html#site-fcsi-06875001-camp-bouchard`
+            },
+            bape_historical_chronology: {
+              period: "1992-2023",
+              recorded_events_count: 115,
+              source_url: "https://voute.bape.gouv.qc.ca/dl/?id=00000438139",
+              url: `${BASE_URL}/deversements.html#chronologie-bape-1992-2023`
+            },
+            watershed_lab_tool: "get_watershed_lab_results"
+          }, null, 2)
+        }]
+      };
+    }
+    case "get_watershed_lab_results": {
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({
+            laboratory_and_lead: "WaterShed Monitoring — Dre Sonja Behmel (limnologue, spécialiste des eaux)",
+            campaigns: [
+              {
+                id: "watershed-2025-oct-nov",
+                period: "Octobre–Novembre 2025",
+                station: "FS-STB-2",
+                water_cadmium_mg_l: 0.0014,
+                water_cadmium_cvac_ratio: "4,7× le critère de protection de la vie aquatique (CVAC)",
+                sediments_cadmium_cer_ratio: "Jusqu'à 57,6× le critère d'effet rare (CER)",
+                notes: "Campagne scientifique standardisée documentant une contamination récurrente et persistante au cadmium dans le milieu récepteur de la cellule n° 6."
+              },
+              {
+                id: "watershed-2026-06-10-icpms",
+                date: "2026-06-10",
+                laboratory: "Université de Montréal (analyses ICP-MS)",
+                exhibit_refs: ["Pièce F01", "Pièce F02", "LP-6 à LP-10"],
+                metals_documented: ["cadmium", "zinc", "cuivre", "arsenic", "chrome"],
+                hydrogeology_finding: "L'étude de terrain de WaterShed Monitoring (juin 2026) invalide l'hypothèse d'un socle d'argile marine imperméable : les lixiviats circulent le long de failles sableuses perméables vers les zones humides réceptrices, le ruisseau Locke Head, les lacs Fauvel et le réseau tributaire de la rivière des Mille Îles (facteur de dilution > 243)."
+              }
+            ],
+            related_independent_analyses: [
+              {
+                id: "citizen-sampling-2023-12",
+                date: "Décembre 2023",
+                finding: "Concentrations de cadmium dans les fossés de drainage ceinturant le site jusqu'à 320× les critères provinciaux de protection de la vie aquatique (CVAC)."
+              },
+              {
+                id: "bureau-veritas-2025-08-21",
+                date: "2025-08-21",
+                finding: "Déversement rapporté de plus de 1 300 litres ; analyses Bureau Veritas : 17 métaux détectés sur 17 recherchés."
+              }
+            ],
+            stablex_position: "Stablex conteste toute fuite, soutient respecter ses autorisations ministérielles, attribue ces métaux à un bruit de fond géologique naturel et cite ses campagnes d'échantillonnage ministérielles publiées en février 2026.",
+            sources: [
+              `${BASE_URL}/contamination.html`,
+              `${BASE_URL}/stablex.html`,
+              `${BASE_URL}/deversements.html`,
+              `${BASE_URL}/assets/docs/26-3-rsub_fr_redacted.pdf`
             ]
           }, null, 2)
         }]
