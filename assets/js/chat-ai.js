@@ -11,6 +11,17 @@
     return;
   }
 
+  // Masquage temporaire et réversible de l'assistant Liam (limite OVHcloud AI Endpoints à 1 req/an).
+  // Passer à false (ou ajouter ?liam=1 dans l'URL pour tester) pour réactiver instantanément.
+  const LIAM_WIDGET_HIDDEN = true;
+  let forceLiamVisible = false;
+  try {
+    forceLiamVisible = new URLSearchParams(window.location.search).get('liam') === '1';
+  } catch (_) {}
+  if (LIAM_WIDGET_HIDDEN && !forceLiamVisible) {
+    return;
+  }
+
   // Chargement préventif de DOMPurify pour assainissement XSS absolu des réponses IA
   if (typeof window.DOMPurify === 'undefined' && !document.querySelector('script[src*="purify.min.js"]')) {
     const pScript = document.createElement('script');
