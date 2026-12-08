@@ -1549,7 +1549,7 @@ async function handleJsonRpc(msg, env = {}) {
       case "ping":
         return { jsonrpc: "2.0", id, result: {} };
       case "tools/list":
-        return { jsonrpc: "2.0", id, result: { tools: TOOLS } };
+        return { jsonrpc: "2.0", id, result: { tools: TOOLS, ttlMs: 3600000, cacheScope: "public" } };
       case "tools/call": {
         if (!params || typeof params.name !== "string") {
           return { jsonrpc: "2.0", id, error: { code: -32602, message: "Missing tool name" } };
@@ -1580,16 +1580,30 @@ async function handleJsonRpc(msg, env = {}) {
       case "resources/unsubscribe":
         return { jsonrpc: "2.0", id, result: { status: "unsubscribed" } };
       case "subscriptions/listen": {
-        const topics = Array.isArray(params && params.topics) && params.topics.length
-          ? params.topics
-          : ["sem26003://statut-live", "sem26003://deversements", "sem26003://chronologie"];
+        const notifications = params && params.notifications && typeof params.notifications === "object"
+          ? params.notifications
+          : {};
+        const resourceSubs = Array.isArray(notifications.resourceSubscriptions) && notifications.resourceSubscriptions.length
+          ? notifications.resourceSubscriptions
+          : (Array.isArray(params && params.topics) && params.topics.length
+            ? params.topics
+            : ["sem26003://statut-live", "sem26003://deversements", "sem26003://chronologie"]);
         const subscriptionId = `listen-${Date.now().toString(36)}`;
         return {
           jsonrpc: "2.0",
           id,
           result: {
             subscriptionId,
-            topics,
+            acknowledged: true,
+            notifications: {
+              toolsListChanged: Boolean(notifications.toolsListChanged),
+              promptsListChanged: Boolean(notifications.promptsListChanged),
+              resourcesListChanged: Boolean(notifications.resourcesListChanged),
+              resourceSubscriptions: resourceSubs
+            },
+            _meta: {
+              "io.modelcontextprotocol/subscriptionId": subscriptionId
+            },
             status: "listening",
             pollingHintSeconds: 300,
             endpoints: {
@@ -1601,9 +1615,9 @@ async function handleJsonRpc(msg, env = {}) {
         };
       }
       case "resources/list":
-        return { jsonrpc: "2.0", id, result: { resources: RESOURCES } };
+        return { jsonrpc: "2.0", id, result: { resources: RESOURCES, ttlMs: 3600000, cacheScope: "public" } };
       case "resources/templates/list":
-        return { jsonrpc: "2.0", id, result: { resourceTemplates: RESOURCE_TEMPLATES } };
+        return { jsonrpc: "2.0", id, result: { resourceTemplates: RESOURCE_TEMPLATES, ttlMs: 3600000, cacheScope: "public" } };
       case "resources/read": {
         if (!params || typeof params.uri !== "string") {
           return { jsonrpc: "2.0", id, error: { code: -32602, message: "Missing resource uri" } };
@@ -1611,10 +1625,10 @@ async function handleJsonRpc(msg, env = {}) {
         await recordTelemetry(env, "resource", params.uri);
         const res = await readResource(params.uri, env);
         if (!res) return { jsonrpc: "2.0", id, error: { code: -32002, message: `Resource not found: ${params.uri}` } };
-        return { jsonrpc: "2.0", id, result: res };
+        return { jsonrpc: "2.0", id, result: Object.assign({ ttlMs: CACHE_TTL_SECONDS * 1000, cacheScope: "public" }, res) };
       }
       case "prompts/list":
-        return { jsonrpc: "2.0", id, result: { prompts: PROMPTS } };
+        return { jsonrpc: "2.0", id, result: { prompts: PROMPTS, ttlMs: 3600000, cacheScope: "public" } };
       case "prompts/get": {
         if (!params || typeof params.name !== "string") {
           return { jsonrpc: "2.0", id, error: { code: -32602, message: "Missing prompt name" } };
