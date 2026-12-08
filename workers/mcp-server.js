@@ -501,8 +501,8 @@ const TOOLS = [
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     _meta: {
-      ui: { resourceUri: "ui://sem26003/liam-cards.html" },
-      "ui/resourceUri": "ui://sem26003/liam-cards.html",
+      ui: { resourceUri: "ui://sem26003/liam-cards-v2.html" },
+      "ui/resourceUri": "ui://sem26003/liam-cards-v2.html",
       "com.google.antigravity/ui": {
         entrypoints: [{ type: "aux_pane", title: "Cartes Liam · SEM-26-003" }]
       }
@@ -512,7 +512,7 @@ const TOOLS = [
 
 const RESOURCES = [
   {
-    uri: "ui://sem26003/liam-cards.html",
+    uri: "ui://sem26003/liam-cards-v2.html",
     name: "Cartes interactives Liam (MCP App)",
     description: "Interface visuelle interactive des cartes Liam : statut CCE SEM-26-003, pétition e-7834, déversements et pièces PDF.",
     mimeType: "text/html;profile=mcp-app",
@@ -1508,6 +1508,7 @@ async function readResource(uri, env = {}) {
       return { contents: [{ uri, mimeType: "application/json", text: JSON.stringify(await fetchE7834Data(env), null, 2) }] };
     case "williamguindon://llms":
       return { contents: [{ uri, mimeType: "text/plain", text: await fetchText("/llms.txt", env, CACHE_TTL_SECONDS) }] };
+    case "ui://sem26003/liam-cards-v2.html":
     case "ui://sem26003/liam-cards.html": {
       const [status, e7834] = await Promise.all([
         fetchJsonCached("/status.json", env, CACHE_TTL_SECONDS).catch(() => null),
@@ -1723,7 +1724,15 @@ async function handleJsonRpc(msg, env = {}) {
         await recordTelemetry(env, "resource", params.uri);
         const res = await readResource(params.uri, env);
         if (!res) return { jsonrpc: "2.0", id, error: { code: -32002, message: `Resource not found: ${params.uri}` } };
-        return { jsonrpc: "2.0", id, result: Object.assign({ ttlMs: CACHE_TTL_SECONDS * 1000, cacheScope: "public" }, res) };
+        const isUiResource = params.uri.startsWith("ui://");
+        return {
+          jsonrpc: "2.0",
+          id,
+          result: Object.assign({
+            ttlMs: isUiResource ? 0 : CACHE_TTL_SECONDS * 1000,
+            cacheScope: "public"
+          }, res)
+        };
       }
       case "prompts/list":
         return { jsonrpc: "2.0", id, result: { prompts: PROMPTS, ttlMs: 3600000, cacheScope: "public" } };
@@ -1883,24 +1892,10 @@ function renderLiamCardsAppHtml(initialPayload) {
         } catch (_) {}
       }
       postSize();
-      try {
-        if (window.parent && window.parent !== window) {
-          window.parent.postMessage({
-            jsonrpc: '2.0',
-            id: 'app-init-1',
-            method: 'ui/initialize',
-            params: {
-              appInfo: { name: 'liam-cards', version: '1.0.0' },
-              appCapabilities: {},
-              protocolVersion: '2026-01-26'
-            }
-          }, '*');
-        }
-      } catch (_) {}
       window.addEventListener('message', function (ev) {
         var m = ev && ev.data;
         if (!m || typeof m !== 'object') return;
-        if (m.id === 'app-init-1' && m.result !== undefined) {
+        if (m.id === 1 && m.result !== undefined) {
           try {
             window.parent.postMessage({
               jsonrpc: '2.0',
@@ -1942,6 +1937,20 @@ function renderLiamCardsAppHtml(initialPayload) {
           postSize();
         }
       });
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({
+            jsonrpc: '2.0',
+            id: 1,
+            method: 'ui/initialize',
+            params: {
+              appInfo: { name: 'liam-cards', version: '1.0.0' },
+              appCapabilities: {},
+              protocolVersion: '2026-01-26'
+            }
+          }, '*');
+        }
+      } catch (_) {}
     })();
   </script>
 </body>
