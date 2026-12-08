@@ -764,27 +764,12 @@
       btnLoadYt.addEventListener('click', loadYouTubeEmbed);
     }
 
-    // 7. Carte interactive SIG locale (Leaflet v1.9.4 + /data/sem-26-003-carte.geojson, avec repli uMap)
+    // 7. Carte interactive SIG locale (Leaflet v1.9.4 + /data/sem-26-003-carte.geojson, chargement automatique au défilement + plein écran)
     const mapFacade = document.getElementById('map-facade');
     const mapPlaceholder = document.getElementById('map-placeholder');
     const btnLoadMap = document.getElementById('btn-load-map');
 
     if (mapFacade && mapPlaceholder) {
-      const uMapSrc = "https://umap.osm.ch/fr/map/soumission-sem-26-003-grande-tourbiere-de-blainvil_15672?scaleControl=false&miniMap=false&scrollWheelZoom=false&zoomControl=true&editMode=disabled&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=none&captionBar=false&captionMenus=true&locateControl=null#13/45.6872/-73.8545";
-
-      function loadUmapFallback() {
-        if (mapFacade.querySelector('iframe')) return;
-        const iframe = document.createElement('iframe');
-        iframe.style.cssText = 'width:100%;height:100%;min-height:480px;border:0;display:block;';
-        iframe.allowFullscreen = true;
-        iframe.setAttribute('allow', 'geolocation');
-        iframe.title = "Carte interactive SIG uMap OpenStreetMap — Grande Tourbière de Blainville et Lacs Fauvel (SEM-26-003)";
-        iframe.loading = 'eager';
-        iframe.src = uMapSrc;
-        iframe.onload = () => { if (mapPlaceholder) mapPlaceholder.remove(); };
-        mapFacade.appendChild(iframe);
-      }
-
       function ensureLeafletAssets() {
         return new Promise((resolve, reject) => {
           if (window.L && typeof window.L.map === 'function') return resolve(window.L);
@@ -801,6 +786,7 @@
             st.id = 'wg-leaflet-custom-css';
             st.textContent = `
               .wg-map-stage { position: relative; width: 100%; height: 100%; min-height: 480px; background: #0b1410; }
+              .wg-map-stage.wg-map-fullscreen { position: fixed !important; inset: 0 !important; z-index: 99999 !important; width: 100vw !important; height: 100dvh !important; border-radius: 0 !important; }
               .wg-map-canvas { width: 100%; height: 100%; min-height: 480px; z-index: 1; }
               .wg-map-dark .leaflet-tile-pane { filter: invert(92%) hue-rotate(180deg) brightness(95%) contrast(92%) saturate(85%); }
               .wg-map-dark .leaflet-control-attribution { background: rgba(11, 15, 12, 0.78) !important; color: #9eb3a5 !important; }
@@ -973,7 +959,7 @@
             geoLayer.addData({ type: 'FeatureCollection', features: filtered });
           }
 
-          // Toolbar control: Center Blainville only
+          // Toolbar controls: Center Blainville + Fullscreen
           const btnCenter = document.createElement('button');
           btnCenter.type = 'button';
           btnCenter.className = 'wg-map-pill';
@@ -981,10 +967,55 @@
           btnCenter.onclick = () => map.setView([45.6872, -73.8545], 13, { animate: true });
           toolbar.appendChild(btnCenter);
 
+          const btnFs = document.createElement('button');
+          btnFs.type = 'button';
+          btnFs.className = 'wg-map-pill';
+          btnFs.textContent = 'Plein écran';
+          function syncFsLabel() {
+            const isFs = Boolean(document.fullscreenElement === stage || stage.classList.contains('wg-map-fullscreen'));
+            btnFs.classList.toggle('active', isFs);
+            btnFs.textContent = isFs ? 'Quitter plein écran' : 'Plein écran';
+            setTimeout(() => map.invalidateSize(), 120);
+          }
+          btnFs.onclick = async () => {
+            if (document.fullscreenElement === stage) {
+              try { await document.exitFullscreen(); } catch (_) {}
+              stage.classList.remove('wg-map-fullscreen');
+              syncFsLabel();
+              return;
+            }
+            if (stage.classList.contains('wg-map-fullscreen')) {
+              stage.classList.remove('wg-map-fullscreen');
+              syncFsLabel();
+              return;
+            }
+            if (typeof stage.requestFullscreen === 'function') {
+              try {
+                await stage.requestFullscreen();
+                syncFsLabel();
+                return;
+              } catch (_) {}
+            }
+            stage.classList.add('wg-map-fullscreen');
+            syncFsLabel();
+          };
+          document.addEventListener('fullscreenchange', syncFsLabel);
+          toolbar.appendChild(btnFs);
+
           setTimeout(() => map.invalidateSize(), 120);
-        } catch (_) {
-          loadUmapFallback();
-        }
+        } catch (_) {}
+      }
+
+      if ('IntersectionObserver' in window) {
+        const mapObserver = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            mapObserver.disconnect();
+            loadLocalGeoJsonMap();
+          }
+        }, { rootMargin: '400px 0px' });
+        mapObserver.observe(mapFacade);
+      } else {
+        loadLocalGeoJsonMap();
       }
 
       mapPlaceholder.addEventListener('click', loadLocalGeoJsonMap);
