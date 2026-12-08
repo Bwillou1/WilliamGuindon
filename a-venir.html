@@ -1069,6 +1069,98 @@
           scroll-behavior: auto !important;
         }
       }
+
+      /* Liam Pause + MCP Alternative Card */
+      .liam-alt-card {
+        width: 100%;
+        max-width: 640px;
+        margin-top: 20px;
+        padding: 18px 20px;
+        border-radius: 16px;
+        background: var(--bg-surface);
+        border: 1px solid var(--line-strong);
+        text-align: left;
+        backdrop-filter: blur(14px);
+      }
+
+      .liam-alt-heading {
+        font-family: var(--font-display);
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--accent-deep);
+        margin: 0 0 8px 0;
+      }
+
+      .liam-alt-desc {
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: var(--text-muted);
+        margin: 0 0 14px 0;
+      }
+
+      .liam-mcp-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+
+      .liam-mcp-code {
+        flex: 1 1 260px;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--text);
+        background: rgba(0, 0, 0, 0.38);
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        padding: 9px 12px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .liam-mcp-copy-btn {
+        cursor: pointer;
+        border: 1px solid rgba(34, 197, 94, 0.45);
+        background: var(--accent-wash);
+        color: var(--accent-deep);
+        font-family: var(--font-body);
+        font-size: 0.84rem;
+        font-weight: 600;
+        padding: 9px 14px;
+        border-radius: 10px;
+        transition: background 0.2s ease, border-color 0.2s ease;
+      }
+
+      .liam-mcp-copy-btn:hover {
+        background: rgba(34, 197, 94, 0.22);
+        border-color: var(--accent);
+      }
+
+      .liam-alt-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .liam-alt-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.83rem;
+        font-weight: 500;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        padding: 6px 12px;
+        transition: border-color 0.2s ease, color 0.2s ease;
+      }
+
+      .liam-alt-link:hover {
+        border-color: var(--accent);
+        color: var(--accent-deep);
+      }
     </style>
     <link rel="stylesheet" href="/assets/css/site-icons.css?v=20261207" />
     <script src="/assets/js/site-icons.js?v=20261207"></script>
@@ -1263,6 +1355,26 @@
               <svg class="icon-14 arrow-icon wg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wg-icon="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
             </a>
           </div>
+
+          <!-- Liam Pause + Free MCP & Documentary Links -->
+          <section id="liam-alt-card" class="liam-alt-card hidden" data-ui-interactive="true" aria-labelledby="liam-alt-heading">
+            <h2 id="liam-alt-heading" class="liam-alt-heading">Accès gratuit par MCP et base documentaire</h2>
+            <p id="liam-alt-desc" class="liam-alt-desc">
+              Connectez gratuitement votre propre IA (Claude, ChatGPT, Cursor, Antigravity) au serveur MCP public ou consultez les fichiers et registres officiels :
+            </p>
+            <div class="liam-mcp-row">
+              <code id="liam-mcp-endpoint" class="liam-mcp-code">https://williamguindon.me/mcp</code>
+              <button id="liam-copy-mcp-btn" type="button" class="liam-mcp-copy-btn">Copier la config MCP</button>
+            </div>
+            <div class="liam-alt-links">
+              <a class="liam-alt-link" href="/ai.html" id="liam-link-ai">Espace IA &amp; Base documentaire</a>
+              <a class="liam-alt-link" href="/llms.txt">llms.txt</a>
+              <a class="liam-alt-link" href="/llms-full.txt">llms-full.txt</a>
+              <a class="liam-alt-link" href="/ai.txt">ai.txt</a>
+              <a class="liam-alt-link" href="/registre-cce-sem26003.html" id="liam-link-registre">Registre CCE SEM-26-003</a>
+              <a class="liam-alt-link" href="/deversements.html" id="liam-link-deversements">Registre des déversements</a>
+            </div>
+          </section>
         </div>
       </main>
 
@@ -1331,6 +1443,26 @@
               </button>
             </div>
           </div>
+
+          <!-- Liam Pause + Free MCP & Documentary Links -->
+          <section id="liam-alt-card" class="liam-alt-card hidden" data-ui-interactive="true" aria-labelledby="liam-alt-heading">
+            <h2 id="liam-alt-heading" class="liam-alt-heading">Accès gratuit par MCP et base documentaire</h2>
+            <p id="liam-alt-desc" class="liam-alt-desc">
+              Connectez gratuitement votre propre IA (Claude, ChatGPT, Cursor, Antigravity) au serveur MCP public ou consultez les fichiers et registres officiels :
+            </p>
+            <div class="liam-mcp-row">
+              <code id="liam-mcp-endpoint" class="liam-mcp-code">https://williamguindon.me/mcp</code>
+              <button id="liam-copy-mcp-btn" type="button" class="liam-mcp-copy-btn">Copier la config MCP</button>
+            </div>
+            <div class="liam-alt-links">
+              <a class="liam-alt-link" href="/ai.html" id="liam-link-ai">Espace IA &amp; Base documentaire</a>
+              <a class="liam-alt-link" href="/llms.txt">llms.txt</a>
+              <a class="liam-alt-link" href="/llms-full.txt">llms-full.txt</a>
+              <a class="liam-alt-link" href="/ai.txt">ai.txt</a>
+              <a class="liam-alt-link" href="/registre-cce-sem26003.html" id="liam-link-registre">Registre CCE SEM-26-003</a>
+              <a class="liam-alt-link" href="/deversements.html" id="liam-link-deversements">Registre des déversements</a>
+            </div>
+          </section>
         </div>
 
         <!-- Collapse Button -->
@@ -1380,6 +1512,26 @@
               </button>
             </div>
           </div>
+
+          <!-- Liam Pause + Free MCP & Documentary Links -->
+          <section id="liam-alt-card" class="liam-alt-card hidden" data-ui-interactive="true" aria-labelledby="liam-alt-heading">
+            <h2 id="liam-alt-heading" class="liam-alt-heading">Accès gratuit par MCP et base documentaire</h2>
+            <p id="liam-alt-desc" class="liam-alt-desc">
+              Connectez gratuitement votre propre IA (Claude, ChatGPT, Cursor, Antigravity) au serveur MCP public ou consultez les fichiers et registres officiels :
+            </p>
+            <div class="liam-mcp-row">
+              <code id="liam-mcp-endpoint" class="liam-mcp-code">https://williamguindon.me/mcp</code>
+              <button id="liam-copy-mcp-btn" type="button" class="liam-mcp-copy-btn">Copier la config MCP</button>
+            </div>
+            <div class="liam-alt-links">
+              <a class="liam-alt-link" href="/ai.html" id="liam-link-ai">Espace IA &amp; Base documentaire</a>
+              <a class="liam-alt-link" href="/llms.txt">llms.txt</a>
+              <a class="liam-alt-link" href="/llms-full.txt">llms-full.txt</a>
+              <a class="liam-alt-link" href="/ai.txt">ai.txt</a>
+              <a class="liam-alt-link" href="/registre-cce-sem26003.html" id="liam-link-registre">Registre CCE SEM-26-003</a>
+              <a class="liam-alt-link" href="/deversements.html" id="liam-link-deversements">Registre des déversements</a>
+            </div>
+          </section>
         </div>
       </div>
     </div>
@@ -1426,6 +1578,23 @@
                 'Cette nouvelle section de williamguindon.me est en cours d’assemblage et ouvrira officiellement très bientôt.',
               statusDetail: 'Assemblage et validation en cours',
             },
+            liam: {
+              label: 'Assistant Liam',
+              kickerType: 'Assistant IA en pause',
+              title: 'Liam est temporairement en pause — toutes nos excuses.',
+              subtitle:
+                'Notre fournisseur gratuit de modèle IA (OVHcloud AI Endpoints) a réduit son accès anonyme à une seule requête par année. Nous cherchons activement une solution fiable pour remettre Liam en ligne. En attendant, le reste du site, le serveur MCP gratuit et tous les documents officiels restent 100 % accessibles.',
+              statusDetail: 'Recherche d’une solution alternative en cours · MCP public actif',
+            },
+          },
+          liamAlt: {
+            heading: 'Accès gratuit par MCP et base documentaire',
+            desc: 'Connectez gratuitement votre propre assistant IA (Claude, ChatGPT, Cursor, Antigravity) au serveur MCP public ou consultez directement les sources officielles :',
+            copyBtn: 'Copier la config MCP',
+            copiedBtn: 'Config MCP copiée',
+            linkAi: 'Espace IA & Base documentaire',
+            linkRegistre: 'Registre CCE SEM-26-003',
+            linkDeversements: 'Registre des déversements',
           },
           status: {
             primaryLabel: 'Publication imminente',
@@ -1492,6 +1661,23 @@
                 'This new section of williamguindon.me is currently being assembled and will open officially very soon.',
               statusDetail: 'Assembly and review underway',
             },
+            liam: {
+              label: 'Liam Assistant',
+              kickerType: 'AI Assistant paused',
+              title: 'Liam is temporarily paused — our sincere apologies.',
+              subtitle:
+                'Our free AI endpoint provider (OVHcloud AI Endpoints) reduced its anonymous tier to a single request per year. We are actively looking for a reliable solution to bring Liam back online. Meanwhile, the entire site, our free public MCP server, and all official records remain 100% available.',
+              statusDetail: 'Exploring a replacement solution · Public MCP server active',
+            },
+          },
+          liamAlt: {
+            heading: 'Free MCP server & documentary links',
+            desc: 'Connect your own AI client (Claude, ChatGPT, Cursor, Antigravity) to our free public MCP server or browse the official records directly:',
+            copyBtn: 'Copy MCP config',
+            copiedBtn: 'MCP config copied',
+            linkAi: 'AI Hub & Knowledge Base',
+            linkRegistre: 'CEC Registry SEM-26-003',
+            linkDeversements: 'Spills & Incidents Registry',
           },
           status: {
             primaryLabel: 'Publishing soon',
@@ -1558,6 +1744,23 @@
                 'Esta nueva sección de williamguindon.me está en desarrollo y abrirá oficialmente muy pronto.',
               statusDetail: 'Ensamblaje y revisión en curso',
             },
+            liam: {
+              label: 'Asistente Liam',
+              kickerType: 'Asistente IA en pausa',
+              title: 'Liam está en pausa temporal — nuestras disculpas.',
+              subtitle:
+                'Nuestro proveedor gratuito de modelos IA (OVHcloud AI Endpoints) redujo su nivel anónimo a una sola solicitud por año. Estamos buscando activamente una solución confiable para reactivar a Liam. Mientras tanto, todo el sitio, el servidor MCP gratuito y los documentos oficiales siguen 100 % disponibles.',
+              statusDetail: 'Buscando alternativa confiable · Servidor MCP público activo',
+            },
+          },
+          liamAlt: {
+            heading: 'Acceso gratuito vía MCP y base documental',
+            desc: 'Conecta gratis tu propio asistente IA (Claude, ChatGPT, Cursor, Antigravity) al servidor MCP público o consulta directamente los archivos oficiales:',
+            copyBtn: 'Copiar config MCP',
+            copiedBtn: 'Config MCP copiada',
+            linkAi: 'Espacio IA y Base documental',
+            linkRegistre: 'Registro CCA SEM-26-003',
+            linkDeversements: 'Registro de derrames',
           },
           status: {
             primaryLabel: 'Publicación inminente',
@@ -1602,6 +1805,8 @@
           '<svg class="icon-16 wg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-wg-icon="film" focusable="false" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg>',
         page:
           '<svg class="icon-16 wg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-wg-icon="globe" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>',
+        liam:
+          '<svg class="icon-16 wg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-wg-icon="message-square" focusable="false" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
       };
 
       const COPY_ICON_14 =
@@ -1612,7 +1817,7 @@
       // =========================================================================
       // 2. URL Configuration & Application State
       // =========================================================================
-      const VALID_MODES = new Set(['document', 'video', 'page']);
+      const VALID_MODES = new Set(['document', 'video', 'page', 'liam']);
       const VALID_LANGS = new Set(['fr', 'en', 'es']);
       const VALID_CAMERAS = new Set(['horizon', 'aerial', 'orbit']);
 
@@ -1710,6 +1915,13 @@
         dockElevationValue: document.getElementById('dock-elevation-value'),
         toggleCustomizerBtn: document.getElementById('toggle-customizer-btn'),
         customizeBtnLabel: document.getElementById('customize-btn-label'),
+        liamAltCard: document.getElementById('liam-alt-card'),
+        liamAltHeading: document.getElementById('liam-alt-heading'),
+        liamAltDesc: document.getElementById('liam-alt-desc'),
+        liamCopyMcpBtn: document.getElementById('liam-copy-mcp-btn'),
+        liamLinkAi: document.getElementById('liam-link-ai'),
+        liamLinkRegistre: document.getElementById('liam-link-registre'),
+        liamLinkDeversements: document.getElementById('liam-link-deversements'),
       };
 
       function renderUI() {
@@ -1753,6 +1965,22 @@
         (window.WGIcons ? window.WGIcons.setLabel(dom.copyEmailFeedback, t.contact.copiedEmail) : dom.copyEmailFeedback.textContent = t.contact.copiedEmail);
         dom.copyEmailFeedback.classList.toggle('hidden', !state.emailCopied);
         (window.WGIcons ? window.WGIcons.setLabel(dom.facebookLabel, t.contact.facebookLabel) : dom.facebookLabel.textContent = t.contact.facebookLabel);
+
+        // Liam Alternative MCP Card
+        if (dom.liamAltCard) {
+          const isLiamMode = state.mode === 'liam';
+          dom.liamAltCard.classList.toggle('hidden', !isLiamMode);
+          if (t.liamAlt) {
+            dom.liamAltHeading.textContent = t.liamAlt.heading;
+            dom.liamAltDesc.textContent = t.liamAlt.desc;
+            if (!dom.liamCopyMcpBtn.dataset.copied) {
+              dom.liamCopyMcpBtn.textContent = t.liamAlt.copyBtn;
+            }
+            dom.liamLinkAi.textContent = t.liamAlt.linkAi;
+            dom.liamLinkRegistre.textContent = t.liamAlt.linkRegistre;
+            dom.liamLinkDeversements.textContent = t.liamAlt.linkDeversements;
+          }
+        }
 
         // Main Padding & Control Dock Visibility
         dom.mainStage.classList.toggle('dock-open', !state.cinemaMode);
@@ -1843,6 +2071,29 @@
           renderUI();
         }, 2200);
       });
+
+      if (dom.liamCopyMcpBtn) {
+        let mcpCopyTimer = null;
+        dom.liamCopyMcpBtn.addEventListener('click', async () => {
+          const mcpJson = JSON.stringify({
+            mcpServers: {
+              'william-guindon': {
+                type: 'streamable-http',
+                url: 'https://williamguindon.me/mcp',
+              },
+            },
+          }, null, 2);
+          await copyText(mcpJson);
+          const t = TRANSLATIONS[state.lang] || TRANSLATIONS.fr;
+          dom.liamCopyMcpBtn.dataset.copied = '1';
+          dom.liamCopyMcpBtn.textContent = t.liamAlt ? t.liamAlt.copiedBtn : 'Config MCP copiée';
+          window.clearTimeout(mcpCopyTimer);
+          mcpCopyTimer = window.setTimeout(() => {
+            delete dom.liamCopyMcpBtn.dataset.copied;
+            renderUI();
+          }, 2200);
+        });
+      }
 
       dom.hideControlsBtn.addEventListener('click', () => {
         state.customizerOpen = false;
