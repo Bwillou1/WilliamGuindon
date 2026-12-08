@@ -25,8 +25,8 @@ const EDITORIAL_GUARDRAILS = [
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version",
-  "Access-Control-Expose-Headers": "Mcp-Session-Id, X-Content-License, X-Author-ISNI, X-Source-Manifest-SHA256"
+  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version, Mcp-Method, Mcp-Name",
+  "Access-Control-Expose-Headers": "Mcp-Session-Id, Mcp-Protocol-Version, X-Content-License, X-Author-ISNI, X-Source-Manifest-SHA256"
 };
 
 let cachedManifestHash = null;
@@ -1520,6 +1520,30 @@ async function handleJsonRpc(msg, env = {}) {
 
   try {
     switch (method) {
+      case "server/discover":
+        return {
+          jsonrpc: "2.0",
+          id,
+          result: {
+            resultType: "complete",
+            supportedVersions: SUPPORTED_PROTOCOL_VERSIONS,
+            capabilities: {
+              tools: { listChanged: false },
+              resources: { subscribe: true, listChanged: false },
+              prompts: { listChanged: false },
+              elicitation: { url: {} },
+              experimental: {
+                mrtr: { supported: true },
+                subscriptionsListen: { supported: true }
+              }
+            },
+            ttlMs: 3600000,
+            cacheScope: "public",
+            _meta: {
+              "io.modelcontextprotocol/serverInfo": SERVER_INFO
+            }
+          }
+        };
       case "initialize": {
         const requestedVer = params && typeof params.protocolVersion === "string" ? params.protocolVersion : PROTOCOL_VERSION;
         const negotiatedVer = SUPPORTED_PROTOCOL_VERSIONS.includes(requestedVer) ? requestedVer : PROTOCOL_VERSION;
