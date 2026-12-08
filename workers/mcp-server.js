@@ -483,10 +483,49 @@ const TOOLS = [
       additionalProperties: false
     },
     annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "open_liam_cards",
+    title: "Cartes Liam · SEM-26-003",
+    description: "Open Liam's interactive visual cards (live CEC SEM-26-003 status, e-7834 petition counter, spills & field incidents registry, and key PDF filings) as an MCP App (ui://sem26003/liam-cards.html) with JSON fallback.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        focus: {
+          type: "string",
+          enum: ["all", "cec", "e7834", "deversements", "pieces"],
+          description: "Optional section to highlight in the cards view (default: all)."
+        }
+      },
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+    _meta: {
+      ui: { resourceUri: "ui://sem26003/liam-cards.html" },
+      "ui/resourceUri": "ui://sem26003/liam-cards.html",
+      "com.google.antigravity/ui": {
+        entrypoints: [{ type: "aux_pane", title: "Cartes Liam · SEM-26-003" }]
+      }
+    }
   }
 ];
 
 const RESOURCES = [
+  {
+    uri: "ui://sem26003/liam-cards.html",
+    name: "Cartes interactives Liam (MCP App)",
+    description: "Interface visuelle interactive des cartes Liam : statut CCE SEM-26-003, pétition e-7834, déversements et pièces PDF.",
+    mimeType: "text/html;profile=mcp-app",
+    _meta: {
+      ui: {
+        prefersBorder: false,
+        csp: {
+          connectDomains: ["https://williamguindon.me"],
+          resourceDomains: ["https://williamguindon.me"]
+        }
+      }
+    }
+  },
   {
     uri: "sem26003://chronologie",
     name: "Chronologie complète SEM-26-003",
@@ -1413,6 +1452,18 @@ async function callTool(name, args = {}, env = {}) {
         }]
       };
     }
+    case "open_liam_cards": {
+      const focus = typeof args.focus === "string" ? args.focus : "all";
+      const [status, e7834] = await Promise.all([
+        fetchJsonCached("/status.json", env, CACHE_TTL_SECONDS).catch(() => null),
+        fetchE7834Data(env).catch(() => null)
+      ]);
+      const structured = buildLiamCardsPayload(status, e7834, focus);
+      return {
+        content: [{ type: "text", text: JSON.stringify(structured, null, 2) }],
+        structuredContent: structured
+      };
+    }
     default:
       return { isError: true, content: [{ type: "text", text: `Unknown tool: ${name}` }] };
   }
@@ -1457,6 +1508,29 @@ async function readResource(uri, env = {}) {
       return { contents: [{ uri, mimeType: "application/json", text: JSON.stringify(await fetchE7834Data(env), null, 2) }] };
     case "williamguindon://llms":
       return { contents: [{ uri, mimeType: "text/plain", text: await fetchText("/llms.txt", env, CACHE_TTL_SECONDS) }] };
+    case "ui://sem26003/liam-cards.html": {
+      const [status, e7834] = await Promise.all([
+        fetchJsonCached("/status.json", env, CACHE_TTL_SECONDS).catch(() => null),
+        fetchE7834Data(env).catch(() => null)
+      ]);
+      const payload = buildLiamCardsPayload(status, e7834, "all");
+      return {
+        contents: [{
+          uri,
+          mimeType: "text/html;profile=mcp-app",
+          text: renderLiamCardsAppHtml(payload),
+          _meta: {
+            ui: {
+              prefersBorder: false,
+              csp: {
+                connectDomains: ["https://williamguindon.me"],
+                resourceDomains: ["https://williamguindon.me"]
+              }
+            }
+          }
+        }]
+      };
+    }
     case "sem26003://deversements":
       return {
         contents: [{
@@ -1672,6 +1746,138 @@ async function handleJsonRpc(msg, env = {}) {
       error: { code: -32603, message: String((err && err.message) || err) }
     };
   }
+}
+
+function buildLiamCardsPayload(status, e7834, focus = "all") {
+  const sigCount = e7834 && typeof e7834.signatures === "number" ? e7834.signatures : null;
+  const cecSummary = (status && (status.summary_fr || status.statut_fr || status.stage_fr)) ||
+    "Notification 89/PP (25 nov. 2026) : exception procédurale du Canada rejetée ; réponse sur le fond exigée dans les meilleurs délais.";
+  return {
+    focus,
+    updated_at: new Date().toISOString(),
+    cec: {
+      dossier: "SEM-26-003",
+      ruling: "A24.27(2)(3)/SEM/26-003/89/PP",
+      summary: cecSummary,
+      url: `${BASE_URL}/registre-cce-sem26003.html`
+    },
+    petition_e7834: {
+      code: "e-7834",
+      signatures: sigCount,
+      closing_date: "2027-03-31",
+      url: `${BASE_URL}/e7834.html`
+    },
+    spills: {
+      safety_notice: "Personne ne doit s'approcher du secteur ni des eaux.",
+      emergency_phone: "1-866-694-5454",
+      latest_incident: "7 décembre 2026 — Déversement de sédiments (CNUE / NEEC Dossier # 409786)",
+      prior_incident: "18 juin 2026 — Même endroit exact (2 photos documentées)",
+      registry_url: `${BASE_URL}/deversements.html`
+    },
+    pieces: [
+      { label: "89/PP (25 nov. 2026)", url: `${BASE_URL}/assets/docs/89-pp_fr.pdf` },
+      { label: "62/DET (17 août 2026)", url: `${BASE_URL}/assets/docs/26-2-det2_fr.pdf` },
+      { label: "72-RSP (16 oct. 2026)", url: `${BASE_URL}/assets/docs/72-rsp_fr.pdf` },
+      { label: "Observations (17 oct. 2026)", url: `${BASE_URL}/assets/docs/observations-reponse-canada-sem26003.pdf` },
+      { label: "26-3-RSUB", url: `${BASE_URL}/assets/docs/26-3-rsub_fr_redacted.pdf` }
+    ]
+  };
+}
+
+function renderLiamCardsAppHtml(initialPayload) {
+  const safeJson = JSON.stringify(initialPayload).replace(/</g, "\\u003c");
+  return `<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cartes Liam · SEM-26-003</title>
+<style>
+  :root { color-scheme: dark light; --bg:#0b0f0c; --card:#121a15; --line:#24352b; --text:#f0f4f1; --muted:#9eb3a5; --accent:#22c55e; --warn:#f59e0b; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f8faf9; --card:#ffffff; --line:#d9e5dd; --text:#102116; --muted:#476352; --accent:#15803d; --warn:#b45309; } }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:14px; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); }
+  .head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
+  .title { font-size:15px; font-weight:800; margin:0; }
+  .badge { font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(34,197,94,0.14); color:var(--accent); border:1px solid rgba(34,197,94,0.35); }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:6px; }
+  .card.highlight { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  .card.warn { border-color:rgba(245,158,11,0.55); }
+  .k { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--accent); }
+  .warn .k { color:var(--warn); }
+  .v { font-size:13px; line-height:1.45; }
+  .big { font-size:22px; font-weight:800; color:var(--accent); }
+  .links { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+  a.btn { display:inline-block; font-size:12px; font-weight:600; color:var(--text); text-decoration:none; padding:5px 9px; border-radius:8px; border:1px solid var(--line); }
+  a.btn:hover { border-color:var(--accent); color:var(--accent); }
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1 class="title">Cartes Liam · Dossier CCE SEM-26-003</h1>
+    <span class="badge">MCP App · Données en direct</span>
+  </div>
+  <div id="grid" class="grid"></div>
+  <script>
+    (function () {
+      var data = ${safeJson};
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text !== undefined) n.textContent = text;
+        return n;
+      }
+      function render(d) {
+        var grid = document.getElementById('grid');
+        if (!grid || !d) return;
+        grid.innerHTML = '';
+        var f = d.focus || 'all';
+
+        var c1 = el('section', 'card' + (f === 'cec' ? ' highlight' : ''));
+        c1.append(el('div', 'k', 'Statut CCE · ' + (d.cec && d.cec.dossier || 'SEM-26-003')));
+        c1.append(el('div', 'v', (d.cec && d.cec.summary) || ''));
+        var l1 = el('div', 'links');
+        var a1 = el('a', 'btn', 'Registre CCE'); a1.href = d.cec.url; a1.target = '_blank'; a1.rel = 'noopener noreferrer';
+        l1.appendChild(a1); c1.appendChild(l1); grid.appendChild(c1);
+
+        var c2 = el('section', 'card' + (f === 'e7834' ? ' highlight' : ''));
+        c2.append(el('div', 'k', 'Pétition parlementaire e-7834'));
+        var sig = d.petition_e7834 && d.petition_e7834.signatures !== null ? (d.petition_e7834.signatures + ' signatures') : 'Compteur en direct';
+        c2.append(el('div', 'big', sig));
+        c2.append(el('div', 'v', 'Ouverte jusqu’au 31 mars 2027'));
+        var l2 = el('div', 'links');
+        var a2 = el('a', 'btn', 'Page e-7834'); a2.href = d.petition_e7834.url; a2.target = '_blank'; a2.rel = 'noopener noreferrer';
+        l2.appendChild(a2); c2.appendChild(l2); grid.appendChild(c2);
+
+        var c3 = el('section', 'card warn' + (f === 'deversements' ? ' highlight' : ''));
+        c3.append(el('div', 'k', 'Déversements & Sécurité'));
+        c3.append(el('div', 'v', d.spills.latest_incident));
+        c3.append(el('div', 'v', 'Consigne : ' + d.spills.safety_notice + ' · Urgence : ' + d.spills.emergency_phone));
+        var l3 = el('div', 'links');
+        var a3 = el('a', 'btn', 'Registre déversements'); a3.href = d.spills.registry_url; a3.target = '_blank'; a3.rel = 'noopener noreferrer';
+        l3.appendChild(a3); c3.appendChild(l3); grid.appendChild(c3);
+
+        var c4 = el('section', 'card' + (f === 'pieces' ? ' highlight' : ''));
+        c4.append(el('div', 'k', 'Pièces probatoires PDF'));
+        var l4 = el('div', 'links');
+        (d.pieces || []).forEach(function (p) {
+          var a = el('a', 'btn', p.label); a.href = p.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          l4.appendChild(a);
+        });
+        c4.appendChild(l4); grid.appendChild(c4);
+      }
+      render(data);
+      window.addEventListener('message', function (ev) {
+        var m = ev && ev.data;
+        if (m && m.method === 'ui/notifications/tool-result' && m.params && m.params.structuredContent) {
+          render(m.params.structuredContent);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>`;
 }
 
 export default {
