@@ -177,7 +177,7 @@ const TOOLS = [
     name: "get_cec_status",
     description: "Fetch the live status, procedural timeline, and countdown for CEC/USMCA citizen submission SEM-26-003 (Blainville / Stablex).",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_e7834_live",
@@ -189,7 +189,7 @@ const TOOLS = [
       },
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "search_documents",
@@ -203,7 +203,7 @@ const TOOLS = [
       required: ["query"],
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_blog_updates",
@@ -216,19 +216,19 @@ const TOOLS = [
       },
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_dossier_summary",
     description: "Fetch the verified machine-readable dossier summary (llms.txt) for William Guindon, SEM-26-003, and e-7834.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "list_readable_pdfs",
     description: "List all official primary PDFs that have full page-by-page verbatim text transcriptions available for reading (89/PP, 62/DET, 72/RSP, SEM-26-003, BVG 0546, etc.).",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "read_pdf_pages",
@@ -243,7 +243,7 @@ const TOOLS = [
       required: ["document"],
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "search_pdf_text",
@@ -258,7 +258,7 @@ const TOOLS = [
       required: ["query"],
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "verify_document_hash",
@@ -271,7 +271,7 @@ const TOOLS = [
       },
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "search_site_corpus",
@@ -285,7 +285,7 @@ const TOOLS = [
       required: ["query"],
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "semantic_search",
@@ -299,7 +299,7 @@ const TOOLS = [
       required: ["query"],
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "cross_examine_claim",
@@ -312,7 +312,7 @@ const TOOLS = [
       required: ["topic"],
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_legal_citations",
@@ -325,13 +325,13 @@ const TOOLS = [
       required: ["law_or_article"],
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_media_and_impact",
     description: "Return verified public impact statistics (media appearances, citizen views, e-7834 live signatures, Zenodo open-science metrics).",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "verify_chain_of_custody",
@@ -344,7 +344,7 @@ const TOOLS = [
       required: ["document_id"],
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_blainville_weather",
@@ -357,19 +357,19 @@ const TOOLS = [
       },
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_deadline_countdown",
     description: "Compute live countdowns and remaining time for key procedural deadlines (CEC SEM-26-003, e-petition e-7834 closing March 31, 2027).",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_petition_province_breakdown",
     description: "Fetch the live provincial and territorial signature breakdown (counts and percentages) for Canadian House of Commons e-petition e-7834.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_media_appearances",
@@ -382,7 +382,7 @@ const TOOLS = [
       },
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_short_link_resolver",
@@ -395,7 +395,7 @@ const TOOLS = [
       required: ["slug"],
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_mirror_and_backup_urls",
@@ -407,13 +407,13 @@ const TOOLS = [
       },
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_social_and_contact_channels",
     description: "Return verified official contact emails, press/security channels, social profiles, RSS feed, ISNI, and license metadata.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "build_evidence_knowledge_graph",
@@ -425,13 +425,13 @@ const TOOLS = [
       },
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "subscribe_case_webhook_or_sse",
     description: "Return live Streamable HTTP / SSE subscription endpoints, polling cursor, and latest real-time case events (CEC, e-7834, RSS).",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "audit_media_coverage_bias",
@@ -444,7 +444,7 @@ const TOOLS = [
       required: ["text"],
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "generate_citizen_letter_with_verified_citations",
@@ -458,13 +458,13 @@ const TOOLS = [
       },
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_spills_and_field_incidents",
     description: "Fetch the public registry of documented spills and field incidents (https://williamguindon.me/deversements), including the Dec 7, 2026 sediment discharge, ECCC CNUE/NEEC Report #409786, citizen photos, and safety notice.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "prepare_spill_report",
@@ -482,7 +482,7 @@ const TOOLS = [
       },
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "open_liam_cards",
@@ -499,7 +499,7 @@ const TOOLS = [
       },
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     _meta: {
       ui: { resourceUri: "ui://sem26003/liam-cards.html" },
       "ui/resourceUri": "ui://sem26003/liam-cards.html",
