@@ -262,114 +262,160 @@
   <!-- Navigation injectée automatiquement par navbar-loader.js -->
   <div id="navbar-placeholder"></div>
 
-  <main id="main-content" style="padding-bottom: 72px;">
-    <header class="contact-hub-hero">
-      <div class="wrap" style="max-width: 920px; margin: 0 auto; padding: 0 20px;">
-        <div class="contact-badge-pill">
-          <span>Contact officiel · SEM-26-003</span>
-        </div>
-        <h1 style="font-size: clamp(2rem, 4vw, 2.7rem); font-weight: 850; line-height: 1.18; letter-spacing: -0.02em; color: var(--text); margin: 0 0 12px;">
-          Contacter William Guindon
-        </h1>
-        <p style="font-size: 1.06rem; line-height: 1.6; color: var(--muted); max-width: 640px; margin: 0 auto;">
-          Demandes d’entrevue, correspondance officielle, signalements environnementaux et questions sur le dossier CCE SEM-26-003.
-        </p>
-        <div class="disclaimer-banner" style="text-align: left; margin-top: 24px;">
-          <strong style="color: var(--text);">Statut de mineur (Loi 25) :</strong> William Guindon étant âgé de 15 ans, les échanges officiels incluent une copie parentale (parents@williamguindon.me).
-        </div>
+  <main id="main-content" style="padding-top: 24px; padding-bottom: 48px;">
+  <section id="contact" class="contact-section-padded">
+    <div class="wrap">
+      <div class="section-head-compact" style="margin-bottom: 24px;">
+        <span class="kicker">Hub de Contact Officiel &amp; Transparence</span>
+        <h2>Coordonnées, Médias &amp; Canaux Sécurisés</h2>
+        <p class="subtitle-compact">Canaux directs pour citoyennes et citoyens, journalistes, scientifiques ou organismes. Délai de réponse habituel : 24 à 48 heures.</p>
       </div>
-    </header>
 
-    <div class="wrap" style="max-width: 920px; margin: 0 auto; padding: 0 20px;">
-      <div class="contact-hub-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
-        <div class="contact-card-box">
-          <div>
-            <div class="contact-card-header">
-              <div class="contact-icon-wrapper" style="background: rgba(16, 185, 129, 0.14); color: #10b981;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      <!-- Grille unifiée 2 colonnes : Canaux vérifiés & Portée certifiée -->
+      <div class="contact-unified-grid">
+        <!-- Colonne 1 : Coordonnées directes -->
+        <div class="contact-card">
+          <div class="contact-card-header">
+            <h4>Canaux vérifiés</h4>
+            <span class="contact-badge-certified">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="check" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Identité certifiée
+            </span>
+          </div>
+
+          <div class="contact-channels-list">
+            <div class="contact-channel-row">
+              <div class="contact-channel-info">
+                <span class="contact-channel-label">Courriel officiel</span>
+                <!--email_off--><a href="mailto:contact@williamguindon.me?cc=parents@williamguindon.me" class="contact-channel-val js-secure-mail">contact@williamguindon.me</a><!--/email_off-->
               </div>
-              <div>
-                <h2 class="contact-card-title" style="font-size: 1.12rem;">Courriel</h2>
-                <span style="font-size: 0.82rem; color: #10b981; font-weight: 700;">Réponse sous 24–48 h</span>
-              </div>
+              <button class="contact-copy-btn btn-copy-session" type="button" data-copy="contact@williamguindon.me" aria-label="Copier l'adresse courriel">Copier</button>
             </div>
-            <p class="contact-card-desc">Pour les médias, chercheurs, citoyens et invitations.</p>
-            <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.94rem; font-weight: 700; color: var(--text); margin-bottom: 16px; word-break: break-all;">
-              contact@williamguindon.me
-              <button type="button" class="btn-copy-mini" onclick="navigator.clipboard.writeText('contact@williamguindon.me'); this.textContent='Copié !'; setTimeout(() => this.textContent='Copier', 2000);">Copier</button>
+
+            <div class="contact-channel-row">
+              <div class="contact-channel-info">
+                <span class="contact-channel-label">Téléphone</span>
+                <a href="tel:+15145651108" class="contact-channel-val">+1 514-565-1108</a>
+              </div>
+              <button class="contact-copy-btn btn-copy-session" type="button" data-copy="+15145651108" aria-label="Copier le numéro de téléphone">Copier</button>
+            </div>
+
+            <div class="contact-channel-row">
+              <div class="contact-channel-info">
+                <span class="contact-channel-label">Parents / Tuteurs</span>
+                <!--email_off--><a href="mailto:parents@williamguindon.me" class="contact-channel-val js-secure-mail">parents@williamguindon.me</a><!--/email_off-->
+              </div>
+              <button class="contact-copy-btn btn-copy-session" type="button" data-copy="parents@williamguindon.me" aria-label="Copier l'adresse courriel des parents">Copier</button>
             </div>
           </div>
-          <a href="mailto:contact@williamguindon.me?cc=parents@williamguindon.me" class="contact-card-action" style="background: #10b981; color: #052e16;">Envoyer un courriel</a>
-        </div>
 
-        <div class="contact-card-box">
-          <div>
-            <div class="contact-card-header">
-              <div class="contact-icon-wrapper" style="background: rgba(16, 185, 129, 0.14); color: #10b981;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              </div>
-              <div>
-                <h2 class="contact-card-title" style="font-size: 1.12rem;">Parents / Tuteurs</h2>
-                <span style="font-size: 0.82rem; color: #10b981; font-weight: 700;">Loi 25 · Consentement</span>
-              </div>
-            </div>
-            <p class="contact-card-desc">Copie parentale pour autorisations de tournage, déplacements et formalités légales.</p>
-            <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.94rem; font-weight: 700; color: var(--text); margin-bottom: 16px; word-break: break-all;">
-              parents@williamguindon.me
-              <button type="button" class="btn-copy-mini" onclick="navigator.clipboard.writeText('parents@williamguindon.me'); this.textContent='Copié !'; setTimeout(() => this.textContent='Copier', 2000);">Copier</button>
-            </div>
-          </div>
-          <a href="mailto:parents@williamguindon.me" class="contact-card-action" style="background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #10b981;">Écrire aux parents</a>
-        </div>
-
-        <div class="contact-card-box">
-          <div>
-            <div class="contact-card-header">
-              <div class="contact-icon-wrapper" style="background: rgba(16, 185, 129, 0.14); color: #10b981;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </div>
-              <div>
-                <h2 class="contact-card-title" style="font-size: 1.12rem;">Téléphone / SMS</h2>
-                <span style="font-size: 0.82rem; color: #10b981; font-weight: 700;">Urgences presse</span>
-              </div>
-            </div>
-            <p class="contact-card-desc">Ligne directe pour bouclage journalistique et validations rapides.</p>
-            <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.02rem; font-weight: 800; color: var(--text); margin-bottom: 16px;">+1 514-565-1108</div>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <a href="tel:+15145651108" class="contact-card-action" style="flex: 1; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #10b981;">Appeler</a>
-            <a href="/william-guindon.vcf" download="william-guindon.vcf" class="contact-card-action" style="background: var(--surface, rgba(255,255,255,0.04)); border: 1px solid var(--line, rgba(255,255,255,0.12)); color: var(--text);">.vcf</a>
+          <div class="contact-card-actions">
+            <!--email_off--><a href="mailto:contact@williamguindon.me?cc=parents@williamguindon.me" class="btn btn-primary contact-action-btn js-secure-mail" aria-label="Envoyer un courriel officiel">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="mail" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>Envoyer un courriel officiel</span>
+            </a><!--/email_off-->
+            <a href="/william-guindon.vcf" download="william-guindon.vcf" class="btn btn-outline contact-action-btn" aria-label="Télécharger la fiche contact vCard">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="contact-card" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M17 18a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2"/><rect width="18" height="18" x="3" y="4" rx="2"/><circle cx="12" cy="10" r="2"/><line x1="8" x2="8" y1="2" y2="4"/><line x1="16" x2="16" y1="2" y2="4"/></svg>
+              <span>Fiche contact (.vcf)</span>
+            </a>
           </div>
         </div>
 
-        <div class="contact-card-box">
-          <div>
-            <div class="contact-card-header">
-              <div class="contact-icon-wrapper" style="background: rgba(16, 185, 129, 0.14); color: #10b981;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              </div>
-              <div>
-                <h2 class="contact-card-title" style="font-size: 1.12rem;">Archive & Messagerie</h2>
-                <span style="font-size: 0.82rem; color: #10b981; font-weight: 700;">Scellement RFC 3161 · Nostr</span>
-              </div>
+        <!-- Colonne 2 : Portée & Engagement certifiés -->
+        <div class="contact-card">
+          <div class="contact-card-header">
+            <h4>Portée &amp; engagement certifiés</h4>
+            <span class="contact-badge-date">6 nov. 2026</span>
+          </div>
+
+          <div class="contact-metrics-row">
+            <div class="contact-metric-box">
+              <span class="contact-metric-num">2 k</span>
+              <span class="contact-metric-lbl">Abonnés</span>
             </div>
-            <p class="contact-card-desc">Dépôt probatoire officiel (archive@williamguindon.me) ou messagerie chiffrée Nostr.</p>
-            <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.94rem; font-weight: 700; color: var(--text); margin-bottom: 16px; word-break: break-all;">
-              archive@williamguindon.me
-              <button type="button" class="btn-copy-mini" onclick="navigator.clipboard.writeText('archive@williamguindon.me'); this.textContent='Copié !'; setTimeout(() => this.textContent='Copier', 2000);">Copier</button>
+            <div class="contact-metric-box">
+              <span class="contact-metric-num" style="color: var(--accent-deep, #059669);">447 637</span>
+              <span class="contact-metric-lbl">Vues (28 j.)</span>
+            </div>
+            <div class="contact-metric-box">
+              <span class="contact-metric-num">682 582</span>
+              <span class="contact-metric-lbl">Vues 2026</span>
             </div>
           </div>
-          <a href="messagerie.html" class="contact-card-action" style="background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #10b981;">Ouvrir la messagerie Nostr</a>
+
+          <div class="contact-social-cert-row">
+            <span class="contact-social-label">Réseaux sociaux &amp; profils certifiés (rel="me noopener") :</span>
+            <div class="contact-social-links">
+              <a href="https://www.facebook.com/williamguindon.officiel" target="_blank" rel="me noopener">Facebook <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+              <a href="https://www.youtube.com/@william-guindon" target="_blank" rel="me noopener">YouTube <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+              <a href="https://www.linkedin.com/in/william-guindon/" target="_blank" rel="me noopener">LinkedIn <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+              <a href="https://github.com/Bwillou1" target="_blank" rel="me noopener">GitHub <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+            </div>
+          </div>
+
+          <div class="contact-links-sub">
+            <span>Dossiers lourds (&le; 50 Go) : <a href="https://www.swisstransfer.com/fr" target="_blank" rel="noopener noreferrer">SwissTransfer <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></span>
+            <span>·</span>
+            <span>Médias : voir la <a href="presse.html">fiche de presse <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a></span>
+          </div>
         </div>
       </div>
 
-      <div class="social-pills-row" style="justify-content: center; margin-top: 8px;">
-        <a href="https://www.facebook.com/williamguindon.officiel" target="_blank" rel="me noopener noreferrer" class="social-pill-btn">Facebook</a>
-        <a href="https://www.youtube.com/@william-guindon" target="_blank" rel="me noopener noreferrer" class="social-pill-btn">YouTube</a>
-        <a href="https://www.linkedin.com/in/william-guindon/" target="_blank" rel="me noopener noreferrer" class="social-pill-btn">LinkedIn</a>
-        <a href="https://github.com/Bwillou1" target="_blank" rel="me noopener noreferrer" class="social-pill-btn">GitHub</a>
+      <!-- Volet Canaux Sécurisés & Lanceurs d'alerte (OpSec) -->
+      <div class="contact-opsec-card">
+        <div class="contact-opsec-left">
+          <span class="contact-opsec-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="lock" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+          <div>
+            <strong>Transmettre un document sensible ou confidentiel (OpSec)</strong>
+            <p>Canal Session chiffré décentralisé, clé publique OpenPGP, Proton Mail anonyme et transferts sécurisés jusqu'à 50 Go (SwissTransfer).</p>
+          </div>
+        </div>
+        <a href="opsec.html" class="cce-quick-btn" style="padding: 8px 16px; font-weight: 700; font-size: 13px;">
+          <span>Protocole OpSec <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
+        </a>
       </div>
+
+      <!-- Accordéon 1 : Suivi des publications & Veille documentaire sans traceur (Flux RSS / Atom) -->
+      <details class="contact-details-accordion" id="accordion-infolettre">
+        <summary class="contact-details-summary">
+          <span class="contact-summary-left">
+            <span class="contact-summary-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="rss" focusable="false"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></span>
+            <span class="contact-summary-text">
+              <strong class="contact-summary-title">Veille documentaire &amp; Suivi en accès libre (Flux RSS)</strong>
+              <span class="contact-summary-desc">Suivez les publications, communiqués et mises à jour CCE sans aucun profilage ni collecte de courriel</span>
+            </span>
+          </span>
+          <span class="contact-summary-arrow" aria-hidden="true"><svg class="wg-inline-icon wg-icon" data-wg-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+        </summary>
+        <div class="contact-details-body">
+          <div id="infolettre" class="newsletter-card-wrapper" role="region" aria-label="Veille documentaire syndiquée et flux RSS">
+            <div style="padding: 12px 4px; text-align: left;">
+              <p style="margin: 0 0 12px 0; font-size: 0.95rem; line-height: 1.6; color: var(--text-muted);">
+                Pour garantir une indépendance intégrale et respecter strictement votre vie privée (zéro collecte de courriel, zéro base de données externe), ce site ne diffuse aucune infolettre commerciale. Toutes les mises à jour citoyennes, communiqués de presse et développements du dossier CCE <strong>SEM-26-003</strong> sont distribués en temps réel via syndication libre et ouverte.
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px;">
+                <a href="feed.xml" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9rem; padding: 9px 18px; border-radius: 8px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="rss" focusable="false"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+                  S'abonner au flux RSS / Atom (feed.xml)
+                </a>
+                <a href="live.html" class="btn btn-outline" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9rem; padding: 9px 18px; border-radius: 8px;">
+                  <svg class="wg-inline-icon wg-icon" data-wg-icon="timer" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> Consulter le registre direct CCE (live.html)
+                </a>
+              </div>
+              <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.82rem; line-height: 1.5; color: var(--text-muted);">
+                <p style="margin: 0;">
+                  <strong style="color: var(--text);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block; vertical-align:text-bottom; margin-right:4px;" class="wg-icon" data-wg-icon="lock" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Garantie vie privée par conception :</strong>
+                  Le flux RSS est lu directement par votre agrégateur local (NetNewsWire, Feedly, Thunderbird, etc.) sans inscription préalable, sans témoin de connexion et sans transmission d'adresse de contact.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
     </div>
+  </section>
   </main>
 
   <footer>
