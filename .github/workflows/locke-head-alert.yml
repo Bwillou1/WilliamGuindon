@@ -1,0 +1,69 @@
+name: Veille Hydro-Météo Locke Head / Céloron
+
+on:
+  schedule:
+    # Exécution toutes les heures à H+15
+    - cron: '15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  locke-head-watch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+
+    steps:
+      - name: Checkout du dépôt
+        uses: actions/checkout@v4
+
+      - name: Configuration de Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Évaluation Open-Meteo (45.6786, -73.8634)
+        id: watch
+        env:
+          LOCKE_HEAD_WEBHOOK_URL: ${{ secrets.LOCKE_HEAD_WEBHOOK_URL }}
+        run: |
+          node scripts/locke-head-alert.js
+          IS_NEW=$(node -e "const d=require('./data/locke-head-alert.json');console.log(Boolean(d.is_new_alert))")
+          echo "is_new_alert=$IS_NEW" >> "$GITHUB_OUTPUT"
+
+      - name: Ouvrir une alerte GitHub Issue si nouvelle alerte ROUGE/JAUNE
+        if: steps.watch.outputs.is_new_alert == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const d = JSON.parse(fs.readFileSync('data/locke-head-alert.json', 'utf8'));
+            const a = d.highest_alert;
+            if (!a) return;
+            const title = `[ALERTE ${a.level}] Veille Locke Head / Céloron — ${a.time}`;
+            const body = [
+              `### Alerte hydro-météorologique (${a.level}) — Ruisseau Locke Head / boul. Céloron`,
+              `- **Coordonnées :** \`${d.location.lat}, ${d.location.lon}\``,
+              `- **Heure du pic prévu/observé :** \`${a.time}\``,
+              `- **Pluie 1 h :** \`${a.precip_1h} mm\` | **24 h :** \`${a.precip_24h} mm\` | **3 j :** \`${a.precip_3d} mm\` | **7 j :** \`${a.precip_7d} mm\``,
+              `- **Température :** \`${a.temp_c} °C\` | **HR :** \`${a.rh_pct}%\` | **Mode sol :** \`${a.soil_mode}\``,
+              `- **Motif :** ${a.reason}`,
+              `- **Fenêtre terrain :** ${d.intervention_window_note}`
+            ].join('\n');
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body
+            });
+
+      - name: Sauvegarder l'état si une nouvelle alerte a été enregistrée
+        if: steps.watch.outputs.is_new_alert == 'true'
+        run: |
+          git config --global user.name "Sentinel Bot"
+          git config --global user.email "sentinel-bot@williamguindon.me"
+          git add data/locke-head-alert.json
+          if ! git diff --quiet || ! git diff --staged --quiet; then
+            git commit -m "chore(alert): mise à jour veille Locke Head [skip ci]"
+            git push
+          fi
