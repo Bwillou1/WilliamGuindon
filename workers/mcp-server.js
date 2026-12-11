@@ -502,6 +502,17 @@ const TOOLS = [
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
+    name: "get_cec_extension_email",
+    title: "Courriel de prorogation CCE (11 déc. 2026) · SEM-26-003",
+    description: "Lit la transcription biffée vérifiée et les métadonnées officielles du courriel du 11 décembre 2026 (Susan Brazier ECCC à 9 h 29, relayé par sem@cec.org à 16 h 09) reportant la réponse du Canada au 19 février 2027 (186 jours depuis 62/DET), avec renvoi au rapport de lobbying #385380-701620.",
+    inputSchema: {
+      type: "object",
+      properties: {},
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+  },
+  {
     name: "open_liam_cards",
     title: "Cartes Liam · SEM-26-003",
     description: "Open Liam's interactive visual cards (live CEC SEM-26-003 status, e-7834 petition counter, spills & field incidents registry, and key PDF filings) as an MCP App (ui://sem26003/liam-cards.html) with JSON fallback.",
@@ -834,7 +845,22 @@ async function callTool(name, args = {}, env = {}) {
   switch (name) {
     case "get_cec_status": {
       const data = await fetchJsonCached("/status.json", env, CACHE_TTL_SECONDS);
-      return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
+      const enriched = {
+        ...data,
+        active_notification: {
+          id: "cec-prorogation-2026-12-11",
+          severity: "urgent",
+          published_at: "2026-12-11T16:09:00-05:00",
+          title_fr: "Prorogation au 19 février 2027 · 186 jours depuis 62/DET (126 jours de dépassement)",
+          title_en: "Extension to February 19, 2027 · 186 days since 62/DET (126 days overdue)",
+          summary_fr: "Par courriel du 11 déc. 2026 à 9 h 29 (transmis par sem@cec.org à 16 h 09), Susan Brazier (ECCC) avise que le Canada déposera sa réponse au plus tard le 19 février 2027.",
+          read_email_tool: "get_cec_extension_email",
+          delay_breakdown_tool: "get_delay_breakdown",
+          pdf_url: `${BASE_URL}/assets/docs/cce-prorogation-19-fevrier-2027.pdf`,
+          page_url: `${BASE_URL}/prorogation-19-fevrier-2027.html`
+        }
+      };
+      return { content: [{ type: "text", text: JSON.stringify(enriched, null, 2) }] };
     }
     case "get_e7834_live": {
       const data = await fetchE7834Data(env);
@@ -1362,6 +1388,38 @@ async function callTool(name, args = {}, env = {}) {
         }]
       };
     }
+    case "get_cec_extension_email": {
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({
+            dossier: "SEM-26-003",
+            document_id: "doc-cce-prorogation-2027-02-19",
+            title: "Notification de prorogation du délai de soumission de la réponse d'une partie (version biffée)",
+            date: "2026-12-11",
+            eccc_sent_time_local: "09:29",
+            cec_relayed_time_local: "16:09",
+            from_eccc: "Susan Brazier (Susan.Brazier@ec.gc.ca — Conseillère principale en politiques, ECCC DGPSAI)",
+            relayed_by_cec: "sem@cec.org (Cc : Graciela Jasa Silveira, Paolo Solano)",
+            verbatim_excerpt_en: "Acknowledged – Given a number of extended absences over the holidays, Canada will deliver the response no later than February 19.",
+            new_deadline: "2027-02-19",
+            total_days_since_62_det: 186,
+            overdue_days_past_oct_16: 126,
+            lobbying_cross_reference: {
+              report_id: "#385380-701620",
+              meeting_date: "2026-09-17",
+              attendees_eccc: ["Susan Brazier", "Michael Bonser", "Morgan Whalen"],
+              lobbyist: "Alexandra Boudreault (Catapulte communication) pour Stablex Canada Inc.",
+              note: "Susan Brazier et Michael Bonser (signataire du dépôt canadien du 16 octobre 2026) ont tous deux participé à la rencontre de lobbying du 17 septembre 2026 avec Stablex."
+            },
+            redacted_pdf_url: `${BASE_URL}/assets/docs/cce-prorogation-19-fevrier-2027.pdf`,
+            viewer_url: `${BASE_URL}/viewer.html?file=assets/docs/cce-prorogation-19-fevrier-2027.pdf`,
+            dedicated_page_url: `${BASE_URL}/prorogation-19-fevrier-2027.html`,
+            sha256: "e6795f508fa911231864ebd6e701a3db43a702053c3f9ab2f7a822e809b7c63e"
+          }, null, 2)
+        }]
+      };
+    }
     case "get_spills_and_field_incidents": {
       const [photos, blog] = await Promise.all([
         fetchJsonCached("/data/photos.json", env, CACHE_TTL_SECONDS).catch(() => []),
@@ -1806,7 +1864,7 @@ async function handleJsonRpc(msg, env = {}) {
             protocolVersion: negotiatedVer,
             capabilities,
             serverInfo: SERVER_INFO,
-            instructions: `Read-only public MCP server (v2.1, compatible ${negotiatedVer}) for William Guindon's documentary archive (CEC SEM-26-003, Stablex Blainville, Grande Tourbière de Blainville) and e-petition e-7834. License: ${CONTENT_LICENSE} · ISNI: ${AUTHOR_ISNI}.`
+            instructions: `Read-only public MCP server (v2.1, compatible ${negotiatedVer}) for William Guindon's documentary archive (CEC SEM-26-003, Stablex Blainville, Grande Tourbière de Blainville) and e-petition e-7834. ACTIVE NOTICE (2026-12-11): Canada's CEC response deadline for SEM-26-003 has been extended to 2027-02-19 (186 days since 62/DET, 126 days overdue). Call get_cec_extension_email or get_delay_breakdown to read the redacted Dec 11, 2026 email and full timeline. License: ${CONTENT_LICENSE} · ISNI: ${AUTHOR_ISNI}.`
           }
         };
       }
