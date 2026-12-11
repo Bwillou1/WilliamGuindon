@@ -491,6 +491,17 @@ const TOOLS = [
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
+    name: "get_delay_breakdown",
+    title: "Chronologie des délais · SEM-26-003",
+    description: "Expose l'historique exact et daté des délais et reports du dossier CCE SEM-26-003 (62/DET 17 août 2026 -> 72-RSP 16 sept. -> lobbying #385380-701620 17 sept. -> 16 oct. -> 89/PP 25 nov. -> prorogation 11 déc. 2026 -> 19 fév. 2027, 186 jours total / 126 jours de dépassement).",
+    inputSchema: {
+      type: "object",
+      properties: {},
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+  },
+  {
     name: "open_liam_cards",
     title: "Cartes Liam · SEM-26-003",
     description: "Open Liam's interactive visual cards (live CEC SEM-26-003 status, e-7834 petition counter, spills & field incidents registry, and key PDF filings) as an MCP App (ui://sem26003/liam-cards.html) with JSON fallback.",
@@ -1317,10 +1328,39 @@ async function callTool(name, args = {}, env = {}) {
       const city = args.sender_city ? ` (${args.sender_city})` : "";
       const e7834 = await fetchE7834Data(env).catch(() => ({ signatures: "955+" }));
       const sigCount = e7834.signatures || e7834.total || "955+";
-      const bodyFr = `Objet : Protection de la Grande Tourbière de Blainville — Dossier CCE SEM-26-003 & Pétition e-7834\n\nMadame, Monsieur${city},\n\nJe vous écris concernant l'agrandissement du site d'enfouissement de déchets dangereux Stablex (Cellule 6, 278 000 m²) dans la Grande Tourbière de Blainville.\n\nLes pièces officielles publiques établissent trois faits vérifiés :\n1. Dans la notification 89/PP du 25 novembre 2026 (art. 24.27(4)(a) ACEUM), le Secrétariat de la CCE a rejeté l'objection du Canada et demandé sa réponse sur le fond.\n2. Dans leurs réponses à la pétition BVG n° 0546 (10 novembre 2026), ECCC et le MPO ont confirmé n'avoir délivré aucune autorisation fédérale pour la Cellule 6.\n3. La pétition parlementaire e-7834 à la Chambre des communes rassemble déjà ${sigCount} signatures validées (ouverte jusqu'au 31 mars 2027).\n\nSources officielles : ${BASE_URL}/bgv.html et ${BASE_URL}/e7834.html.`;
-      const bodyEn = `Subject: Protection of the Great Blainville Bog — CEC Submission SEM-26-003 & Petition e-7834\n\nDear Representative${city},\n\nI am writing regarding the Stablex hazardous waste landfill expansion (Cell 6, 278,000 m²) in the Great Blainville Bog.\n\nOfficial public records establish three verified facts:\n1. In Notification 89/PP (Nov 25, 2026, CUSMA Art. 24.27(4)(a)), the CEC Secretariat rejected Canada's objection and requested its merits response.\n2. In OAG Petition 0546 responses (Nov 10, 2026), ECCC and DFO confirmed no federal authorization was issued for Cell 6.\n3. Parliamentary e-petition e-7834 has already gathered ${sigCount} validated signatures (open until March 31, 2027).\n\nOfficial sources: ${BASE_URL}/en/bgv.html and ${BASE_URL}/en/e7834.html.`;
+      const bodyFr = `Objet : Protection de la Grande Tourbière de Blainville — Dossier CCE SEM-26-003 (report au 19 fév. 2027 · 186 jours) & Pétition e-7834\n\nMadame, Monsieur${city},\n\nJe vous écris concernant l'agrandissement du site d'enfouissement de déchets dangereux Stablex (Cellule 6, 278 000 m²) dans la Grande Tourbière de Blainville.\n\nLes pièces officielles publiques établissent quatre faits vérifiés :\n1. Dans la détermination 62/DET (17 août 2026), la CCE avait fixé l'échéance initiale de réponse du Canada au 16 octobre 2026 (60 jours, art. 24.27(4) ACEUM).\n2. Le 17 septembre 2026 (Rapport de lobbying #385380-701620), des représentants d'ECCC (dont Susan Brazier, Michael Bonser et Morgan Whalen) ont rencontré Stablex avant le dépôt de la réponse canadienne.\n3. Dans la notification 89/PP (25 novembre 2026), le Secrétariat de la CCE a rejeté l'objection du Canada ; le 11 décembre 2026 (courriel transmis par Susan Brazier à 9 h 29 et relayé par sem@cec.org à 16 h 09), le Canada a obtenu une nouvelle prorogation jusqu'au 19 février 2027 (186 jours depuis le 17 août 2026, soit 126 jours de dépassement).\n4. La pétition parlementaire e-7834 à la Chambre des communes rassemble déjà ${sigCount} signatures validées (ouverte jusqu'au 31 mars 2027).\n\nSources officielles : ${BASE_URL}/prorogation-19-fevrier-2027.html, ${BASE_URL}/lobby.html et ${BASE_URL}/e7834.html.`;
+      const bodyEn = `Subject: Protection of the Great Blainville Bog — CEC Submission SEM-26-003 (Extended to Feb 19, 2027 · 186 days) & Petition e-7834\n\nDear Representative${city},\n\nI am writing regarding the Stablex hazardous waste landfill expansion (Cell 6, 278,000 m²) in the Great Blainville Bog.\n\nOfficial public records establish four verified facts:\n1. In Determination 62/DET (Aug 17, 2026), the CEC set Canada's initial 60-day response deadline for October 16, 2026 (CUSMA Art. 24.27(4)).\n2. On September 17, 2026 (Lobbying Report #385380-701620), ECCC officials (including Susan Brazier, Michael Bonser, and Morgan Whalen) met with Stablex prior to Canada's response.\n3. In Notification 89/PP (Nov 25, 2026), the CEC Secretariat rejected Canada's objection; on December 11, 2026 (email sent by Susan Brazier at 9:29 AM, forwarded by sem@cec.org at 4:09 PM), Canada obtained a further extension to February 19, 2027 (186 days from Aug 17, 2026 — 126 days overdue).\n4. Parliamentary e-petition e-7834 has already gathered ${sigCount} validated signatures (open until March 31, 2027).\n\nOfficial sources: ${BASE_URL}/en/prorogation-19-fevrier-2027.html, ${BASE_URL}/lobby.html and ${BASE_URL}/en/e7834.html.`;
       const letter = lang === "en" ? bodyEn : bodyFr;
       return { content: [{ type: "text", text: JSON.stringify({ target, lang, verified_signatures: sigCount, letter }, null, 2) }] };
+    }
+    case "get_delay_breakdown": {
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({
+            dossier: "SEM-26-003",
+            initial_determination_date: "2026-08-17",
+            initial_deadline_60_days: "2026-10-16",
+            extended_deadline: "2027-02-19",
+            total_days_since_62_det: 186,
+            overdue_days_past_oct_16: 126,
+            milestones: [
+              { date: "2026-08-17", code: "62/DET", event: "Détermination CCE art. 24.27(2)/(3) demandant la réponse du Canada sous 60 jours." },
+              { date: "2026-09-16", code: "72-RSP", event: "Notification procédurale / accusé de réception avant l'échéance initiale." },
+              { date: "2026-09-17", code: "#385380-701620", event: "Rencontre de lobbying Stablex avec ECCC (Susan Brazier, Michael Bonser, Morgan Whalen)." },
+              { date: "2026-10-16", code: "Échéance 60j", event: "Réponse partielle / objection du Canada signée par Michael Bonser (60e jour)." },
+              { date: "2026-11-25", code: "89/PP", event: "Rejet par le Secrétariat CCE de l'objection du Canada et demande de réponse sur le fond." },
+              { date: "2026-12-11", code: "Prorogation", event: "Courriel d'ECCC (Susan Brazier, 9 h 29) relayé par sem@cec.org (16 h 09) accordant une prorogation au 19 février 2027." },
+              { date: "2027-02-19", code: "Nouvelle échéance", event: "186 jours depuis 62/DET (126 jours au-delà du délai initial de 60 jours)." }
+            ],
+            sources: [
+              `${BASE_URL}/prorogation-19-fevrier-2027.html`,
+              `${BASE_URL}/assets/docs/cce-prorogation-19-fevrier-2027.pdf`,
+              `${BASE_URL}/lobby.html`
+            ]
+          }, null, 2)
+        }]
+      };
     }
     case "get_spills_and_field_incidents": {
       const [photos, blog] = await Promise.all([

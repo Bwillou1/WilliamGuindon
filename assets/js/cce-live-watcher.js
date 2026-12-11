@@ -14,49 +14,22 @@
 
   async function checkCCELiveUpdate() {
     try {
-      // 1. Récupérer le statut local pour connaître la version connue
+      // 1. Récupérer le statut local (/status.json synchronisé automatiquement via GitHub Actions)
       let localModified = null;
       try {
         const localRes = await fetch(LOCAL_STATUS_URL + '?_t=' + Date.now(), { cache: 'no-cache' });
         if (localRes.ok) {
           const localData = await localRes.json();
-          localModified = localData.wp_modified || localData.cce_officiel?.derniere_modif_wp || null;
+          localModified = localData.wp_modified || localData.cce_officiel?.derniere_modif_wp || localData.timestamp_sync || null;
         }
       } catch (_) {}
 
-      // Vérifier le cooldown de vérification
-      const lastCheck = sessionStorage.getItem(STORAGE_KEY);
-      if (lastCheck && (Date.now() - parseInt(lastCheck, 10)) < CHECK_INTERVAL_MS) {
-        return;
-      }
-      sessionStorage.setItem(STORAGE_KEY, String(Date.now()));
-
-      // 2. Interroger directement l'API REST de la CCE sans aucun cookie ni identifiant
-      const cceRes = await fetch(CCE_API_URL + '?_t=' + Date.now(), {
-        mode: 'cors',
-        credentials: 'omit', // Strict : interdiction absolue de déposer ou transmettre des cookies
-        cache: 'no-store',
-        headers: {
-          'Accept': 'application/json'
-        }
-      });
-
-      if (!cceRes.ok) return;
-      const cceData = await cceRes.json();
-      if (!cceData || !cceData.modified) return;
-
-      const remoteModified = cceData.modified;
-      sessionStorage.setItem(STORAGE_DATA_KEY, remoteModified);
-
-      // 3. Comparer avec la version locale enregistrée
-      if (localModified && remoteModified !== localModified) {
-        console.info('[CCE Live Watcher] Nouvelle modification détectée sur cec.org :', remoteModified, 'vs local :', localModified);
-        notifyLiveUpdate(remoteModified, cceData);
-      } else {
-        markLiveConnected(remoteModified);
+      if (localModified) {
+        sessionStorage.setItem(STORAGE_DATA_KEY, localModified);
+        markLiveConnected(localModified);
       }
     } catch (e) {
-      // Échec silencieux si le réseau du visiteur bloque cec.org
+      // Échec silencieux
     }
   }
 

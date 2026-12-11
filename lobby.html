@@ -1153,6 +1153,41 @@
       </div>
     </section>
 
+    <!-- GRAPHE RELATIONNEL INTERACTIF -->
+    <section id="graphe-relationnel" style="margin-top: 45px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel);" aria-labelledby="graph-title">
+      <h2 id="graph-title" style="font-size: 1.35rem; font-weight: 800; margin: 0 0 8px;">
+        GRAPHE RELATIONNEL INTERACTIF — REGISTRES PUBLICS (2026–2027)
+      </h2>
+      <p style="margin: 0 0 16px; font-size: 0.92rem; color: var(--text-muted);">
+        Cliquez sur un nœud pour afficher le fait public exact consigné au Registre des lobbyistes ou dans les actes officiels CCE (sans allégation ni inférence).
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;" id="lobby-graph-nodes">
+        <button type="button" class="btn btn-ghost" data-node="n1" style="border:1.5px solid #38bdf8;">17 sept. 2026 · Rapport #385380-701620</button>
+        <button type="button" class="btn btn-ghost" data-node="n2" style="border:1.5px solid #10b981;">Michael Bonser (ECCC / CCE)</button>
+        <button type="button" class="btn btn-ghost" data-node="n3" style="border:1.5px solid #f59e0b;">Susan Brazier (ECCC)</button>
+        <button type="button" class="btn btn-ghost" data-node="n4" style="border:1.5px solid #ef4444;">19 fév. 2027 · 186 jours</button>
+      </div>
+      <div id="lobby-graph-detail" style="padding: 14px 16px; border-radius: 10px; background: rgba(15, 23, 42, 0.06); border-left: 4px solid #059669; font-size: 0.94rem; line-height: 1.6;">
+        <strong>17 septembre 2026 (Rapport #385380-701620) :</strong> Rencontre bilatérale enregistrée entre la lobbyiste de Stablex (Alexandra Boudreault, Catapulte communication) et trois titulaires d'une charge publique désignée d'ECCC (DGPSAI) : <strong>Michael Bonser</strong>, <strong>Morgan Whalen</strong> et <strong>Susan Brazier</strong>.
+      </div>
+      <script>
+      (function(){
+        var info = {
+          n1: "<strong>17 septembre 2026 (Rapport #385380-701620) :</strong> Rencontre bilatérale enregistrée entre la lobbyiste de Stablex (Alexandra Boudreault, Catapulte communication) et trois titulaires d'une charge publique désignée d'ECCC (DGPSAI) : <strong>Michael Bonser</strong>, <strong>Morgan Whalen</strong> et <strong>Susan Brazier</strong>.",
+          n2: "<strong>Michael Bonser (Sous-ministre adjoint délégué, ECCC) :</strong> Représentant officiel du Canada auprès de la CCE, présent lors de la rencontre du 17 septembre 2026 (#385380-701620) et lié à la transmission de la réponse partielle du Canada du 16 octobre 2026 (<code>72-RSP</code>), rejetée le 25 novembre par la CCE (<code>89/PP</code>).",
+          n3: "<strong>Susan Brazier (Conseillère principale en politiques, ECCC) :</strong> Présente lors de la rencontre du 17 septembre 2026 (#385380-701620) ; auteure du courriel du <strong>11 décembre 2026 à 9 h 29</strong> avisant la CCE que le Canada ne déposera sa réponse qu'au plus tard le <strong>19 février 2027</strong>.",
+          n4: "<strong>19 février 2027 (186 jours) :</strong> Nouvelle échéance annoncée par ECCC le 11 décembre 2026 — soit <strong>186 jours</strong> après la détermination positive de la CCE du 17 août 2026 (<code>62/DET</code>) et <strong>126 jours</strong> au-delà du délai impératif de 60 jours expiré le 16 octobre 2026."
+        };
+        var box = document.getElementById("lobby-graph-detail");
+        document.querySelectorAll("#lobby-graph-nodes button").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            if (box && info[btn.dataset.node]) box.innerHTML = info[btn.dataset.node];
+          });
+        });
+      })();
+      </script>
+    </section>
+
     <!-- PARTIE 07 -->
     <section id="partie-07" style="margin-top: 45px;" aria-labelledby="p7-title">
       <h2 id="p7-title" style="font-size: 1.45rem; font-weight: 800; border-bottom: 2px solid var(--line); padding-bottom: 8px; margin-bottom: 20px;">
@@ -1170,6 +1205,10 @@
         <div class="chrono-item">
           <div class="chrono-date">25 novembre 2026</div>
           <div class="chrono-desc">Notification 89/PP (13 p., Paolo Solano) : le Secrétariat de la CCE rejette l'exception d'Ottawa sous l'art. 24.27(4)(a), constate que le délai de 60 jours est écoulé et exige sa réponse au fond dans les meilleurs délais avant l'évaluation d'un dossier factuel (art. 24.28(1)).</div>
+        </div>
+        <div class="chrono-item">
+          <div class="chrono-date">11 décembre 2026 → 19 février 2027</div>
+          <div class="chrono-desc">Courriel de Susan Brazier (ECCC, 9 h 29, transmis par la CCE à 16 h 09) reportant la réponse du Canada au plus tard au 19 février 2027 (186 jours depuis la détermination du 17 août 2026 · 126 jours de dépassement).</div>
         </div>
         <div class="chrono-item">
           <div class="chrono-date">2027</div>
