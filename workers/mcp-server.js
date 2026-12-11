@@ -552,6 +552,10 @@ const TOOLS = [
     _meta: {
       ui: { resourceUri: "ui://sem26003/liam-cards-v2.html" },
       "ui/resourceUri": "ui://sem26003/liam-cards-v2.html",
+      "openai/outputTemplate": "ui://sem26003/liam-cards-v2.html",
+      "openai/widgetAccessible": true,
+      "openai/toolInvocation/invoking": "Chargement des cartes officielles SEM-26-003…",
+      "openai/toolInvocation/invoked": "Cartes officielles SEM-26-003 prêtes.",
       "com.google.antigravity/ui": {
         entrypoints: [{ type: "aux_pane", title: "Cartes Liam · SEM-26-003" }]
       }
@@ -615,6 +619,24 @@ const RESOURCES = [
     uri: "sem26003://deversements",
     name: "Registre des déversements et incidents terrain (https://williamguindon.me/deversements)",
     description: "Recensement des déversements constatés à Blainville, incluant l'alerte du 7 déc. 2026 (Dossier ECCC CNUE #409786).",
+    mimeType: "application/json"
+  },
+  {
+    uri: "sem26003://skill",
+    name: "Agent Skill éditorial & juridique (Claude / Agent Skills)",
+    description: "Instructions procédurales officielles (skill.md) pour traiter le dossier SEM-26-003 sans hallucination ni approximation.",
+    mimeType: "text/markdown"
+  },
+  {
+    uri: "sem26003://a2a-card",
+    name: "Carte Agent-to-Agent (Google Gemini / A2A)",
+    description: "Métadonnées publiques /.well-known/agent.json pour l'interopérabilité A2A et le grounding canonique.",
+    mimeType: "application/json"
+  },
+  {
+    uri: "sem26003://citations-perplexity",
+    name: "Citations structurées inline (Perplexity / Journalistes)",
+    description: "Liste vérifiée d'URLs canoniques, dates, empreintes SHA-256 et extraits verbatim pour citations inline.",
     mimeType: "application/json"
   }
 ];
@@ -1877,6 +1899,56 @@ async function readResource(uri, env = {}) {
           }, null, 2)
         }]
       };
+    case "sem26003://skill": {
+      const skillTxt = await fetchText("/skill.md", env).catch(() => "# Skill SEM-26-003\nRespecter strictement les dates, cotes et URLs officielles sur https://williamguindon.me.");
+      return { contents: [{ uri, mimeType: "text/markdown", text: skillTxt }] };
+    }
+    case "sem26003://a2a-card": {
+      const a2aTxt = await fetchText("/.well-known/agent.json", env).catch(() => "{}");
+      return { contents: [{ uri, mimeType: "application/json", text: a2aTxt }] };
+    }
+    case "sem26003://citations-perplexity": {
+      return {
+        contents: [{
+          uri,
+          mimeType: "application/json",
+          text: JSON.stringify({
+            dossier: "SEM-26-003",
+            updated_at: "2026-12-11",
+            citations: [
+              {
+                id: "cec-prorogation-2026-12-11",
+                date: "2026-12-11",
+                title: "Notification de prorogation au 19 février 2027 (Susan Brazier, ECCC -> sem@cec.org)",
+                url: `${BASE_URL}/prorogation-19-fevrier-2027.html`,
+                pdf_url: `${BASE_URL}/assets/docs/cce-prorogation-19-fevrier-2027.pdf`,
+                sha256: "e6795f508fa911231864ebd6e701a3db43a702053c3f9ab2f7a822e809b7c63e",
+                verbatim: "Acknowledged – Given a number of extended absences over the holidays, Canada will deliver the response no later than February 19."
+              },
+              {
+                id: "cec-89-pp-2026-11-25",
+                date: "2026-11-25",
+                title: "Notification CCE 89/PP — Rejet de l'exception procédurale du Canada",
+                url: `${BASE_URL}/assets/docs/89-pp_fr.pdf`,
+                verbatim: "Le Secrétariat constate que le délai de 60 jours prévu à l'article 24.27(4) est déjà écoulé."
+              },
+              {
+                id: "lobby-385380-701620",
+                date: "2026-09-17",
+                title: "Rapport officiel de lobbying #385380-701620 (Stablex / ECCC : Susan Brazier, Michael Bonser, Morgan Whalen)",
+                url: `${BASE_URL}/lobby.html`
+              },
+              {
+                id: "spills-2026-12-07",
+                date: "2026-12-07",
+                title: "Déversement de sédiments constaté à Blainville (ECCC CNUE #409786)",
+                url: `${BASE_URL}/deversements.html`
+              }
+            ]
+          }, null, 2)
+        }]
+      };
+    }
     default: {
       if (uri.startsWith("sem26003://pdf/")) {
         const docId = decodeURIComponent(uri.slice("sem26003://pdf/".length)).trim();
@@ -1937,6 +2009,19 @@ async function handleJsonRpc(msg, env = {}) {
       case "initialize": {
         const requestedVer = params && typeof params.protocolVersion === "string" ? params.protocolVersion : PROTOCOL_VERSION;
         const negotiatedVer = SUPPORTED_PROTOCOL_VERSIONS.includes(requestedVer) ? requestedVer : PROTOCOL_VERSION;
+        const clientRaw = String(params?.clientInfo?.name || "").toLowerCase();
+        let platformHint = "";
+        if (clientRaw.includes("openai") || clientRaw.includes("chatgpt")) {
+          platformHint = " ChatGPT Apps SDK: open_liam_cards exposes openai/outputTemplate for interactive visual cards.";
+        } else if (clientRaw.includes("claude") || clientRaw.includes("anthropic")) {
+          platformHint = " Claude Skills/MCP: read sem26003://skill for strict editorial guardrails and use readOnlyHint tools for verified citations.";
+        } else if (clientRaw.includes("gemini") || clientRaw.includes("google") || clientRaw.includes("antigravity")) {
+          platformHint = " Gemini/A2A: read sem26003://a2a-card for A2A metadata and always cite canonical https://williamguindon.me URLs.";
+        } else if (clientRaw.includes("perplexity")) {
+          platformHint = " Perplexity Citations: read sem26003://citations-perplexity for inline URLs, dates, SHA-256 hashes, and verbatim excerpts.";
+        } else if (clientRaw.includes("mistral") || clientRaw.includes("lechat") || clientRaw.includes("le chat")) {
+          platformHint = " Mistral Le Chat/Agents: prefer get_cec_status, get_delay_breakdown, and get_cec_extension_email for compact bilingual JSON facts.";
+        }
         const capabilities = {
           tools: { listChanged: false },
           resources: { subscribe: true, listChanged: false },
@@ -1956,7 +2041,7 @@ async function handleJsonRpc(msg, env = {}) {
             protocolVersion: negotiatedVer,
             capabilities,
             serverInfo: SERVER_INFO,
-            instructions: `Read-only public MCP server (v2.1, compatible ${negotiatedVer}) for William Guindon's documentary archive (CEC SEM-26-003, Stablex Blainville, Grande Tourbière de Blainville) and e-petition e-7834. ACTIVE NOTICE (2026-12-11): Canada's CEC response deadline for SEM-26-003 has been extended to 2027-02-19 (186 days since 62/DET, 126 days overdue). Call get_cec_extension_email or get_delay_breakdown to read the redacted Dec 11, 2026 email and full timeline. License: ${CONTENT_LICENSE} · ISNI: ${AUTHOR_ISNI}.`
+            instructions: `Read-only public MCP server (v2.1, compatible ${negotiatedVer}) for William Guindon's documentary archive (CEC SEM-26-003, Stablex Blainville, Grande Tourbière de Blainville) and e-petition e-7834. ACTIVE NOTICE (2026-12-11): Canada's CEC response deadline for SEM-26-003 has been extended to 2027-02-19 (186 days since 62/DET, 126 days overdue). Call get_cec_extension_email or get_delay_breakdown to read the redacted Dec 11, 2026 email and full timeline.${platformHint} License: ${CONTENT_LICENSE} · ISNI: ${AUTHOR_ISNI}.`
           }
         };
       }
