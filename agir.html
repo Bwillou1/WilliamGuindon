@@ -1968,7 +1968,7 @@
           </div>
         </div>
 
-        <p style="margin: 0 0 8px; font-size: 0.9rem;"><strong>Objet :</strong> <span id="subj-prorogation" contenteditable="true" spellcheck="true" style="outline: none; border-bottom: 1px dashed var(--border-color); padding-bottom: 1px;">Communication SEM-26-003 (Blainville) – Report injustifié de la réponse du Canada</span></p>
+        <p style="margin: 0 0 8px; font-size: 0.9rem;"><strong>Objet :</strong> <span id="subj-prorogation" contenteditable="true" spellcheck="true" style="outline: none; border-bottom: 1px dashed var(--border-color); padding-bottom: 1px;">Communication SEM-26-003 – Report injustifié de la réponse du Canada</span></p>
         <div style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 6px;">Astuce : vous pouvez aussi cliquer directement dans l'objet ou le texte ci-dessous pour le modifier librement.</div>
 
         <div class="letter-preview-box" id="letter-prorogation" contenteditable="true" spellcheck="true">Bonjour,
@@ -1982,7 +1982,7 @@ Cordialement,</div>
         <div style="margin: 10px 0 4px; font-size: 0.82rem; color: var(--text-muted);">
           <label style="display: inline-flex; align-items: flex-start; gap: 7px; cursor: pointer;">
             <input type="checkbox" id="proro-cc-all" checked style="margin-top: 2px;">
-            <span>Inclure en CC : <code>sem@cec.org</code>, <code>Susan.Brazier@ec.gc.ca</code>, <code>Michael.Bonser@ec.gc.ca</code>, <code>Turner.Usha@epa.gov</code>, <code>camila.zepeda@semarnat.gob.mx</code> et <code>contact@williamguindon.me</code></span>
+            <span>Inclure en CC : <code>sem@cec.org</code>, <code>Susan.Brazier@ec.gc.ca</code>, <code>Michael.Bonser@ec.gc.ca</code>, <code>madeleine.chenette@parl.gc.ca</code>, <code>Turner.Usha@epa.gov</code>, <code>camila.zepeda@semarnat.gob.mx</code> et <code>contact@williamguindon.me</code></span>
           </label>
         </div>
 
@@ -1991,7 +1991,7 @@ Cordialement,</div>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="copy" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
             <span>Copier le texte</span>
           </button>
-          <!--email_off--><a id="mailto-prorogation" href="mailto:julie.dabrusin@parl.gc.ca,ministre-minister@ec.gc.ca,madeleine.chenette@parl.gc.ca?cc=sem%40cec.org%2CSusan.Brazier%40ec.gc.ca%2CMichael.Bonser%40ec.gc.ca%2CTurner.Usha%40epa.gov%2Ccamila.zepeda%40semarnat.gob.mx%2Ccontact%40williamguindon.me" class="btn-action-primary">
+          <!--email_off--><a id="mailto-prorogation" href="mailto:julie.dabrusin@parl.gc.ca,ministre-minister@ec.gc.ca?cc=sem%40cec.org%2CSusan.Brazier%40ec.gc.ca%2CMichael.Bonser%40ec.gc.ca%2Cmadeleine.chenette%40parl.gc.ca%2CTurner.Usha%40epa.gov%2Ccamila.zepeda%40semarnat.gob.mx%2Ccontact%40williamguindon.me" class="btn-action-primary">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="mail" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             <span>Envoyer ce courriel en 1 clic</span>
           </a><!--/email_off-->
@@ -2034,37 +2034,37 @@ Cordialement,</div>
       if (!box || !mailtoBtn || !subjEl) return;
 
       box.dataset.userEditedLetter = '1';
-      var TO = 'julie.dabrusin@parl.gc.ca,ministre-minister@ec.gc.ca,madeleine.chenette@parl.gc.ca';
-      var CC_ALL = 'sem@cec.org,Susan.Brazier@ec.gc.ca,Michael.Bonser@ec.gc.ca,Turner.Usha@epa.gov,camila.zepeda@semarnat.gob.mx,contact@williamguindon.me';
+      var TO = 'julie.dabrusin@parl.gc.ca,ministre-minister@ec.gc.ca';
+      var CC_ALL = 'sem@cec.org,Susan.Brazier@ec.gc.ca,Michael.Bonser@ec.gc.ca,madeleine.chenette@parl.gc.ca,Turner.Usha@epa.gov,camila.zepeda@semarnat.gob.mx,contact@williamguindon.me';
       var CC_MIN = 'sem@cec.org,contact@williamguindon.me';
 
       var VARIANTS = [
         {
-          subject: 'Communication SEM-26-003 (Blainville) – Report injustifié de la réponse du Canada',
+          subject: 'Communication SEM-26-003 – Report injustifié de la réponse du Canada',
           accords: { neutre: 'citoyen(ne) soucieux(se)', fille: 'citoyenne soucieuse', gars: 'citoyen soucieux' },
-          p1: 'En tant que {{ACCORD}} de la sauvegarde de la Grande Tourbière de Blainville, je souhaite vous faire part de ma vive inquiétude concernant le nouveau délai repoussant la réponse du Canada au 19 février 2027 pour le dossier SEM-26-003, ce qui dépasse largement la période de 60 jours fixée par l\'article 24.27(4) de l\'ACEUM.',
+          p1: 'En tant que {{ACCORD}} de la protection de nos milieux humides et de la Grande Tourbière de Blainville, je souhaite vous faire part de ma vive inquiétude concernant le nouveau délai repoussant la réponse du Canada au 19 février 2027 pour le dossier SEM-26-003, ce qui dépasse largement la période de 60 jours fixée par l\'article 24.27(4) de l\'ACEUM.',
           p2: 'Alors que les activités dans la cellule 6 continuent et que de récents incidents environnementaux ont été rapportés, les justifications administratives évoquant les congés des Fêtes sont inadmissibles. Je prie le gouvernement du Canada de soumettre sa réponse immédiatement.'
         },
         {
-          subject: 'Dossier SEM-26-003 (Grande Tourbière de Blainville) – Dépassement du délai de réponse',
+          subject: 'Dossier SEM-26-003 – Dépassement du délai de réponse du Canada',
           accords: { neutre: 'citoyen(ne) préoccupé(e)', fille: 'citoyenne préoccupée', gars: 'citoyen préoccupé' },
-          p1: 'À titre de {{ACCORD}} par l\'avenir de la Grande Tourbière de Blainville, je vous écris pour dénoncer le report supplémentaire de la réponse du Canada au 19 février 2027 dans le dossier SEM-26-003, bien au-delà de l\'échéance de 60 jours établie à l\'article 24.27(4) de l\'ACEUM.',
+          p1: 'À titre de {{ACCORD}} par la préservation de la Grande Tourbière de Blainville et le respect des engagements environnementaux du Canada, je vous écris pour dénoncer le report supplémentaire de la réponse du Canada au 19 février 2027 dans le dossier SEM-26-003, bien au-delà de l\'échéance de 60 jours établie à l\'article 24.27(4) de l\'ACEUM.',
           p2: 'Étant donné que les travaux se poursuivent dans la cellule 6 et que des atteintes environnementales ont récemment été constatées, les prétextes administratifs liés aux congés des Fêtes ne tiennent pas. J\'exhorte le gouvernement du Canada à transmettre sa réponse dans les plus brefs délais.'
         },
         {
-          subject: 'SEM-26-003 (Blainville) – Opposition au report de la réponse du Canada au 19 février 2027',
+          subject: 'SEM-26-003 – Opposition au report de la réponse du Canada au 19 février 2027',
           accords: { neutre: 'citoyen(ne) engagé(e)', fille: 'citoyenne engagée', gars: 'citoyen engagé' },
-          p1: 'En qualité de {{ACCORD}} pour la protection de la Grande Tourbière de Blainville, je tiens à manifester ma profonde préoccupation devant le report de la réponse canadienne au 19 février 2027 dans le cadre de la communication SEM-26-003, excédant nettement le délai de 60 jours prévu à l\'article 24.27(4) de l\'ACEUM.',
+          p1: 'En qualité de {{ACCORD}} pour la protection de l\'environnement et de la Grande Tourbière de Blainville, je tiens à manifester ma profonde préoccupation devant le report de la réponse canadienne au 19 février 2027 dans le cadre de la communication SEM-26-003, excédant nettement le délai de 60 jours prévu à l\'article 24.27(4) de l\'ACEUM.',
           p2: 'Puisque les travaux de la cellule 6 vont de l\'avant et que des incidents environnementaux récents ont été signalés, les raisons administratives liées aux vacances des Fêtes sont inacceptables. Je demande au gouvernement du Canada de déposer sa réponse sans délai additionnel.'
         },
         {
-          subject: 'Article 24.27(4) de l\'ACEUM / SEM-26-003 – Retard de la réponse pour Blainville',
+          subject: 'Article 24.27(4) de l\'ACEUM / SEM-26-003 – Retard inacceptable de la réponse du Canada',
           accords: { neutre: 'citoyen(ne) inquiet(ète)', fille: 'citoyenne inquiète', gars: 'citoyen inquiet' },
-          p1: 'Comme {{ACCORD}} pour la préservation de la Grande Tourbière de Blainville, je tiens à exprimer mon désaccord face au nouveau report de la réponse du Canada au 19 février 2027 dans le dossier SEM-26-003, bien après le délai réglementaire de 60 jours de l\'article 24.27(4) de l\'ACEUM.',
+          p1: 'Comme {{ACCORD}} de l\'avenir de nos écosystèmes, notamment de la Grande Tourbière de Blainville, je tiens à exprimer mon désaccord face au nouveau report de la réponse du Canada au 19 février 2027 dans le dossier SEM-26-003, bien après le délai réglementaire de 60 jours de l\'article 24.27(4) de l\'ACEUM.',
           p2: 'Alors que le chantier de la cellule 6 progresse et que de nouveaux incidents environnementaux ont été relevés, invoquer les congés des Fêtes comme motif administratif est inacceptable. Je demande au gouvernement du Canada de remettre sa réponse dès maintenant.'
         },
         {
-          subject: 'Communication SEM-26-003 – Exigence d\'une réponse rapide pour la Grande Tourbière de Blainville',
+          subject: 'Communication SEM-26-003 – Exigence d\'une réponse rapide du Canada',
           accords: { neutre: 'citoyen(ne) interpellé(e)', fille: 'citoyenne interpellée', gars: 'citoyen interpellé' },
           p1: 'En tant que {{ACCORD}} par la protection de la Grande Tourbière de Blainville, je souhaite souligner ma vive préoccupation quant au report au 19 février 2027 de la réponse du Canada dans le dossier SEM-26-003, largement au-delà des 60 jours prévus à l\'article 24.27(4) de l\'ACEUM.',
           p2: 'Vu la poursuite des travaux dans la cellule 6 et les récents incidents environnementaux signalés sur le terrain, les justifications administratives liées aux congés des Fêtes sont inacceptables. J\'invite le gouvernement du Canada à déposer sa réponse sans plus attendre.'
