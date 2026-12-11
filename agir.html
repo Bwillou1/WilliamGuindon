@@ -2003,6 +2003,8 @@ Cordialement,</div>
           <div style="display: flex; flex-wrap: wrap; gap: 8px;">
             <a id="proro-ai-chatgpt" href="#" target="_blank" rel="noopener noreferrer" class="btn-action-secondary" style="font-size: 0.82rem; padding: 6px 12px;">ChatGPT</a>
             <a id="proro-ai-claude" href="#" target="_blank" rel="noopener noreferrer" class="btn-action-secondary" style="font-size: 0.82rem; padding: 6px 12px;">Claude</a>
+            <a id="proro-ai-copilot" href="#" target="_blank" rel="noopener noreferrer" class="btn-action-secondary" style="font-size: 0.82rem; padding: 6px 12px;">Microsoft Copilot</a>
+            <a id="proro-ai-perplexity" href="#" target="_blank" rel="noopener noreferrer" class="btn-action-secondary" style="font-size: 0.82rem; padding: 6px 12px;">Perplexity</a>
             <a id="proro-ai-gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="btn-action-secondary" style="font-size: 0.82rem; padding: 6px 12px;">Gemini (copie le prompt)</a>
           </div>
           <div id="proro-ai-status" style="display: none; font-size: 0.78rem; color: #059669; font-weight: 600; margin-top: 6px;"></div>
@@ -2026,6 +2028,8 @@ Cordialement,</div>
       var randomBtn = document.getElementById('proro-random-btn');
       var aiChatGpt = document.getElementById('proro-ai-chatgpt');
       var aiClaude = document.getElementById('proro-ai-claude');
+      var aiCopilot = document.getElementById('proro-ai-copilot');
+      var aiPerplexity = document.getElementById('proro-ai-perplexity');
       var aiGemini = document.getElementById('proro-ai-gemini');
       var aiStatus = document.getElementById('proro-ai-status');
       var card = document.getElementById('courriel-prorogation');
@@ -2108,6 +2112,8 @@ Cordialement,</div>
         var q = encodeURIComponent(prompt);
         if (aiChatGpt) aiChatGpt.setAttribute('href', 'https://chatgpt.com/?q=' + q);
         if (aiClaude) aiClaude.setAttribute('href', 'https://claude.ai/new?q=' + q);
+        if (aiCopilot) aiCopilot.setAttribute('href', 'https://copilot.microsoft.com/?q=' + q);
+        if (aiPerplexity) aiPerplexity.setAttribute('href', 'https://www.perplexity.ai/search?q=' + q);
       }
 
       function highlightVariantButtons() {
