@@ -1947,6 +1947,15 @@
       <div class="accordion-content">
         <!-- Contrôles rapides : Fille / Garçon / Neutre + Nom + Code postal -->
         <div style="display: grid; gap: 10px; padding: 12px 14px; margin-bottom: 14px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-secondary, rgba(0,0,0,0.03));">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+            <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);">Modèle :</span>
+            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="0" style="font-size: 0.78rem; padding: 4px 9px;">1</button>
+            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="1" style="font-size: 0.78rem; padding: 4px 9px;">2</button>
+            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="2" style="font-size: 0.78rem; padding: 4px 9px;">3</button>
+            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="3" style="font-size: 0.78rem; padding: 4px 9px;">4</button>
+            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="4" style="font-size: 0.78rem; padding: 4px 9px;">5</button>
+            <button type="button" id="proro-random-btn" class="btn-action-secondary" style="font-size: 0.78rem; padding: 4px 10px;">Aléatoire</button>
+          </div>
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
             <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);">Accord :</span>
             <button type="button" class="btn-action-secondary js-proro-gender" data-gender="neutre" aria-pressed="true" style="font-size: 0.82rem; padding: 5px 11px; border-color: #059669; background: rgba(5,150,105,0.12); font-weight: 700;">Neutre</button>
@@ -1959,13 +1968,14 @@
           </div>
         </div>
 
-        <p style="margin: 0 0 8px; font-size: 0.9rem;"><strong>Objet :</strong> <span id="subj-prorogation">Dossier SEM-26-003 (Blainville) – Retard inacceptable de la réponse du Canada</span></p>
+        <p style="margin: 0 0 8px; font-size: 0.9rem;"><strong>Objet :</strong> <span id="subj-prorogation" contenteditable="true" spellcheck="true" style="outline: none; border-bottom: 1px dashed var(--border-color); padding-bottom: 1px;">Communication SEM-26-003 (Blainville) – Report injustifié de la réponse du Canada</span></p>
+        <div style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 6px;">Astuce : vous pouvez aussi cliquer directement dans l'objet ou le texte ci-dessous pour le modifier librement.</div>
 
-        <div class="letter-preview-box" id="letter-prorogation">Bonjour,
+        <div class="letter-preview-box" id="letter-prorogation" contenteditable="true" spellcheck="true">Bonjour,
 
-En tant que citoyen(ne) préoccupé(e) par la protection de la Grande Tourbière de Blainville, je tiens à exprimer ma vive préoccupation face au nouveau report de la réponse du Canada au 19 février 2027 dans le cadre de la communication SEM-26-003, bien au-delà du délai de 60 jours prévu à l'article 24.27(4) de l'ACEUM.
+En tant que citoyen(ne) soucieux(se) de la sauvegarde de la Grande Tourbière de Blainville, je souhaite vous faire part de ma vive inquiétude concernant le nouveau délai repoussant la réponse du Canada au 19 février 2027 pour le dossier SEM-26-003, ce qui dépasse largement la période de 60 jours fixée par l'article 24.27(4) de l'ACEUM.
 
-Alors que les travaux de la cellule 6 se poursuivent et que des incidents environnementaux récents ont été signalés, les excuses administratives liées aux congés des Fêtes sont inacceptables. Je demande au gouvernement du Canada de déposer sa réponse sans plus tarder.
+Alors que les activités dans la cellule 6 continuent et que de récents incidents environnementaux ont été rapportés, les justifications administratives évoquant les congés des Fêtes sont inadmissibles. Je prie le gouvernement du Canada de soumettre sa réponse immédiatement.
 
 Cordialement,</div>
 
@@ -1981,7 +1991,7 @@ Cordialement,</div>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="copy" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
             <span>Copier le texte</span>
           </button>
-          <!--email_off--><a id="mailto-prorogation" href="mailto:julie.dabrusin@parl.gc.ca,ministre-minister@ec.gc.ca,madeleine.chenette@parl.gc.ca?cc=sem%40cec.org%2CSusan.Brazier%40ec.gc.ca%2CMichael.Bonser%40ec.gc.ca%2CTurner.Usha%40epa.gov%2Ccamila.zepeda%40semarnat.gob.mx%2Ccontact%40williamguindon.me&subject=Dossier%20SEM-26-003%20(Blainville)%20%E2%80%93%20Retard%20inacceptable%20de%20la%20r%C3%A9ponse%20du%20Canada&body=Bonjour%2C%0A%0AEn%20tant%20que%20citoyen(ne)%20pr%C3%A9occup%C3%A9(e)%20par%20la%20protection%20de%20la%20Grande%20Tourbi%C3%A8re%20de%20Blainville%2C%20je%20tiens%20%C3%A0%20exprimer%20ma%20vive%20pr%C3%A9occupation%20face%20au%20nouveau%20report%20de%20la%20r%C3%A9ponse%20du%20Canada%20au%2019%20f%C3%A9vrier%202027%20dans%20le%20cadre%20de%20la%20communication%20SEM-26-003%2C%20bien%20au-del%C3%A0%20du%20d%C3%A9lai%20de%2060%20jours%20pr%C3%A9vu%20%C3%A0%20l%27article%2024.27(4)%20de%20l%27ACEUM.%0A%0AAlors%20que%20les%20travaux%20de%20la%20cellule%206%20se%20poursuivent%20et%20que%20des%20incidents%20environnementaux%20r%C3%A9cents%20ont%20%C3%A9t%C3%A9%20signal%C3%A9s%2C%20les%20excuses%20administratives%20li%C3%A9es%20aux%20cong%C3%A9s%20des%20F%C3%AAtes%20sont%20inacceptables.%20Je%20demande%20au%20gouvernement%20du%20Canada%20de%20d%C3%A9poser%20sa%20r%C3%A9ponse%20sans%20plus%20tarder.%0A%0ACordialement%2C" class="btn-action-primary">
+          <!--email_off--><a id="mailto-prorogation" href="mailto:julie.dabrusin@parl.gc.ca,ministre-minister@ec.gc.ca,madeleine.chenette@parl.gc.ca?cc=sem%40cec.org%2CSusan.Brazier%40ec.gc.ca%2CMichael.Bonser%40ec.gc.ca%2CTurner.Usha%40epa.gov%2Ccamila.zepeda%40semarnat.gob.mx%2Ccontact%40williamguindon.me" class="btn-action-primary">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="mail" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             <span>Envoyer ce courriel en 1 clic</span>
           </a><!--/email_off-->
@@ -2005,12 +2015,15 @@ Cordialement,</div>
     </details>
     <script>
     (function() {
+      var subjEl = document.getElementById('subj-prorogation');
       var box = document.getElementById('letter-prorogation');
       var mailtoBtn = document.getElementById('mailto-prorogation');
       var nameIn = document.getElementById('proro-name-input');
       var postalIn = document.getElementById('proro-postal-input');
       var ccAllIn = document.getElementById('proro-cc-all');
       var genderBtns = document.querySelectorAll('.js-proro-gender');
+      var variantBtns = document.querySelectorAll('.js-proro-variant');
+      var randomBtn = document.getElementById('proro-random-btn');
       var aiChatGpt = document.getElementById('proro-ai-chatgpt');
       var aiClaude = document.getElementById('proro-ai-claude');
       var aiGemini = document.getElementById('proro-ai-gemini');
@@ -2018,55 +2031,108 @@ Cordialement,</div>
       var card = document.getElementById('courriel-prorogation');
       var showAllWrap = document.getElementById('proro-show-all-wrap');
       var showAllBtn = document.getElementById('proro-show-all-btn');
-      if (!box || !mailtoBtn) return;
+      if (!box || !mailtoBtn || !subjEl) return;
 
       box.dataset.userEditedLetter = '1';
-      var currentGender = 'neutre';
-      var SUBJECT = 'Dossier SEM-26-003 (Blainville) – Retard inacceptable de la réponse du Canada';
       var TO = 'julie.dabrusin@parl.gc.ca,ministre-minister@ec.gc.ca,madeleine.chenette@parl.gc.ca';
       var CC_ALL = 'sem@cec.org,Susan.Brazier@ec.gc.ca,Michael.Bonser@ec.gc.ca,Turner.Usha@epa.gov,camila.zepeda@semarnat.gob.mx,contact@williamguindon.me';
       var CC_MIN = 'sem@cec.org,contact@williamguindon.me';
+
+      var VARIANTS = [
+        {
+          subject: 'Communication SEM-26-003 (Blainville) – Report injustifié de la réponse du Canada',
+          accords: { neutre: 'citoyen(ne) soucieux(se)', fille: 'citoyenne soucieuse', gars: 'citoyen soucieux' },
+          p1: 'En tant que {{ACCORD}} de la sauvegarde de la Grande Tourbière de Blainville, je souhaite vous faire part de ma vive inquiétude concernant le nouveau délai repoussant la réponse du Canada au 19 février 2027 pour le dossier SEM-26-003, ce qui dépasse largement la période de 60 jours fixée par l\'article 24.27(4) de l\'ACEUM.',
+          p2: 'Alors que les activités dans la cellule 6 continuent et que de récents incidents environnementaux ont été rapportés, les justifications administratives évoquant les congés des Fêtes sont inadmissibles. Je prie le gouvernement du Canada de soumettre sa réponse immédiatement.'
+        },
+        {
+          subject: 'Dossier SEM-26-003 (Grande Tourbière de Blainville) – Dépassement du délai de réponse',
+          accords: { neutre: 'citoyen(ne) préoccupé(e)', fille: 'citoyenne préoccupée', gars: 'citoyen préoccupé' },
+          p1: 'À titre de {{ACCORD}} par l\'avenir de la Grande Tourbière de Blainville, je vous écris pour dénoncer le report supplémentaire de la réponse du Canada au 19 février 2027 dans le dossier SEM-26-003, bien au-delà de l\'échéance de 60 jours établie à l\'article 24.27(4) de l\'ACEUM.',
+          p2: 'Étant donné que les travaux se poursuivent dans la cellule 6 et que des atteintes environnementales ont récemment été constatées, les prétextes administratifs liés aux congés des Fêtes ne tiennent pas. J\'exhorte le gouvernement du Canada à transmettre sa réponse dans les plus brefs délais.'
+        },
+        {
+          subject: 'SEM-26-003 (Blainville) – Opposition au report de la réponse du Canada au 19 février 2027',
+          accords: { neutre: 'citoyen(ne) engagé(e)', fille: 'citoyenne engagée', gars: 'citoyen engagé' },
+          p1: 'En qualité de {{ACCORD}} pour la protection de la Grande Tourbière de Blainville, je tiens à manifester ma profonde préoccupation devant le report de la réponse canadienne au 19 février 2027 dans le cadre de la communication SEM-26-003, excédant nettement le délai de 60 jours prévu à l\'article 24.27(4) de l\'ACEUM.',
+          p2: 'Puisque les travaux de la cellule 6 vont de l\'avant et que des incidents environnementaux récents ont été signalés, les raisons administratives liées aux vacances des Fêtes sont inacceptables. Je demande au gouvernement du Canada de déposer sa réponse sans délai additionnel.'
+        },
+        {
+          subject: 'Article 24.27(4) de l\'ACEUM / SEM-26-003 – Retard de la réponse pour Blainville',
+          accords: { neutre: 'citoyen(ne) inquiet(ète)', fille: 'citoyenne inquiète', gars: 'citoyen inquiet' },
+          p1: 'Comme {{ACCORD}} pour la préservation de la Grande Tourbière de Blainville, je tiens à exprimer mon désaccord face au nouveau report de la réponse du Canada au 19 février 2027 dans le dossier SEM-26-003, bien après le délai réglementaire de 60 jours de l\'article 24.27(4) de l\'ACEUM.',
+          p2: 'Alors que le chantier de la cellule 6 progresse et que de nouveaux incidents environnementaux ont été relevés, invoquer les congés des Fêtes comme motif administratif est inacceptable. Je demande au gouvernement du Canada de remettre sa réponse dès maintenant.'
+        },
+        {
+          subject: 'Communication SEM-26-003 – Exigence d\'une réponse rapide pour la Grande Tourbière de Blainville',
+          accords: { neutre: 'citoyen(ne) interpellé(e)', fille: 'citoyenne interpellée', gars: 'citoyen interpellé' },
+          p1: 'En tant que {{ACCORD}} par la protection de la Grande Tourbière de Blainville, je souhaite souligner ma vive préoccupation quant au report au 19 février 2027 de la réponse du Canada dans le dossier SEM-26-003, largement au-delà des 60 jours prévus à l\'article 24.27(4) de l\'ACEUM.',
+          p2: 'Vu la poursuite des travaux dans la cellule 6 et les récents incidents environnementaux signalés sur le terrain, les justifications administratives liées aux congés des Fêtes sont inacceptables. J\'invite le gouvernement du Canada à déposer sa réponse sans plus attendre.'
+        }
+      ];
+
+      var currentGender = 'neutre';
+      var currentVariant = Math.floor(Math.random() * VARIANTS.length);
 
       function getCc() {
         return (ccAllIn && !ccAllIn.checked) ? CC_MIN : CC_ALL;
       }
 
       function buildText() {
-        var accord = currentGender === 'fille'
-          ? 'citoyenne préoccupée'
-          : (currentGender === 'gars' ? 'citoyen préoccupé' : 'citoyen(ne) préoccupé(e)');
+        var v = VARIANTS[currentVariant] || VARIANTS[0];
+        var accord = (v.accords && v.accords[currentGender]) || 'citoyen(ne)';
         var n = (nameIn && nameIn.value.trim()) || '';
         var p = (postalIn && postalIn.value.trim().toUpperCase()) || '';
         var sig = (n && p) ? ('\n' + n + ' (' + p + ')') : ((n || p) ? ('\n' + (n || p)) : '');
         return 'Bonjour,\n\n'
-          + 'En tant que ' + accord + ' par la protection de la Grande Tourbière de Blainville, je tiens à exprimer ma vive préoccupation face au nouveau report de la réponse du Canada au 19 février 2027 dans le cadre de la communication SEM-26-003, bien au-delà du délai de 60 jours prévu à l\'article 24.27(4) de l\'ACEUM.\n\n'
-          + 'Alors que les travaux de la cellule 6 se poursuivent et que des incidents environnementaux récents ont été signalés, les excuses administratives liées aux congés des Fêtes sont inacceptables. Je demande au gouvernement du Canada de déposer sa réponse sans plus tarder.\n\n'
+          + v.p1.replace('{{ACCORD}}', accord) + '\n\n'
+          + v.p2 + '\n\n'
           + 'Cordialement,' + sig;
       }
 
-      function buildAiPrompt(txt) {
+      function buildAiPrompt(subj, txt) {
         var cc = getCc();
-        return '1) Personnalise brièvement ce courriel citoyen en utilisant ce que tu sais déjà de moi (mon nom, ma ville/code postal, mon genre et mon style) sans inventer de faits juridiques.\n2) Vérifie si ma messagerie (Gmail / Outlook / connecteur courriel) est connectée : si oui, envoie-le directement (ou demande-moi confirmation en 1 mot si tu dois confirmer) ; sinon, donne-moi simplement le lien mailto: prêt à cliquer.\n\nÀ : ' + TO + '\nCC : ' + cc + '\nObjet : ' + SUBJECT + '\n\nBrouillon :\n' + txt;
+        return '1) Personnalise brièvement ce courriel citoyen en utilisant ce que tu sais déjà de moi (mon nom, ma ville/code postal, mon genre et mon style) sans inventer de faits juridiques.\n2) Vérifie si ma messagerie (Gmail / Outlook / connecteur courriel) est connectée : si oui, envoie-le directement (ou demande-moi confirmation en 1 mot si tu dois confirmer) ; sinon, donne-moi simplement le lien mailto: prêt à cliquer.\n\nÀ : ' + TO + '\nCC : ' + cc + '\nObjet : ' + subj + '\n\nBrouillon :\n' + txt;
       }
 
-      function syncProro() {
-        var txt = buildText();
+      function syncLinksFromDom() {
+        var subj = (subjEl.textContent || '').trim() || VARIANTS[currentVariant].subject;
+        var txt = box.innerText || box.textContent || '';
         var cc = getCc();
-        box.textContent = txt;
         mailtoBtn.setAttribute('href',
           'mailto:' + TO + '?cc=' + encodeURIComponent(cc)
-          + '&subject=' + encodeURIComponent(SUBJECT)
+          + '&subject=' + encodeURIComponent(subj)
           + '&body=' + encodeURIComponent(txt)
         );
-        var prompt = buildAiPrompt(txt);
+        var prompt = buildAiPrompt(subj, txt);
         var q = encodeURIComponent(prompt);
         if (aiChatGpt) aiChatGpt.setAttribute('href', 'https://chatgpt.com/?q=' + q);
         if (aiClaude) aiClaude.setAttribute('href', 'https://claude.ai/new?q=' + q);
       }
 
+      function highlightVariantButtons() {
+        variantBtns.forEach(function(b) {
+          var active = Number(b.dataset.variant) === currentVariant;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.style.borderColor = active ? '#059669' : '';
+          b.style.background = active ? 'rgba(5,150,105,0.12)' : '';
+          b.style.fontWeight = active ? '700' : '';
+        });
+      }
+
+      function syncProro() {
+        var v = VARIANTS[currentVariant] || VARIANTS[0];
+        subjEl.textContent = v.subject;
+        box.textContent = buildText();
+        highlightVariantButtons();
+        syncLinksFromDom();
+      }
+
       if (aiGemini) {
         aiGemini.addEventListener('click', function() {
-          var prompt = buildAiPrompt(buildText());
+          var subj = (subjEl.textContent || '').trim() || VARIANTS[currentVariant].subject;
+          var txt = box.innerText || box.textContent || '';
+          var prompt = buildAiPrompt(subj, txt);
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(prompt).catch(function() {});
           }
@@ -2074,6 +2140,24 @@ Cordialement,</div>
             aiStatus.textContent = 'Prompt copié ! Collez-le directement dans Gemini (Ctrl+V / Cmd+V).';
             aiStatus.style.display = 'block';
           }
+        });
+      }
+
+      variantBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          currentVariant = Number(btn.dataset.variant) || 0;
+          syncProro();
+        });
+      });
+
+      if (randomBtn) {
+        randomBtn.addEventListener('click', function() {
+          var next = currentVariant;
+          if (VARIANTS.length > 1) {
+            while (next === currentVariant) next = Math.floor(Math.random() * VARIANTS.length);
+          }
+          currentVariant = next;
+          syncProro();
         });
       }
 
@@ -2091,6 +2175,8 @@ Cordialement,</div>
         });
       });
 
+      subjEl.addEventListener('input', syncLinksFromDom);
+      box.addEventListener('input', syncLinksFromDom);
       if (nameIn) nameIn.addEventListener('input', syncProro);
       if (postalIn) postalIn.addEventListener('input', syncProro);
       if (ccAllIn) ccAllIn.addEventListener('change', syncProro);
