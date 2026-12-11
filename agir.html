@@ -2045,23 +2045,38 @@ Cordialement,
 
       function applyFocusMode(enable) {
         if (!card) return;
-        var parent = card.parentElement;
-        var hidden = [];
-        document.querySelectorAll('main > *, .agir-container > *, .action-accordion, .personalizer-card, .hero-section, .page-hero').forEach(function(el) {
-          if (el === card || el.contains(card) || card.contains(el)) return;
-          if (enable) {
-            el.dataset.proroPrevDisplay = el.style.display || '';
-            el.style.display = 'none';
-            hidden.push(el);
-          } else if ('proroPrevDisplay' in el.dataset) {
-            el.style.display = el.dataset.proroPrevDisplay;
+        if (enable) {
+          var node = card;
+          while (node && node !== document.body) {
+            var parent = node.parentElement;
+            if (!parent) break;
+            Array.prototype.forEach.call(parent.children, function(sib) {
+              if (sib === node) return;
+              var tag = (sib.tagName || '').toLowerCase();
+              if (tag === 'script' || tag === 'style' || tag === 'nav' || tag === 'footer' || sib.classList.contains('site-header') || sib.id === 'site-navbar-root') return;
+              if (!('proroPrevDisplay' in sib.dataset)) {
+                sib.dataset.proroPrevDisplay = sib.style.display || '';
+              }
+              sib.style.display = 'none';
+              sib.dataset.proroHidden = '1';
+            });
+            node = parent;
           }
-        });
+        } else {
+          document.querySelectorAll('[data-proro-hidden="1"]').forEach(function(el) {
+            el.style.display = el.dataset.proroPrevDisplay || '';
+            delete el.dataset.proroHidden;
+          });
+        }
         if (showAllWrap) showAllWrap.style.display = enable ? 'block' : 'none';
       }
 
       if (window.location.hash === '#courriel-prorogation' || window.location.search.indexOf('express=1') !== -1) {
-        applyFocusMode(true);
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function() { applyFocusMode(true); });
+        } else {
+          applyFocusMode(true);
+        }
       }
       if (showAllBtn) {
         showAllBtn.addEventListener('click', function() {
