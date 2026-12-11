@@ -116,7 +116,7 @@ function cmdScan(config) {
         const hash = parts[0].toLowerCase();
         const fname = parts.slice(1).join(' ').replace(/^\*?/, '').trim();
         if (/^[a-f0-9]{64}$/.test(hash) && fname) {
-          hashes.set(path.basename(fname), hash);
+          hashes.set(fname, hash);
         }
       }
     }
@@ -128,9 +128,9 @@ function cmdScan(config) {
     const relPath = path.relative(ROOT_DIR, absPath);
     if (fs.existsSync(absPath)) {
       const computed = calculateFileSha256(absPath);
-      const bname = path.basename(absPath);
-      if (!hashes.has(bname) || hashes.get(bname) !== computed) {
-        hashes.set(bname, computed);
+      const manifestKey = relPath.split(path.sep).join('/');
+      if (!hashes.has(manifestKey) || hashes.get(manifestKey) !== computed) {
+        hashes.set(manifestKey, computed);
         updatedCount++;
       }
       if (item.parentDoc) {
