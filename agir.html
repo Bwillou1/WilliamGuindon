@@ -1980,10 +1980,7 @@ Alors que les activités dans la cellule 6 continuent et que de récents inciden
 Cordialement,</div>
 
         <div style="margin: 10px 0 4px; font-size: 0.82rem; color: var(--text-muted);">
-          <label style="display: inline-flex; align-items: flex-start; gap: 7px; cursor: pointer;">
-            <input type="checkbox" id="proro-cc-all" checked style="margin-top: 2px;">
-            <span>Inclure en CC : <code>sem@cec.org</code>, <code>Susan.Brazier@ec.gc.ca</code>, <code>Michael.Bonser@ec.gc.ca</code>, <code>madeleine.chenette@parl.gc.ca</code>, <code>Turner.Usha@epa.gov</code>, <code>camila.zepeda@semarnat.gob.mx</code> et <code>contact@williamguindon.me</code></span>
-          </label>
+          <span><strong>CC inclus automatiquement :</strong> <code>sem@cec.org</code>, <code>Susan.Brazier@ec.gc.ca</code>, <code>Michael.Bonser@ec.gc.ca</code>, <code>madeleine.chenette@parl.gc.ca</code>, <code>Turner.Usha@epa.gov</code>, <code>camila.zepeda@semarnat.gob.mx</code> et <code>contact@williamguindon.me</code></span>
         </div>
 
         <div class="action-btn-row" style="margin-top: 14px;">
@@ -2022,7 +2019,6 @@ Cordialement,</div>
       var mailtoBtn = document.getElementById('mailto-prorogation');
       var nameIn = document.getElementById('proro-name-input');
       var postalIn = document.getElementById('proro-postal-input');
-      var ccAllIn = document.getElementById('proro-cc-all');
       var genderBtns = document.querySelectorAll('.js-proro-gender');
       var variantBtns = document.querySelectorAll('.js-proro-variant');
       var randomBtn = document.getElementById('proro-random-btn');
@@ -2040,7 +2036,6 @@ Cordialement,</div>
       box.dataset.userEditedLetter = '1';
       var TO = 'julie.dabrusin@parl.gc.ca,ministre-minister@ec.gc.ca';
       var CC_ALL = 'sem@cec.org,Susan.Brazier@ec.gc.ca,Michael.Bonser@ec.gc.ca,madeleine.chenette@parl.gc.ca,Turner.Usha@epa.gov,camila.zepeda@semarnat.gob.mx,contact@williamguindon.me';
-      var CC_MIN = 'sem@cec.org,contact@williamguindon.me';
 
       var VARIANTS = [
         {
@@ -2079,7 +2074,7 @@ Cordialement,</div>
       var currentVariant = Math.floor(Math.random() * VARIANTS.length);
 
       function getCc() {
-        return (ccAllIn && !ccAllIn.checked) ? CC_MIN : CC_ALL;
+        return CC_ALL;
       }
 
       function buildText() {
@@ -2185,7 +2180,6 @@ Cordialement,</div>
       box.addEventListener('input', syncLinksFromDom);
       if (nameIn) nameIn.addEventListener('input', syncProro);
       if (postalIn) postalIn.addEventListener('input', syncProro);
-      if (ccAllIn) ccAllIn.addEventListener('change', syncProro);
       syncProro();
 
       function applyFocusMode(enable) {
