@@ -1905,13 +1905,15 @@
       const liveHref = (window.location.pathname.includes('/en/') || window.location.pathname.includes('/es/')) ? 'live.html' : '/live.html';
       const caseLbl = isEnBanner ? 'Case SEM-26-003' : (isEsBanner ? 'Caso SEM-26-003' : 'Affaire SEM-26-003');
       const phaseLbl = isEnBanner
-        ? "CEC Ruling Nov 25 (89/PP): Canada's objection rejected"
-        : (isEsBanner ? 'Fallo CCA 25 nov. (89/PP): Objeción de Canadá rechazada' : 'Décision CCE 25 nov. (89/PP) : Rejet de l’exception du Canada');
+        ? 'Canada delayed to Feb 19, 2027 (186 d since determination)'
+        : (isEsBanner ? 'Prórroga de Canadá al 19 feb. 2027 (186 d)' : 'Report du Canada au 19 fév. 2027 (186 j depuis dét.)');
       const dateLbl = isEnBanner
-        ? 'Merits response overdue'
-        : (isEsBanner ? 'Respuesta de fondo vencida' : 'Ottawa hors délai sur le fond');
+        ? '126 d past 60d deadline'
+        : (isEsBanner ? '126 d de retraso' : '126 j de dépassement');
       const linkFull = isEnBanner ? 'Follow live' : (isEsBanner ? 'Seguir en vivo' : 'Suivre en direct');
       const linkShort = isEnBanner ? 'Live' : (isEsBanner ? 'En vivo' : 'Direct');
+      const feb19Ts = new Date('2027-02-19T23:59:59-05:00').getTime();
+      const daysToFeb19 = Math.max(0, Math.ceil((feb19Ts - Date.now()) / 86400000));
 
       banner.innerHTML = `
         <div class="wrap site-deadline-topbar-wrap">
@@ -1923,11 +1925,11 @@
               <span class="site-deadline-phase">${phaseLbl}</span>
               <span class="site-deadline-sep sep-date">·</span>
               <span class="site-deadline-date">${dateLbl}</span>
-              <span class="site-deadline-pill" id="site-deadline-days-left">${(isEnBanner || isEsBanner) ? 'D+' : 'J+'}${Math.max(0, Math.floor((Date.now() - CCE_60D_EXPIRED_TS) / 86400000))}</span>
+              <span class="site-deadline-pill" id="site-deadline-days-left">${(isEnBanner || isEsBanner) ? 'D-' : 'J-'}${daysToFeb19}</span>
             </span>
           </div>
           <div class="site-deadline-right">
-            <a href="${liveHref}" class="site-deadline-link" title="Consulter la Notification CCE du 25 novembre 2026 (89/PP) et le compteur de retard du Canada">
+            <a href="${liveHref}" class="site-deadline-link" title="Consulter la prorogation CCE / Canada au 19 février 2027 et le suivi complet">
               <span class="site-deadline-link-full">${linkFull}</span>
               <span class="site-deadline-link-short">${linkShort}</span>
               <span class="site-deadline-arrow" aria-hidden="true">→</span>
@@ -1938,43 +1940,8 @@
       `;
 
       headerSite.parentNode.insertBefore(banner, headerSite);
-
-      // Bandeau d'alerte temporaire 1 semaine (7 -> 14 déc. 2026) — Déversement de sédiments
-      const SEDIMENTS_ALERT_EXPIRES_TS = Date.parse('2026-12-14T23:59:59-05:00');
-      if (Date.now() < SEDIMENTS_ALERT_EXPIRES_TS && !document.getElementById('wg-sediments-top-banner')) {
-        const sedBar = document.createElement('aside');
-        sedBar.id = 'wg-sediments-top-banner';
-        sedBar.className = 'site-deadline-topbar notranslate';
-        sedBar.setAttribute('translate', 'no');
-        sedBar.setAttribute('role', 'alert');
-        sedBar.style.cssText = 'background:#991b1b;color:#ffffff;border-bottom:2px solid #fca5a5;';
-        const sedHref = isEnBanner ? '/en/communiques.html#communique-2026-12-07-sediments' : (isEsBanner ? '/es/communiques.html#communique-2026-12-07-sediments' : '/communiques.html#communique-2026-12-07-sediments');
-        const sedCase = isEnBanner ? 'FIELD ALERT · DEC 7' : (isEsBanner ? 'ALERTA · 7 DIC.' : 'ALERTE TERRAIN · 7 DÉC.');
-        const sedMsg = isEnBanner
-          ? 'Sediment discharge observed — Do not approach · Federal authorities, government &amp; Stablex notified'
-          : (isEsBanner ? 'Vertido de sedimentos — No acercarse · Autoridades federales, gobierno y Stablex notificados'
-            : 'Déversement de sédiments — Ne pas s’approcher · Autorités fédérales, gouvernement et Stablex avisés');
-        const sedCta = isEnBanner ? 'Press Release' : (isEsBanner ? 'Comunicado' : 'Communiqué');
-        sedBar.innerHTML = `
-          <div class="wrap site-deadline-topbar-wrap">
-            <div class="site-deadline-left">
-              <span class="site-deadline-dot" style="background:#fef08a;box-shadow:0 0 0 4px rgba(254,240,138,0.28);" aria-hidden="true"></span>
-              <span class="site-deadline-text" style="color:#ffffff;">
-                <strong class="site-deadline-case" style="color:#fef08a;">${sedCase}</strong>
-                <span class="site-deadline-sep" style="color:#fca5a5;">·</span>
-                <span class="site-deadline-phase" style="color:#ffffff;">${sedMsg}</span>
-              </span>
-            </div>
-            <div class="site-deadline-right">
-              <a href="${sedHref}" class="site-deadline-link" style="color:#fef08a;font-weight:800;">
-                <span>${sedCta}</span>
-                <span class="site-deadline-arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        `;
-        headerSite.parentNode.insertBefore(sedBar, banner);
-      }
+      const oldSedBar = document.getElementById('wg-sediments-top-banner');
+      if (oldSedBar) oldSedBar.remove();
       updateTimezoneBadges();
       if (typeof updatePrecisionCountdown === 'function') {
         updatePrecisionCountdown();
@@ -3191,10 +3158,11 @@
 
       const topbarDays = document.getElementById('site-deadline-days-left');
       if (topbarDays) {
-        const dNum = parseInt(days, 10);
+        const feb19Ts = new Date('2027-02-19T23:59:59-05:00').getTime();
+        const daysToFeb19 = Math.max(0, Math.ceil((feb19Ts - Date.now()) / 86400000));
         const docLang = (document.documentElement.lang || 'fr').toLowerCase();
-        const prefix = (docLang.startsWith('en') || docLang.startsWith('es')) ? 'D+' : 'J+';
-        const dayTxt = `${prefix}${dNum}`;
+        const prefix = (docLang.startsWith('en') || docLang.startsWith('es')) ? 'D-' : 'J-';
+        const dayTxt = `${prefix}${daysToFeb19}`;
         if (topbarDays.textContent !== dayTxt) topbarDays.textContent = dayTxt;
       }
 
@@ -3484,40 +3452,40 @@
         notifBody.insertAdjacentHTML('afterbegin', mcpAlertHtml);
       }
 
-      if (notifBody && !notifBody.innerHTML.includes('alerte-deversement-sediments')) {
+      if (notifBody && !notifBody.innerHTML.includes('prorogation-canada-19-fevrier-2027')) {
         const docLang = (document.documentElement.lang || 'fr').toLowerCase();
-        const sedAlertHtml = docLang.startsWith('en') ? `
+        const feb19NotifHtml = docLang.startsWith('en') ? `
           <article class="notif-item">
-            <div class="notif-item-tag">December 7, 2026 · URGENT FIELD ALERT</div>
-            <h5 class="notif-item-title">Sediment discharge observed — Do not approach</h5>
-            <p class="notif-item-desc">Sediment discharge observed today, Monday, December 7, 2026. Nobody should approach the area or the water. Federal authorities, the government, and Stablex have been notified.</p>
+            <div class="notif-item-tag">December 11, 2026 · CEC Extension / Canada</div>
+            <h5 class="notif-item-title">Canada delays its merits response to February 19, 2027 (186 days since Aug 17 determination)</h5>
+            <p class="notif-item-desc">ECCC's Susan Brazier (who met Stablex's lobbyist on Sept 17, 2026 alongside Michael Bonser under Report #385380-701620) notified the CEC that Canada will deliver its response no later than February 19, 2027 — 126 days past the 60-day CUSMA deadline.</p>
             <div class="notif-item-links">
-              <a href="blog.html#post-2026-12-07-alerte-deversement-sediments" class="notif-link-btn notif-link-primary">View alert &amp; photos ↗</a>
-              <a href="contact.html" class="notif-link-btn notif-link-ghost">Contact / Press</a>
+              <a href="communiques.html#communique-2026-12-11-cce" class="notif-link-btn notif-link-primary">Press Release ↗</a>
+              <a href="live.html" class="notif-link-btn notif-link-ghost">Live Tracker</a>
             </div>
           </article>
         ` : (docLang.startsWith('es') ? `
           <article class="notif-item">
-            <div class="notif-item-tag">7 de diciembre de 2026 · ALERTA URGENTE</div>
-            <h5 class="notif-item-title">Vertido de sedimentos constatado — No acercarse</h5>
-            <p class="notif-item-desc">Se constató un vertido de sedimentos hoy lunes 7 de diciembre de 2026. Nadie debe acercarse a la zona ni al agua. Las autoridades federales, el gobierno y Stablex han sido notificados.</p>
+            <div class="notif-item-tag">11 de diciembre de 2026 · Prórroga CCA / Canadá</div>
+            <h5 class="notif-item-title">Canadá aplaza su respuesta al 19 de febrero de 2027 (186 días desde el 17 de agosto)</h5>
+            <p class="notif-item-desc">Susan Brazier (ECCC, presente junto a Michael Bonser en la reunión con la cabildera de Stablex el 17 de sept. de 2026 según el Informe n.º 385380-701620) notificó a la CCA un aplazamiento hasta el 19 de febrero de 2027 (126 días después del plazo de 60 días).</p>
             <div class="notif-item-links">
-              <a href="blog.html#post-2026-12-07-alerte-deversement-sediments" class="notif-link-btn notif-link-primary">Ver alerta y fotos ↗</a>
-              <a href="contact.html" class="notif-link-btn notif-link-ghost">Contacto / Prensa</a>
+              <a href="communiques.html#communique-2026-12-11-cce" class="notif-link-btn notif-link-primary">Comunicado ↗</a>
+              <a href="live.html" class="notif-link-btn notif-link-ghost">En vivo</a>
             </div>
           </article>
         ` : `
           <article class="notif-item">
-            <div class="notif-item-tag">7 décembre 2026 · ALERTE TERRAIN URGENTE</div>
-            <h5 class="notif-item-title">Déversement de sédiments constaté — ne pas s'approcher</h5>
-            <p class="notif-item-desc">Déversement de sédiments constaté aujourd'hui lundi 7 décembre 2026. Personne ne doit s'approcher du secteur ni des eaux. Les autorités fédérales, le gouvernement et Stablex ont été avisés.</p>
+            <div class="notif-item-tag">11 décembre 2026 · Prorogation CCE / Canada</div>
+            <h5 class="notif-item-title">Le Canada reporte sa réponse au 19 février 2027 (186 jours depuis la détermination du 17 août)</h5>
+            <p class="notif-item-desc">Susan Brazier (ECCC, présente avec Michael Bonser lors de la rencontre avec la lobbyiste de Stablex le 17 sept. 2026, rapport n° 385380-701620) a avisé la CCE que le Canada répondra au plus tard le 19 février 2027 — soit 126 jours après l'échéance de 60 jours.</p>
             <div class="notif-item-links">
-              <a href="blog.html#post-2026-12-07-alerte-deversement-sediments" class="notif-link-btn notif-link-primary">Voir l'alerte &amp; photos ↗</a>
-              <a href="contact.html" class="notif-link-btn notif-link-ghost">Contact / Presse</a>
+              <a href="communiques.html#communique-2026-12-11-cce" class="notif-link-btn notif-link-primary">Communiqué officiel ↗</a>
+              <a href="live.html" class="notif-link-btn notif-link-ghost">Suivi en direct</a>
             </div>
           </article>
         `);
-        notifBody.insertAdjacentHTML('afterbegin', sedAlertHtml);
+        notifBody.insertAdjacentHTML('afterbegin', feb19NotifHtml);
       }
 
       btn.addEventListener('click', (e) => {
@@ -3932,42 +3900,6 @@
 
     // Initialiser l'état visuel de tous les boutons dès le chargement
     updateNotifButtonsState();
-
-    // Notification appareil pour l'alerte déversement de sédiments (7 décembre 2026)
-    if ('Notification' in window && Notification.permission === 'granted') {
-      try {
-        if (!localStorage.getItem('wg_sediments_notif_20261207_fired')) {
-          localStorage.setItem('wg_sediments_notif_20261207_fired', 'true');
-          const lang = (document.documentElement.lang || 'fr').toLowerCase();
-          const nTitle = lang.startsWith('en')
-            ? '[FIELD ALERT] Sediment discharge — Dec 7, 2026'
-            : (lang.startsWith('es') ? '[ALERTA] Vertido de sedimentos — 7 dic. 2026' : '[ALERTE TERRAIN] Déversement de sédiments — 7 déc. 2026');
-          const nBody = lang.startsWith('en')
-            ? 'Nobody should approach the area or the water. Federal authorities, the government, and Stablex have been notified.'
-            : (lang.startsWith('es')
-              ? 'Nadie debe acercarse a la zona ni al agua. Las autoridades federales, el gobierno y Stablex han sido notificados.'
-              : "Personne ne doit s'approcher du secteur ni des eaux. Les autorités fédérales, le gouvernement et Stablex ont été avisés.");
-          const nOpts = {
-            body: nBody,
-            icon: '/icon-192.png',
-            badge: '/favicon.svg',
-            image: '/assets/media/sediments-2026-12-07-1.jpg',
-            tag: 'sediments-2026-12-07',
-            requireInteraction: true,
-            data: { url: '/blog.html#post-2026-12-07-alerte-deversement-sediments' }
-          };
-          if ('serviceWorker' in navigator && navigator.serviceWorker.ready) {
-            navigator.serviceWorker.ready.then(reg => {
-              if (reg && reg.showNotification) {
-                reg.showNotification(nTitle, nOpts);
-              }
-            }).catch(() => {});
-          } else {
-            new Notification(nTitle, nOpts);
-          }
-        }
-      } catch (_) {}
-    }
 
     // Vérification automatique au chargement si l'échéance du 16 octobre 2026 est atteinte
     if ('Notification' in window && Notification.permission === 'granted' && Date.now() >= TARGET_16_OCT) {
@@ -5292,70 +5224,8 @@
   }
 
   function initGlobalPetitionModal() {
-    try {
-      if (window.location.hostname === 'archive.williamguindon.me') return;
-      if (navigator.webdriver || /bot|crawler|spider|gptbot|chatgpt|claudebot|anthropic|perplexity|googlebot|bingbot|slurp|duckduckbot|yandex|baidu|headless|playwright|puppeteer|lighthouse|curl|wget/i.test(navigator.userAgent || '')) return;
-      const p = window.location.pathname || '';
-      if (p.includes('viewer.html') || p.includes('lecteur.html') || p.includes('offline.html') || p.includes('dossier-journalistes.html') || p.includes('console-admin.html') || p.includes('admin.html') || p.includes('assistant')) return;
-      if (Date.now() >= Date.parse('2026-12-14T23:59:59-05:00')) return;
-      const isEn = p.startsWith('/en/');
-      const isEs = p.startsWith('/es/');
-      if (localStorage.getItem('wg_alert_sediments_2026_12_07_dismissed') === '1' || document.cookie.includes('wg_alert_sed_20261207=1')) return;
-      if (document.getElementById('wg-petition-e7834-modal')) return;
-      const badge = isEn
-        ? 'Urgent Field Alert · Monday, December 7, 2026'
-        : (isEs ? 'Alerta Urgente en Terreno · Lunes 7 de diciembre de 2026' : 'Alerte urgente terrain · Lundi 7 décembre 2026');
-      const title = isEn
-        ? 'Sediment Discharge — Do Not Approach the Area'
-        : (isEs ? 'Vertido de sedimentos — No acercarse a la zona' : 'Déversement de sédiments — Ne pas s’approcher');
-      const desc = isEn
-        ? 'A <strong>sediment discharge</strong> was observed today, <strong>Monday, December 7, 2026</strong>. <strong>Nobody should approach the site or the water.</strong> Federal authorities, the government, and Stablex have been notified.'
-        : (isEs
-          ? 'Se constató un <strong>vertido de sedimentos</strong> hoy, <strong>lunes 7 de diciembre de 2026</strong>. <strong>Nadie debe acercarse a la zona ni al agua.</strong> Las autoridades federales, el gobierno y Stablex han sido notificados.'
-          : 'Un <strong>déversement de sédiments</strong> a été constaté aujourd’hui, <strong>lundi 7 décembre 2026</strong>. <strong>Personne ne doit s’approcher du secteur ni des eaux.</strong> Les autorités fédérales, le gouvernement et Stablex ont été avisés.');
-      const ctaHref = isEn ? '/en/communiques.html#communique-2026-12-07-sediments' : (isEs ? '/es/communiques.html#communique-2026-12-07-sediments' : '/communiques.html#communique-2026-12-07-sediments');
-      const cta = isEn ? 'Read Press Release & Safety Notice ↗' : (isEs ? 'Leer Comunicado de Prensa y Aviso ↗' : 'Lire le communiqué de presse & avis ↗');
-      const closeLabel = isEn ? 'Close' : (isEs ? 'Cerrar' : 'Fermer');
-      const note = isEn ? 'Temporary safety notice — will not reappear once closed.' : (isEs ? 'Aviso temporal de seguridad — no volverá a mostrarse al cerrarlo.' : "Avis temporaire de sécurité — ne s'affichera plus une fois fermé.");
-
-      const modal = document.createElement('div');
-      modal.id = 'wg-petition-e7834-modal';
-      modal.setAttribute('role', 'dialog');
-      modal.setAttribute('aria-modal', 'true');
-      modal.setAttribute('aria-labelledby', 'wg-pet-title');
-      modal.style.cssText = 'display:flex;position:fixed;inset:0;width:100%;height:100dvh;box-sizing:border-box;z-index:2147483000;background:rgba(15,23,42,0.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(24px,env(safe-area-inset-bottom));';
-      modal.innerHTML = `<div style="width:min(94vw,720px);max-height:calc(100dvh - 44px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;background:#ffffff;color:#0f172a;border:2.5px solid #dc2626;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,0.45);padding:clamp(14px,3vw,26px);display:flex;flex-direction:column;gap:12px;box-sizing:border-box;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <span style="display:inline-flex;align-items:center;gap:6px;background:#b91c1c;color:#ffffff;padding:4px 10px;border-radius:999px;font-size:0.72rem;font-weight:800;letter-spacing:0.03em;text-transform:uppercase;">${badge}</span>
-          <button type="button" id="wg-pet-close-btn" style="padding:6px 12px;border-radius:9px;border:1.5px solid #64748b;background:#f1f5f9;color:#0f172a;font-size:0.82rem;font-weight:700;cursor:pointer;opacity:1;-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;gap:6px;"><svg class="wg-inline-icon wg-icon" data-wg-icon="close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Fermer" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> ${closeLabel}</button>
-        </div>
-        <div style="flex:1;min-width:0;">
-          <h2 id="wg-pet-title" style="margin:0 0 8px;font-size:clamp(1.1rem,2.4vw,1.5rem);line-height:1.22;color:#991b1b;">${title}</h2>
-          <p style="margin:0;font-size:clamp(0.88rem,1.8vw,0.98rem);line-height:1.5;color:#1e293b;">${desc}</p>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
-          <img src="/assets/media/sediments-2026-12-07-1.jpg" alt="Déversement de sédiments constaté le 7 décembre 2026 (vue 1)" style="width:100%;height:140px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;">
-          <img src="/assets/media/sediments-2026-12-07-2.jpg" alt="Déversement de sédiments constaté le 7 décembre 2026 (vue 2)" style="width:100%;height:140px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;">
-          <img src="/assets/media/sediments-2026-12-07-3.jpg" alt="Déversement de sédiments constaté le 7 décembre 2026 (vue 3)" style="width:100%;height:140px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;">
-          <img src="/assets/media/sediments-2026-12-07-4.jpg" alt="Déversement de sédiments constaté le 7 décembre 2026 (vue 4)" style="width:100%;height:140px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;">
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid #e2e8f0;padding-top:10px;flex-shrink:0;">
-          <a id="wg-pet-sign-link" href="${ctaHref}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:11px;background:#b91c1c;color:#ffffff;font-weight:800;font-size:0.92rem;text-decoration:none;box-shadow:0 6px 18px rgba(185,28,28,0.28);flex:1 1 auto;text-align:center;">${cta}</a>
-          <span style="font-size:0.75rem;color:#64748b;">${note}</span>
-        </div>
-      </div>`;
-      document.body.appendChild(modal);
-
-      const closeBtn = document.getElementById('wg-pet-close-btn');
-      const signLink = document.getElementById('wg-pet-sign-link');
-      function dismiss() {
-        try { localStorage.setItem('wg_alert_sediments_2026_12_07_dismissed', '1'); } catch (_) {}
-        try { document.cookie = 'wg_alert_sed_20261207=1; path=/; max-age=604800; SameSite=Lax'; } catch (_) {}
-        modal.remove();
-      }
-      closeBtn.addEventListener('click', dismiss);
-      if (signLink) signLink.addEventListener('click', dismiss);
-    } catch (_) {}
+    const oldModal = document.getElementById('wg-petition-e7834-modal');
+    if (oldModal) oldModal.remove();
   }
 
   document.addEventListener('click', (e) => {

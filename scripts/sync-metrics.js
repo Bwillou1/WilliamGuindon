@@ -56,17 +56,20 @@ function main() {
   changed += updateFile('index.html', (t) =>
     t
       .replace(/(<span id="home-e7834-count">)\d+(<\/span>)/g, `$1${sig}$2`)
-      .replace(/Facebook \([^)]+\) ↗/g, `Facebook (${fbFr}) ↗`)
+      .replace(/Facebook \([0-9.,\s]+k\)/g, `Facebook (${fbFr})`)
+      .replace(/(<span class="contact-metric-num"[^>]*>)[^<]+(<\/span>\s*<span class="contact-metric-lbl">Abonnés<\/span>)/g, `$1${fbFr}$2`)
   );
   changed += updateFile('en/index.html', (t) =>
     t
       .replace(/(<span id="home-e7834-count">)\d+(<\/span>)/g, `$1${sig}$2`)
-      .replace(/Facebook \([^)]+\) ↗/g, `Facebook (${fbEn}) ↗`)
+      .replace(/Facebook \([0-9.,\s]+k\)/g, `Facebook (${fbEn})`)
+      .replace(/(<span class="contact-metric-num"[^>]*>)[^<]+(<\/span>\s*<span class="contact-metric-lbl">Followers<\/span>)/g, `$1${fbEn}$2`)
   );
   changed += updateFile('es/index.html', (t) =>
     t
       .replace(/(<span id="home-e7834-count">)\d+(<\/span>)/g, `$1${sig}$2`)
-      .replace(/Facebook \([^)]+\) ↗/g, `Facebook (${fbEs}) ↗`)
+      .replace(/Facebook \([0-9.,\s]+k\)/g, `Facebook (${fbEs})`)
+      .replace(/(<span class="contact-metric-num"[^>]*>)[^<]+(<\/span>\s*<span class="contact-metric-lbl">Seguidores<\/span>)/g, `$1${fbEs}$2`)
   );
 
   // 2. e7834.html / en/e7834.html / es/e7834.html
@@ -89,29 +92,49 @@ function main() {
         `draw({count:${sig},history:[{ts:Date.parse('2026-12-01T18:52:00Z'),count:0},{ts:Date.now(),count:${sig}}]});`)
   );
 
-  // 4. contact.html / en/contact.html / es/contact.html
+  // 4. contact.html / en/contact.html / es/contact.html (+ diplomatie / apropos footers)
   changed += updateFile('contact.html', (t) =>
-    t.replace(/Facebook Officiel \([^)]+\) ↗/g, `Facebook Officiel (${fbFr} abonnés · ${viewsFr} vues) ↗`)
+    t
+      .replace(/Facebook Officiel \([^)]+\) ↗/g, `Facebook Officiel (${fbFr} abonnés · ${viewsFr} vues) ↗`)
+      .replace(/Facebook \([0-9.,\s]+k\)/g, `Facebook (${fbFr})`)
+      .replace(/(<span class="contact-metric-num"[^>]*>)[^<]+(<\/span>\s*<span class="contact-metric-lbl">Abonnés<\/span>)/g, `$1${fbFr}$2`)
   );
   changed += updateFile('en/contact.html', (t) =>
-    t.replace(/Official Facebook \([^)]+\) ↗/g, `Official Facebook (${fbEn} followers · ${viewsEn} views) ↗`)
+    t
+      .replace(/Official Facebook \([^)]+\) ↗/g, `Official Facebook (${fbEn} followers · ${viewsEn} views) ↗`)
+      .replace(/Facebook \([0-9.,\s]+k\)/g, `Facebook (${fbEn})`)
+      .replace(/(<span class="contact-metric-num"[^>]*>)[^<]+(<\/span>\s*<span class="contact-metric-lbl">Followers<\/span>)/g, `$1${fbEn}$2`)
   );
   changed += updateFile('es/contact.html', (t) =>
-    t.replace(/Facebook Oficial \([^)]+\) ↗/g, `Facebook Oficial (${fbEs} seguidores · ${viewsEs} vistas) ↗`)
+    t
+      .replace(/Facebook Oficial \([^)]+\) ↗/g, `Facebook Oficial (${fbEs} seguidores · ${viewsEs} vistas) ↗`)
+      .replace(/Facebook \([0-9.,\s]+k\)/g, `Facebook (${fbEs})`)
+      .replace(/(<span class="contact-metric-num"[^>]*>)[^<]+(<\/span>\s*<span class="contact-metric-lbl">Seguidores<\/span>)/g, `$1${fbEs}$2`)
   );
+  for (const rel of ['diplomatie.html', 'apropos.html']) {
+    changed += updateFile(rel, (t) => t.replace(/Facebook \([0-9.,\s]+k\)/g, `Facebook (${fbFr})`));
+  }
+  changed += updateFile('en/diplomatie.html', (t) => t.replace(/Facebook \([0-9.,\s]+k\)/g, `Facebook (${fbEn})`));
+  changed += updateFile('es/diplomatie.html', (t) => t.replace(/Facebook \([0-9.,\s]+k\)/g, `Facebook (${fbEs})`));
 
   // 5. liens.html / en/liens.html / es/liens.html
   changed += updateFile('liens.html', (t) =>
-    t.replace(/aria-label="Facebook officiel de William Guindon \([^"]*\)"/g,
-      `aria-label="Facebook officiel de William Guindon (${fbFr} abonnés · ${viewsFr} vues)"`)
+    t
+      .replace(/aria-label="Facebook officiel de William Guindon \([^"]*\)"/g,
+        `aria-label="Facebook officiel de William Guindon (${fbFr} abonnés · ${viewsFr} vues)"`)
+      .replace(/<span>Facebook \([0-9.,\s]+k\)<\/span>/g, `<span>Facebook (${fbFr})</span>`)
   );
   changed += updateFile('en/liens.html', (t) =>
-    t.replace(/aria-label="Official Facebook of William Guindon \([^"]*\)"/g,
-      `aria-label="Official Facebook of William Guindon (${fbEn} followers · ${viewsEn} views)"`)
+    t
+      .replace(/aria-label="Official Facebook of William Guindon \([^"]*\)"/g,
+        `aria-label="Official Facebook of William Guindon (${fbEn} followers · ${viewsEn} views)"`)
+      .replace(/<span>Facebook \([0-9.,\s]+k\)<\/span>/g, `<span>Facebook (${fbEn})</span>`)
   );
   changed += updateFile('es/liens.html', (t) =>
-    t.replace(/aria-label="Facebook oficial de William Guindon \([^"]*\)"/g,
-      `aria-label="Facebook oficial de William Guindon (${fbEs} seguidores · ${viewsEs} vistas)"`)
+    t
+      .replace(/aria-label="Facebook oficial de William Guindon \([^"]*\)"/g,
+        `aria-label="Facebook oficial de William Guindon (${fbEs} seguidores · ${viewsEs} vistas)"`)
+      .replace(/<span>Facebook \([0-9.,\s]+k\)<\/span>/g, `<span>Facebook (${fbEs})</span>`)
   );
 
   // 6. assets/js/liam-cards.js

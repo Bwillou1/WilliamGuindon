@@ -1884,14 +1884,17 @@ async function handleJsonRpc(msg, env = {}) {
 
 function buildLiamCardsPayload(status, e7834, focus = "all") {
   const sigCount = e7834 && typeof e7834.signatures === "number" ? e7834.signatures : null;
-  const cecSummary = (status && (status.summary_fr || status.statut_fr || status.stage_fr)) ||
-    "Notification 89/PP (25 nov. 2026) : exception procédurale du Canada rejetée ; réponse sur le fond exigée dans les meilleurs délais.";
+  const cecSummary = (status && (status.etat_fr || status.summary_fr || status.statut_fr || status.stage_fr)) ||
+    "Prorogation du 11 déc. 2026 : Le Canada reporte sa réponse au 19 février 2027 (186 jours depuis la détermination du 17 août 2026 · 126 jours au-delà du délai de 60 jours).";
   return {
     focus,
     updated_at: new Date().toISOString(),
     cec: {
       dossier: "SEM-26-003",
       ruling: "A24.27(2)(3)/SEM/26-003/89/PP",
+      extended_deadline: "2027-02-19",
+      days_since_determination_at_deadline: 186,
+      days_overdue_at_deadline: 126,
       summary: cecSummary,
       url: `${BASE_URL}/registre-cce-sem26003.html`
     },
