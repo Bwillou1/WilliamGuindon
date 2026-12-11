@@ -2047,7 +2047,7 @@ Cordialement,
 
       function buildAiPrompt(txt) {
         var cc = getCc();
-        return 'Personnalise brièvement ce courriel citoyen en utilisant ce que tu sais déjà de moi (mon nom, ma ville/code postal, mon genre et mon style) sans inventer de faits juridiques, puis donne-moi le lien mailto: prêt à cliquer (ou envoie-le via mon connecteur courriel) vers : ' + TO + ' avec en CC : ' + cc + ' — Objet : ' + SUBJECT + '\n\nBrouillon :\n' + txt;
+        return '1) Personnalise brièvement ce courriel citoyen en utilisant ce que tu sais déjà de moi (mon nom, ma ville/code postal, mon genre et mon style) sans inventer de faits juridiques.\n2) Vérifie si ma messagerie (Gmail / Outlook / connecteur courriel) est connectée : si oui, envoie-le directement (ou demande-moi confirmation en 1 mot si tu dois confirmer) ; sinon, donne-moi simplement le lien mailto: prêt à cliquer.\n\nÀ : ' + TO + '\nCC : ' + cc + '\nObjet : ' + SUBJECT + '\n\nBrouillon :\n' + txt;
       }
 
       function syncProro() {
