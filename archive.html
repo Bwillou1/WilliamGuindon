@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Archive Web WACZ — williamguindon.me</title>
+  <title>Lecteur d'archives Web WACZ — williamguindon.me</title>
   <meta name="description" content="Lecteur d'archives web probatoires au format WACZ auto-hébergées sur williamguindon.me.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://williamguindon.me/archive.html">
@@ -19,9 +19,12 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      overflow: hidden;
       background: #0f172a;
+      color: #f1f5f9;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body.has-player {
+      overflow: hidden;
     }
     .wacz-bar {
       height: 40px;
@@ -29,12 +32,15 @@
       background: #0f172a;
       color: #e2e8f0;
       border-bottom: 1px solid #1e293b;
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       font-size: 12.5px;
       box-sizing: border-box;
+    }
+    body.has-player .wacz-bar {
+      display: flex;
     }
     .wacz-bar a {
       color: #6ee7b7;
@@ -53,18 +59,91 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    iframe {
-      display: block;
+    #wacz-player {
+      display: none;
       width: 100%;
       height: calc(100vh - 40px);
       border: 0;
       background: #ffffff;
     }
-    html.in-iframe .wacz-bar {
+    body.has-player #wacz-player {
+      display: block;
+    }
+    html.in-iframe body.has-player .wacz-bar {
       display: none;
     }
-    html.in-iframe iframe {
+    html.in-iframe body.has-player #wacz-player {
       height: 100vh;
+    }
+    .wacz-empty {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      box-sizing: border-box;
+    }
+    body.has-player .wacz-empty {
+      display: none;
+    }
+    .wacz-card {
+      width: 100%;
+      max-width: 620px;
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+    }
+    .wacz-card h1 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      line-height: 1.3;
+    }
+    .wacz-card p {
+      margin: 0 0 16px;
+      color: #94a3b8;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .wacz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .wacz-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .wacz-item:hover {
+      border-color: #10b981;
+    }
+    .wacz-item span {
+      font-size: 0.78rem;
+      color: #6ee7b7;
+      flex-shrink: 0;
+    }
+    .wacz-foot {
+      font-size: 0.8rem;
+      color: #64748b;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .wacz-foot a {
+      color: #6ee7b7;
+      text-decoration: none;
     }
   </style>
 </head>
@@ -73,21 +152,39 @@
     <div class="wacz-meta">
       <span>Archive WACZ</span>
       <span>·</span>
-      <span id="wacz-label">assets/docs/lobby-canada-17.wacz</span>
+      <span id="wacz-label"></span>
     </div>
     <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
-      <a id="wacz-dl" href="/assets/docs/lobby-canada-17.wacz" download="lobby-canada-17.wacz">Télécharger .wacz</a>
+      <a id="wacz-dl" href="#" download>Télécharger .wacz</a>
       <a href="/dependances-licences.html" target="_top" rel="noopener" title="ReplayWeb.page (Webrecorder · GNU AGPL-3.0)">Licence AGPL-3.0</a>
     </div>
   </div>
 
   <iframe
     id="wacz-player"
-    src="https://replayweb.page/?source=https://williamguindon.me/assets/docs/lobby-canada-17.wacz&amp;embed=replay-with-info"
     title="Lecteur ReplayWeb.page — Archive Web WACZ auto-hébergée"
     sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups"
     allow="fullscreen"
   ></iframe>
+
+  <main class="wacz-empty" id="wacz-empty">
+    <div class="wacz-card">
+      <h1>Lecteur d'archives Web WACZ</h1>
+      <p>
+        Aucune archive sélectionnée dans l'URL (<code>?file=assets/docs/nom.wacz</code>). Choisissez une archive disponible ci-dessous pour l'ouvrir :
+      </p>
+      <div class="wacz-list">
+        <a class="wacz-item" href="/archive.html?file=assets/docs/lobby-canada-17.wacz">
+          D15 · Rapport de lobbying n° 385380-701620 (17 sept. 2026)
+          <span>Ouvrir .wacz →</span>
+        </a>
+      </div>
+      <div class="wacz-foot">
+        <a href="/dossier-journalistes.html">← Retour au dossier journalistes</a>
+        <a href="/dependances-licences.html">ReplayWeb.page (GNU AGPL-3.0)</a>
+      </div>
+    </div>
+  </main>
 
   <script>
     (function () {
@@ -102,6 +199,7 @@
       var player = document.getElementById('wacz-player');
       var label = document.getElementById('wacz-label');
       var dl = document.getElementById('wacz-dl');
+      document.body.classList.add('has-player');
       if (player) player.src = 'https://replayweb.page/?source=' + encodeURIComponent(absUrl) + '&embed=replay-with-info';
       if (label) label.textContent = requested;
       if (dl) {
