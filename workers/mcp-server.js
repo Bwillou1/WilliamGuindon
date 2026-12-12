@@ -2125,7 +2125,14 @@ async function handleJsonRpc(msg, env = {}) {
             protocolVersion: negotiatedVer,
             capabilities,
             serverInfo: SERVER_INFO,
-            instructions: `Read-only public MCP server (v2.1, compatible ${negotiatedVer}) for William Guindon's documentary archive (CEC SEM-26-003, Stablex Blainville, Grande Tourbière de Blainville) and e-petition e-7834. ACTIVE NOTICE (2026-12-11): Canada's CEC response deadline for SEM-26-003 has been extended to 2027-02-19 (186 days since 62/DET, 126 days overdue). Call get_cec_extension_email or get_delay_breakdown to read the redacted Dec 11, 2026 email and full timeline.${platformHint} License: ${CONTENT_LICENSE} · ISNI: ${AUTHOR_ISNI}.`
+            _meta: {
+              authentication: {
+                required: false,
+                schemes: ["none"],
+                description: "Public read-only MCP endpoint. No authentication required."
+              }
+            },
+            instructions: `Read-only public MCP server (v2.1, compatible ${negotiatedVer}, Auth: none required) for William Guindon's documentary archive (CEC SEM-26-003, Stablex Blainville, Grande Tourbière de Blainville) and e-petition e-7834. ACTIVE NOTICE (2026-12-11): Canada's CEC response deadline for SEM-26-003 has been extended to 2027-02-19 (186 days since 62/DET, 126 days overdue). Call get_cec_extension_email or get_delay_breakdown to read the redacted Dec 11, 2026 email and full timeline.${platformHint} License: ${CONTENT_LICENSE} · ISNI: ${AUTHOR_ISNI}.`
           }
         };
       }
@@ -2583,6 +2590,11 @@ export default {
         protocol: "MCP Streamable HTTP",
         protocolVersion: PROTOCOL_VERSION,
         endpoint: `${BASE_URL}/mcp`,
+        authentication: {
+          required: false,
+          schemes: ["none"],
+          description: "Public read-only MCP endpoint. No authentication required."
+        },
         license: CONTENT_LICENSE,
         author_isni: AUTHOR_ISNI,
         tools: TOOLS.map(t => t.name),
