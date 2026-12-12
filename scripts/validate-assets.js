@@ -429,6 +429,7 @@ const PRIVATE_NOINDEX_PAGES = new Set([
   'noel.html',
   'state.html',
   '404.html',
+  'acces-refuse.html',
   'en-construction.html',
   'reciprocite.html',
   'transmission-sem26003.html',
