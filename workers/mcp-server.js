@@ -303,7 +303,7 @@ const TOOLS = [
   },
   {
     name: "cross_examine_claim",
-    description: "Structured 3-way cross-examination on a topic comparing (1) Submission SEM-26-003 vs (2) Canada's response (72-RSP / BVG 0546) vs (3) CEC determinations (62/DET & 89/PP).",
+    description: "Use this when you need a side-by-side comparison of a specific claim across all three primary procedural records: (1) Submission SEM-26-003, (2) Canada's response (72-RSP / BVG 0546), and (3) CEC determinations (62/DET & 89/PP). Prefer search_documents or semantic_search for single-document lookups. Returns JSON with topic, matched passages and citations from each source, and identified contradictions or omissions.",
     inputSchema: {
       type: "object",
       properties: {
@@ -316,7 +316,7 @@ const TOOLS = [
   },
   {
     name: "get_legal_citations",
-    description: "Filter all occurrences and analyses linked to a specific law or article (e.g. 'Loi sur les pêches 36(3)', 'Loi 93', 'ACEUM 24.28', 'LEP').",
+    description: "Use this when filtering the archive by a specific law, treaty clause, or article number (e.g. 'Loi sur les pêches 36(3)', 'Loi 93', 'ACEUM 24.28', 'LEP'); prefer search_documents or search_pdf_text for general keyword queries. Returns JSON with `occurrences` (exact cited passages and source URLs) and `analyses` (how each provision applies to SEM-26-003), or empty arrays if no match is found.",
     inputSchema: {
       type: "object",
       properties: {
@@ -335,7 +335,7 @@ const TOOLS = [
   },
   {
     name: "verify_chain_of_custody",
-    description: "Return full cryptographic chain-of-custody sheet for a document: SHA-256, SHA-512, SHA3-512, ML-DSA-65 validity, Perma.cc, Zenodo DOI, and OpenTimestamps status.",
+    description: "Use this when you need the complete provenance and redundancy bundle for a filed document (SHA-256, SHA-512, SHA3-512, ML-DSA-65 signature validity, Perma.cc, Zenodo DOI, and OpenTimestamps status); prefer verify_document_hash for a quick SHA-256 checksum check alone. Returns JSON with all custody fields and marks missing or unverified records explicitly.",
     inputSchema: {
       type: "object",
       properties: {
@@ -373,7 +373,7 @@ const TOOLS = [
   },
   {
     name: "get_media_appearances",
-    description: "List public media interviews, press coverage, and speaking appearances (CSQ, AREQ, press) with dates and links.",
+    description: "Use this when listing chronological media interviews, press articles, or speaking appearances (with optional keyword and limit filters); prefer get_media_and_impact for aggregate reach metrics, view counts, and e-7834 signature totals. Returns JSON array of appearances with title, outlet, date, summary, and verified URLs.",
     inputSchema: {
       type: "object",
       properties: {
@@ -411,7 +411,7 @@ const TOOLS = [
   },
   {
     name: "get_social_and_contact_channels",
-    description: "Return verified official contact emails, press/security channels, social profiles, RSS feed, ISNI, and license metadata.",
+    description: "Use this when you need official contact addresses, press/security channels, verified social profiles, RSS feed, ISNI, or license metadata (not for media interviews—use get_media_appearances—nor document mirrors—use get_mirror_and_backup_urls). Returns structured JSON with contact, social, feed, and identity fields, omitting any unconfigured optional fields.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
@@ -429,7 +429,7 @@ const TOOLS = [
   },
   {
     name: "subscribe_case_webhook_or_sse",
-    description: "Return live Streamable HTTP / SSE subscription endpoints, polling cursor, and latest real-time case events (CEC, e-7834, RSS).",
+    description: "Use this when setting up continuous monitoring or fetching the latest feed/stream subscription endpoints and polling cursor; prefer get_cec_status or get_e7834_live for a single one-shot status snapshot. Returns JSON containing `endpoints` (MCP Streamable HTTP/SSE and RSS URLs), `cursor` (latest event token), and `events` (recent CEC and e-7834 updates).",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
@@ -448,7 +448,7 @@ const TOOLS = [
   },
   {
     name: "generate_citizen_letter_with_verified_citations",
-    description: "Generate a structured citizen, journalist, or MP letter where every figure, date, and legal citation is grounded in live verified SEM-26-003 and e-7834 data.",
+    description: "Use this when drafting a formal citizen, MP, MNA, or media letter grounded in live verified SEM-26-003 and e-7834 data (call get_express_extension_email_variants instead for the 15 short Dec 11 extension email templates). Every figure and citation is pulled from live verified sources; if a live metric is unavailable, it is omitted or falls back to verified baseline text without inventing figures. Returns JSON with `target`, `lang`, `verified_signatures`, and `letter`.",
     inputSchema: {
       type: "object",
       properties: {
@@ -462,13 +462,13 @@ const TOOLS = [
   },
   {
     name: "get_spills_and_field_incidents",
-    description: "Fetch the public registry of documented spills and field incidents (https://williamguindon.me/deversements), including the Dec 7, 2026 sediment discharge (ECCC CNUE/NEEC #409786), Apr 14, 2026 Urgence-Environnement #301886321 (Locke Head Creek), Mar–Apr 2026 Lake Fauvel fish mortality, Aug 21, 2025 >1,300 L spill (Bureau Veritas 17/17 metals), Feb 11, 2013 fire, May 23, 2012 nitric acid leak, FCSI 06875001 (Camp Bouchard), and BAPE 1992–2023 chronology.",
+    description: "Use this when you need the chronological registry of documented spills, regulatory reports (ECCC CNUE/NEEC, Urgence-Environnement), fires, fish mortality, and historical BAPE incidents around Stablex and Locke Head Creek (use get_watershed_lab_results specifically for laboratory water/cadmium assay tables). Returns JSON with incident entries, dates, reference numbers, and source links.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_watershed_lab_results",
-    description: "Fetch verified WaterShed Monitoring laboratory and hydrogeological results (Dr. Sonja Behmel, Oct–Nov 2025 station FS-STB-2 and June 10, 2026 ICP-MS Université de Montréal), Dec 2023 citizen sampling (320x CVAC cadmium), Aug 21, 2025 Bureau Veritas (17/17 metals), and Stablex's stated counter-position.",
+    description: "Use this when you need laboratory analytical results and hydrogeological sampling data (WaterShed Monitoring, Université de Montréal ICP-MS, citizen CVAC cadmium assays, Bureau Veritas metals) alongside Stablex's stated counter-position; prefer get_spills_and_field_incidents for event timelines and regulatory incident numbers. Returns structured JSON with campaign dates, measured exceedances, provenance, and source URLs.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
@@ -504,7 +504,7 @@ const TOOLS = [
   {
     name: "get_cec_extension_email",
     title: "Courriel de prorogation CCE (11 déc. 2026) · SEM-26-003",
-    description: "Lit la transcription biffée vérifiée et les métadonnées officielles du courriel du 11 décembre 2026 (Susan Brazier ECCC à 9 h 29, relayé par sem@cec.org à 16 h 09) reportant la réponse du Canada au 19 février 2027 (186 jours depuis 62/DET), avec renvoi au rapport de lobbying #385380-701620.",
+    description: "Use this when inspecting the official December 11, 2026 email from ECCC (Susan Brazier) postponing Canada's SEM-26-003 response to February 19, 2027 (use get_express_extension_email_variants instead when generating citizen reply emails, or get_delay_breakdown for the full timeline). Returns JSON with `verbatim_excerpt_en`, `new_deadline`, `total_days_since_62_det`, `overdue_days_past_oct_16`, `lobbying_cross_reference`, `procedural_contrast`, `redacted_pdf_url`, and `sha256`.",
     inputSchema: {
       type: "object",
       properties: {},
