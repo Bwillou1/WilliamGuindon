@@ -5249,6 +5249,12 @@
       loadGpuShaderIfNeeded();
       loadSwupIfNeeded();
       loadCceLiveWatcherIfNeeded();
+      if (document.referrer && document.referrer.indexOf('williamguindon.me') === -1 && document.referrer.indexOf('localhost') === -1) {
+        var rn = document.createElement('script');
+        rn.src = '/assets/js/referrer-notice.js';
+        rn.defer = true;
+        document.head.appendChild(rn);
+      }
     });
   } else {
     initApp();
@@ -5258,5 +5264,11 @@
     loadGpuShaderIfNeeded();
     loadSwupIfNeeded();
     loadCceLiveWatcherIfNeeded();
+    if (document.referrer && document.referrer.indexOf('williamguindon.me') === -1 && document.referrer.indexOf('localhost') === -1) {
+      var rn = document.createElement('script');
+      rn.src = '/assets/js/referrer-notice.js';
+      rn.defer = true;
+      document.head.appendChild(rn);
+    }
   }
 })();
