@@ -175,19 +175,30 @@ function getPromptMessages(name, args = {}) {
 const TOOLS = [
   {
     name: "get_cec_status",
-    title: "Get CEC SEM-26-003 Status",
-    description: "Fetch the live status, procedural timeline, and countdown for CEC/USMCA citizen submission SEM-26-003 (Blainville / Stablex).",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    title: "Get CEC SEM-26-003 Status & Timeline",
+    description: "Use this as the single entry point for live CEC/USMCA submission SEM-26-003 procedural status, executive summary, delay breakdown (62/DET to Feb 19, 2027), and deadline countdowns. Set `section` to target one view or `all` for the full snapshot. Returns JSON with procedural dates, overdue counts, and source URLs.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        section: {
+          type: "string",
+          enum: ["status", "summary", "delays", "countdown", "all"],
+          description: "View to return (default: status)."
+        }
+      },
+      additionalProperties: false
+    },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_e7834_live",
     title: "Get Petition e-7834 Live Stats",
-    description: "Fetch live validated signature count, provincial breakdown, and historical growth curve for Canadian House of Commons e-petition e-7834 (cached 20 min).",
+    description: "Use this for Canadian House of Commons e-petition e-7834 (closing March 31, 2027): live validated signature count, optional historical growth curve, and provincial/territorial breakdown. Returns JSON with total signatures, province counts/percentages, and timestamps.",
     inputSchema: {
       type: "object",
       properties: {
-        include_history: { type: "boolean", description: "Include historical timestamped signature counts (default: true)." }
+        include_history: { type: "boolean", description: "Include historical timestamped signature counts (default: true)." },
+        provinces_only: { type: "boolean", description: "Return only the provincial/territorial breakdown (default: false)." }
       },
       additionalProperties: false
     },
@@ -195,166 +206,50 @@ const TOOLS = [
   },
   {
     name: "search_documents",
-    title: "Search Evidence Documents",
-    description: "Search the public evidentiary archive of SEM-26-003 (140+ official PDFs, BAPE, CEC determinations, petitions) by keyword.",
+    title: "Search SEM-26-003 Archive & Corpus",
+    description: "Unified search across the entire archive. Pick `scope`: `catalog` (document IDs, SHA-256, PDF links), `pdf_text` (verbatim quotes inside PDFs), `site_corpus` (full-text across 46k+ words on the site), or `semantic` (Vectorize AI conceptual search). Returns matched items with scores/citations and source URLs, or empty array if no match.",
     inputSchema: {
       type: "object",
       properties: {
-        query: { type: "string", description: "Keyword(s) to match against document title, category, filename, or type." },
-        limit: { type: "integer", minimum: 1, maximum: 25, description: "Maximum number of matching documents to return (default: 10)." }
+        query: { type: "string", description: "Search keywords, phrase, or conceptual question." },
+        scope: {
+          type: "string",
+          enum: ["catalog", "pdf_text", "site_corpus", "semantic"],
+          description: "Where to search (default: catalog)."
+        },
+        document: { type: "string", description: "Optional PDF ID or filename filter when scope is pdf_text." },
+        limit: { type: "integer", minimum: 1, maximum: 25, description: "Max results to return (default: 10)." }
       },
       required: ["query"],
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "get_blog_updates",
-    title: "Get Blog Updates",
-    description: "Fetch the latest public blog posts and press updates from williamguindon.me.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        lang: { type: "string", enum: ["fr", "en", "es"], description: "Language for post title and summary (default: fr)." },
-        limit: { type: "integer", minimum: 1, maximum: 15, description: "Maximum number of posts to return (default: 5)." }
-      },
-      additionalProperties: false
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "get_dossier_summary",
-    title: "Get Dossier Summary",
-    description: "Fetch the verified machine-readable dossier summary (llms.txt) for William Guindon, SEM-26-003, and e-7834.",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "list_readable_pdfs",
-    title: "List Readable PDFs",
-    description: "List all official primary PDFs that have full page-by-page verbatim text transcriptions available for reading (89/PP, 62/DET, 72/RSP, SEM-26-003, BVG 0546, etc.).",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "read_pdf_pages",
-    title: "Read PDF Pages",
-    description: "Read the exact verbatim text of pages from a primary PDF (e.g. '89-pp-fr', '62-det-fr', '72-rsp-fr', 'sem-revisee-fr', '0546-eccc-fr'). Returns page text, SHA-256, and PDF URL.",
+    title: "List or Read Filed PDFs",
+    description: "Use this to list all readable PDF filings (when `list_only: true` or `document` omitted) or extract verbatim page text from a specific filed PDF (use search_documents with scope `pdf_text` to locate pages first). Returns JSON with available PDFs or extracted page text, total pages, and viewer URL.",
     inputSchema: {
       type: "object",
       properties: {
-        document: { type: "string", description: "Document ID or alias (e.g. '89-pp-fr', '89/pp', '62-det-fr', '72-rsp-fr', '0546-petition-fr')." },
-        start_page: { type: "integer", minimum: 1, description: "First 1-based page number to read (default: 1)." },
-        end_page: { type: "integer", minimum: 1, description: "Last 1-based page number to read (default: start_page + 4, max 10 pages per call)." }
-      },
-      required: ["document"],
-      additionalProperties: false
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "search_pdf_text",
-    title: "Search PDF Text",
-    description: "Full-text search inside all verbatim transcribed primary PDFs (89/PP, 62/DET, 72/RSP, SEM-26-003, BVG 0546). Returns exact snippets with document ID, page number, and SHA-256.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        query: { type: "string", description: "Word or phrase to search inside the PDF pages." },
-        document: { type: "string", description: "Optional document ID or alias to restrict the search." },
-        limit: { type: "integer", minimum: 1, maximum: 20, description: "Maximum number of page matches to return (default: 8)." }
-      },
-      required: ["query"],
-      additionalProperties: false
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "verify_document_hash",
-    title: "Verify Document Hash",
-    description: "Verify the official SHA-256 and post-quantum ML-DSA-65 probatory hash of a document in the archive.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        sha256: { type: "string", description: "64-character SHA-256 hex digest to verify." },
-        document: { type: "string", description: "Document ID, filename, or title keyword." }
+        document: { type: "string", description: "Document ID or filename keyword (e.g. '89-pp', '72-rsp', '62/DET'). Omit to list all PDFs." },
+        page_start: { type: "integer", minimum: 1, description: "First 1-based page to read (default: 1)." },
+        page_end: { type: "integer", minimum: 1, description: "Last 1-based page to read (max 10 pages per call)." },
+        list_only: { type: "boolean", description: "Set true to only list readable PDFs with page counts." }
       },
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "search_site_corpus",
-    title: "Search Site Corpus",
-    description: "Search across all public pages of williamguindon.me (laws, Blainville peatland, Stablex, FAQ, legal framework) in api/v1/corpus.json.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        query: { type: "string", description: "Keyword(s) to search across site pages." },
-        limit: { type: "integer", minimum: 1, maximum: 15, description: "Maximum number of matching pages to return (default: 6)." }
-      },
-      required: ["query"],
-      additionalProperties: false
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "semantic_search",
-    title: "Semantic Search SEM-26-003",
-    description: "Multilingual (FR/EN/ES) semantic vector search across SEM-26-003 PDFs and site pages via Cloudflare Vectorize + Workers AI (@cf/baai/bge-m3), with automatic corpus fallback.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        query: { type: "string", description: "Natural-language question or topic in FR, EN, or ES." },
-        top_k: { type: "integer", minimum: 1, maximum: 15, description: "Number of semantic results to return (default: 5)." }
-      },
-      required: ["query"],
-      additionalProperties: false
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "cross_examine_claim",
-    title: "Cross-Examine Claim",
-    description: "Use this when you need a side-by-side comparison of a specific claim across all three primary procedural records: (1) Submission SEM-26-003, (2) Canada's response (72-RSP / BVG 0546), and (3) CEC determinations (62/DET & 89/PP). Prefer search_documents or semantic_search for single-document lookups. Returns JSON with topic, matched passages and citations from each source, and identified contradictions or omissions.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        topic: { type: "string", description: "Topic or claim to cross-examine (e.g. 'cadmium', 'pétition 0546', 'inspections', 'Loi sur les pêches')." }
-      },
-      required: ["topic"],
-      additionalProperties: false
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "get_legal_citations",
-    title: "Get Legal Citations",
-    description: "Use this when filtering the archive by a specific law, treaty clause, or article number (e.g. 'Loi sur les pêches 36(3)', 'Loi 93', 'ACEUM 24.28', 'LEP'); prefer search_documents or search_pdf_text for general keyword queries. Returns JSON with `occurrences` (exact cited passages and source URLs) and `analyses` (how each provision applies to SEM-26-003), or empty arrays if no match is found.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        law_or_article: { type: "string", description: "Law name or article number to filter." }
-      },
-      required: ["law_or_article"],
-      additionalProperties: false
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "get_media_and_impact",
-    title: "Get Media and Impact Metrics",
-    description: "Return verified public impact statistics (media appearances, citizen views, e-7834 live signatures, Zenodo open-science metrics).",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "verify_chain_of_custody",
-    title: "Verify Chain of Custody",
-    description: "Use this when you need the complete provenance and redundancy bundle for a filed document (SHA-256, SHA-512, SHA3-512, ML-DSA-65 signature validity, Perma.cc, Zenodo DOI, and OpenTimestamps status); prefer verify_document_hash for a quick SHA-256 checksum check alone. Returns JSON with all custody fields and marks missing or unverified records explicitly.",
+    title: "Verify Document Hashes, Custody & Mirrors",
+    description: "Use this to verify a filed document's SHA-256/SHA-512/SHA3-512 hashes, ML-DSA-65 signature validity, Perma.cc, Zenodo DOI, OpenTimestamps, and optionally redundant archival mirror URLs (GitHub, archive.org, Blossom/IPFS). Returns JSON custody sheet and marks missing or unverified records explicitly.",
     inputSchema: {
       type: "object",
       properties: {
-        document_id: { type: "string", description: "Document ID, filename, or title keyword." }
+        document_id: { type: "string", description: "Document ID, filename, or SHA-256 hash prefix." },
+        include_mirrors: { type: "boolean", description: "Include redundant mirror and backup URLs (default: true)." }
       },
       required: ["document_id"],
       additionalProperties: false
@@ -362,9 +257,89 @@ const TOOLS = [
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
+    name: "cross_examine_claim",
+    title: "Legal Cross-Examination, Citations & Bias Audit",
+    description: "Use this for structured legal/evidentiary analysis in SEM-26-003. Pick `mode`: `cross_examine` (3-way comparison: submission vs Canada 72-RSP/BVG 0546 vs CEC 62/DET & 89/PP), `citations` (occurrences & analysis of a law/article), `knowledge_graph` (directed actors/laws/filings graph), or `bias_audit` (audit media text against primary facts). Returns structured JSON analysis with source citations.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        topic: { type: "string", description: "Claim, law/article (e.g. 'Loi 93', 'ACEUM 24.28'), node filter, or media excerpt to analyze." },
+        mode: {
+          type: "string",
+          enum: ["cross_examine", "citations", "knowledge_graph", "bias_audit"],
+          description: "Analysis mode (default: cross_examine)."
+        }
+      },
+      required: ["topic"],
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_cec_extension_email",
+    title: "Read Dec 11 Extension Email & Citizen Variants",
+    description: "Use this to inspect the official December 11, 2026 ECCC email (Susan Brazier) postponing Canada's SEM-26-003 response to February 19, 2027 (186 days), its lobbying #385380-701620 cross-reference, and optionally retrieve the 15 ready-to-send citizen reply templates (use generate_citizen_letter_with_verified_citations for formal MP/MNA letters). Returns JSON transcript, SHA-256, and optional templates.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        include_citizen_variants: { type: "boolean", description: "Include the 15 citizen reply email variants with TO/CC headers (default: false)." },
+        variant: { type: "integer", minimum: 1, maximum: 15, description: "Specific variant number (1-15) when include_citizen_variants is true." },
+        gender: { type: "string", enum: ["neutre", "fille", "gars"], description: "French grammatical agreement for citizen variants." }
+      },
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_spills_and_field_incidents",
+    title: "Get Spills, Incidents & WaterShed Lab Results",
+    description: "Use this for documented environmental incidents around Stablex / Locke Head Creek (ECCC CNUE #409786, Urgence-Environnement, Lake Fauvel, BAPE history) and/or WaterShed Monitoring & citizen lab assays (cadmium/metals ICP-MS, Stablex counter-position). Set `view` to `incidents`, `lab_results`, or `both`. Returns JSON timelines, reference numbers, and measured exceedances.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        view: {
+          type: "string",
+          enum: ["incidents", "lab_results", "both"],
+          description: "Dataset to return (default: both)."
+        }
+      },
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_media_and_impact",
+    title: "Get Media Appearances & Impact Metrics",
+    description: "Use this for verified public impact statistics (views, e-7834 signatures, Zenodo metrics) and chronological media interviews/press appearances. Filter with optional `query` and `limit`. Returns JSON with impact metrics and matching media appearance items.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        include_appearances: { type: "boolean", description: "Include chronological media appearances list (default: true)." },
+        query: { type: "string", description: "Optional keyword filter for appearances (e.g. 'Radio-Canada', 'CSQ', 'AREQ')." },
+        limit: { type: "integer", minimum: 1, maximum: 30, description: "Max appearances to return (default: 15)." }
+      },
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_blog_updates",
+    title: "Get Trilingual Blog Updates",
+    description: "Use this for the latest official blog posts and procedural updates on williamguindon.me (FR/EN/ES). Supports optional keyword `query` and `limit`. Returns JSON array of posts with title, date, summary, tags, and canonical URL.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        limit: { type: "integer", minimum: 1, maximum: 20, description: "Max posts to return (default: 5)." },
+        query: { type: "string", description: "Optional keyword filter on title/summary/tags." }
+      },
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+  },
+  {
     name: "get_blainville_weather",
-    title: "Get Blainville Weather",
-    description: "Fetch live, 7-day historical, and 7-day forecast weather (precipitation, rain, wind, temperature) for the Grande Tourbière de Blainville (45.67° N, 73.88° W) via Open-Meteo, cached 20 minutes.",
+    title: "Get Blainville Live & Historical Weather",
+    description: "Use this for real-time, historical (up to 14 days), and forecast weather (precipitation, rain, wind, temperature) at Grande Tourbière de Blainville (45.67° N, 73.88° W) via Open-Meteo, cached 20 minutes. Returns hourly/daily JSON weather series.",
     inputSchema: {
       type: "object",
       properties: {
@@ -376,105 +351,9 @@ const TOOLS = [
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
-    name: "get_deadline_countdown",
-    title: "Get Deadline Countdown",
-    description: "Compute live countdowns and remaining time for key procedural deadlines (CEC SEM-26-003, e-petition e-7834 closing March 31, 2027).",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "get_petition_province_breakdown",
-    title: "Get Petition Province Breakdown",
-    description: "Fetch the live provincial and territorial signature breakdown (counts and percentages) for Canadian House of Commons e-petition e-7834.",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "get_media_appearances",
-    title: "Get Media Appearances",
-    description: "Use this when listing chronological media interviews, press articles, or speaking appearances (with optional keyword and limit filters); prefer get_media_and_impact for aggregate reach metrics, view counts, and e-7834 signature totals. Returns JSON array of appearances with title, outlet, date, summary, and verified URLs.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        query: { type: "string", description: "Optional keyword filter (e.g. 'CSQ', 'AREQ', 'Stablex')." },
-        limit: { type: "integer", minimum: 1, maximum: 30, description: "Max items to return (default: 15)." }
-      },
-      additionalProperties: false
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "get_short_link_resolver",
-    title: "Resolve Short Link",
-    description: "Resolve a /d/<slug> short link (e.g. '7rsub', 'abc-profil-de-lobb') to the official document title, path, viewer URL, and SHA-256.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        slug: { type: "string", description: "Short link slug or full /d/<slug> path." }
-      },
-      required: ["slug"],
-      additionalProperties: false
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "get_mirror_and_backup_urls",
-    title: "Get Mirror and Backup URLs",
-    description: "Return verified mirror and redundant archival URLs (williamguindon.me, GitHub, archive.org, Blossom/IPFS) for a document or the site.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        document: { type: "string", description: "Optional document ID or filename keyword." }
-      },
-      additionalProperties: false
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "get_social_and_contact_channels",
-    title: "Get Social and Contact Channels",
-    description: "Use this when you need official contact addresses, press/security channels, verified social profiles, RSS feed, ISNI, or license metadata (not for media interviews—use get_media_appearances—nor document mirrors—use get_mirror_and_backup_urls). Returns structured JSON with contact, social, feed, and identity fields, omitting any unconfigured optional fields.",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "build_evidence_knowledge_graph",
-    title: "Build Evidence Knowledge Graph",
-    description: "Build a structured directed knowledge graph (nodes: actors, laws, sites, filings; edges: cites, contradicts, corroborates, derogates_from) for SEM-26-003.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        focus: { type: "string", description: "Optional node/topic filter (e.g. '89/PP', 'Loi 93', 'Cellule 6', 'BVG 0546')." }
-      },
-      additionalProperties: false
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "subscribe_case_webhook_or_sse",
-    title: "Subscribe to Case Updates",
-    description: "Use this when setting up continuous monitoring or fetching the latest feed/stream subscription endpoints and polling cursor; prefer get_cec_status or get_e7834_live for a single one-shot status snapshot. Returns JSON containing `endpoints` (MCP Streamable HTTP/SSE and RSS URLs), `cursor` (latest event token), and `events` (recent CEC and e-7834 updates).",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "audit_media_coverage_bias",
-    title: "Audit Media Coverage Bias",
-    description: "Audit a media excerpt or public statement against primary SEM-26-003 archival facts (Cellule 6, BVG 0546, 89/PP, Loi 93, 278 000 m²), highlighting verified facts and omissions.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        text: { type: "string", description: "Media excerpt, article paragraph, or public statement to audit." }
-      },
-      required: ["text"],
-      additionalProperties: false
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
     name: "generate_citizen_letter_with_verified_citations",
-    title: "Generate Verified Citizen Letter",
-    description: "Use this when drafting a formal citizen, MP, MNA, or media letter grounded in live verified SEM-26-003 and e-7834 data (call get_express_extension_email_variants instead for the 15 short Dec 11 extension email templates). Every figure and citation is pulled from live verified sources; if a live metric is unavailable, it is omitted or falls back to verified baseline text without inventing figures. Returns JSON with `target`, `lang`, `verified_signatures`, and `letter`.",
+    title: "Generate Verified MP/Media Letter",
+    description: "Use this to draft a formal citizen, MP, MNA, mayor, or journalist letter grounded in live verified SEM-26-003 and e-7834 data (use get_cec_extension_email with `include_citizen_variants: true` for the 15 short Dec 11 extension reply templates). Unverified live metrics are omitted or fall back to verified baseline text. Returns JSON with `target`, `lang`, `verified_signatures`, and `letter`.",
     inputSchema: {
       type: "object",
       properties: {
@@ -487,23 +366,9 @@ const TOOLS = [
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
-    name: "get_spills_and_field_incidents",
-    title: "Get Spills and Field Incidents",
-    description: "Use this when you need the chronological registry of documented spills, regulatory reports (ECCC CNUE/NEEC, Urgence-Environnement), fires, fish mortality, and historical BAPE incidents around Stablex and Locke Head Creek (use get_watershed_lab_results specifically for laboratory water/cadmium assay tables). Returns JSON with incident entries, dates, reference numbers, and source links.",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "get_watershed_lab_results",
-    title: "Get WaterShed Lab Results",
-    description: "Use this when you need laboratory analytical results and hydrogeological sampling data (WaterShed Monitoring, Université de Montréal ICP-MS, citizen CVAC cadmium assays, Bureau Veritas metals) alongside Stablex's stated counter-position; prefer get_spills_and_field_incidents for event timelines and regulatory incident numbers. Returns structured JSON with campaign dates, measured exceedances, provenance, and source URLs.",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
     name: "prepare_spill_report",
-    title: "Prepare Spill Report",
-    description: "Return verified official emergency contacts (Urgence Environnement Québec 1-866-694-5454, MELCCFP form, Blainville 450-434-5254, CEC sem@cec.org, contact@williamguindon.me, archive@williamguindon.me) and a ready-to-send email draft when a user reports seeing a spill or incident near Stablex / Grande Tourbière de Blainville. AI clients with email tools can present the draft for user confirmation and send it.",
+    title: "Prepare Official Spill Report Draft",
+    description: "Use this when a witness reports a spill, turbid runoff, odor, or unauthorized work near Stablex / Grande Tourbière de Blainville. Returns official emergency contacts (Urgence Environnement 1-866-694-5454, Blainville, CEC, archive@williamguindon.me) and a ready-to-send email draft for user confirmation.",
     inputSchema: {
       type: "object",
       properties: {
@@ -520,52 +385,36 @@ const TOOLS = [
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
-    name: "get_delay_breakdown",
-    title: "Chronologie des délais · SEM-26-003",
-    description: "Expose l'historique exact et daté des délais et reports du dossier CCE SEM-26-003 (62/DET 17 août 2026 -> 72-RSP 16 sept. -> lobbying #385380-701620 17 sept. -> 16 oct. -> 89/PP 25 nov. -> prorogation 11 déc. 2026 -> 19 fév. 2027, 186 jours total / 126 jours de dépassement).",
-    inputSchema: {
-      type: "object",
-      properties: {},
-      additionalProperties: false
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "get_cec_extension_email",
-    title: "Courriel de prorogation CCE (11 déc. 2026) · SEM-26-003",
-    description: "Use this when inspecting the official December 11, 2026 email from ECCC (Susan Brazier) postponing Canada's SEM-26-003 response to February 19, 2027 (use get_express_extension_email_variants instead when generating citizen reply emails, or get_delay_breakdown for the full timeline). Returns JSON with `verbatim_excerpt_en`, `new_deadline`, `total_days_since_62_det`, `overdue_days_past_oct_16`, `lobbying_cross_reference`, `procedural_contrast`, `redacted_pdf_url`, and `sha256`.",
-    inputSchema: {
-      type: "object",
-      properties: {},
-      additionalProperties: false
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-  },
-  {
-    name: "get_express_extension_email_variants",
-    title: "15 variantes courriel citoyen · Prorogation 19 fév. 2027",
-    description: "Retourne les 15 variantes citoyennes (avec destinataires TO/CC officiels et instructions de personnalisation) pour réagir au report du Canada au 19 février 2027 dans SEM-26-003.",
+    name: "get_social_and_contact_channels",
+    title: "Get Contact, Social & Subscription Endpoints",
+    description: "Use this for official contact emails, press/security channels, verified social profiles, ISNI/license metadata, and live MCP/SSE/RSS subscription endpoints + polling cursor. Returns structured JSON with contact, identity, and stream endpoints.",
     inputSchema: {
       type: "object",
       properties: {
-        variant: {
-          type: "integer",
-          description: "Numéro de variante optionnel (1 à 15). Si omis, une variante aléatoire et la liste complète sont retournées."
-        },
-        gender: {
-          type: "string",
-          enum: ["neutre", "fille", "gars"],
-          description: "Accord grammatical souhaité (neutre par défaut)."
-        }
+        include_subscriptions: { type: "boolean", description: "Include live Streamable HTTP / SSE endpoints, polling cursor, and recent events (default: true)." }
       },
       additionalProperties: false
     },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: false, openWorldHint: false }
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_short_link_resolver",
+    title: "Resolve /d/<slug> Short Link",
+    description: "Use this to resolve a williamguindon.me/d/<slug> short link (e.g. '7rsub', 'abc-profil-de-lobb') into the canonical document title, PDF path, viewer URL, and SHA-256 hash. Returns JSON or an explicit not-found error.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        slug: { type: "string", description: "Short link slug or full /d/<slug> path." }
+      },
+      required: ["slug"],
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "open_liam_cards",
-    title: "Cartes Liam · SEM-26-003",
-    description: "Open Liam's interactive visual cards (live CEC SEM-26-003 status, e-7834 petition counter, spills & field incidents registry, and key PDF filings) as an MCP App (ui://sem26003/liam-cards.html) with JSON fallback.",
+    title: "Open Interactive Liam Cards (MCP App)",
+    description: "Use this in MCP App-capable UIs (Claude, ChatGPT, Antigravity) to render visual interactive cards for CEC SEM-26-003 status, e-7834 counter, spills registry, and key PDFs (ui://sem26003/liam-cards-v2.html) with structured JSON fallback.",
     inputSchema: {
       type: "object",
       properties: {
@@ -591,7 +440,6 @@ const TOOLS = [
     }
   }
 ];
-
 const RESOURCES = [
   {
     uri: "agent-tools://ownership",
@@ -900,6 +748,64 @@ async function searchPdfSnippets(manifestDocs, query, docFilter, limit, env) {
 }
 
 async function callTool(name, args = {}, env = {}) {
+  if (name === "get_cec_status" && args.section && args.section !== "status") {
+    if (args.section === "summary") return callTool("get_dossier_summary", args, env);
+    if (args.section === "delays") return callTool("get_delay_breakdown", args, env);
+    if (args.section === "countdown") return callTool("get_deadline_countdown", args, env);
+    if (args.section === "all") {
+      const [st, sum, del, cd] = await Promise.all([
+        callTool("get_cec_status", {}, env),
+        callTool("get_dossier_summary", {}, env),
+        callTool("get_delay_breakdown", {}, env),
+        callTool("get_deadline_countdown", {}, env)
+      ]);
+      return { content: [{ type: "text", text: JSON.stringify({
+        status: JSON.parse(st.content[0].text),
+        summary: JSON.parse(sum.content[0].text),
+        delays: JSON.parse(del.content[0].text),
+        countdowns: JSON.parse(cd.content[0].text)
+      }, null, 2) }] };
+    }
+  }
+  if (name === "get_e7834_live" && args.provinces_only) {
+    return callTool("get_petition_province_breakdown", args, env);
+  }
+  if (name === "search_documents" && args.scope && args.scope !== "catalog") {
+    if (args.scope === "pdf_text") return callTool("search_pdf_text", args, env);
+    if (args.scope === "site_corpus") return callTool("search_site_corpus", args, env);
+    if (args.scope === "semantic") return callTool("semantic_search", args, env);
+  }
+  if (name === "read_pdf_pages" && (args.list_only || !args.document)) {
+    return callTool("list_readable_pdfs", args, env);
+  }
+  if (name === "cross_examine_claim" && args.mode && args.mode !== "cross_examine") {
+    if (args.mode === "citations") return callTool("get_legal_citations", { law_or_article: args.topic }, env);
+    if (args.mode === "knowledge_graph") return callTool("build_evidence_knowledge_graph", { focus: args.topic }, env);
+    if (args.mode === "bias_audit") return callTool("audit_media_coverage_bias", { text: args.topic }, env);
+  }
+  if (name === "get_spills_and_field_incidents" && args.view === "lab_results") {
+    return callTool("get_watershed_lab_results", args, env);
+  }
+  if (name === "get_spills_and_field_incidents" && (!args.view || args.view === "both")) {
+    const [inc, lab] = await Promise.all([
+      callTool("get_spills_and_field_incidents", { view: "incidents" }, env),
+      callTool("get_watershed_lab_results", {}, env)
+    ]);
+    return { content: [{ type: "text", text: JSON.stringify({
+      incidents: JSON.parse(inc.content[0].text),
+      lab_results: JSON.parse(lab.content[0].text)
+    }, null, 2) }] };
+  }
+  if (name === "get_cec_extension_email" && args.include_citizen_variants) {
+    const [emailRes, varRes] = await Promise.all([
+      callTool("get_cec_extension_email", {}, env),
+      callTool("get_express_extension_email_variants", args, env)
+    ]);
+    return { content: [{ type: "text", text: JSON.stringify({
+      extension_email: JSON.parse(emailRes.content[0].text),
+      citizen_variants: JSON.parse(varRes.content[0].text)
+    }, null, 2) }] };
+  }
   switch (name) {
     case "get_cec_status": {
       const data = await fetchJsonCached("/status.json", env, CACHE_TTL_SECONDS);
