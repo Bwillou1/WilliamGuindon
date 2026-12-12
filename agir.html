@@ -1948,34 +1948,47 @@
         <!-- Contrôles rapides : Fille / Garçon / Neutre + Nom + Code postal -->
         <div style="display: grid; gap: 10px; padding: 12px 14px; margin-bottom: 14px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-secondary, rgba(0,0,0,0.03));">
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
-            <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);">Modèle :</span>
-            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="0" style="font-size: 0.78rem; padding: 4px 9px;">1</button>
-            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="1" style="font-size: 0.78rem; padding: 4px 9px;">2</button>
-            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="2" style="font-size: 0.78rem; padding: 4px 9px;">3</button>
-            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="3" style="font-size: 0.78rem; padding: 4px 9px;">4</button>
-            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="4" style="font-size: 0.78rem; padding: 4px 9px;">5</button>
-            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="5" style="font-size: 0.78rem; padding: 4px 9px;">6</button>
-            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="6" style="font-size: 0.78rem; padding: 4px 9px;">7</button>
-            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="7" style="font-size: 0.78rem; padding: 4px 9px;">8</button>
-            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="8" style="font-size: 0.78rem; padding: 4px 9px;">9</button>
-            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="9" style="font-size: 0.78rem; padding: 4px 9px;">10</button>
-            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="10" style="font-size: 0.78rem; padding: 4px 9px;">11</button>
-            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="11" style="font-size: 0.78rem; padding: 4px 9px;">12</button>
-            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="12" style="font-size: 0.78rem; padding: 4px 9px;">13</button>
-            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="13" style="font-size: 0.78rem; padding: 4px 9px;">14</button>
-            <button type="button" class="btn-action-secondary js-proro-variant" data-variant="14" style="font-size: 0.78rem; padding: 4px 9px;">15</button>
-            <button type="button" id="proro-random-btn" class="btn-action-secondary" style="font-size: 0.78rem; padding: 4px 10px;">Aléatoire</button>
+            <label for="proro-variant-select" style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);">Modèle :</label>
+            <select id="proro-variant-select" aria-label="Choisir un modèle de courriel" style="flex: 1 1 160px; min-width: 140px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.84rem; font-weight: 600;">
+              <option value="0">1 · Délai de 60 jours dépassé</option>
+              <option value="1">2 · Dénonciation du report</option>
+              <option value="2">3 · Opposition au report</option>
+              <option value="3">4 · Art. 24.27(4) ACEUM</option>
+              <option value="4">5 · Réponse rapide exigée</option>
+              <option value="5">6 · 186 jours / 126 j de retard</option>
+              <option value="6">7 · Suite décision 89/PP</option>
+              <option value="7">8 · Incidents sur le terrain</option>
+              <option value="8">9 · Transparence &amp; lobbying</option>
+              <option value="9">10 · Format express mobile</option>
+              <option value="10">11 · Crédibilité trilatérale</option>
+              <option value="11">12 · Ton formel (Ministre)</option>
+              <option value="12">13 · Aucune réponse depuis août</option>
+              <option value="13">14 · Patrimoine naturel</option>
+              <option value="14">15 · Synthétique en 3 points</option>
+            </select>
+            <button type="button" id="proro-random-btn" class="btn-action-secondary" style="font-size: 0.8rem; padding: 6px 10px;">Aléatoire</button>
           </div>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
             <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);">Accord :</span>
-            <button type="button" class="btn-action-secondary js-proro-gender" data-gender="neutre" aria-pressed="true" style="font-size: 0.82rem; padding: 5px 11px; border-color: #059669; background: rgba(5,150,105,0.12); font-weight: 700;">Neutre</button>
-            <button type="button" class="btn-action-secondary js-proro-gender" data-gender="fille" aria-pressed="false" style="font-size: 0.82rem; padding: 5px 11px;">Fille / Femme</button>
-            <button type="button" class="btn-action-secondary js-proro-gender" data-gender="gars" aria-pressed="false" style="font-size: 0.82rem; padding: 5px 11px;">Garçon / Homme</button>
+            <button type="button" class="btn-action-secondary js-proro-gender" data-gender="neutre" aria-pressed="true" style="font-size: 0.8rem; padding: 5px 10px; border-color: #059669; background: rgba(5,150,105,0.12); font-weight: 700;">Neutre</button>
+            <button type="button" class="btn-action-secondary js-proro-gender" data-gender="fille" aria-pressed="false" style="font-size: 0.8rem; padding: 5px 10px;">Fille / Femme</button>
+            <button type="button" class="btn-action-secondary js-proro-gender" data-gender="gars" aria-pressed="false" style="font-size: 0.8rem; padding: 5px 10px;">Garçon / Homme</button>
           </div>
-          <form id="proro-identity-form" autocomplete="on" onsubmit="return false;" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px;">
+          <form id="proro-identity-form" autocomplete="on" onsubmit="return false;" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px;">
             <input type="text" id="name" name="name" autocomplete="name" placeholder="Votre prénom ou nom (optionnel)" aria-label="Votre nom" style="padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.88rem;">
             <input type="text" id="address-level2" name="address-level2" autocomplete="address-level2" placeholder="Votre ville ou code postal (peu importe votre région)" aria-label="Votre ville ou code postal" maxlength="48" style="padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.88rem;">
           </form>
+        </div>
+
+        <div class="action-btn-row" style="margin: 0 0 12px;">
+          <!--email_off--><a id="mailto-prorogation" href="mailto:julie.dabrusin@parl.gc.ca,ministre-minister@ec.gc.ca?cc=sem%40cec.org%2CSusan.Brazier%40ec.gc.ca%2CMichael.Bonser%40ec.gc.ca%2Cmadeleine.chenette%40parl.gc.ca%2CTurner.Usha%40epa.gov%2Ccamila.zepeda%40semarnat.gob.mx%2Ccontact%40williamguindon.me" class="btn-action-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="mail" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Envoyer ce courriel en 1 clic</span>
+          </a><!--/email_off-->
+          <button type="button" class="btn-action-secondary js-copy-letter" data-target="letter-prorogation">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="copy" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span>Copier le texte</span>
+          </button>
         </div>
 
         <p style="margin: 0 0 8px; font-size: 0.9rem;"><strong>Objet :</strong> <span id="subj-prorogation" contenteditable="true" spellcheck="true" style="outline: none; border-bottom: 1px dashed var(--border-color); padding-bottom: 1px;">Communication SEM-26-003 – Report injustifié de la réponse du Canada</span></p>
@@ -1991,17 +2004,6 @@ Cordialement,</div>
 
         <div style="margin: 10px 0 4px; font-size: 0.82rem; color: var(--text-muted);">
           <span><strong>CC inclus automatiquement :</strong> <code>sem@cec.org</code>, <code>Susan.Brazier@ec.gc.ca</code>, <code>Michael.Bonser@ec.gc.ca</code>, <code>madeleine.chenette@parl.gc.ca</code>, <code>Turner.Usha@epa.gov</code>, <code>camila.zepeda@semarnat.gob.mx</code> et <code>contact@williamguindon.me</code></span>
-        </div>
-
-        <div class="action-btn-row" style="margin-top: 14px;">
-          <button type="button" class="btn-action-secondary js-copy-letter" data-target="letter-prorogation">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="copy" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-            <span>Copier le texte</span>
-          </button>
-          <!--email_off--><a id="mailto-prorogation" href="mailto:julie.dabrusin@parl.gc.ca,ministre-minister@ec.gc.ca?cc=sem%40cec.org%2CSusan.Brazier%40ec.gc.ca%2CMichael.Bonser%40ec.gc.ca%2Cmadeleine.chenette%40parl.gc.ca%2CTurner.Usha%40epa.gov%2Ccamila.zepeda%40semarnat.gob.mx%2Ccontact%40williamguindon.me" class="btn-action-primary">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="mail" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            <span>Envoyer ce courriel en 1 clic</span>
-          </a><!--/email_off-->
         </div>
 
         <!-- Personnalisation auto par votre IA personnelle (1 clic) -->
@@ -2030,7 +2032,7 @@ Cordialement,</div>
       var nameIn = document.getElementById('name');
       var postalIn = document.getElementById('address-level2');
       var genderBtns = document.querySelectorAll('.js-proro-gender');
-      var variantBtns = document.querySelectorAll('.js-proro-variant');
+      var variantSelect = document.getElementById('proro-variant-select');
       var randomBtn = document.getElementById('proro-random-btn');
       var aiChatGpt = document.getElementById('proro-ai-chatgpt');
       var aiClaude = document.getElementById('proro-ai-claude');
@@ -2186,13 +2188,7 @@ Cordialement,</div>
       }
 
       function highlightVariantButtons() {
-        variantBtns.forEach(function(b) {
-          var active = Number(b.dataset.variant) === currentVariant;
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          b.style.borderColor = active ? '#059669' : '';
-          b.style.background = active ? 'rgba(5,150,105,0.12)' : '';
-          b.style.fontWeight = active ? '700' : '';
-        });
+        if (variantSelect) variantSelect.value = String(currentVariant);
       }
 
       function syncProro() {
@@ -2218,12 +2214,12 @@ Cordialement,</div>
         });
       }
 
-      variantBtns.forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          currentVariant = Number(btn.dataset.variant) || 0;
+      if (variantSelect) {
+        variantSelect.addEventListener('change', function() {
+          currentVariant = Number(variantSelect.value) || 0;
           syncProro();
         });
-      });
+      }
 
       if (randomBtn) {
         randomBtn.addEventListener('click', function() {
@@ -2315,7 +2311,15 @@ Cordialement,</div>
 
       function applyFocusMode(enable) {
         if (!card) return;
+        var focusStyle = document.getElementById('proro-focus-style');
         if (enable) {
+          if (!focusStyle) {
+            focusStyle = document.createElement('style');
+            focusStyle.id = 'proro-focus-style';
+            focusStyle.textContent = 'body.proro-focus-active .floating-ai-btn, body.proro-focus-active #ai-chat-modal, body.proro-focus-active #wg-ai-dock { display: none !important; } @media (max-width: 640px) { body.proro-focus-active #courriel-prorogation { margin: 8px auto !important; } body.proro-focus-active #courriel-prorogation .accordion-content { padding: 10px 12px !important; } }';
+            document.head.appendChild(focusStyle);
+          }
+          document.body.classList.add('proro-focus-active');
           var node = card;
           while (node && node !== document.body) {
             var parent = node.parentElement;
@@ -2333,8 +2337,9 @@ Cordialement,</div>
             node = parent;
           }
           card.style.maxWidth = '740px';
-          card.style.margin = '28px auto';
+          card.style.margin = '12px auto';
         } else {
+          document.body.classList.remove('proro-focus-active');
           document.querySelectorAll('[data-proro-hidden="1"]').forEach(function(el) {
             el.style.display = el.dataset.proroPrevDisplay || '';
             delete el.dataset.proroHidden;
