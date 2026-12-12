@@ -1,0 +1,229 @@
+/**
+ * Worker Email Routing : publique@williamguindon.me
+ * - Accepte uniquement contact@williamguindon.me et guindonwilliam2@gmail.com
+ *   (avec vérification SPF/DKIM pour bloquer toute usurpation d'adresse).
+ * - Caviarde réellement tout texte en italique (<i>, <em>, font-style:italic) par ██████.
+ * - Supprime expéditeur, heure/date et en-têtes de transfert Gmail.
+ * - Insère le texte nettoyé directement dans wmail (D1 DB), sans aucun appel KV.
+ */
+
+const ALLOWED_SENDERS = new Set([
+  "contact@williamguindon.me",
+  "guindonwilliam2@gmail.com"
+]);
+
+const TARGET_MAILBOX = "contact@williamguindon.me";
+const REDACT_MASK = "██████";
+
+function decodeQuotedPrintable(input) {
+  const cleaned = input.replace(/=\r?\n/g, "");
+  const bytes = [];
+  for (let i = 0; i < cleaned.length; i++) {
+    if (cleaned[i] === "=" && /^[0-9A-Fa-f]{2}$/.test(cleaned.slice(i + 1, i + 3))) {
+      bytes.push(parseInt(cleaned.slice(i + 1, i + 3), 16));
+      i += 2;
+    } else {
+      const code = cleaned.charCodeAt(i);
+      bytes.push(code & 0xff);
+    }
+  }
+  try {
+    return new TextDecoder("utf-8", { fatal: false }).decode(new Uint8Array(bytes));
+  } catch {
+    return cleaned;
+  }
+}
+
+function decodeBase64Utf8(input) {
+  const b64 = input.replace(/\s+/g, "");
+  try {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder("utf-8", { fatal: false }).decode(bytes);
+  } catch {
+    return input;
+  }
+}
+
+function splitHeadersAndBody(rawPart) {
+  const idxCrLf = rawPart.indexOf("\r\n\r\n");
+  const idxLf = rawPart.indexOf("\n\n");
+  let sepIdx = -1;
+  let sepLen = 0;
+  if (idxCrLf !== -1 && (idxLf === -1 || idxCrLf < idxLf)) {
+    sepIdx = idxCrLf;
+    sepLen = 4;
+  } else if (idxLf !== -1) {
+    sepIdx = idxLf;
+    sepLen = 2;
+  }
+  if (sepIdx === -1) return { headers: "", body: rawPart };
+  return {
+    headers: rawPart.slice(0, sepIdx),
+    body: rawPart.slice(sepIdx + sepLen)
+  };
+}
+
+function getHeader(headersText, name) {
+  const unfolded = headersText.replace(/\r?\n[ \t]+/g, " ");
+  const re = new RegExp(`^${name}:\\s*(.*)$`, "im");
+  const m = unfolded.match(re);
+  return m ? m[1].trim() : "";
+}
+
+function decodeBodyByHeaders(headersText, body) {
+  const enc = getHeader(headersText, "Content-Transfer-Encoding").toLowerCase();
+  if (enc.includes("quoted-printable")) return decodeQuotedPrintable(body);
+  if (enc.includes("base64")) return decodeBase64Utf8(body);
+  return body;
+}
+
+function extractParts(rawEmail) {
+  const { headers, body } = splitHeadersAndBody(rawEmail);
+  const ct = getHeader(headers, "Content-Type");
+  const bMatch = ct.match(/boundary=(?:"([^"]+)"|([^;\s]+))/i);
+
+  if (!bMatch) {
+    const decoded = decodeBodyByHeaders(headers, body);
+    const isHtml = /text\/html/i.test(ct);
+    return { html: isHtml ? decoded : "", text: isHtml ? "" : decoded };
+  }
+
+  const boundary = bMatch[1] || bMatch[2];
+  const segments = body.split(`--${boundary}`);
+  let html = "";
+  let text = "";
+
+  for (const seg of segments) {
+    const trimmed = seg.trim();
+    if (!trimmed || trimmed === "--") continue;
+    const sub = splitHeadersAndBody(seg.replace(/^\r?\n/, ""));
+    const subCt = getHeader(sub.headers, "Content-Type");
+
+    if (/multipart\//i.test(subCt)) {
+      const nested = extractParts(seg.replace(/^\r?\n/, ""));
+      if (!html && nested.html) html = nested.html;
+      if (!text && nested.text) text = nested.text;
+    } else if (/text\/html/i.test(subCt) && !html) {
+      html = decodeBodyByHeaders(sub.headers, sub.body);
+    } else if (/text\/plain/i.test(subCt) && !text) {
+      text = decodeBodyByHeaders(sub.headers, sub.body);
+    }
+  }
+  return { html, text };
+}
+
+function decodeHtmlEntities(str) {
+  return str
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
+}
+
+function redactAndStripHtml(html) {
+  let s = html;
+  // Supprimer scripts/styles éventuels
+  s = s.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+  // Remplacer tout contenu en italique (balises i, em ou style font-style:italic) par ██████
+  s = s.replace(/<i\b[^>]*>[\s\S]*?<\/i>/gi, REDACT_MASK);
+  s = s.replace(/<em\b[^>]*>[\s\S]*?<\/em>/gi, REDACT_MASK);
+  s = s.replace(/<span\b[^>]*style=["'][^"']*font-style\s*:\s*italic[^"']*["'][^>]*>[\s\S]*?<\/span>/gi, REDACT_MASK);
+
+  // Conserver les sauts de ligne structurels avant de retirer les autres balises
+  s = s.replace(/<br\s*\/?>/gi, "\n");
+  s = s.replace(/<\/(p|div|li|tr|h[1-6]|blockquote)>/gi, "\n");
+  s = s.replace(/<li\b[^>]*>/gi, "• ");
+  s = s.replace(/<[^>]+>/g, "");
+  s = decodeHtmlEntities(s);
+  return s;
+}
+
+function cleanMetadataLines(text) {
+  let s = text.replace(/\r\n/g, "\n").replace(/\u00A0/g, " ");
+
+  // Supprimer les blocs d'en-tête de transfert Gmail / standard
+  s = s.replace(/-{4,}\s*(?:Forwarded message|Message transféré)\s*-{4,}[\s\S]*?(?:\n\s*\n|$)/gi, "");
+
+  // Filtrer les lignes de métadonnées isolées (expéditeur, destinataire, date/heure)
+  const lines = s.split("\n").filter((line) => {
+    const t = line.trim();
+    if (/^(From|De|To|À|Cc|Bcc|Date|Sent|Envoyé|Subject|Objet|Reply-To)\s*:/i.test(t)) return false;
+    if (/^(On|Le)\s+.{5,80}\s+(wrote|a écrit)\s*:$/i.test(t)) return false;
+    return true;
+  });
+
+  s = lines.join("\n");
+  // Couper la signature éventuelle ("-- ")
+  const sigIdx = s.search(/\n--\s*\n/);
+  if (sigIdx !== -1) s = s.slice(0, sigIdx);
+
+  return s.replace(/\n{3,}/g, "\n\n").trim();
+}
+
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function sanitizeSubject(rawSubject) {
+  const s = (rawSubject || "Texte caviardé")
+    .replace(/^\s*((Re|Fwd|Fw|Tr|TR)\s*:\s*)+/gi, "")
+    .trim();
+  return s || "Texte caviardé";
+}
+
+export default {
+  async email(message, env) {
+    const sender = (message.from || "").trim().toLowerCase();
+    if (!ALLOWED_SENDERS.has(sender)) {
+      message.setReject("550 5.7.1 Expéditeur non autorisé sur publique@williamguindon.me");
+      return;
+    }
+
+    // Vérifier l'authentification SPF/DKIM afin d'empêcher l'usurpation d'adresse
+    const authResults = (message.headers.get("Authentication-Results") || "").toLowerCase();
+    const dkimOk = authResults.includes("dkim=pass");
+    const spfOk = authResults.includes("spf=pass");
+    if (!dkimOk && !spfOk) {
+      message.setReject("550 5.7.1 Authentification SPF/DKIM requise");
+      return;
+    }
+
+    const rawEmail = await new Response(message.raw).text();
+    const { html, text } = extractParts(rawEmail);
+
+    let cleanText = "";
+    if (html) {
+      cleanText = cleanMetadataLines(redactAndStripHtml(html));
+    } else if (text) {
+      // Fallback texte brut : caviarder aussi les segments *italique* ou _italique_
+      const redactedPlain = text.replace(/(\*|_)([^\n*_]{1,200})\1/g, REDACT_MASK);
+      cleanText = cleanMetadataLines(redactedPlain);
+    }
+
+    if (!cleanText) {
+      cleanText = "(Aucun texte exploitable après nettoyage.)";
+    }
+
+    const cleanSubject = sanitizeSubject(message.headers.get("Subject"));
+    const cleanHtml = `<div style="font-family:system-ui,-apple-system,sans-serif;white-space:pre-wrap;line-height:1.6;">${escapeHtml(cleanText)}</div>`;
+    const id = `pub-${crypto.randomUUID()}`;
+    const dateOnly = new Date().toISOString().slice(0, 10);
+
+    await env.DB.prepare(
+      `INSERT INTO emails (id, mailbox, direction, from_addr, to_addr, cc_addr, subject, body_text, body_html, message_id, in_reply_to, is_read, is_archived, created_at)
+       VALUES (?, ?, 'in', 'publique@williamguindon.me', 'publique@williamguindon.me', '', ?, ?, ?, '', '', 0, 0, ?)`
+    )
+      .bind(id, TARGET_MAILBOX, cleanSubject, cleanText, cleanHtml, dateOnly)
+      .run();
+  }
+};
