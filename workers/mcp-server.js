@@ -817,10 +817,11 @@ async function callTool(name, args = {}, env = {}) {
           published_at: "2026-12-11T16:09:00-05:00",
           title_fr: "Prorogation au 19 février 2027 · 186 jours depuis 62/DET (126 jours de dépassement)",
           title_en: "Extension to February 19, 2027 · 186 days since 62/DET (126 days overdue)",
-          summary_fr: "Par courriel du 11 déc. 2026 à 9 h 29 (transmis par sem@cec.org à 16 h 09), Susan Brazier (ECCC) avise que le Canada déposera sa réponse au plus tard le 19 février 2027.",
+          summary_fr: "Par courriel du 11 déc. 2026 à 9 h 29 (transmis par sem@cec.org à 16 h 09), Susan Brazier (ECCC) avise que le Canada déposera sa réponse au plus tard le 19 février 2027. À 15 h 23, le Secrétariat de la CCE acte qu'il s'agit de « la première fois, tant sous le régime de l'ACEUM que de l'ANACDE, que le Canada dépasse le délai de 60 jours » (assets/docs/accuse-reception-cce-11-decembre-2026-sem26003.pdf).",
           read_email_tool: "get_cec_extension_email",
           delay_breakdown_tool: "get_delay_breakdown",
           pdf_url: `${BASE_URL}/assets/docs/cce-prorogation-19-fevrier-2027.pdf`,
+          cec_acknowledgement_pdf_url: `${BASE_URL}/assets/docs/accuse-reception-cce-11-decembre-2026-sem26003.pdf`,
           page_url: `${BASE_URL}/prorogation-19-fevrier-2027.html`
         }
       };
@@ -1941,6 +1942,7 @@ async function readResource(uri, env = {}) {
                 title: "Notification de prorogation au 19 février 2027 (Susan Brazier, ECCC -> sem@cec.org)",
                 url: `${BASE_URL}/prorogation-19-fevrier-2027.html`,
                 pdf_url: `${BASE_URL}/assets/docs/cce-prorogation-19-fevrier-2027.pdf`,
+          cec_acknowledgement_pdf_url: `${BASE_URL}/assets/docs/accuse-reception-cce-11-decembre-2026-sem26003.pdf`,
                 sha256: "e6795f508fa911231864ebd6e701a3db43a702053c3f9ab2f7a822e809b7c63e",
                 verbatim: "Acknowledged – Given a number of extended absences over the holidays, Canada will deliver the response no later than February 19."
               },
