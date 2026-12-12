@@ -166,6 +166,46 @@ export default {
         });
       }
     }
+    if (url.pathname === "/internal-lockehead-archive") {
+      if (request.method !== "POST") {
+        return new Response(JSON.stringify({ ok: false, error: "Method Not Allowed" }), { status: 405, headers: { "Content-Type": "application/json" } });
+      }
+      const lockeSecret = env && env.LOCKEHEAD_ARCHIVE_SECRET;
+      const provided = request.headers.get("X-Lockehead-Secret") || "";
+      if (!lockeSecret || !timingSafeEqualStr(provided, lockeSecret)) {
+        return new Response(JSON.stringify({ ok: false, error: "Unauthorized" }), { status: 401, headers: { "Content-Type": "application/json" } });
+      }
+      if (!env.GITHUB_ARCHIVE_TOKEN || !env.GITHUB_ARCHIVE_REPO) {
+        return new Response(JSON.stringify({ ok: false, error: "GitHub archive not configured" }), { status: 503, headers: { "Content-Type": "application/json" } });
+      }
+      try {
+        const payload = await request.json();
+        const ts = new Date(payload?.data?.genere_le_utc || Date.now());
+        const year = ts.getUTCFullYear();
+        const month = String(ts.getUTCMonth() + 1).padStart(2, "0");
+        const day = String(ts.getUTCDate()).padStart(2, "0");
+        const hours = String(ts.getUTCHours()).padStart(2, "0");
+        const minutes = String(ts.getUTCMinutes()).padStart(2, "0");
+        const statutSlug = String(payload?.statut || "alerte").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "alerte";
+        const jsonStr = JSON.stringify(payload?.data || payload, null, 2);
+        const jsonBytes = new TextEncoder().encode(jsonStr);
+        const hashBuf = await crypto.subtle.digest("SHA-256", jsonBytes);
+        const shaHex = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        const folder = `${year}-${month}-${day}_${hours}h${minutes}_${statutSlug}_${shaHex.slice(0, 8)}`;
+        const baseDir = `archives/${year}/${month}/veille-lockehead/${folder}`;
+        const commitMsg = `archive(lockehead): ${String(payload?.subject || statutSlug).slice(0, 65)}`;
+        await putGitHubFile(env.GITHUB_ARCHIVE_TOKEN, env.GITHUB_ARCHIVE_REPO, `${baseDir}/alerte.json`, uint8ToBase64(jsonBytes), commitMsg);
+        if (payload?.htmlBody) {
+          await sleep(400);
+          const htmlBytes = new TextEncoder().encode(String(payload.htmlBody));
+          await putGitHubFile(env.GITHUB_ARCHIVE_TOKEN, env.GITHUB_ARCHIVE_REPO, `${baseDir}/alerte.html`, uint8ToBase64(htmlBytes), commitMsg);
+        }
+        return new Response(JSON.stringify({ ok: true, path: baseDir, sha256: shaHex }), { status: 200, headers: { "Content-Type": "application/json" } });
+      } catch (err) {
+        console.error("[archive-probatoire] Échec archivage lockehead :", err);
+        return new Response(JSON.stringify({ ok: false, error: "Internal archive error" }), { status: 500, headers: { "Content-Type": "application/json" } });
+      }
+    }
     return new Response("WG Probatoire Archive Worker", { status: 200 });
   },
 
