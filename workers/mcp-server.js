@@ -175,12 +175,14 @@ function getPromptMessages(name, args = {}) {
 const TOOLS = [
   {
     name: "get_cec_status",
+    title: "Get CEC SEM-26-003 Status",
     description: "Fetch the live status, procedural timeline, and countdown for CEC/USMCA citizen submission SEM-26-003 (Blainville / Stablex).",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_e7834_live",
+    title: "Get Petition e-7834 Live Stats",
     description: "Fetch live validated signature count, provincial breakdown, and historical growth curve for Canadian House of Commons e-petition e-7834 (cached 20 min).",
     inputSchema: {
       type: "object",
@@ -193,6 +195,7 @@ const TOOLS = [
   },
   {
     name: "search_documents",
+    title: "Search Evidence Documents",
     description: "Search the public evidentiary archive of SEM-26-003 (140+ official PDFs, BAPE, CEC determinations, petitions) by keyword.",
     inputSchema: {
       type: "object",
@@ -207,6 +210,7 @@ const TOOLS = [
   },
   {
     name: "get_blog_updates",
+    title: "Get Blog Updates",
     description: "Fetch the latest public blog posts and press updates from williamguindon.me.",
     inputSchema: {
       type: "object",
@@ -220,18 +224,21 @@ const TOOLS = [
   },
   {
     name: "get_dossier_summary",
+    title: "Get Dossier Summary",
     description: "Fetch the verified machine-readable dossier summary (llms.txt) for William Guindon, SEM-26-003, and e-7834.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "list_readable_pdfs",
+    title: "List Readable PDFs",
     description: "List all official primary PDFs that have full page-by-page verbatim text transcriptions available for reading (89/PP, 62/DET, 72/RSP, SEM-26-003, BVG 0546, etc.).",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "read_pdf_pages",
+    title: "Read PDF Pages",
     description: "Read the exact verbatim text of pages from a primary PDF (e.g. '89-pp-fr', '62-det-fr', '72-rsp-fr', 'sem-revisee-fr', '0546-eccc-fr'). Returns page text, SHA-256, and PDF URL.",
     inputSchema: {
       type: "object",
@@ -247,6 +254,7 @@ const TOOLS = [
   },
   {
     name: "search_pdf_text",
+    title: "Search PDF Text",
     description: "Full-text search inside all verbatim transcribed primary PDFs (89/PP, 62/DET, 72/RSP, SEM-26-003, BVG 0546). Returns exact snippets with document ID, page number, and SHA-256.",
     inputSchema: {
       type: "object",
@@ -262,6 +270,7 @@ const TOOLS = [
   },
   {
     name: "verify_document_hash",
+    title: "Verify Document Hash",
     description: "Verify the official SHA-256 and post-quantum ML-DSA-65 probatory hash of a document in the archive.",
     inputSchema: {
       type: "object",
@@ -275,6 +284,7 @@ const TOOLS = [
   },
   {
     name: "search_site_corpus",
+    title: "Search Site Corpus",
     description: "Search across all public pages of williamguindon.me (laws, Blainville peatland, Stablex, FAQ, legal framework) in api/v1/corpus.json.",
     inputSchema: {
       type: "object",
@@ -289,6 +299,7 @@ const TOOLS = [
   },
   {
     name: "semantic_search",
+    title: "Semantic Search SEM-26-003",
     description: "Multilingual (FR/EN/ES) semantic vector search across SEM-26-003 PDFs and site pages via Cloudflare Vectorize + Workers AI (@cf/baai/bge-m3), with automatic corpus fallback.",
     inputSchema: {
       type: "object",
@@ -303,6 +314,7 @@ const TOOLS = [
   },
   {
     name: "cross_examine_claim",
+    title: "Cross-Examine Claim",
     description: "Use this when you need a side-by-side comparison of a specific claim across all three primary procedural records: (1) Submission SEM-26-003, (2) Canada's response (72-RSP / BVG 0546), and (3) CEC determinations (62/DET & 89/PP). Prefer search_documents or semantic_search for single-document lookups. Returns JSON with topic, matched passages and citations from each source, and identified contradictions or omissions.",
     inputSchema: {
       type: "object",
@@ -316,6 +328,7 @@ const TOOLS = [
   },
   {
     name: "get_legal_citations",
+    title: "Get Legal Citations",
     description: "Use this when filtering the archive by a specific law, treaty clause, or article number (e.g. 'Loi sur les pêches 36(3)', 'Loi 93', 'ACEUM 24.28', 'LEP'); prefer search_documents or search_pdf_text for general keyword queries. Returns JSON with `occurrences` (exact cited passages and source URLs) and `analyses` (how each provision applies to SEM-26-003), or empty arrays if no match is found.",
     inputSchema: {
       type: "object",
@@ -329,12 +342,14 @@ const TOOLS = [
   },
   {
     name: "get_media_and_impact",
+    title: "Get Media and Impact Metrics",
     description: "Return verified public impact statistics (media appearances, citizen views, e-7834 live signatures, Zenodo open-science metrics).",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "verify_chain_of_custody",
+    title: "Verify Chain of Custody",
     description: "Use this when you need the complete provenance and redundancy bundle for a filed document (SHA-256, SHA-512, SHA3-512, ML-DSA-65 signature validity, Perma.cc, Zenodo DOI, and OpenTimestamps status); prefer verify_document_hash for a quick SHA-256 checksum check alone. Returns JSON with all custody fields and marks missing or unverified records explicitly.",
     inputSchema: {
       type: "object",
@@ -348,6 +363,7 @@ const TOOLS = [
   },
   {
     name: "get_blainville_weather",
+    title: "Get Blainville Weather",
     description: "Fetch live, 7-day historical, and 7-day forecast weather (precipitation, rain, wind, temperature) for the Grande Tourbière de Blainville (45.67° N, 73.88° W) via Open-Meteo, cached 20 minutes.",
     inputSchema: {
       type: "object",
@@ -361,18 +377,21 @@ const TOOLS = [
   },
   {
     name: "get_deadline_countdown",
+    title: "Get Deadline Countdown",
     description: "Compute live countdowns and remaining time for key procedural deadlines (CEC SEM-26-003, e-petition e-7834 closing March 31, 2027).",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_petition_province_breakdown",
+    title: "Get Petition Province Breakdown",
     description: "Fetch the live provincial and territorial signature breakdown (counts and percentages) for Canadian House of Commons e-petition e-7834.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_media_appearances",
+    title: "Get Media Appearances",
     description: "Use this when listing chronological media interviews, press articles, or speaking appearances (with optional keyword and limit filters); prefer get_media_and_impact for aggregate reach metrics, view counts, and e-7834 signature totals. Returns JSON array of appearances with title, outlet, date, summary, and verified URLs.",
     inputSchema: {
       type: "object",
@@ -386,6 +405,7 @@ const TOOLS = [
   },
   {
     name: "get_short_link_resolver",
+    title: "Resolve Short Link",
     description: "Resolve a /d/<slug> short link (e.g. '7rsub', 'abc-profil-de-lobb') to the official document title, path, viewer URL, and SHA-256.",
     inputSchema: {
       type: "object",
@@ -399,6 +419,7 @@ const TOOLS = [
   },
   {
     name: "get_mirror_and_backup_urls",
+    title: "Get Mirror and Backup URLs",
     description: "Return verified mirror and redundant archival URLs (williamguindon.me, GitHub, archive.org, Blossom/IPFS) for a document or the site.",
     inputSchema: {
       type: "object",
@@ -411,12 +432,14 @@ const TOOLS = [
   },
   {
     name: "get_social_and_contact_channels",
+    title: "Get Social and Contact Channels",
     description: "Use this when you need official contact addresses, press/security channels, verified social profiles, RSS feed, ISNI, or license metadata (not for media interviews—use get_media_appearances—nor document mirrors—use get_mirror_and_backup_urls). Returns structured JSON with contact, social, feed, and identity fields, omitting any unconfigured optional fields.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "build_evidence_knowledge_graph",
+    title: "Build Evidence Knowledge Graph",
     description: "Build a structured directed knowledge graph (nodes: actors, laws, sites, filings; edges: cites, contradicts, corroborates, derogates_from) for SEM-26-003.",
     inputSchema: {
       type: "object",
@@ -429,12 +452,14 @@ const TOOLS = [
   },
   {
     name: "subscribe_case_webhook_or_sse",
+    title: "Subscribe to Case Updates",
     description: "Use this when setting up continuous monitoring or fetching the latest feed/stream subscription endpoints and polling cursor; prefer get_cec_status or get_e7834_live for a single one-shot status snapshot. Returns JSON containing `endpoints` (MCP Streamable HTTP/SSE and RSS URLs), `cursor` (latest event token), and `events` (recent CEC and e-7834 updates).",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "audit_media_coverage_bias",
+    title: "Audit Media Coverage Bias",
     description: "Audit a media excerpt or public statement against primary SEM-26-003 archival facts (Cellule 6, BVG 0546, 89/PP, Loi 93, 278 000 m²), highlighting verified facts and omissions.",
     inputSchema: {
       type: "object",
@@ -448,6 +473,7 @@ const TOOLS = [
   },
   {
     name: "generate_citizen_letter_with_verified_citations",
+    title: "Generate Verified Citizen Letter",
     description: "Use this when drafting a formal citizen, MP, MNA, or media letter grounded in live verified SEM-26-003 and e-7834 data (call get_express_extension_email_variants instead for the 15 short Dec 11 extension email templates). Every figure and citation is pulled from live verified sources; if a live metric is unavailable, it is omitted or falls back to verified baseline text without inventing figures. Returns JSON with `target`, `lang`, `verified_signatures`, and `letter`.",
     inputSchema: {
       type: "object",
@@ -462,18 +488,21 @@ const TOOLS = [
   },
   {
     name: "get_spills_and_field_incidents",
+    title: "Get Spills and Field Incidents",
     description: "Use this when you need the chronological registry of documented spills, regulatory reports (ECCC CNUE/NEEC, Urgence-Environnement), fires, fish mortality, and historical BAPE incidents around Stablex and Locke Head Creek (use get_watershed_lab_results specifically for laboratory water/cadmium assay tables). Returns JSON with incident entries, dates, reference numbers, and source links.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "get_watershed_lab_results",
+    title: "Get WaterShed Lab Results",
     description: "Use this when you need laboratory analytical results and hydrogeological sampling data (WaterShed Monitoring, Université de Montréal ICP-MS, citizen CVAC cadmium assays, Bureau Veritas metals) alongside Stablex's stated counter-position; prefer get_spills_and_field_incidents for event timelines and regulatory incident numbers. Returns structured JSON with campaign dates, measured exceedances, provenance, and source URLs.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: "prepare_spill_report",
+    title: "Prepare Spill Report",
     description: "Return verified official emergency contacts (Urgence Environnement Québec 1-866-694-5454, MELCCFP form, Blainville 450-434-5254, CEC sem@cec.org, contact@williamguindon.me, archive@williamguindon.me) and a ready-to-send email draft when a user reports seeing a spill or incident near Stablex / Grande Tourbière de Blainville. AI clients with email tools can present the draft for user confirmation and send it.",
     inputSchema: {
       type: "object",
