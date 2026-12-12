@@ -1972,10 +1972,10 @@
             <button type="button" class="btn-action-secondary js-proro-gender" data-gender="fille" aria-pressed="false" style="font-size: 0.82rem; padding: 5px 11px;">Fille / Femme</button>
             <button type="button" class="btn-action-secondary js-proro-gender" data-gender="gars" aria-pressed="false" style="font-size: 0.82rem; padding: 5px 11px;">Garçon / Homme</button>
           </div>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px;">
-            <input type="text" id="proro-name-input" placeholder="Votre nom (optionnel)" aria-label="Votre nom" style="padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.88rem;">
-            <input type="text" id="proro-postal-input" placeholder="Votre ville ou code postal (peu importe votre région)" aria-label="Votre ville ou code postal" maxlength="32" style="padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.88rem;">
-          </div>
+          <form id="proro-identity-form" autocomplete="on" onsubmit="return false;" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px;">
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Votre prénom ou nom (optionnel)" aria-label="Votre nom" style="padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.88rem;">
+            <input type="text" id="address-level2" name="address-level2" autocomplete="address-level2" placeholder="Votre ville ou code postal (peu importe votre région)" aria-label="Votre ville ou code postal" maxlength="48" style="padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.88rem;">
+          </form>
         </div>
 
         <p style="margin: 0 0 8px; font-size: 0.9rem;"><strong>Objet :</strong> <span id="subj-prorogation" contenteditable="true" spellcheck="true" style="outline: none; border-bottom: 1px dashed var(--border-color); padding-bottom: 1px;">Communication SEM-26-003 – Report injustifié de la réponse du Canada</span></p>
@@ -2027,8 +2027,8 @@ Cordialement,</div>
       var subjEl = document.getElementById('subj-prorogation');
       var box = document.getElementById('letter-prorogation');
       var mailtoBtn = document.getElementById('mailto-prorogation');
-      var nameIn = document.getElementById('proro-name-input');
-      var postalIn = document.getElementById('proro-postal-input');
+      var nameIn = document.getElementById('name');
+      var postalIn = document.getElementById('address-level2');
       var genderBtns = document.querySelectorAll('.js-proro-gender');
       var variantBtns = document.querySelectorAll('.js-proro-variant');
       var randomBtn = document.getElementById('proro-random-btn');
@@ -2236,24 +2236,81 @@ Cordialement,</div>
         });
       }
 
+      var manualGenderOverride = false;
+      var prenomsMap = null;
+      var prenomsLoading = false;
+
+      function normalizeFirstName(str) {
+        if (!str) return '';
+        var s = String(str).trim().split(/\s+/)[0] || '';
+        if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        return s.toLowerCase().replace(/[^a-z-]/g, '');
+      }
+
+      function setGenderUi(g) {
+        currentGender = g;
+        genderBtns.forEach(function(b) {
+          var active = (b.dataset.gender || 'neutre') === g;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.style.borderColor = active ? '#059669' : '';
+          b.style.background = active ? 'rgba(5,150,105,0.12)' : '';
+          b.style.fontWeight = active ? '700' : '';
+        });
+      }
+
+      function detectGenderFromName() {
+        if (manualGenderOverride || !nameIn) return;
+        var first = normalizeFirstName(nameIn.value);
+        if (!first) return;
+        if (!prenomsMap) {
+          if (!prenomsLoading) {
+            prenomsLoading = true;
+            fetch('/data/prenoms-quebec.json')
+              .then(function(r) { return r.ok ? r.json() : null; })
+              .then(function(data) {
+                if (data) {
+                  prenomsMap = data;
+                  detectGenderFromName();
+                  syncProro();
+                }
+              })
+              .catch(function() {});
+          }
+          return;
+        }
+        var code = prenomsMap[first];
+        if (!code && first.indexOf('-') !== -1) {
+          code = prenomsMap[first.split('-')[0]];
+        }
+        if (code === 'F') setGenderUi('fille');
+        else if (code === 'M') setGenderUi('gars');
+      }
+
       genderBtns.forEach(function(btn) {
         btn.addEventListener('click', function() {
-          currentGender = btn.dataset.gender || 'neutre';
-          genderBtns.forEach(function(b) {
-            var active = b === btn;
-            b.setAttribute('aria-pressed', active ? 'true' : 'false');
-            b.style.borderColor = active ? '#059669' : '';
-            b.style.background = active ? 'rgba(5,150,105,0.12)' : '';
-            b.style.fontWeight = active ? '700' : '';
-          });
+          manualGenderOverride = true;
+          setGenderUi(btn.dataset.gender || 'neutre');
           syncProro();
         });
       });
 
       subjEl.addEventListener('input', syncLinksFromDom);
       box.addEventListener('input', syncLinksFromDom);
-      if (nameIn) nameIn.addEventListener('input', syncProro);
-      if (postalIn) postalIn.addEventListener('input', syncProro);
+      if (nameIn) {
+        nameIn.addEventListener('input', function() {
+          if (!nameIn.value.trim()) manualGenderOverride = false;
+          detectGenderFromName();
+          syncProro();
+        });
+        nameIn.addEventListener('change', function() {
+          detectGenderFromName();
+          syncProro();
+        });
+      }
+      if (postalIn) {
+        postalIn.addEventListener('input', syncProro);
+        postalIn.addEventListener('change', syncProro);
+      }
       syncProro();
 
       function applyFocusMode(enable) {
