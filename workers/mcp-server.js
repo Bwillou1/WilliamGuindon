@@ -514,14 +514,14 @@ const TOOLS = [
   },
   {
     name: "get_express_extension_email_variants",
-    title: "5 variantes courriel citoyen · Prorogation 19 fév. 2027",
-    description: "Retourne les 5 variantes citoyennes (avec destinataires TO/CC officiels et instructions de personnalisation) pour réagir au report du Canada au 19 février 2027 dans SEM-26-003.",
+    title: "15 variantes courriel citoyen · Prorogation 19 fév. 2027",
+    description: "Retourne les 15 variantes citoyennes (avec destinataires TO/CC officiels et instructions de personnalisation) pour réagir au report du Canada au 19 février 2027 dans SEM-26-003.",
     inputSchema: {
       type: "object",
       properties: {
         variant: {
           type: "integer",
-          description: "Numéro de variante optionnel (1 à 5). Si omis, une variante aléatoire et la liste complète sont retournées."
+          description: "Numéro de variante optionnel (1 à 15). Si omis, une variante aléatoire et la liste complète sont retournées."
         },
         gender: {
           type: "string",
@@ -1510,13 +1510,85 @@ async function callTool(name, args = {}, env = {}) {
           accords: { neutre: "citoyen(ne) interpellé(e)", fille: "citoyenne interpellée", gars: "citoyen interpellé" },
           p1: "En tant que {{ACCORD}} par la protection de la Grande Tourbière de Blainville, je souhaite souligner ma vive préoccupation quant au report au 19 février 2027 de la réponse du Canada dans le dossier SEM-26-003, largement au-delà des 60 jours prévus à l'article 24.27(4) de l'ACEUM.",
           p2: "Vu la poursuite des travaux dans la cellule 6 et les récents incidents environnementaux signalés sur le terrain, les justifications administratives liées aux congés des Fêtes sont inacceptables. J'invite le gouvernement du Canada à déposer sa réponse sans plus attendre."
+        },
+        {
+          id: 6,
+          subject: "Dossier SEM-26-003 (ACEUM) – 186 jours d'attente et report injustifié au 19 février 2027",
+          accords: { neutre: "citoyen(ne) soucieux(se)", fille: "citoyenne soucieuse", gars: "citoyen soucieux" },
+          p1: "En tant que {{ACCORD}} du respect des engagements internationaux du Canada, je dénonce le report au 19 février 2027 de la réponse gouvernementale dans le dossier SEM-26-003 concernant la Grande Tourbière de Blainville.",
+          p2: "L'article 24.27(4) de l'ACEUM fixe un délai de 60 jours. Ce nouveau report porte le délai total à 186 jours depuis la détermination 62/DET, soit 126 jours de dépassement après l'échéance initiale du 16 octobre 2026. Invoquer des absences prolongées durant les Fêtes alors que les travaux de la cellule 6 se poursuivent sur le terrain est inacceptable. Je demande le dépôt immédiat de la réponse du Canada."
+        },
+        {
+          id: 7,
+          subject: "Suite à la notification 89/PP de la CCE – Dépôt immédiat attendu dans SEM-26-003",
+          accords: { neutre: "citoyen(ne) attaché(e)", fille: "citoyenne attachée", gars: "citoyen attaché" },
+          p1: "À titre de {{ACCORD}} à la protection de la Grande Tourbière de Blainville, je m'oppose fermement au report au 19 février 2027 annoncé le 11 décembre 2026 pour la réponse du Canada dans le dossier SEM-26-003.",
+          p2: "Dans sa notification 89/PP du 25 novembre 2026, le Secrétariat de la CCE a déjà rejeté l'exception de procédure en instance du Canada, constaté que le délai de 60 jours de l'article 24.27(4) de l'ACEUM était expiré et demandé une réponse dans les meilleurs délais. Repousser encore l'échéance sous prétexte des congés des Fêtes pendant que le chantier de la cellule 6 avance est inadmissible."
+        },
+        {
+          id: 8,
+          subject: "Grande Tourbière de Blainville (SEM-26-003) – L'urgence écologique n'attend pas février 2027",
+          accords: { neutre: "citoyen(ne) préoccupé(e)", fille: "citoyenne préoccupée", gars: "citoyen préoccupé" },
+          p1: "En qualité de {{ACCORD}} par la dégradation de la Grande Tourbière de Blainville, je conteste le report au 19 février 2027 de la réponse du Canada dans le dossier SEM-26-003.",
+          p2: "Alors que les travaux de la cellule 6 progressent et que plusieurs incidents environnementaux graves ont été documentés sur le site — dont les rejets sédimentaires signalés aux autorités fédérales et provinciales — invoquer des absences administratives durant les Fêtes pour contourner le délai de 60 jours de l'article 24.27(4) de l'ACEUM est irresponsable. J'exige une réponse sans délai supplémentaire."
+        },
+        {
+          id: 9,
+          subject: "Transparence et équité dans le dossier SEM-26-003 – Report au 19 février 2027",
+          accords: { neutre: "citoyen(ne) attaché(e)", fille: "citoyenne attachée", gars: "citoyen attaché" },
+          p1: "Comme {{ACCORD}} à l'intégrité des processus publics, je tiens à exprimer ma vive préoccupation devant le report au 19 février 2027 de la réponse du Canada dans le dossier SEM-26-003 (Grande Tourbière de Blainville).",
+          p2: "Le délai réglementaire de 60 jours prévu à l'article 24.27(4) de l'ACEUM est déjà dépassé de plusieurs mois. Alors que le promoteur a pu être reçu par de hauts responsables d'ECCC dès septembre 2026 (rapport de lobbying #385380-701620), repousser encore la réponse due au public sous prétexte des congés des Fêtes mine la confiance citoyenne. Le gouvernement doit répondre immédiatement."
+        },
+        {
+          id: 10,
+          subject: "SEM-26-003 : Refusez le report au 19 février 2027",
+          accords: { neutre: "citoyen(ne) mobilisé(e)", fille: "citoyenne mobilisée", gars: "citoyen mobilisé" },
+          p1: "En tant que {{ACCORD}} pour la Grande Tourbière de Blainville, je m'oppose au report au 19 février 2027 de la réponse du Canada dans le dossier SEM-26-003.",
+          p2: "Le délai de 60 jours de l'article 24.27(4) de l'ACEUM est dépassé depuis le 16 octobre 2026, les travaux de la cellule 6 continuent de détruire le milieu humide et les congés des Fêtes ne justifient pas 186 jours d'attente. Déposez la réponse du Canada dès maintenant."
+        },
+        {
+          id: 11,
+          subject: "Crédibilité du Canada sous l'ACEUM – Retard dans la communication SEM-26-003",
+          accords: { neutre: "citoyen(ne) soucieux(se)", fille: "citoyenne soucieuse", gars: "citoyen soucieux" },
+          p1: "À titre de {{ACCORD}} du respect des accords internationaux signés par le Canada, je dénonce le report au 19 février 2027 de la réponse canadienne dans le dossier SEM-26-003 relatif à la Grande Tourbière de Blainville.",
+          p2: "Le mécanisme prévu à l'article 24.27(4) de l'ACEUM repose sur un délai strict de 60 jours. Reporter la réponse à 186 jours après la recevabilité pour des motifs d'absences des Fêtes, alors que la CCE a exigé une réponse dans les meilleurs délais dès le 25 novembre 2026 (89/PP), affaiblit la crédibilité environnementale du Canada auprès de ses partenaires nord-américains."
+        },
+        {
+          id: 12,
+          subject: "Demande de dépôt immédiat de la réponse du Canada – Communication CCE SEM-26-003",
+          greeting: "Madame la Ministre,",
+          closing: "Veuillez agréer, Madame la Ministre, l'expression de ma haute considération,",
+          accords: { neutre: "citoyen(ne) préoccupé(e)", fille: "citoyenne préoccupée", gars: "citoyen préoccupé" },
+          p1: "Je vous écris à titre de {{ACCORD}} par la protection de la Grande Tourbière de Blainville afin de contester le report au 19 février 2027 communiqué le 11 décembre 2026 par ECCC dans le dossier SEM-26-003.",
+          p2: "Conformément à l'article 24.27(4) de l'ACEUM et à la notification 89/PP du Secrétariat de la CCE du 25 novembre 2026, le Canada est tenu de soumettre sa réponse sur le fond sans retard injustifié. Compte tenu de l'avancement des travaux de la cellule 6 et des incidents signalés sur le site, le motif lié aux congés des Fêtes ne saurait justifier un délai total de 186 jours. Je vous demande d'ordonner le dépôt de cette réponse dans les plus brefs délais."
+        },
+        {
+          id: 13,
+          subject: "SEM-26-003 – Le Canada doit enfin répondre sur le fond (Grande Tourbière de Blainville)",
+          accords: { neutre: "citoyen(ne) attentif(ve)", fille: "citoyenne attentive", gars: "citoyen attentif" },
+          p1: "En qualité de {{ACCORD}} au dossier de la Grande Tourbière de Blainville, je dénonce le nouveau report au 19 février 2027 de la réponse du Canada dans la communication SEM-26-003.",
+          p2: "Depuis la décision de recevabilité 62/DET du 17 août 2026 portant sur 17 dispositions de lois fédérales, le Canada n'a toujours fourni aucune explication sur le fond, après une première tentative de fermeture rejetée par la CCE le 25 novembre 2026 (89/PP). Invoquer les congés des Fêtes pour gagner encore deux mois pendant que la cellule 6 progresse est inacceptable."
+        },
+        {
+          id: 14,
+          subject: "Protégeons la Grande Tourbière de Blainville – Dossier SEM-26-003 (ACEUM)",
+          accords: { neutre: "citoyen(ne) attaché(e)", fille: "citoyenne attachée", gars: "citoyen attaché" },
+          p1: "Comme {{ACCORD}} à la sauvegarde des milieux humides et de la biodiversité, je vous fais part de mon indignation face au report au 19 février 2027 de la réponse du Canada dans le dossier SEM-26-003 concernant la Grande Tourbière de Blainville.",
+          p2: "Alors que des espèces protégées et un écosystème rare subissent l'impact direct des travaux de la cellule 6, invoquer des absences durant les Fêtes pour dépasser de 126 jours le cadre prévu à l'article 24.27(4) de l'ACEUM est inadmissible. Le gouvernement fédéral doit assumer ses responsabilités et répondre sans attendre."
+        },
+        {
+          id: 15,
+          subject: "Dossier SEM-26-003 – Opposition au report au 19 février 2027 (article 24.27(4) ACEUM)",
+          accords: { neutre: "citoyen(ne) préoccupé(e)", fille: "citoyenne préoccupée", gars: "citoyen préoccupé" },
+          p1: "En tant que {{ACCORD}} par la Grande Tourbière de Blainville, je demande au gouvernement du Canada d'annuler le report au 19 février 2027 et de déposer immédiatement sa réponse dans le dossier SEM-26-003, pour trois raisons précises :",
+          p2: "• Dépassement manifeste du traité : Le délai de 60 jours de l'article 24.27(4) de l'ACEUM est expiré depuis le 16 octobre 2026, portant l'attente totale à 186 jours.\n\n• Injonction claire de la CCE : Dans sa décision 89/PP du 25 novembre 2026, le Secrétariat a rejeté le report demandé par le Canada et exigé une réponse dans les meilleurs délais.\n\n• Irréversibilité sur le terrain : Les travaux de la cellule 6 avancent chaque semaine et de nouveaux incidents environnementaux ont été constatés sur le site.\n\nJ'attends le dépôt sans délai de la réponse officielle du Canada."
         }
       ].map(v => {
-        const body = `Bonjour,\n\n${v.p1.replace("{{ACCORD}}", v.accords[gender])}\n\n${v.p2}\n\nCordialement,`;
+        const body = `${v.greeting || "Bonjour,"}\n\n${v.p1.replace("{{ACCORD}}", v.accords[gender])}\n\n${v.p2}\n\n${v.closing || "Cordialement,"}`;
         const mailto = `mailto:${to.join(",")}?cc=${encodeURIComponent(cc.join(","))}&subject=${encodeURIComponent(v.subject)}&body=${encodeURIComponent(body)}`;
         return { id: v.id, subject: v.subject, body, mailto };
       });
-      const reqIdx = Number.isInteger(args.variant) && args.variant >= 1 && args.variant <= 5
+      const reqIdx = Number.isInteger(args.variant) && args.variant >= 1 && args.variant <= 15
         ? args.variant - 1
         : Math.floor(Math.random() * variants.length);
       return {
