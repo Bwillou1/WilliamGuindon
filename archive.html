@@ -8,6 +8,11 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://williamguindon.me/archive.html">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>
+    if (window.self !== window.top) {
+      document.documentElement.classList.add('in-iframe');
+    }
+  </script>
   <style>
     html, body {
       margin: 0;
@@ -55,18 +60,24 @@
       border: 0;
       background: #ffffff;
     }
+    html.in-iframe .wacz-bar {
+      display: none;
+    }
+    html.in-iframe iframe {
+      height: 100vh;
+    }
   </style>
 </head>
 <body>
   <div class="wacz-bar">
     <div class="wacz-meta">
-      <a href="/dossier-journalistes.html">← Dossier journalistes</a>
+      <span>Archive WACZ</span>
       <span>·</span>
       <span id="wacz-label">assets/docs/lobby-canada-17.wacz</span>
     </div>
     <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
       <a id="wacz-dl" href="/assets/docs/lobby-canada-17.wacz" download="lobby-canada-17.wacz">Télécharger .wacz</a>
-      <a href="/dependances-licences.html" title="ReplayWeb.page (Webrecorder · GNU AGPL-3.0)">Licence AGPL-3.0</a>
+      <a href="/dependances-licences.html" target="_top" rel="noopener" title="ReplayWeb.page (Webrecorder · GNU AGPL-3.0)">Licence AGPL-3.0</a>
     </div>
   </div>
 
@@ -74,6 +85,7 @@
     id="wacz-player"
     src="https://replayweb.page/?source=https://williamguindon.me/assets/docs/lobby-canada-17.wacz&amp;embed=replay-with-info"
     title="Lecteur ReplayWeb.page — Archive Web WACZ auto-hébergée"
+    sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups"
     allow="fullscreen"
   ></iframe>
 

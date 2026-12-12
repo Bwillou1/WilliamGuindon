@@ -4849,6 +4849,27 @@ function getCleanDisplayName(fullPath) {
             if (curFile) {
               curFile.textContent = "D15 · Informe de cabildeo n.º 385380-701620 (Archivo WACZ · 17 de sept. de 2026)";
             }
+            const actionsBar = document.getElementById("preview-header-actions");
+            if (actionsBar) actionsBar.style.display = "flex";
+            const selLang = document.getElementById("select-translate-lang");
+            if (selLang) selLang.style.display = "none";
+            const zoomBtn = document.getElementById("btn-zoom-image");
+            if (zoomBtn) zoomBtn.style.display = "none";
+            const splitBtn = document.getElementById("btn-split-view");
+            if (splitBtn) splitBtn.style.display = "none";
+            const shaBtn = document.getElementById("btn-verify-sha256-dj");
+            if (shaBtn) shaBtn.style.display = "none";
+            document.querySelectorAll(".archive-sha-hash").forEach(el => { el.style.display = "none"; });
+            const fsBtn = document.getElementById("btn-fullscreen-viewer");
+            if (fsBtn) { fsBtn.href = "/archive.html"; fsBtn.style.display = "inline-flex"; }
+            const dlLink = document.getElementById("direct-file-link");
+            const dlLbl = document.getElementById("direct-file-label");
+            if (dlLink) {
+              dlLink.href = "/assets/docs/lobby-canada-17.wacz";
+              dlLink.setAttribute("download", "lobby-canada-17.wacz");
+              dlLink.style.display = "inline-flex";
+            }
+            if (dlLbl) dlLbl.textContent = "Descargar .wacz";
             const stage = document.getElementById("preview-stage");
             if (stage) {
               stage.innerHTML = '<iframe class="preview-iframe" src="/archive.html" title="Archivo WACZ — Informe de cabildeo n.º 385380-701620 (17 de sept. de 2026)" style="width:100%;height:100%;border:none;min-height:750px;background:#0f172a;" allow="fullscreen"></iframe>';
@@ -4921,6 +4942,11 @@ function getCleanDisplayName(fullPath) {
         item.addEventListener("click", async (e) => {
           e.preventDefault();
           e.stopPropagation();
+          const shaBtnRestore = document.getElementById("btn-verify-sha256-dj");
+          if (shaBtnRestore) shaBtnRestore.style.display = "";
+          document.querySelectorAll(".archive-sha-hash").forEach(el => { el.style.display = ""; });
+          const splitBtnRestore = document.getElementById("btn-split-view");
+          if (splitBtnRestore) splitBtnRestore.style.display = "";
 
           await flushActiveIframeAnnotations(800);
 
