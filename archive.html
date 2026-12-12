@@ -8,7 +8,6 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://williamguindon.me/archive.html">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <script src="https://cdn.jsdelivr.net/npm/replaywebpage@2.5.4/ui.js" defer></script>
   <style>
     html, body {
       margin: 0;
@@ -49,10 +48,12 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    replay-web-page {
+    iframe {
       display: block;
       width: 100%;
       height: calc(100vh - 40px);
+      border: 0;
+      background: #ffffff;
     }
   </style>
 </head>
@@ -69,11 +70,12 @@
     </div>
   </div>
 
-  <replay-web-page
+  <iframe
     id="wacz-player"
-    source="/assets/docs/lobby-canada-17.wacz"
-    embed="replay-with-info"
-  ></replay-web-page>
+    src="https://replayweb.page/?source=https://williamguindon.me/assets/docs/lobby-canada-17.wacz&amp;embed=replay-with-info"
+    title="Lecteur ReplayWeb.page — Archive Web WACZ auto-hébergée"
+    allow="fullscreen"
+  ></iframe>
 
   <script>
     (function () {
@@ -84,10 +86,11 @@
       if (!/^assets\/docs\/[a-zA-Z0-9._\-\/]+\.wacz$/i.test(requested) || requested.indexOf('..') !== -1) {
         return;
       }
+      var absUrl = 'https://williamguindon.me/' + requested;
       var player = document.getElementById('wacz-player');
       var label = document.getElementById('wacz-label');
       var dl = document.getElementById('wacz-dl');
-      if (player) player.setAttribute('source', '/' + requested);
+      if (player) player.src = 'https://replayweb.page/?source=' + encodeURIComponent(absUrl) + '&embed=replay-with-info';
       if (label) label.textContent = requested;
       if (dl) {
         dl.href = '/' + requested;
