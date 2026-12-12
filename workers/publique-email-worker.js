@@ -211,11 +211,7 @@ function sanitizeSubject(rawSubject) {
 
 const ARCHIVER_UA_RE = /(ia_archiver|archive\.org|wayback|savepagenow|heritrix|webarchive|curl|wget|python-requests|scrapy|httpx)/i;
 
-const NO_CACHE_HEADERS = {
-  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
-  "CDN-Cache-Control": "no-store",
-  "Pragma": "no-cache",
-  "Expires": "0",
+const NO_ARCHIVE_HEADERS = {
   "X-Robots-Tag": "noindex, nofollow, noarchive, nosnippet"
 };
 
@@ -233,7 +229,7 @@ export default {
     if (!ua || ARCHIVER_UA_RE.test(ua)) {
       return new Response("Erreur : accès refusé.", {
         status: 403,
-        headers: { "Content-Type": "text/plain; charset=utf-8", ...NO_CACHE_HEADERS }
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", ...NO_ARCHIVE_HEADERS }
       });
     }
 
@@ -247,7 +243,7 @@ export default {
       if (!nonce || !proof || !Number.isFinite(ts) || ageMs > 15 * 60 * 1000) {
         return new Response(JSON.stringify({ error: "JavaScript requis pour afficher ce contenu." }), {
           status: 403,
-          headers: { "Content-Type": "application/json; charset=utf-8", ...NO_CACHE_HEADERS }
+          headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...NO_ARCHIVE_HEADERS }
         });
       }
 
@@ -255,7 +251,7 @@ export default {
       if (proof !== expected) {
         return new Response(JSON.stringify({ error: "JavaScript requis pour afficher ce contenu." }), {
           status: 403,
-          headers: { "Content-Type": "application/json; charset=utf-8", ...NO_CACHE_HEADERS }
+          headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...NO_ARCHIVE_HEADERS }
         });
       }
 
@@ -275,9 +271,23 @@ export default {
         body: r.body_text || ""
       }));
 
-      return new Response(JSON.stringify({ items }), {
+      const payload = JSON.stringify({ items });
+      const etag = `"${await sha256Hex(payload)}"`;
+      const ifNoneMatch = request.headers.get("If-None-Match") || "";
+      const cacheHeaders = {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "private, max-age=5, must-revalidate",
+        "ETag": etag,
+        ...NO_ARCHIVE_HEADERS
+      };
+
+      if (ifNoneMatch === etag) {
+        return new Response(null, { status: 304, headers: cacheHeaders });
+      }
+
+      return new Response(payload, {
         status: 200,
-        headers: { "Content-Type": "application/json; charset=utf-8", ...NO_CACHE_HEADERS }
+        headers: cacheHeaders
       });
     }
 
@@ -324,8 +334,8 @@ export default {
     }
     function refresh(){
       sha256(NONCE + ":wmail-js-ok").then(function(proof){
-        return fetch("/publique?json=1&_=" + Date.now(), {
-          cache: "no-store",
+        return fetch("/publique?json=1", {
+          cache: "no-cache",
           headers: { "X-WMail-Nonce": NONCE, "X-WMail-Proof": proof }
         });
       }).then(function(r){
@@ -352,7 +362,11 @@ export default {
 
     return new Response(htmlPage, {
       status: 200,
-      headers: { "Content-Type": "text/html; charset=utf-8", ...NO_CACHE_HEADERS }
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "private, max-age=300, must-revalidate",
+        ...NO_ARCHIVE_HEADERS
+      }
     });
   },
 
