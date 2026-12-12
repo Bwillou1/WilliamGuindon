@@ -392,6 +392,53 @@
     min-height: 22px;
   }
 
+  :root {
+    --bg-color: var(--bg, #f7f9f7);
+    --bg-secondary: rgba(15, 23, 42, 0.03);
+    --bg-subtle: #f8fafc;
+    --bg-hover: #f1f5f9;
+    --text-color: var(--text, #131715);
+    --border-color: var(--line, #e2e8f0);
+  }
+  [data-theme="dark"] {
+    --bg-color: #0b0f0c;
+    --bg-secondary: rgba(255, 255, 255, 0.04);
+    --bg-subtle: #0f1612;
+    --bg-hover: #1a241e;
+    --text-color: #f0f4f1;
+    --border-color: #25332a;
+  }
+  [data-theme="dark"] #courriel-prorogation {
+    background: #121814;
+    border-color: #25332a;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  }
+  [data-theme="dark"] #courriel-prorogation select,
+  [data-theme="dark"] #courriel-prorogation input {
+    background: #0f1612 !important;
+    color: #f0f4f1 !important;
+    border-color: #2a3a30 !important;
+  }
+  [data-theme="dark"] #courriel-prorogation .letter-preview-box {
+    background: #0b100d;
+    border-color: #25332a;
+    color: #e6efe9;
+  }
+  [data-theme="dark"] #courriel-prorogation .btn-action-secondary {
+    background: #1a241e;
+    color: #e6efe9;
+    border-color: #2c3d32;
+  }
+  [data-theme="dark"] #courriel-prorogation .btn-action-secondary:hover {
+    background: #223027;
+  }
+  #courriel-prorogation select:focus,
+  #courriel-prorogation input:focus,
+  #courriel-prorogation .letter-preview-box:focus {
+    outline: 2px solid #22c55e;
+    outline-offset: 1px;
+  }
+
   /* Lettres et boîtes */
   .letter-preview-box {
     background: var(--bg-subtle, #f8fafc);
