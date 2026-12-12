@@ -209,7 +209,113 @@ function sanitizeSubject(rawSubject) {
   return s || "Texte caviardé";
 }
 
+const ARCHIVER_UA_RE = /(ia_archiver|archive\.org|wayback|savepagenow|heritrix|webarchive)/i;
+
+const NO_CACHE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+  "CDN-Cache-Control": "no-store",
+  "Pragma": "no-cache",
+  "Expires": "0",
+  "X-Robots-Tag": "noindex, nofollow, noarchive, nosnippet"
+};
+
 export default {
+  async fetch(request, env) {
+    const ua = request.headers.get("User-Agent") || "";
+    if (ARCHIVER_UA_RE.test(ua)) {
+      return new Response("Accès refusé aux robots d'archivage.", {
+        status: 403,
+        headers: { "Content-Type": "text/plain; charset=utf-8", ...NO_CACHE_HEADERS }
+      });
+    }
+
+    const url = new URL(request.url);
+    const { results } = await env.DB.prepare(
+      `SELECT id, subject, body_text
+       FROM emails
+       WHERE mailbox = ? AND from_addr = 'publique@williamguindon.me'
+       ORDER BY rowid DESC
+       LIMIT 20`
+    )
+      .bind(TARGET_MAILBOX)
+      .all();
+
+    const items = (results || []).map((r) => ({
+      id: r.id,
+      subject: r.subject || "Texte caviardé",
+      body: r.body_text || ""
+    }));
+
+    if (url.searchParams.get("json") === "1") {
+      return new Response(JSON.stringify({ items }), {
+        status: 200,
+        headers: { "Content-Type": "application/json; charset=utf-8", ...NO_CACHE_HEADERS }
+      });
+    }
+
+    const rendered = items.length
+      ? items
+          .map(
+            (item) => `<article class="card">
+  <h2>${escapeHtml(item.subject)}</h2>
+  <pre>${escapeHtml(item.body)}</pre>
+</article>`
+          )
+          .join("\n")
+      : `<article class="card"><p>Aucun texte publié pour le moment.</p></article>`;
+
+    const htmlPage = `<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <title>Texte public — William Guindon</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 24px 16px; background: #0b1117; color: #e2e8f0; }
+    main { max-width: 780px; margin: 0 auto; display: grid; gap: 16px; }
+    .card { background: #131c26; border: 1px solid #263445; border-radius: 12px; padding: 20px; }
+    h2 { margin: 0 0 12px; font-size: 1.08rem; color: #f8fafc; }
+    pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: inherit; line-height: 1.65; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <main id="pub-list">${rendered}</main>
+  <script>
+  (function(){
+    var lastHash = "";
+    function esc(s){
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+    function refresh(){
+      fetch("/publique?json=1&_=" + Date.now(), { cache: "no-store" })
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(data){
+          if (!data || !Array.isArray(data.items)) return;
+          var sig = JSON.stringify(data.items);
+          if (sig === lastHash) return;
+          lastHash = sig;
+          var el = document.getElementById("pub-list");
+          if (!el) return;
+          el.innerHTML = data.items.length
+            ? data.items.map(function(it){ return '<article class="card"><h2>' + esc(it.subject) + '</h2><pre>' + esc(it.body) + '</pre></article>'; }).join("")
+            : '<article class="card"><p>Aucun texte publié pour le moment.</p></article>';
+        })
+        .catch(function(){});
+    }
+    setInterval(refresh, 5000);
+  })();
+  </script>
+</body>
+</html>`;
+
+    return new Response(htmlPage, {
+      status: 200,
+      headers: { "Content-Type": "text/html; charset=utf-8", ...NO_CACHE_HEADERS }
+    });
+  },
+
   async email(message, env) {
     const sender = (message.from || "").trim().toLowerCase();
     if (!ALLOWED_SENDERS.has(sender)) {
