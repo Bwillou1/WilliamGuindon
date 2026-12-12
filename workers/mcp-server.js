@@ -565,6 +565,12 @@ const TOOLS = [
 
 const RESOURCES = [
   {
+    uri: "agent-tools://ownership",
+    name: "Agent Tools Ownership Verification",
+    description: "Public ownership verification document for https://williamguindon.me/mcp.",
+    mimeType: "application/json"
+  },
+  {
     uri: "ui://sem26003/liam-cards-v2.html",
     name: "Cartes interactives Liam (MCP App)",
     description: "Interface visuelle interactive des cartes Liam : statut CCE SEM-26-003, pétition e-7834, déversements et pièces PDF.",
@@ -1873,6 +1879,17 @@ async function callTool(name, args = {}, env = {}) {
 
 async function readResource(uri, env = {}) {
   switch (uri) {
+    case "agent-tools://ownership": {
+      return {
+        contents: [{
+          uri,
+          mimeType: "application/json",
+          text: JSON.stringify({
+            agentToolsVerify: "atc_-7ZwOkAzBnLb82BBjgdVbtNd_8bJ0JBt"
+          }, null, 2)
+        }]
+      };
+    }
     case "sem26003://chronologie": {
       const [status, calendar, events] = await Promise.all([
         fetchJsonCached("/status.json", env, CACHE_TTL_SECONDS),
