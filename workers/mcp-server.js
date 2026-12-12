@@ -259,7 +259,7 @@ const TOOLS = [
   {
     name: "cross_examine_claim",
     title: "Legal Cross-Examination, Citations & Bias Audit",
-    description: "Use this for structured legal/evidentiary analysis in SEM-26-003. Pick `mode`: `cross_examine` (3-way comparison: submission vs Canada 72-RSP/BVG 0546 vs CEC 62/DET & 89/PP), `citations` (occurrences & analysis of a law/article), `knowledge_graph` (directed actors/laws/filings graph), or `bias_audit` (audit media text against primary facts). Returns structured JSON analysis with source citations.",
+    description: "Use this for structured legal/evidentiary analysis in SEM-26-003 (prefer search_documents for raw file/text lookup or get_cec_status for timeline status). Pick `mode`: `cross_examine` (3-way comparison: citizen submission vs Canada's 72-RSP objection & BVG 0546 replies vs CEC 62/DET & 89/PP rulings), `citations` (exact occurrences and analysis of a law/article), `knowledge_graph` (directed actors/laws/filings graph), or `bias_audit` (audit media text against primary facts). Returns bounded JSON with matched passages and source citations, or empty match arrays if no record applies.",
     inputSchema: {
       type: "object",
       properties: {
@@ -293,7 +293,7 @@ const TOOLS = [
   {
     name: "get_spills_and_field_incidents",
     title: "Get Spills, Incidents & WaterShed Lab Results",
-    description: "Use this for documented environmental incidents around Stablex / Locke Head Creek (ECCC CNUE #409786, Urgence-Environnement, Lake Fauvel, BAPE history) and/or WaterShed Monitoring & citizen lab assays (cadmium/metals ICP-MS, Stablex counter-position). Set `view` to `incidents`, `lab_results`, or `both`. Returns JSON timelines, reference numbers, and measured exceedances.",
+    description: "Use this for documented environmental incidents around Stablex / Locke Head Creek (ECCC CNUE #409786, Urgence-Environnement, Lake Fauvel, BAPE history) and/or WaterShed Monitoring & citizen lab assays (cadmium/metals ICP-MS, Stablex counter-position); use prepare_spill_report when a witness reports a new incident, or search_documents for full PDFs. Set `view` to `incidents`, `lab_results`, or `both`. Returns complete JSON timelines, regulatory reference numbers (usable in search_documents or letters), and measured exceedances.",
     inputSchema: {
       type: "object",
       properties: {
@@ -310,7 +310,7 @@ const TOOLS = [
   {
     name: "get_media_and_impact",
     title: "Get Media Appearances & Impact Metrics",
-    description: "Use this for verified public impact statistics (views, e-7834 signatures, Zenodo metrics) and chronological media interviews/press appearances. Filter with optional `query` and `limit`. Returns JSON with impact metrics and matching media appearance items.",
+    description: "Use this for verified public reach statistics (citizen views, e-7834 signature count, Zenodo open-science metrics) and chronological media interviews/press appearances (use get_e7834_live for detailed e-7834 history/provinces, or get_blog_updates for site blog posts). Filter appearances with `query` and `limit`, or set `include_appearances: false` for metrics only. Returns JSON with impact metrics and matching appearance items.",
     inputSchema: {
       type: "object",
       properties: {
@@ -325,7 +325,7 @@ const TOOLS = [
   {
     name: "get_blog_updates",
     title: "Get Trilingual Blog Updates",
-    description: "Use this for the latest official blog posts and procedural updates on williamguindon.me (FR/EN/ES). Supports optional keyword `query` and `limit`. Returns JSON array of posts with title, date, summary, tags, and canonical URL.",
+    description: "Use this for the latest official blog posts and procedural updates on williamguindon.me sorted newest-first (use get_media_and_impact for external press/TV appearances, or search_documents for filed PDFs). Returns JSON array of posts with French baseline fields plus `_en` and `_es` localized `title`/`summary`/`content`, date, tags, and canonical URL.",
     inputSchema: {
       type: "object",
       properties: {
@@ -368,7 +368,7 @@ const TOOLS = [
   {
     name: "prepare_spill_report",
     title: "Prepare Official Spill Report Draft",
-    description: "Use this when a witness reports a spill, turbid runoff, odor, or unauthorized work near Stablex / Grande Tourbière de Blainville. Returns official emergency contacts (Urgence Environnement 1-866-694-5454, Blainville, CEC, archive@williamguindon.me) and a ready-to-send email draft for user confirmation.",
+    description: "Use this only when a witness reports a new spill, turbid runoff, odor, or unauthorized work near Stablex / Grande Tourbière de Blainville (use get_spills_and_field_incidents to read past incidents). Nothing is sent automatically: returns official emergency contacts (Urgence Environnement 1-866-694-5454, Blainville, CEC, archive@williamguindon.me) and a ready-to-send draft email, or an InputRequiredResult if `interactive_mrtr: true` and `observation` is omitted.",
     inputSchema: {
       type: "object",
       properties: {
@@ -387,7 +387,7 @@ const TOOLS = [
   {
     name: "get_social_and_contact_channels",
     title: "Get Contact, Social & Subscription Endpoints",
-    description: "Use this for official contact emails, press/security channels, verified social profiles, ISNI/license metadata, and live MCP/SSE/RSS subscription endpoints + polling cursor. Returns structured JSON with contact, identity, and stream endpoints.",
+    description: "Use this for official contact emails, press/security channels, verified social profiles, ISNI/license metadata, and public MCP/SSE/RSS subscription endpoints + polling cursor requiring no authentication (use get_media_and_impact for press interviews, or get_cec_status for a one-shot status snapshot). Returns structured JSON with contact, identity, and stream endpoints.",
     inputSchema: {
       type: "object",
       properties: {
@@ -414,7 +414,7 @@ const TOOLS = [
   {
     name: "open_liam_cards",
     title: "Open Interactive Liam Cards (MCP App)",
-    description: "Use this in MCP App-capable UIs (Claude, ChatGPT, Antigravity) to render visual interactive cards for CEC SEM-26-003 status, e-7834 counter, spills registry, and key PDFs (ui://sem26003/liam-cards-v2.html) with structured JSON fallback.",
+    description: "Use this in MCP App-capable UIs (Claude, ChatGPT, Antigravity) to render visual interactive cards (ui://sem26003/liam-cards-v2.html) with JSON fallback; prefer get_cec_status or get_e7834_live for compact data-only queries. Map `focus` to highlight: `cec` (SEM-26-003 status), `e7834` (petition counter), `deversements` (spills registry), `pieces` (key PDFs), or `all`.",
     inputSchema: {
       type: "object",
       properties: {
