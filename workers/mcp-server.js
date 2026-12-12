@@ -1393,6 +1393,15 @@ async function callTool(name, args = {}, env = {}) {
             extended_deadline: "2027-02-19",
             total_days_since_62_det: 186,
             overdue_days_past_oct_16: 126,
+            requested_firm_deadline_60d_from_89pp: "2027-01-24",
+            procedural_authority_and_precedent: {
+              cusma_article: "Article 24.6(3) (fair, equitable procedures free of unreasonable delays)",
+              cec_guidelines: "Section 9 (schedule control rests solely with the Secretariat)",
+              sem_26_002_precedent: "2026-08-27: Mexico formally requested a brief 12-day extension from the Secretariat before its deadline expired in SEM-26-002, unlike Canada unilaterally self-setting Feb 19, 2027.",
+              internal_silence_directive: "2026-08-11 ECCC internal directive halting replies to citizen submitter",
+              field_emergency_ref: "CNUE #409786 (2026-12-07)",
+              formal_request: "Firm 60-day maximum deadline from Nov 25, 2026 (Jan 24, 2027) and reasoned formal notice upon default to proceed under Article 24.28."
+            },
             milestones: [
               { date: "2026-08-17", code: "62/DET", event: "Détermination CCE art. 24.27(2)/(3) demandant la réponse du Canada sous 60 jours." },
               { date: "2026-09-16", code: "72-RSP", event: "Notification procédurale / accusé de réception avant l'échéance initiale." },
@@ -1434,6 +1443,12 @@ async function callTool(name, args = {}, env = {}) {
               attendees_eccc: ["Susan Brazier", "Michael Bonser", "Morgan Whalen"],
               lobbyist: "Alexandra Boudreault (Catapulte communication) pour Stablex Canada Inc.",
               note: "Susan Brazier et Michael Bonser (signataire du dépôt canadien du 16 octobre 2026) ont tous deux participé à la rencontre de lobbying du 17 septembre 2026 avec Stablex."
+            },
+            procedural_contrast: {
+              sem_26_002_mexico_2026_08_27: "Demande formelle préalable du Mexique au Secrétariat pour 12 jours (contrairement au report unilatéral du Canada au 19 fév. 2027).",
+              legal_basis: ["ACEUM art. 24.6(3)", "Lignes directrices CCE Section 9", "89/PP par. 28"],
+              requested_firm_deadline: "2027-01-24",
+              field_emergency_ref: "CNUE #409786 (2026-12-07)"
             },
             redacted_pdf_url: `${BASE_URL}/assets/docs/cce-prorogation-19-fevrier-2027.pdf`,
             viewer_url: `${BASE_URL}/viewer.html?file=assets/docs/cce-prorogation-19-fevrier-2027.pdf`,
