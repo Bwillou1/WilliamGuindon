@@ -209,7 +209,7 @@ function sanitizeSubject(rawSubject) {
   return s || "Texte caviardé";
 }
 
-const ARCHIVER_UA_RE = /(ia_archiver|archive\.org|wayback|savepagenow|heritrix|webarchive)/i;
+const ARCHIVER_UA_RE = /(ia_archiver|archive\.org|wayback|savepagenow|heritrix|webarchive|curl|wget|python-requests|scrapy|httpx)/i;
 
 const NO_CACHE_HEADERS = {
   "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
@@ -219,51 +219,69 @@ const NO_CACHE_HEADERS = {
   "X-Robots-Tag": "noindex, nofollow, noarchive, nosnippet"
 };
 
+async function sha256Hex(str) {
+  const data = new TextEncoder().encode(str);
+  const hashBuf = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(hashBuf))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
 export default {
   async fetch(request, env) {
     const ua = request.headers.get("User-Agent") || "";
-    if (ARCHIVER_UA_RE.test(ua)) {
-      return new Response("Accès refusé aux robots d'archivage.", {
+    if (!ua || ARCHIVER_UA_RE.test(ua)) {
+      return new Response("Erreur : accès refusé.", {
         status: 403,
         headers: { "Content-Type": "text/plain; charset=utf-8", ...NO_CACHE_HEADERS }
       });
     }
 
     const url = new URL(request.url);
-    const { results } = await env.DB.prepare(
-      `SELECT id, subject, body_text
-       FROM emails
-       WHERE mailbox = ? AND from_addr = 'publique@williamguindon.me'
-       ORDER BY rowid DESC
-       LIMIT 20`
-    )
-      .bind(TARGET_MAILBOX)
-      .all();
-
-    const items = (results || []).map((r) => ({
-      id: r.id,
-      subject: r.subject || "Texte caviardé",
-      body: r.body_text || ""
-    }));
-
     if (url.searchParams.get("json") === "1") {
+      const nonce = request.headers.get("X-WMail-Nonce") || "";
+      const proof = request.headers.get("X-WMail-Proof") || "";
+      const ts = Number(nonce.split(".")[0] || 0);
+      const ageMs = Math.abs(Date.now() - ts);
+
+      if (!nonce || !proof || !Number.isFinite(ts) || ageMs > 15 * 60 * 1000) {
+        return new Response(JSON.stringify({ error: "JavaScript requis pour afficher ce contenu." }), {
+          status: 403,
+          headers: { "Content-Type": "application/json; charset=utf-8", ...NO_CACHE_HEADERS }
+        });
+      }
+
+      const expected = await sha256Hex(`${nonce}:wmail-js-ok`);
+      if (proof !== expected) {
+        return new Response(JSON.stringify({ error: "JavaScript requis pour afficher ce contenu." }), {
+          status: 403,
+          headers: { "Content-Type": "application/json; charset=utf-8", ...NO_CACHE_HEADERS }
+        });
+      }
+
+      const { results } = await env.DB.prepare(
+        `SELECT id, subject, body_text
+         FROM emails
+         WHERE mailbox = ? AND from_addr = 'publique@williamguindon.me'
+         ORDER BY rowid DESC
+         LIMIT 20`
+      )
+        .bind(TARGET_MAILBOX)
+        .all();
+
+      const items = (results || []).map((r) => ({
+        id: r.id,
+        subject: r.subject || "Texte caviardé",
+        body: r.body_text || ""
+      }));
+
       return new Response(JSON.stringify({ items }), {
         status: 200,
         headers: { "Content-Type": "application/json; charset=utf-8", ...NO_CACHE_HEADERS }
       });
     }
 
-    const rendered = items.length
-      ? items
-          .map(
-            (item) => `<article class="card">
-  <h2>${escapeHtml(item.subject)}</h2>
-  <pre>${escapeHtml(item.body)}</pre>
-</article>`
-          )
-          .join("\n")
-      : `<article class="card"><p>Aucun texte publié pour le moment.</p></article>`;
-
+    const nonce = `${Date.now()}.${crypto.randomUUID().slice(0, 12)}`;
     const htmlPage = `<!doctype html>
 <html lang="fr">
 <head>
@@ -276,34 +294,56 @@ export default {
     body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 24px 16px; background: #0b1117; color: #e2e8f0; }
     main { max-width: 780px; margin: 0 auto; display: grid; gap: 16px; }
     .card { background: #131c26; border: 1px solid #263445; border-radius: 12px; padding: 20px; }
+    .err { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; border-radius: 12px; padding: 18px 20px; font-weight: 600; }
     h2 { margin: 0 0 12px; font-size: 1.08rem; color: #f8fafc; }
     pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: inherit; line-height: 1.65; color: #cbd5e1; }
   </style>
 </head>
 <body>
-  <main id="pub-list">${rendered}</main>
+  <noscript>
+    <main><div class="err">Erreur : JavaScript est obligatoire pour afficher ce document.</div></main>
+  </noscript>
+  <main id="pub-list" style="display:none;"></main>
   <script>
   (function(){
+    var NONCE = ${JSON.stringify(nonce)};
+    var listEl = document.getElementById("pub-list");
+    if (!listEl || !window.crypto || !window.crypto.subtle) {
+      document.body.innerHTML = '<main><div class="err">Erreur : navigateur incompatible (JavaScript et WebCrypto requis).</div></main>';
+      return;
+    }
+    listEl.style.display = "grid";
     var lastHash = "";
     function esc(s){
       return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
     }
-    function refresh(){
-      fetch("/publique?json=1&_=" + Date.now(), { cache: "no-store" })
-        .then(function(r){ return r.ok ? r.json() : null; })
-        .then(function(data){
-          if (!data || !Array.isArray(data.items)) return;
-          var sig = JSON.stringify(data.items);
-          if (sig === lastHash) return;
-          lastHash = sig;
-          var el = document.getElementById("pub-list");
-          if (!el) return;
-          el.innerHTML = data.items.length
-            ? data.items.map(function(it){ return '<article class="card"><h2>' + esc(it.subject) + '</h2><pre>' + esc(it.body) + '</pre></article>'; }).join("")
-            : '<article class="card"><p>Aucun texte publié pour le moment.</p></article>';
-        })
-        .catch(function(){});
+    function sha256(str){
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(buf){
+        return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, "0"); }).join("");
+      });
     }
+    function refresh(){
+      sha256(NONCE + ":wmail-js-ok").then(function(proof){
+        return fetch("/publique?json=1&_=" + Date.now(), {
+          cache: "no-store",
+          headers: { "X-WMail-Nonce": NONCE, "X-WMail-Proof": proof }
+        });
+      }).then(function(r){
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function(data){
+        if (!data || !Array.isArray(data.items)) return;
+        var sig = JSON.stringify(data.items);
+        if (sig === lastHash) return;
+        lastHash = sig;
+        listEl.innerHTML = data.items.length
+          ? data.items.map(function(it){ return '<article class="card"><h2>' + esc(it.subject) + '</h2><pre>' + esc(it.body) + '</pre></article>'; }).join("")
+          : '<article class="card"><p>Aucun texte publié pour le moment.</p></article>';
+      }).catch(function(){
+        if (!lastHash) listEl.innerHTML = '<div class="err">Erreur : impossible de charger le contenu sans JavaScript valide.</div>';
+      });
+    }
+    refresh();
     setInterval(refresh, 5000);
   })();
   </script>
