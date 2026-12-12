@@ -1875,6 +1875,300 @@
     })();
     </script>
 
+    <!-- Modèle 0 · Express Email Canada Extension Feb 19, 2027 -->
+    <details class="action-accordion" id="courriel-prorogation" open>
+      <summary>
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; width: 100%; padding-right: 8px;">
+          <div>
+            <span style="font-size: 1.15rem; font-weight: 700; color: var(--text-color);">Express Email · Deferral to Feb 19, 2027</span>
+            <span style="display: block; font-size: 0.85rem; font-weight: normal; color: var(--text-muted); margin-top: 2px;">Open to everyone regardless of city or country — editable and ready to send to Ottawa</span>
+          </div>
+          <span class="action-card-badge" style="background: rgba(220, 38, 38, 0.12); color: #dc2626; border-color: rgba(220, 38, 38, 0.35);">Ready to send</span>
+        </div>
+      </summary>
+
+      <div class="accordion-content">
+        <div style="display: grid; gap: 10px; padding: 12px 14px; margin-bottom: 14px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-secondary, rgba(0,0,0,0.03));">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+            <label for="proro-variant-select" style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);">Template:</label>
+            <select id="proro-variant-select" aria-label="Choose an email template" style="flex: 1 1 160px; min-width: 140px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.84rem; font-weight: 600;">
+              <option value="0">1 · 60-day treaty limit exceeded</option>
+              <option value="1">2 · 186 days / 126 days overdue</option>
+              <option value="2">3 · Following CEC Ruling 89/PP</option>
+              <option value="3">4 · Field incidents &amp; Cell 6</option>
+              <option value="4">5 · Lobbying #385380-701620</option>
+              <option value="5">6 · Express mobile format</option>
+              <option value="6">7 · Trilateral CUSMA credibility</option>
+              <option value="7">8 · Formal tone (to Minister)</option>
+            </select>
+            <button type="button" id="proro-random-btn" class="btn-action-secondary" style="font-size: 0.8rem; padding: 6px 10px;">Random</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+            <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);">Voice:</span>
+            <button type="button" class="btn-action-secondary js-proro-gender" data-gender="neutre" aria-pressed="true" style="font-size: 0.8rem; padding: 5px 10px; border-color: #059669; background: rgba(5,150,105,0.12); font-weight: 700;">Neutral</button>
+            <button type="button" class="btn-action-secondary js-proro-gender" data-gender="fille" aria-pressed="false" style="font-size: 0.8rem; padding: 5px 10px;">Woman</button>
+            <button type="button" class="btn-action-secondary js-proro-gender" data-gender="gars" aria-pressed="false" style="font-size: 0.8rem; padding: 5px 10px;">Man</button>
+          </div>
+          <form id="proro-identity-form" autocomplete="on" onsubmit="return false;" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px;">
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name (optional)" aria-label="Your name" style="padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.88rem;">
+            <input type="text" id="address-level2" name="address-level2" autocomplete="address-level2" placeholder="Your city or postal code (any region)" aria-label="Your city or postal code" maxlength="48" style="padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.88rem;">
+          </form>
+        </div>
+
+        <div class="action-btn-row" style="margin: 0 0 12px;">
+          <!--email_off--><a id="mailto-prorogation" href="mailto:julie.dabrusin@parl.gc.ca,ministre-minister@ec.gc.ca?cc=sem%40cec.org%2CSusan.Brazier%40ec.gc.ca%2CMichael.Bonser%40ec.gc.ca%2Cmadeleine.chenette%40parl.gc.ca%2CTurner.Usha%40epa.gov%2Ccamila.zepeda%40semarnat.gob.mx%2Ccontact%40williamguindon.me" class="btn-action-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="mail" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Send this email in 1 click</span>
+          </a><!--/email_off-->
+          <button type="button" class="btn-action-secondary js-copy-letter" data-target="letter-prorogation">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="copy" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span>Copy text</span>
+          </button>
+        </div>
+
+        <p style="margin: 0 0 8px; font-size: 0.9rem;"><strong>Subject:</strong> <span id="subj-prorogation" contenteditable="true" spellcheck="true" style="outline: none; border-bottom: 1px dashed var(--border-color); padding-bottom: 1px;">CEC Submission SEM-26-003 (Great Blainville Bog) – Unjustified Delay of Canada's Response</span></p>
+        <div style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 6px;">Tip: Click directly inside the subject or body below to edit freely.</div>
+
+        <div class="letter-preview-box" id="letter-prorogation" contenteditable="true" spellcheck="true">Hello,
+
+As a concerned citizen supporting the protection of the Great Blainville Bog, I am writing to express grave concern over Canada's new postponement of its response until February 19, 2027 in CEC Submission SEM-26-003—well beyond the 60-day treaty limit under CUSMA Article 24.27(4).
+
+While Cell 6 landfill works continue and recent environmental incidents have been reported, administrative excuses citing holiday absences are unacceptable. I urge the Government of Canada to submit its response on the merits without further delay.
+
+Sincerely,</div>
+
+        <div style="margin: 10px 0 4px; font-size: 0.82rem; color: var(--text-muted);">
+          <span><strong>CC automatically included:</strong> <code>sem@cec.org</code>, <code>Susan.Brazier@ec.gc.ca</code>, <code>Michael.Bonser@ec.gc.ca</code>, <code>madeleine.chenette@parl.gc.ca</code>, <code>Turner.Usha@epa.gov</code>, <code>camila.zepeda@semarnat.gob.mx</code> and <code>contact@williamguindon.me</code></span>
+        </div>
+
+        <div style="margin-top: 14px; padding: 12px 14px; border-radius: 10px; border: 1px dashed var(--border-color); background: var(--bg-secondary, rgba(0,0,0,0.02));">
+          <div style="font-size: 0.84rem; font-weight: 700; color: var(--text-color); margin-bottom: 6px;">Auto-personalize with your own AI (uses your name, city, and writing style):</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <a id="proro-ai-chatgpt" href="#" target="_blank" rel="noopener noreferrer" class="btn-action-secondary" style="font-size: 0.82rem; padding: 6px 12px;">ChatGPT</a>
+            <a id="proro-ai-claude" href="#" target="_blank" rel="noopener noreferrer" class="btn-action-secondary" style="font-size: 0.82rem; padding: 6px 12px;">Claude</a>
+            <a id="proro-ai-copilot" href="#" target="_blank" rel="noopener noreferrer" class="btn-action-secondary" style="font-size: 0.82rem; padding: 6px 12px;">Microsoft Copilot</a>
+            <a id="proro-ai-perplexity" href="#" target="_blank" rel="noopener noreferrer" class="btn-action-secondary" style="font-size: 0.82rem; padding: 6px 12px;">Perplexity</a>
+            <a id="proro-ai-gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="btn-action-secondary" style="font-size: 0.82rem; padding: 6px 12px;">Gemini (copies prompt)</a>
+          </div>
+          <div id="proro-ai-status" style="display: none; font-size: 0.78rem; color: #059669; font-weight: 600; margin-top: 6px;"></div>
+        </div>
+
+        <div id="proro-show-all-wrap" style="display: none; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-color); text-align: center;">
+          <button type="button" id="proro-show-all-btn" class="btn-action-secondary" style="font-size: 0.85rem;">Show full agir.html page (all templates &amp; tools)</button>
+        </div>
+      </div>
+    </details>
+    <script>
+    (function() {
+      var subjEl = document.getElementById('subj-prorogation');
+      var box = document.getElementById('letter-prorogation');
+      var mailtoBtn = document.getElementById('mailto-prorogation');
+      var nameIn = document.getElementById('name');
+      var postalIn = document.getElementById('address-level2');
+      var genderBtns = document.querySelectorAll('.js-proro-gender');
+      var variantSelect = document.getElementById('proro-variant-select');
+      var randomBtn = document.getElementById('proro-random-btn');
+      var aiChatGpt = document.getElementById('proro-ai-chatgpt');
+      var aiClaude = document.getElementById('proro-ai-claude');
+      var aiCopilot = document.getElementById('proro-ai-copilot');
+      var aiPerplexity = document.getElementById('proro-ai-perplexity');
+      var aiGemini = document.getElementById('proro-ai-gemini');
+      var aiStatus = document.getElementById('proro-ai-status');
+      var card = document.getElementById('courriel-prorogation');
+      var showAllWrap = document.getElementById('proro-show-all-wrap');
+      var showAllBtn = document.getElementById('proro-show-all-btn');
+      if (!subjEl || !box || !mailtoBtn) return;
+
+      var TO = 'julie.dabrusin@parl.gc.ca,ministre-minister@ec.gc.ca';
+      var CC_ALL = 'sem@cec.org,Susan.Brazier@ec.gc.ca,Michael.Bonser@ec.gc.ca,madeleine.chenette@parl.gc.ca,Turner.Usha@epa.gov,camila.zepeda@semarnat.gob.mx,contact@williamguindon.me';
+      var VARIANTS = [
+        {
+          subject: 'CEC Submission SEM-26-003 (Great Blainville Bog) – Unjustified Delay of Canada\'s Response',
+          p1: 'As a concerned citizen supporting the protection of the Great Blainville Bog, I am writing to express grave concern over Canada\'s new postponement of its response until February 19, 2027 in CEC Submission SEM-26-003—well beyond the 60-day treaty limit under CUSMA Article 24.27(4).',
+          p2: 'While Cell 6 landfill works continue and recent environmental incidents have been reported, administrative excuses citing holiday absences are unacceptable. I urge the Government of Canada to submit its response on the merits without further delay.'
+        },
+        {
+          subject: 'SEM-26-003 (CUSMA) – 186 Days of Waiting and Unjustified Deferral to February 19, 2027',
+          p1: 'As a citizen committed to Canada\'s international treaty obligations, I object to the postponement of Canada\'s response to February 19, 2027 in submission SEM-26-003 concerning the Great Blainville Bog.',
+          p2: 'CUSMA Article 24.27(4) sets a 60-day deadline. This deferral pushes the total wait to 186 days since the 62/DET determination—126 days past the October 16, 2026 deadline. Citing holiday absences while Cell 6 construction continues is unacceptable.'
+        },
+        {
+          subject: 'Following CEC Notification 89/PP – Immediate Response Required in SEM-26-003',
+          p1: 'As a citizen concerned with protecting the Great Blainville Bog, I strongly oppose the December 11, 2026 notice delaying Canada\'s response until February 19, 2027 in SEM-26-003.',
+          p2: 'In Notification 89/PP (November 25, 2026), the CEC Secretariat already rejected Canada\'s pending-proceeding claim, ruled that the 60-day deadline had expired, and requested a response without delay. Deferring another two months over holiday absences is unacceptable.'
+        },
+        {
+          subject: 'Great Blainville Bog (SEM-26-003) – Ecological Urgency Cannot Wait Until February 2027',
+          p1: 'As a citizen concerned by ongoing degradation of the Great Blainville Bog, I oppose postponing Canada\'s response until February 19, 2027 in SEM-26-003.',
+          p2: 'As Cell 6 works proceed and serious field incidents have been reported to federal and provincial authorities (including CNUE #409786 on December 7, 2026), invoking holiday absences to bypass CUSMA\'s 60-day rule is irresponsible.'
+        },
+        {
+          subject: 'Transparency & Procedural Fairness in SEM-26-003 – Deferral to February 19, 2027',
+          p1: 'As a citizen attached to public integrity, I am deeply concerned by the postponement of Canada\'s response to February 19, 2027 in CEC Submission SEM-26-003.',
+          p2: 'Official lobbying records (#385380-701620) show Stablex met senior ECCC officials on September 17, 2026 during this proceeding. Delaying the public response until February 19, 2027 over holiday absences undermines public trust.'
+        },
+        {
+          subject: 'SEM-26-003: Reject the Delay to February 19, 2027',
+          p1: 'As a citizen supporting the Great Blainville Bog, I oppose delaying Canada\'s response to February 19, 2027 in SEM-26-003.',
+          p2: 'The 60-day CUSMA Article 24.27(4) deadline expired on October 16, 2026, Cell 6 work continues, and holiday absences do not justify 186 days of delay. Deliver Canada\'s response now.'
+        },
+        {
+          subject: 'Canada\'s Trilateral Credibility Under CUSMA – Delay in SEM-26-003',
+          p1: 'As a citizen committed to North American environmental cooperation, I oppose postponing Canada\'s response to February 19, 2027 in SEM-26-003 (Great Blainville Bog).',
+          p2: 'Under CUSMA Article 24.6(3) and CEC Guidelines Section 9, schedule control rests with the Secretariat—unlike Mexico\'s 12-day pre-expiration request in SEM-26-002. Canada must respond without further delay.'
+        },
+        {
+          subject: 'Request for Immediate Filing of Canada\'s Response – CEC Submission SEM-26-003',
+          greeting: 'Dear Minister,',
+          p1: 'I am writing to urge the immediate filing of Canada\'s response on the merits in CEC Submission SEM-26-003 concerning the Great Blainville Bog, rather than postponing until February 19, 2027.',
+          p2: 'Pursuant to CUSMA Article 24.27(4) and CEC Secretariat Notification 89/PP of November 25, 2026, Canada\'s response is long overdue. Holiday absences cannot justify a 186-day total delay while Cell 6 construction advances.',
+          closing: 'Respectfully yours,'
+        }
+      ];
+
+      var currentGender = 'neutre';
+      var currentVariant = Math.floor(Math.random() * VARIANTS.length);
+
+      function buildText() {
+        var v = VARIANTS[currentVariant] || VARIANTS[0];
+        var n = (nameIn && nameIn.value.trim()) || '';
+        var p = (postalIn && postalIn.value.trim().toUpperCase()) || '';
+        var sig = (n && p) ? ('\n' + n + ' (' + p + ')') : ((n || p) ? ('\n' + (n || p)) : '');
+        return (v.greeting || 'Hello,') + '\n\n' + v.p1 + '\n\n' + v.p2 + '\n\n' + (v.closing || 'Sincerely,') + sig;
+      }
+
+      function buildAiPrompt(subj, txt) {
+        return '1) Briefly personalize this citizen email using what you already know about me (my name, city/postal code, and tone) without inventing legal facts.\n2) Check if my email client (Gmail / Outlook / mail connector) is connected: if yes, send it directly (or ask 1-word confirmation); otherwise give me a ready-to-click mailto: link.\n\nTo: ' + TO + '\nCC: ' + CC_ALL + '\nSubject: ' + subj + '\n\nDraft:\n' + txt;
+      }
+
+      function syncLinksFromDom() {
+        var subj = (subjEl.textContent || '').trim() || VARIANTS[currentVariant].subject;
+        var txt = box.innerText || box.textContent || '';
+        mailtoBtn.setAttribute('href', 'mailto:' + TO + '?cc=' + encodeURIComponent(CC_ALL) + '&subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(txt));
+        var q = encodeURIComponent(buildAiPrompt(subj, txt));
+        if (aiChatGpt) aiChatGpt.setAttribute('href', 'https://chatgpt.com/?q=' + q);
+        if (aiClaude) aiClaude.setAttribute('href', 'https://claude.ai/new?q=' + q);
+        if (aiCopilot) aiCopilot.setAttribute('href', 'https://copilot.microsoft.com/?q=' + q);
+        if (aiPerplexity) aiPerplexity.setAttribute('href', 'https://www.perplexity.ai/search?q=' + q);
+      }
+
+      function syncProro() {
+        var v = VARIANTS[currentVariant] || VARIANTS[0];
+        subjEl.textContent = v.subject;
+        box.textContent = buildText();
+        if (variantSelect) variantSelect.value = String(currentVariant);
+        syncLinksFromDom();
+      }
+
+      if (aiGemini) {
+        aiGemini.addEventListener('click', function() {
+          var subj = (subjEl.textContent || '').trim() || VARIANTS[currentVariant].subject;
+          var txt = box.innerText || box.textContent || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(buildAiPrompt(subj, txt)).catch(function() {});
+          if (aiStatus) { aiStatus.textContent = 'Prompt copied! Paste it directly in Gemini (Ctrl+V / Cmd+V).'; aiStatus.style.display = 'block'; }
+        });
+      }
+      if (variantSelect) variantSelect.addEventListener('change', function() { currentVariant = Number(variantSelect.value) || 0; syncProro(); });
+      if (randomBtn) randomBtn.addEventListener('click', function() {
+        var next = currentVariant;
+        while (VARIANTS.length > 1 && next === currentVariant) next = Math.floor(Math.random() * VARIANTS.length);
+        currentVariant = next; syncProro();
+      });
+
+      var manualGenderOverride = false, prenomsMap = null, prenomsLoading = false;
+      function normalizeFirstName(str) {
+        if (!str) return '';
+        var s = String(str).trim().split(/\s+/)[0] || '';
+        if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        return s.toLowerCase().replace(/[^a-z-]/g, '');
+      }
+      function setGenderUi(g) {
+        currentGender = g;
+        genderBtns.forEach(function(b) {
+          var active = (b.dataset.gender || 'neutre') === g;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.style.borderColor = active ? '#059669' : '';
+          b.style.background = active ? 'rgba(5,150,105,0.12)' : '';
+          b.style.fontWeight = active ? '700' : '';
+        });
+      }
+      function detectGenderFromName() {
+        if (manualGenderOverride || !nameIn) return;
+        var first = normalizeFirstName(nameIn.value);
+        if (!first) return;
+        if (!prenomsMap) {
+          if (!prenomsLoading) {
+            prenomsLoading = true;
+            fetch('/data/prenoms-quebec.json').then(function(r) { return r.ok ? r.json() : null; }).then(function(data) {
+              if (data) { prenomsMap = data; detectGenderFromName(); syncProro(); }
+            }).catch(function() {});
+          }
+          return;
+        }
+        var code = prenomsMap[first] || (first.indexOf('-') !== -1 ? prenomsMap[first.split('-')[0]] : null);
+        if (code === 'F') setGenderUi('fille'); else if (code === 'M') setGenderUi('gars');
+      }
+      genderBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() { manualGenderOverride = true; setGenderUi(btn.dataset.gender || 'neutre'); syncProro(); });
+      });
+
+      subjEl.addEventListener('input', syncLinksFromDom);
+      box.addEventListener('input', syncLinksFromDom);
+      if (nameIn) {
+        nameIn.addEventListener('input', function() { if (!nameIn.value.trim()) manualGenderOverride = false; detectGenderFromName(); syncProro(); });
+        nameIn.addEventListener('change', function() { detectGenderFromName(); syncProro(); });
+      }
+      if (postalIn) { postalIn.addEventListener('input', syncProro); postalIn.addEventListener('change', syncProro); }
+      syncProro();
+
+      function applyFocusMode(enable) {
+        if (!card) return;
+        var focusStyle = document.getElementById('proro-focus-style');
+        if (enable) {
+          if (!focusStyle) {
+            focusStyle = document.createElement('style');
+            focusStyle.id = 'proro-focus-style';
+            focusStyle.textContent = 'body.proro-focus-active .floating-ai-btn, body.proro-focus-active #ai-chat-modal, body.proro-focus-active #wg-ai-dock { display: none !important; } @media (max-width: 640px) { body.proro-focus-active #courriel-prorogation { margin: 8px auto !important; } body.proro-focus-active #courriel-prorogation .accordion-content { padding: 10px 12px !important; } }';
+            document.head.appendChild(focusStyle);
+          }
+          document.body.classList.add('proro-focus-active');
+          var node = card;
+          while (node && node !== document.body) {
+            var parent = node.parentElement;
+            if (!parent) break;
+            Array.prototype.forEach.call(parent.children, function(sib) {
+              if (sib === node) return;
+              var tag = (sib.tagName || '').toLowerCase();
+              if (tag === 'script' || tag === 'style') return;
+              if (!('proroPrevDisplay' in sib.dataset)) sib.dataset.proroPrevDisplay = sib.style.display || '';
+              sib.style.display = 'none';
+              sib.dataset.proroHidden = '1';
+            });
+            node = parent;
+          }
+          card.style.maxWidth = '740px';
+          card.style.margin = '12px auto';
+        } else {
+          document.body.classList.remove('proro-focus-active');
+          document.querySelectorAll('[data-proro-hidden="1"]').forEach(function(el) {
+            el.style.display = el.dataset.proroPrevDisplay || '';
+            delete el.dataset.proroHidden;
+          });
+          card.style.maxWidth = ''; card.style.margin = '';
+        }
+        if (showAllWrap) showAllWrap.style.display = enable ? 'block' : 'none';
+      }
+      if (window.location.hash === '#courriel-prorogation' || window.location.search.indexOf('express=1') !== -1) {
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function() { applyFocusMode(true); });
+        else applyFocusMode(true);
+      }
+      if (showAllBtn) showAllBtn.addEventListener('click', function() {
+        applyFocusMode(false);
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', window.location.pathname);
+      });
+    })();
+    </script>
+
     <!-- Modèle 1 · À votre député·e -->
     <details class="action-accordion" id="modele-depute" open>
       <summary>
