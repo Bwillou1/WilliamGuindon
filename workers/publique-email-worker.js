@@ -87,31 +87,59 @@ function extractParts(rawEmail) {
   if (!bMatch) {
     const decoded = decodeBodyByHeaders(headers, body);
     const isHtml = /text\/html/i.test(ct);
-    return { html: isHtml ? decoded : "", text: isHtml ? "" : decoded };
+    return {
+      html: isHtml ? decoded : "",
+      text: isHtml ? "" : decoded,
+      attachments: { pdf: 0, image: 0, doc: 0 }
+    };
   }
 
   const boundary = bMatch[1] || bMatch[2];
   const segments = body.split(`--${boundary}`);
   let html = "";
   let text = "";
+  const attachments = { pdf: 0, image: 0, doc: 0 };
 
   for (const seg of segments) {
     const trimmed = seg.trim();
     if (!trimmed || trimmed === "--") continue;
     const sub = splitHeadersAndBody(seg.replace(/^\r?\n/, ""));
     const subCt = getHeader(sub.headers, "Content-Type");
+    const subDisp = getHeader(sub.headers, "Content-Disposition");
 
     if (/multipart\//i.test(subCt)) {
       const nested = extractParts(seg.replace(/^\r?\n/, ""));
       if (!html && nested.html) html = nested.html;
       if (!text && nested.text) text = nested.text;
-    } else if (/text\/html/i.test(subCt) && !html) {
+      attachments.pdf += nested.attachments.pdf;
+      attachments.image += nested.attachments.image;
+      attachments.doc += nested.attachments.doc;
+    } else if (/text\/html/i.test(subCt) && !/^attachment/i.test(subDisp) && !html) {
       html = decodeBodyByHeaders(sub.headers, sub.body);
-    } else if (/text\/plain/i.test(subCt) && !text) {
+    } else if (/text\/plain/i.test(subCt) && !/^attachment/i.test(subDisp) && !text) {
       text = decodeBodyByHeaders(sub.headers, sub.body);
+    } else if (/application\/(pgp-signature|pkcs7-signature)/i.test(subCt)) {
+      // Ignorer les signatures cryptographiques mail
+    } else if (/application\/pdf/i.test(subCt) || /\.pdf["']?/i.test(subCt + " " + subDisp)) {
+      attachments.pdf += 1;
+    } else if (/^image\//i.test(subCt)) {
+      attachments.image += 1;
+    } else if (/^attachment/i.test(subDisp) || /application\/|video\/|audio\/|text\/csv/i.test(subCt)) {
+      attachments.doc += 1;
     }
   }
-  return { html, text };
+  return { html, text, attachments };
+}
+
+function formatAttachmentNotices(att) {
+  const lines = [];
+  if (att.pdf === 1) lines.push("[Un PDF joint]");
+  else if (att.pdf > 1) lines.push(`[${att.pdf} PDF joints]`);
+  if (att.image === 1) lines.push("[Une image jointe]");
+  else if (att.image > 1) lines.push(`[${att.image} images jointes]`);
+  if (att.doc === 1) lines.push("[Un document joint]");
+  else if (att.doc > 1) lines.push(`[${att.doc} documents joints]`);
+  return lines.join("\n");
 }
 
 function decodeHtmlEntities(str) {
@@ -199,7 +227,7 @@ export default {
     }
 
     const rawEmail = await new Response(message.raw).text();
-    const { html, text } = extractParts(rawEmail);
+    const { html, text, attachments } = extractParts(rawEmail);
 
     let cleanText = "";
     if (html) {
@@ -208,6 +236,11 @@ export default {
       // Fallback texte brut : caviarder aussi les segments *italique* ou _italique_
       const redactedPlain = text.replace(/(\*|_)([^\n*_]{1,200})\1/g, REDACT_MASK);
       cleanText = cleanMetadataLines(redactedPlain);
+    }
+
+    const attNotice = formatAttachmentNotices(attachments);
+    if (attNotice) {
+      cleanText = cleanText ? `${cleanText}\n\n${attNotice}` : attNotice;
     }
 
     if (!cleanText) {
