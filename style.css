@@ -13485,11 +13485,21 @@ html[data-theme="dark"] .simple-btn-pill.secondary {
 }
 
 @media (max-width: 860px) {
+  .site-deadline-topbar {
+    height: auto;
+    min-height: 34px;
+    line-height: 1.35;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .site-deadline-left {
+    white-space: normal;
+  }
   .site-deadline-topbar-wrap {
     flex-wrap: wrap;
     gap: 6px;
-    padding-top: 6px;
-    padding-bottom: 6px;
+    padding-top: 0;
+    padding-bottom: 0;
   }
   .site-deadline-text {
     display: flex;
@@ -13507,13 +13517,15 @@ html[data-theme="dark"] .simple-btn-pill.secondary {
 
 @media (max-width: 640px) {
   .site-deadline-topbar {
-    height: 32px;
-    min-height: 32px;
-    line-height: 32px;
-    padding: 0 max(12px, env(safe-area-inset-right, 12px)) 0 max(12px, env(safe-area-inset-left, 12px)) !important;
+    height: auto !important;
+    min-height: 36px;
+    line-height: 1.35 !important;
+    padding: 6px max(12px, env(safe-area-inset-right, 12px)) 6px max(12px, env(safe-area-inset-left, 12px)) !important;
   }
   .site-deadline-topbar-wrap {
     justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
     gap: 8px !important;
     padding: 0 !important;
   }
