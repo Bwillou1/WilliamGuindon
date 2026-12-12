@@ -1151,8 +1151,11 @@
       }
     }
 
-    // Réaligner les boutons de thème dès que la barre de navigation est chargée
+    // Réaligner les boutons de thème et initialiser les outils d'en-tête dès que la barre de navigation est chargée
     window.addEventListener('navbar:loaded', () => {
+      if (typeof window.__wgInitHeaderAndNavTools === 'function') {
+        window.__wgInitHeaderAndNavTools();
+      }
       const active = getInitialTheme();
       updateAllThemeButtons(active);
     });
@@ -1165,13 +1168,19 @@
   const LANG_STORAGE_KEY = 'wg_user_lang';
 
   const EXCLUDED_FR_PAGES = new Set([
-    'loi-93.html', 'loi-93', 'registre.html', 'registre', 'registre-cce-sem26003.html',
-    'cle.html', 'cle', 'opsec.html', 'opsec', 'transmission-sem26003.html',
+    'loi-93.html', 'loi-93', 'registre.html', 'registre', 'registre-cce-sem26003.html', 'registre-cce-sem26003',
+    'cle.html', 'cle', 'opsec.html', 'opsec', 'transmission-sem26003.html', 'transmission-sem26003',
     'console-admin.html', 'admin.html', 'editeur.html', 'enquete-partis.html', 'enquete-partis',
     'commentaires.html', 'commentaires', 'statut-mineur.html', 'statut-mineur',
     'vie-privee-parents.html', 'vie-privee-parents', 'cadet.html', 'cadet',
     '11-novembre.html', '11-novembre', 'dossier-confidentiel-non-biffe-sem26003.html',
-    'state.html', 'state', 'noel.html', 'noel', 'reload.html', 'studio.html', '404.html'
+    'state.html', 'state', 'noel.html', 'noel', 'reload.html', 'studio.html', '404.html',
+    'a-venir.html', 'a-venir', 'acces-refuse.html', 'acces-refuse', 'actualites.html', 'actualites',
+    'age.html', 'age', 'apropos.html', 'apropos', 'assistant.html', 'assistant',
+    'assistant-parametres.html', 'assistant-parametres', 'cce.html', 'cce',
+    'delegation.html', 'delegation', 'embed-chronologie.html', 'embed-chronologie',
+    'liam-cartes.html', 'liam-cartes', 'navbar.html', 'navbar', 'offline.html', 'offline',
+    'presentations.html', 'presentations', 'wmail.html', 'wmail'
   ]);
 
   function getCookieDomain() {
@@ -1362,15 +1371,9 @@
     }
   }
 
-  // Nettoyage immédiat des résidus Google Translate et initialisation de l'UI
+  // Nettoyage immédiat des résidus Google Translate et initialisation de l'UI (sans forcer localStorage à la simple visite)
   clearGoogTransCookies();
   const _bootLang = getCurrentPageLanguage();
-  if (_bootLang === 'en' || _bootLang === 'es') {
-    try {
-      localStorage.setItem(LANG_STORAGE_KEY, _bootLang);
-      sessionStorage.setItem(LANG_STORAGE_KEY, _bootLang);
-    } catch (_) {}
-  }
   updateLangUI(_bootLang);
 
   // Vérifier et appliquer la persistance linguistique
@@ -1954,12 +1957,14 @@
       updatePrecisionCountdown();
     }
 
-    const nav = document.querySelector('header.site nav');
-    const headerWrap = document.querySelector('header.site .wrap');
+    function initHeaderAndNavTools() {
+      const nav = document.querySelector('header.site nav');
+      const headerWrap = document.querySelector('header.site .wrap');
+      if (!nav || nav.dataset.wgHeaderInit === '1') return;
+      nav.dataset.wgHeaderInit = '1';
 
-
-    // Intégration du sélecteur de langue unique (FR / EN / ES)
-    if (nav) {
+      // Intégration du sélecteur de langue unique (FR / EN / ES)
+      if (nav) {
       let langDropdown = nav.querySelector('.nav-lang-dropdown');
       const savedLang = getSavedLanguage();
       const currentLangUpper = (savedLang === 'en' ? 'EN' : savedLang === 'es' ? 'ES' : 'FR');
@@ -2434,7 +2439,7 @@
                 <span class="mmenu-panel-heading">${mSvg.scale} ${isEn ? 'Autonomy & Ageism' : (isEs ? 'Autonomía y Edadismo' : 'Autonomie & Âgisme')}</span>
               </div>
               <div class="mmenu-links-list">
-                <a href="age.html" class="mobile-flat-link">
+                <a href="/wmail.html" class="mobile-flat-link">
                   <span class="mobile-link-icon">${mSvg.mail}</span>
                   <span class="mobile-link-text">Wmail — Annexe publique caviardée</span>
                   <span class="mobile-link-arrow">›</span>
@@ -2691,6 +2696,10 @@
       window.addEventListener('resize', onSiteResize);
       window.addEventListener('wg:site-resize', onSiteResize);
     }
+    }
+
+    window.__wgInitHeaderAndNavTools = initHeaderAndNavTools;
+    initHeaderAndNavTools();
 
     // Date calendaire de l'échéance CCE SEM-26-003 déjà déclarée au début de initApp
 
