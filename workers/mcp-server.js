@@ -651,13 +651,6 @@ const RESOURCE_TEMPLATES = [
 ];
 
 async function fetchWithEdgeCache(url, env, ttlSeconds = CACHE_TTL_SECONDS) {
-  const cacheKey = `edge-v2:${url}`;
-  if (env && env.MCP_CACHE) {
-    try {
-      const cached = await env.MCP_CACHE.get(cacheKey);
-      if (cached !== null) return cached;
-    } catch (_) {}
-  }
   const cache = typeof caches !== "undefined" ? caches.default : null;
   const req = new Request(url, { headers: { "User-Agent": "WilliamGuindonMCP/2.0 (+https://williamguindon.me/mcp)" } });
   if (cache) {
@@ -669,9 +662,6 @@ async function fetchWithEdgeCache(url, env, ttlSeconds = CACHE_TTL_SECONDS) {
   const res = await fetch(req);
   if (!res.ok) throw new Error(`Upstream HTTP ${res.status} for ${url}`);
   const text = await res.text();
-  if (env && env.MCP_CACHE) {
-    try { await env.MCP_CACHE.put(cacheKey, text, { expirationTtl: ttlSeconds }); } catch (_) {}
-  }
   if (cache) {
     try {
       await cache.put(req, new Response(text, {
@@ -727,11 +717,12 @@ async function fetchBlainvilleWeather(env = {}, pastDays = 7, forecastDays = 7) 
 }
 
 async function fetchE7834Data(env = {}) {
-  const cacheKey = "e7834-live:v2";
-  if (env && env.MCP_CACHE) {
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const cacheReq = new Request("https://williamguindon.me/__mcp_cache/e7834-live-v2");
+  if (cache) {
     try {
-      const cached = await env.MCP_CACHE.get(cacheKey, "json");
-      if (cached) return cached;
+      const hit = await cache.match(cacheReq);
+      if (hit) return await hit.json();
     } catch (_) {}
   }
   let data;
@@ -742,8 +733,13 @@ async function fetchE7834Data(env = {}) {
   } else {
     data = await fetchJsonCached("/api/e7834-stats", env, CACHE_TTL_SECONDS);
   }
-  if (env && env.MCP_CACHE && data) {
-    try { await env.MCP_CACHE.put(cacheKey, JSON.stringify(data), { expirationTtl: CACHE_TTL_SECONDS }); } catch (_) {}
+  if (cache && data) {
+    try {
+      await cache.put(cacheReq, new Response(JSON.stringify(data), {
+        status: 200,
+        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": `public, max-age=${CACHE_TTL_SECONDS}` }
+      }));
+    } catch (_) {}
   }
   return data;
 }
@@ -755,6 +751,9 @@ function normalize(str) {
     .toLowerCase();
 }
 
+const MEM_RATE_BUCKETS = new Map();
+const MEM_TELEMETRY = { total: 0, byItem: Object.create(null) };
+
 async function checkRateLimit(request, env) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   if (env && env.RATE_LIMITER && typeof env.RATE_LIMITER.limit === "function") {
@@ -763,16 +762,15 @@ async function checkRateLimit(request, env) {
       return success;
     } catch (_) {}
   }
-  if (env && env.MCP_CACHE) {
-    try {
-      const hashBuf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip + ":mcp-rl"));
-      const ipHash = Array.from(new Uint8Array(hashBuf)).slice(0, 8).map(b => b.toString(16).padStart(2, "0")).join("");
-      const minuteBucket = Math.floor(Date.now() / 60000);
-      const key = `rl:${ipHash}:${minuteBucket}`;
-      const cur = Number((await env.MCP_CACHE.get(key)) || "0");
-      if (cur >= RATE_LIMIT_MAX) return false;
-      await env.MCP_CACHE.put(key, String(cur + 1), { expirationTtl: RATE_LIMIT_WINDOW_S + 10 });
-    } catch (_) {}
+  const minuteBucket = Math.floor(Date.now() / 60000);
+  const key = `${ip}:${minuteBucket}`;
+  const cur = MEM_RATE_BUCKETS.get(key) || 0;
+  if (cur >= RATE_LIMIT_MAX) return false;
+  MEM_RATE_BUCKETS.set(key, cur + 1);
+  if (MEM_RATE_BUCKETS.size > 500) {
+    for (const k of MEM_RATE_BUCKETS.keys()) {
+      if (!k.endsWith(`:${minuteBucket}`)) MEM_RATE_BUCKETS.delete(k);
+    }
   }
   return true;
 }
@@ -787,38 +785,20 @@ async function recordTelemetry(env, kind, name) {
       });
     } catch (_) {}
   }
-  if (env && env.MCP_CACHE) {
-    try {
-      const total = Number((await env.MCP_CACHE.get("stats:total")) || "0") + 1;
-      await env.MCP_CACHE.put("stats:total", String(total));
-      const itemKey = `stats:item:${kind}:${name}`;
-      const itemCount = Number((await env.MCP_CACHE.get(itemKey)) || "0") + 1;
-      await env.MCP_CACHE.put(itemKey, String(itemCount));
-    } catch (_) {}
-  }
+  MEM_TELEMETRY.total += 1;
+  const itemKey = `${kind}:${name}`;
+  MEM_TELEMETRY.byItem[itemKey] = (MEM_TELEMETRY.byItem[itemKey] || 0) + 1;
 }
 
 async function getTelemetryStats(env) {
-  let total = 0;
-  const byItem = {};
-  if (env && env.MCP_CACHE) {
-    try {
-      total = Number((await env.MCP_CACHE.get("stats:total")) || "0");
-      const listed = await env.MCP_CACHE.list({ prefix: "stats:item:" });
-      for (const k of listed.keys || []) {
-        const val = Number((await env.MCP_CACHE.get(k.name)) || "0");
-        byItem[k.name.replace("stats:item:", "")] = val;
-      }
-    } catch (_) {}
-  }
   return {
     service: SERVER_INFO.name,
     version: SERVER_INFO.version,
     status: "operational",
     cache_ttl_seconds: CACHE_TTL_SECONDS,
     rate_limit_rpm: RATE_LIMIT_MAX,
-    total_verifications_served: total,
-    breakdown: byItem,
+    total_verifications_served: MEM_TELEMETRY.total,
+    breakdown: MEM_TELEMETRY.byItem,
     checked_at: new Date().toISOString()
   };
 }
