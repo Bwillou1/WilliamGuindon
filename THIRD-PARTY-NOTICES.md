@@ -938,6 +938,7 @@ pas leur licence. Les pages de démonstration et leurs dépendances CDN ne sont 
 - **uMap / OpenStreetMap Suisse (umap.osm.ch) :** Service libre de cartographie vectorielle et interactive basé sur les données ouvertes OpenStreetMap.
 - **OpenStreetMap :** © Les contributeurs d'OpenStreetMap (données sous licence Open Database License - ODbL).
 - **Open Web Calendar (quelltext.eu) :** Service externe optionnel sous licence **GNU GPL-2.0-only** ([github.com/niccokunzmann/open-web-calendar](https://github.com/niccokunzmann/open-web-calendar)), cité uniquement comme lien de consultation externe pour le flux `.ics` public ; aucun code GPL n'est copié ou hébergé dans ce dépôt (le calendrier affiché sur `williamguindon.me` utilise un rendu JavaScript natif local à partir de `data/calendar.json`).
+- **ReplayWeb.page (Webrecorder) :** Lecteur d'archives web WACZ sous licence **GNU AGPL-3.0** ([github.com/webrecorder/replayweb.page](https://github.com/webrecorder/replayweb.page)), utilisé via intégration externe (`<iframe>` vers `https://replayweb.page/`) pour lire le fichier `.wacz` auto-hébergé (`assets/docs/lobby-canada-17.wacz`) sur `/archive.html` et `/dossier-journalistes.html`. Aucun code AGPL-3.0 n'est copié ou hébergé dans ce dépôt. Merci à l'équipe de Webrecorder pour cet outil de préservation numérique.
 
 ---
 
