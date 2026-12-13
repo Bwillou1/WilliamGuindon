@@ -483,14 +483,14 @@ const threads = [
         recipient: "cnue-neec@ec.gc.ca (Division de l'application de la loi sur l'environnement, ECCC)",
         cc: "enviroinfo@ec.gc.ca, Esteban Salcedo (CCE)",
         date: "6 août 2026, 19:07 HAE",
-        attach: "IMG_1843.jpeg, H05_Des_poissons_proteges_LeDevoir.pdf (2,4 Mo), F01_2026-06-10_Stablex_Rapport-WaterShed-1.pdf (3,2 Mo)",
+        attach: "IMG_1843.jpeg, H05_Des_poissons_proteges_LeDevoir.pdf (2,4 Mo), Ensemble_analyse_citoyenne.pdf (3,2 Mo)",
         bodyHtml: `<p><b>À l'attention du Directeur de la Division de l'application de la loi sur l'environnement (ECCC),</b></p>
 <p>Je vous soumets par la présente un signalement pénal formel visant des faits constitutifs d'une infraction continue à l'article 36(3) de la <i>Loi sur les pêches</i> (L.R.C. 1985, c. F-14) sur le site d'exploitation de la cellule n° 6 de Stablex Canada Inc. à Blainville (Lot 6 695 053, cadastre du Québec).</p>
 <p><b>1. CADRE JURIDIQUE ET FAITS ALLÉGUÉS :</b><br>
 Les activités de drainage et les rejets du site s'effectuent en l'absence de toute autorisation fédérale ou permis d'immersion délivré sous le régime de la <i>Loi sur les pêches</i>, confirmation obtenue auprès de Pêches et Océans Canada (MPO). Les faits documentés établissent le rejet et le risque de rejet de substances nocives dans des eaux fréquentées par le poisson ou dans des milieux hydriques raccordés au ruisseau Lockehead et aux lacs Fauvel.</p>
 <p><b>2. PREUVES SCIENTIFIQUES ET MATÉRIELLES VERSÉES AU DOSSIER :</b></p>
 <ul>
-  <li>Rapport d'analyse WaterShed Monitoring du 10 juin 2026 : station d'échantillonnage FS-STB-2 (aval immédiat de la cellule n° 6), démontrant du cadmium à <b>4,7 fois le critère de toxicité chronique pour la vie aquatique (CVAC)</b>.</li>
+  <li>Rapport d'analyse Ensemble analyse citoyenne du 10 juin 2026 : station d'échantillonnage FS-STB-2 (aval immédiat de la cellule n° 6), démontrant du cadmium à <b>4,7 fois le critère de toxicité chronique pour la vie aquatique (CVAC)</b>.</li>
   <li>Présence documentée d'espèces de poissons vulnérables et protégées dans le bassin hydrique du lac Fauvel et de la rivière aux Chiens.</li>
   <li>Chaîne de possession légale des échantillons certifiée par laboratoire accrédité.</li>
 </ul>`
@@ -527,7 +527,7 @@ Les activités de drainage et les rejets du site s'effectuent en l'absence de to
         senderAvatar: "WG",
         recipient: "Enviroinfo (ECCC), DFO.HabitatQuebec.MPO@dfo-mpo.gc.ca",
         date: "9 août 2026, 11:57 HAE",
-        attach: "IMG_1843.jpeg, H05_Des_poissons_proteges_LeDevoir.pdf, F01_2026-06-10_Stablex_Rapport-WaterShed-1.pdf",
+        attach: "IMG_1843.jpeg, H05_Des_poissons_proteges_LeDevoir.pdf, Ensemble_analyse_citoyenne.pdf",
         bodyHtml: `<div class="doc-summary"><p><b>Transmission d'urgence aux bureaux régionaux :</b> Transmission formelle de l'intégralité du mémoire pénal et des rapports scientifiques aux unités opérationnelles de protection des habitats aquatiques.</p></div>`
       },
       {

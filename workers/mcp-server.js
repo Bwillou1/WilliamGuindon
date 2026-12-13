@@ -292,8 +292,8 @@ const TOOLS = [
   },
   {
     name: "get_spills_and_field_incidents",
-    title: "Get Spills, Incidents & WaterShed Lab Results",
-    description: "Use this for documented environmental incidents around Stablex / Locke Head Creek (ECCC CNUE #409786, Urgence-Environnement, Lake Fauvel, BAPE history) and/or WaterShed Monitoring & citizen lab assays (cadmium/metals ICP-MS, Stablex counter-position); use prepare_spill_report when a witness reports a new incident, or search_documents for full PDFs. Set `view` to `incidents`, `lab_results`, or `both`. Returns complete JSON timelines, regulatory reference numbers (usable in search_documents or letters), and measured exceedances.",
+    title: "Get Spills, Incidents & Citizen Lab Results",
+    description: "Use this for documented environmental incidents around Stablex / Locke Head Creek (ECCC CNUE #409786, Urgence-Environnement, Lake Fauvel, BAPE history) and/or independent citizen lab assays (Ensemble analyse citoyenne) (cadmium/metals ICP-MS, Stablex counter-position); use prepare_spill_report when a witness reports a new incident, or search_documents for full PDFs. Set `view` to `incidents`, `lab_results`, or `both`. Returns complete JSON timelines, regulatory reference numbers (usable in search_documents or letters), and measured exceedances.",
     inputSchema: {
       type: "object",
       properties: {
@@ -1662,10 +1662,10 @@ async function callTool(name, args = {}, env = {}) {
         content: [{
           type: "text",
           text: JSON.stringify({
-            laboratory_and_lead: "WaterShed Monitoring — Dre Sonja Behmel (limnologue, spécialiste des eaux)",
+            laboratory_and_lead: "Ensemble analyse citoyenne — campagnes citoyennes indépendantes (noms des tiers et laboratoires biffés dans le dossier public)",
             campaigns: [
               {
-                id: "watershed-2025-oct-nov",
+                id: "citizen-campaign-2025-oct-nov",
                 period: "Octobre–Novembre 2025",
                 station: "FS-STB-2",
                 water_cadmium_mg_l: 0.0014,
@@ -1674,12 +1674,12 @@ async function callTool(name, args = {}, env = {}) {
                 notes: "Campagne scientifique standardisée documentant une contamination récurrente et persistante au cadmium dans le milieu récepteur de la cellule n° 6."
               },
               {
-                id: "watershed-2026-06-10-icpms",
+                id: "citizen-campaign-2026-06-10-icpms",
                 date: "2026-06-10",
                 laboratory: "Université de Montréal (analyses ICP-MS)",
                 exhibit_refs: ["Pièce F01", "Pièce F02", "LP-6 à LP-10"],
                 metals_documented: ["cadmium", "zinc", "cuivre", "arsenic", "chrome"],
-                hydrogeology_finding: "L'étude de terrain de WaterShed Monitoring (juin 2026) invalide l'hypothèse d'un socle d'argile marine imperméable : les lixiviats circulent le long de failles sableuses perméables vers les zones humides réceptrices, le ruisseau Locke Head, les lacs Fauvel et le réseau tributaire de la rivière des Mille Îles (facteur de dilution > 243)."
+                hydrogeology_finding: "Le rapport Ensemble analyse citoyenne (juin 2026) invalide l'hypothèse d'un socle d'argile marine imperméable : les lixiviats circulent le long de failles sableuses perméables vers les zones humides réceptrices, le ruisseau Locke Head, les lacs Fauvel et le réseau tributaire de la rivière des Mille Îles (facteur de dilution > 243)."
               }
             ],
             related_independent_analyses: [
@@ -1703,6 +1703,7 @@ async function callTool(name, args = {}, env = {}) {
               `${BASE_URL}/contamination.html`,
               `${BASE_URL}/stablex.html`,
               `${BASE_URL}/deversements.html`,
+              `${BASE_URL}/assets/docs/ensemble-analyse-citoyenne.pdf`,
               `${BASE_URL}/assets/docs/26-3-rsub_fr_redacted.pdf`
             ]
           }, null, 2)
@@ -2223,7 +2224,8 @@ function buildLiamCardsPayload(status, e7834, focus = "all") {
       { label: "62/DET (17 août 2026)", url: `${BASE_URL}/assets/docs/26-2-det2_fr.pdf` },
       { label: "72-RSP (16 oct. 2026)", url: `${BASE_URL}/assets/docs/72-rsp_fr.pdf` },
       { label: "Observations (17 oct. 2026)", url: `${BASE_URL}/assets/docs/observations-reponse-canada-sem26003.pdf` },
-      { label: "26-3-RSUB", url: `${BASE_URL}/assets/docs/26-3-rsub_fr_redacted.pdf` }
+      { label: "26-3-RSUB", url: `${BASE_URL}/assets/docs/26-3-rsub_fr_redacted.pdf` },
+      { label: "Ensemble analyse citoyenne", url: `${BASE_URL}/assets/docs/ensemble-analyse-citoyenne.pdf` }
     ]
   };
 }

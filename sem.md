@@ -250,7 +250,7 @@ Connectivité hydraulique et réseau de fossés documentés par l'État (Rapport
 
 ##### **6.2 Substances nocives**
 
-Campagne WaterShed Monitoring (limnologue Sonja Behmel, ICP-MS, Université de Montréal, 10 juin 2026) [Pièce F01] :
+Campagne campagne citoyenne indépendante (analyses ICP-MS, Université de Montréal, 10 juin 2026) [Pièce F01] :
 
 |**Station/ Date**|**Substance**|**Concentration**|**Ratio vs critère**|
 |---|---|---|---|
@@ -277,7 +277,7 @@ Le soumetteur apporte une précision essentielle afin d'éviter toute confusion 
 
 **1.** L'échantillonnage citoyen du 2 décembre 2023 a révélé une concentration de cadmium de 0,016 mg/L dans les eaux de surface reliées aux lacs Fauvel, soit 320 fois le critère de protection de la vie aquatique (CVAC).
 
-**2** . La campagne scientifique standardisée de WaterShed Monitoring (octobre-novembre 2025), supervisée par la limnologue à la station FS-STB-2, a mesuré une concentration de cadmium de 0,0014 mg/L dans l'eau (soit 4,7 fois le critère CVAC) et a révélé une accumulation critique dans les sédiments atteignant jusqu'à 57,6 fois le critère d'effet rare (CER). Ces deux séries de données ne sont pas contradictoires ; elles documentent de manière complémentaire et rigoureuse une contamination récurrente et persistante au cadmium dans le milieu récepteur de la cellule n° 6 sur une période prolongée.
+**2** . La campagne scientifique standardisée de la campagne d'échantillonnage citoyenne (octobre-novembre 2025), supervisée par la limnologue à la station FS-STB-2, a mesuré une concentration de cadmium de 0,0014 mg/L dans l'eau (soit 4,7 fois le critère CVAC) et a révélé une accumulation critique dans les sédiments atteignant jusqu'à 57,6 fois le critère d'effet rare (CER). Ces deux séries de données ne sont pas contradictoires ; elles documentent de manière complémentaire et rigoureuse une contamination récurrente et persistante au cadmium dans le milieu récepteur de la cellule n° 6 sur une période prolongée.
 
 à la station FS-STB-2, a mesuré une
 
@@ -359,7 +359,7 @@ Dans le cadre du dossier factuel Mines de la Colombie-Britannique (SEM-98-004), 
 
 n aucun cas le gouvernement fédéral du Canada de stances nocives menacent l'habitat du poisson sous le
 
-**_50), Section 7 (WATERSHED 50, pp. 57 62, pp. 63 - (station FS-STB-2), analyses ICP-__1 à LP-15, Avis hydrologique intégral du Pr__( ), Rapport limnologique (station FS-STB-2), analyses ICPpertinence : Démonstration détaillée de l'altération de l'habitat du poisson (art. 34.4, 35 LP) et du rejet de substances nocives (art. 36(3) LP) dans les réseaux connectés (ruisseau Lockehead, rivière des Mille-Îles avec facteur de dilution >243, lacs Fauvel). Analyses démontrant des dépassements en cadmium jusqu'à 320 fois le critère CVAC et mortalité piscicole majeure en mars-avril 2026._**
+**_50), Section 7 (ANALYSE CITOYENNE 50, pp. 57 62, pp. 63 - (station FS-STB-2), analyses ICP-__1 à LP-15, Avis hydrologique intégral du Pr__( ), Rapport limnologique (station FS-STB-2), analyses ICPpertinence : Démonstration détaillée de l'altération de l'habitat du poisson (art. 34.4, 35 LP) et du rejet de substances nocives (art. 36(3) LP) dans les réseaux connectés (ruisseau Lockehead, rivière des Mille-Îles avec facteur de dilution >243, lacs Fauvel). Analyses démontrant des dépassements en cadmium jusqu'à 320 fois le critère CVAC et mortalité piscicole majeure en mars-avril 2026._**
 
 #### **7. ALLÉGATION 4 LCPE (1999), PARTIE 5 [subsidiaire]**
 
@@ -391,7 +391,7 @@ ent sur les oiseaux migrateurs et de la LEP
 
 Le soumetteur souligne que depuis la modernisation de la Loi canadienne sur la protection de l'environnement (1999) par l'entrée en vigueur de la Loi sur le droit à un environnement sain en 2023, le paragraphe 2(1)a.2) de la LCPE impose désormais une obligation légale explicite au gouvernement du Canada de confirmer, de protéger et de promouvoir le droit de tout individu au Canada à un environnement sain, un droit qui doit s'exercer de manière compatible avec le principe de l'équité intergénérationnelle. En l'espèce, l'omission d'Environnement et Changement climatique Canada (ECCC) d'exercer ses pouvoirs d'évaluation des risques et de gestion du risque (notamment en vertu des articles 64, 91 et 93 de la LCPE) face aux émissions documentées de chrome hexavalent, d'arsenic, de mercure et de particules fines PM2,5 à proximité immédiate de zones résidentielles constitue un manquement direct à cette nouvelle obligation législative. En s'abstenant d'agir, le Canada tolère une dégradation environnementale permanente au détriment direct du soumetteur, un adolescent mineur. Cette inaction transforme ce qui devrait être une protection rigoureuse de la santé humaine et de la biodiversité en une violation systémique du droit à un environnement sain dont les jeunes citoyens et les générations futures subiront les conséquences à perpétuité.
 
-**7.1 Sous-déclaration à l'Inventaire national des rejets polluants (INRP)** Le rapport INRP 2024 déposé par Stablex Canada Inc. auprès d'ECCC ne déclare aucun rejet dans un cours d'eau. Cette déclaration est matériellement contredite par les faits suivants : débordements documentés des 18 juin et 2 juillet 2026 (dossier Urgence-Environnement n° 301899969), analyses WaterShed Monitoring d'octobre-novembre 2025 (station FS-STB-2), et déversement du 21 août 2025 (>1 300 L, 17 métaux détectés, analyses Bureau Veritas). En droit canadien, une déclaration incomplète ou inexacte à l'INRP est susceptible de poursuite en vertu de la LCPE (1999). L'analogie avec le régime fiscal a été soulevée par Monsieur : « En vertu de la loi, toute compagnie canadienne qui pollue doit déclarer ses déversements [...] Et si on déclare pas un rejet, ça peut être considéré comme étant une fraude, de la même façon que quand on déclare ses revenus à Revenu Canada » (Transcription, 10:33:41-10:34:08). Aucune information publique ne confirme qu'ECCC a vérifié l'exactitude de la déclaration INRP 2024 de Stablex ou enquêté sur l'écart entre les données déclarées et les preuves matérielles convergentes. Question au Secrétariat : ECCC a-t-il exercé ses pouvoirs de vérification ou d'enquête à l'égard de la déclaration INRP 2024 de Stablex ?
+**7.1 Sous-déclaration à l'Inventaire national des rejets polluants (INRP)** Le rapport INRP 2024 déposé par Stablex Canada Inc. auprès d'ECCC ne déclare aucun rejet dans un cours d'eau. Cette déclaration est matériellement contredite par les faits suivants : débordements documentés des 18 juin et 2 juillet 2026 (dossier Urgence-Environnement n° 301899969), analyses Ensemble analyse citoyenne d'octobre-novembre 2025 (station FS-STB-2), et déversement du 21 août 2025 (>1 300 L, 17 métaux détectés, analyses Bureau Veritas). En droit canadien, une déclaration incomplète ou inexacte à l'INRP est susceptible de poursuite en vertu de la LCPE (1999). L'analogie avec le régime fiscal a été soulevée par Monsieur : « En vertu de la loi, toute compagnie canadienne qui pollue doit déclarer ses déversements [...] Et si on déclare pas un rejet, ça peut être considéré comme étant une fraude, de la même façon que quand on déclare ses revenus à Revenu Canada » (Transcription, 10:33:41-10:34:08). Aucune information publique ne confirme qu'ECCC a vérifié l'exactitude de la déclaration INRP 2024 de Stablex ou enquêté sur l'écart entre les données déclarées et les preuves matérielles convergentes. Question au Secrétariat : ECCC a-t-il exercé ses pouvoirs de vérification ou d'enquête à l'égard de la déclaration INRP 2024 de Stablex ?
 
 **Déclarations Stablex (2025) :** Élimination sur place de milliers de tonnes de métaux lourds (plomb, zinc, mercure, cadmium, arsenic) et rejets atmosphériques de quelques kilos. L'entreprise déclare **zéro rejet à l'eau** depuis 26 ans.
 
@@ -514,7 +514,7 @@ La présente communication repose principalement sur des documents officiels et 
 
 **14. MESURES DEMANDÉES AU SECRÉTARIAT**
 
-- Données analytiques indépendantes : Rapport WaterShed Monitoring ( ICP-MS, Univ. Montréal, 10 juin 2026) ; échantillonnage citoyen
+- Données analytiques indépendantes : Rapport Ensemble analyse citoyenne ( ICP-MS, Univ. Montréal, 10 juin 2026) ; échantillonnage citoyen
 
 - (déc. 2023, cadmium × 320 CVAC) ; analyses Bureau Veritas (21 août 2025) [Pièces F01, LP-6 à LP-10].
 
@@ -540,7 +540,7 @@ Accord. :
 |2|ANCprovincial n° 402555956(4 juin 2025)|Non-conformité Décret 515-2025|
 |3|Activités industrielles en période de nidification (mai 2025) Présomption basée sur une<br>photographie obtenue d'un groupe citoyen local, montrant un camion de type semi-remorque<br>transportantplusieurs dizaines deprojecteurs industriels àgaz degrandepuissance.|ROM art. 5(1)|
 |4|Déversement routier 21 août 2025<br>>1 300 L,17 métaux|LP art. 36(3)|
-|5|Dépassements WaterShed Monitoring (oct.<br>nov. 2025)|LP art. 36(3),LCPE|
+|5|Dépassements Ensemble analyse citoyenne (oct.<br>nov. 2025)|LP art. 36(3),LCPE|
 |6|ANCprovincial n° 402467797(10 fév. 2026)|Barrières à sédiments|
 |7|Mortalitépiscicole lacs Fauvel(mars<br>avril 2026)|LP art. 34.4,38|
 |8|Débordement 18 juin 2026 + 2 juillet|LP art. 36(3), 38|
@@ -569,7 +569,7 @@ Le soumetteur demande respectueusement au Secrétariat :
 
 5. De demander au Canada des éclaircissements sur : (a) compatibilité du calendrier de déboisement (15 avril) avec la biologie des espèces ectothermes protégées ; (b) mesures fédérales prises suite à la mortalité piscicole de mars avril 2026 ; (c) exercice des pouvoirs des art. 37 et 38 suite aux dépassements et incidents documentés.
 
-_: Soumission révisée SEM-26-003 Version analytique intégrale (102 pages). Transmis via Google Drive :_ **Série Description Date Série Description date** A01 A03 2020 F01 F02 Rapport WaterShed Monitoring + cartographie KML Juin 2026 2024 B01 B02 Rapports de caractérisation révisés Déc. G01 G10 Données fauniques, espèces en péril, Décret 515-2025, BAPE 2023 2025 2026 C01 C07 Documents et réponses officielles du promoteur (dossier 3211-21-014) 2022 H01 H12 Articles de presse, constats visuels, Univ. Montréal 2023 2024 2026 D01 D10 Communications avec ECCC, MPO, RNCan + accusés de réception Juin LP-1à LP-15 Pièces Loi sur les pêches (habitat, MPO, WaterShed, incidents, mortalité) 2023 2026 2026 E01 E03 -conformité 2026 R01 R08 Recours judiciaires (2025 QCCS 1056 ; 2025 QCCA 457) 2025 Les séries A, B, C ne sont à consulter que sur référence expresse. Tout RC-1à RC-4 Reportage Radio-Canada Enquête (9 octobre 2025) + articles connexes Oct. 2025 document ou dossier omis ou mal annexé doit néanmoins être <u>pleinement pris en considération.</u>
+_: Soumission révisée SEM-26-003 Version analytique intégrale (102 pages). Transmis via Google Drive :_ **Série Description Date Série Description date** A01 A03 2020 F01 F02 Rapport Ensemble analyse citoyenne + cartographie KML Juin 2026 2024 B01 B02 Rapports de caractérisation révisés Déc. G01 G10 Données fauniques, espèces en péril, Décret 515-2025, BAPE 2023 2025 2026 C01 C07 Documents et réponses officielles du promoteur (dossier 3211-21-014) 2022 H01 H12 Articles de presse, constats visuels, Univ. Montréal 2023 2024 2026 D01 D10 Communications avec ECCC, MPO, RNCan + accusés de réception Juin LP-1à LP-15 Pièces Loi sur les pêches (habitat, MPO, Ensemble analyse citoyenne, incidents, mortalité) 2023 2026 2026 E01 E03 -conformité 2026 R01 R08 Recours judiciaires (2025 QCCS 1056 ; 2025 QCCA 457) 2025 Les séries A, B, C ne sont à consulter que sur référence expresse. Tout RC-1à RC-4 Reportage Radio-Canada Enquête (9 octobre 2025) + articles connexes Oct. 2025 document ou dossier omis ou mal annexé doit néanmoins être <u>pleinement pris en considération.</u>
 
 6.
 
