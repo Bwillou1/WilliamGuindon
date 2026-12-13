@@ -1085,7 +1085,7 @@
 
 
       <!-- Discreet public calendar subscription (Collapsible, closed by default) -->
-      <details class="agenda-subscribe-details" aria-label="Subscribe to William Guindon's public calendar">
+      <details id="agenda" class="agenda-subscribe-details" aria-label="Subscribe to William Guindon's public calendar">
         <summary>
           <span style="display: inline-flex; align-items: center; gap: 8px;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--accent);" class="wg-icon" data-wg-icon="calendar" focusable="false"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
@@ -1121,6 +1121,21 @@
           </div>
         </div>
       </details>
+      <script>
+      (function () {
+        try {
+          var p = new URLSearchParams(window.location.search);
+          if (p.get('agenda') === '1' || window.location.hash === '#agenda') {
+            var el = document.getElementById('agenda');
+            if (el) {
+              el.open = true;
+              el.style.boxShadow = '0 0 0 2px var(--accent)';
+              setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
+            }
+          }
+        } catch (_) {}
+      })();
+      </script>
 
       <!-- TEMPLATE RESERVED : Upcoming Events & Speaking Engagements (Hidden when no future events scheduled, easy to reactivate for upcoming conferences)
       <aside class="events-speaking-banner" role="region" aria-label="Upcoming Events and Speaking Engagements by William Guindon">
