@@ -1156,18 +1156,27 @@
         .agenda-backdrop {
           position: fixed;
           inset: 0;
-          background: rgba(5, 11, 20, 0.55);
+          background: rgba(5, 11, 20, 0.58);
           backdrop-filter: blur(7px);
           -webkit-backdrop-filter: blur(7px);
-          z-index: 9998;
+          z-index: 99998;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 18px;
+          overflow-y: auto;
           cursor: pointer;
         }
         #agenda.agenda-spotlight-active {
           position: relative;
-          z-index: 9999;
+          z-index: 99999;
+          width: 100%;
+          max-width: 680px;
+          margin: 0 auto;
           background: var(--surface, var(--panel, #ffffff));
           border-radius: 14px;
-          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 2px var(--accent);
+          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 2px var(--accent);
+          cursor: default;
         }
         .agenda-spotlight-close {
           display: inline-flex;
@@ -1194,12 +1203,17 @@
           var p = new URLSearchParams(window.location.search);
           if (p.get('agenda') === '1' || window.location.hash === '#agenda') {
             var el = document.getElementById('agenda');
-            if (el) {
+            if (el && el.parentNode) {
+              var placeholder = document.createComment('agenda-placeholder');
+              el.parentNode.insertBefore(placeholder, el);
               el.open = true;
               el.classList.add('agenda-spotlight-active');
+
               var backdrop = document.createElement('div');
               backdrop.className = 'agenda-backdrop';
-              backdrop.setAttribute('aria-hidden', 'true');
+              backdrop.setAttribute('role', 'dialog');
+              backdrop.setAttribute('aria-modal', 'true');
+              backdrop.appendChild(el);
               document.body.appendChild(backdrop);
 
               var closeBtn = document.createElement('button');
@@ -1209,12 +1223,22 @@
               var inner = el.querySelector('div');
               if (inner) inner.appendChild(closeBtn);
 
+              el.addEventListener('click', function (e) {
+                e.stopPropagation();
+              });
+
               function closeSpotlight() {
                 el.classList.remove('agenda-spotlight-active');
-                if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
                 if (closeBtn.parentNode) closeBtn.parentNode.removeChild(closeBtn);
+                if (placeholder.parentNode) {
+                  placeholder.parentNode.insertBefore(el, placeholder);
+                  placeholder.parentNode.removeChild(placeholder);
+                }
+                if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
               }
-              backdrop.addEventListener('click', closeSpotlight);
+              backdrop.addEventListener('click', function (e) {
+                if (e.target === backdrop) closeSpotlight();
+              });
               closeBtn.addEventListener('click', closeSpotlight);
               document.addEventListener('keydown', function onEsc(e) {
                 if (e.key === 'Escape') {
@@ -1222,7 +1246,6 @@
                   document.removeEventListener('keydown', onEsc);
                 }
               });
-              setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
             }
           }
         } catch (_) {}
