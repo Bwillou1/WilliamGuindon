@@ -5250,7 +5250,7 @@ function getCleanDisplayName(fullPath) {
                   const absPdfUrl = rawPdfForSmry.startsWith("http")
                     ? rawPdfForSmry
                     : ("https://williamguindon.me/" + rawPdfForSmry.replace(/^\/+/, ""));
-                  smryLink.href = "https://smry.ai/" + encodeURI(absPdfUrl);
+                  smryLink.href = "https://smry.ai/?url=" + encodeURIComponent(absPdfUrl);
                   smryLink.style.display = "inline-flex";
                 } else {
                   smryLink.style.display = "none";
