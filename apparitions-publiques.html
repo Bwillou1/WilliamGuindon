@@ -1334,11 +1334,11 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
         </div>
       </article>
 
-      <!-- ITEM : ENTREVUE EN DIRECT — LE TÉLÉJOURNAL (ICI RADIO-CANADA, 2 JANVIER 2027) -->
-      <article class="press-card press-card-upcoming" data-category="tv">
+      <!-- ITEM : ENTREVUE EN DIRECT — ICI RDI (2 JANVIER 2027) -->
+      <article id="ici-rdi-2027" class="press-card press-card-upcoming" data-category="tv">
         <div class="press-card-header">
-          <a href="https://ici.radio-canada.ca/tele/le-telejournal/site" target="_blank" rel="noopener noreferrer" class="press-logo-link" aria-label="Le Téléjournal — ICI Radio-Canada">
-            <img src="assets/media/logo-le-telejournal.webp" alt="Logo Le Téléjournal — ICI Radio-Canada" class="press-logo-img" width="44" height="44" style="border-radius:8px;object-fit:contain;" loading="lazy">
+          <a href="https://ici.radio-canada.ca/en-direct" target="_blank" rel="noopener noreferrer" class="press-logo-link" aria-label="ICI RDI — En direct">
+            <img src="assets/media/logo-ici-rdi.webp" alt="Logo ICI RDI" class="press-logo-img" width="106" height="40" style="border-radius:8px;object-fit:contain;" loading="lazy">
           </a>
           <div class="press-meta-header">
             <span class="press-type-pill pill-tv">
@@ -1349,14 +1349,44 @@ dialog.wg-video-dialog::backdrop{background:rgba(2,6,23,.85);backdrop-filter:blu
         </div>
         <div class="press-card-body">
           <h2 class="press-headline">
-            Le Téléjournal (ICI Radio-Canada) — Entrevue en direct avec Martin Labrosse
+            ICI RDI — Entrevue en direct avec Martin Labrosse
           </h2>
           <p class="press-excerpt">
-            <strong>Émission :</strong> Le Téléjournal (ICI Radio-Canada, animation : Martin Labrosse) · <strong>Diffusion :</strong> Samedi 2 janvier 2027 à 9 h 30 (en direct) · <strong>Sujet :</strong> Dossier Stablex (cellule 6), Grande Tourbière de Blainville et mobilisation citoyenne.
+            <strong>Chaîne :</strong> ICI RDI (animation : Martin Labrosse) · <strong>Diffusion :</strong> Samedi 2 janvier 2027 à 9 h 30 (en direct) · <strong>Sujet :</strong> Dossier Stablex (cellule 6), Grande Tourbière de Blainville et mobilisation citoyenne.
           </p>
+          <details id="ici-rdi-channels-fr" style="margin-top:10px;font-size:0.86rem;">
+            <summary style="cursor:pointer;font-weight:700;color:var(--accent);">Grille des chaînes télé — ICI RDI (Canada)</summary>
+            <div style="overflow-x:auto;margin-top:8px;">
+              <table style="width:100%;border-collapse:collapse;font-size:0.82rem;">
+                <thead>
+                  <tr style="border-bottom:1px solid var(--line);text-align:left;">
+                    <th style="padding:5px 6px;">Fournisseur</th>
+                    <th style="padding:5px 6px;">Décodeur / Plateforme</th>
+                    <th style="padding:5px 6px;">Poste SD</th>
+                    <th style="padding:5px 6px;">Poste HD</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid var(--line);"><td style="padding:4px 6px;">Vidéotron</td><td style="padding:4px 6px;">Helix</td><td style="padding:4px 6px;">—</td><td style="padding:4px 6px;">619</td></tr>
+                  <tr style="border-bottom:1px solid var(--line);"><td style="padding:4px 6px;">Vidéotron</td><td style="padding:4px 6px;">Illico</td><td style="padding:4px 6px;">19</td><td style="padding:4px 6px;">619</td></tr>
+                  <tr style="border-bottom:1px solid var(--line);"><td style="padding:4px 6px;">Bell</td><td style="padding:4px 6px;">Télé Fibe (décodeur et appli)</td><td style="padding:4px 6px;">117</td><td style="padding:4px 6px;">1117</td></tr>
+                  <tr style="border-bottom:1px solid var(--line);"><td style="padding:4px 6px;">Bell</td><td style="padding:4px 6px;">Télé Satellite</td><td style="padding:4px 6px;">126</td><td style="padding:4px 6px;">1126</td></tr>
+                  <tr style="border-bottom:1px solid var(--line);"><td style="padding:4px 6px;">Cogeco</td><td style="padding:4px 6px;">EPICO</td><td style="padding:4px 6px;">—</td><td style="padding:4px 6px;">508 (QC) / 561 (ON)</td></tr>
+                  <tr style="border-bottom:1px solid var(--line);"><td style="padding:4px 6px;">Cogeco</td><td style="padding:4px 6px;">TiVo / Télé numérique</td><td style="padding:4px 6px;">22</td><td style="padding:4px 6px;">508 (QC) / 561 (ON)</td></tr>
+                  <tr style="border-bottom:1px solid var(--line);"><td style="padding:4px 6px;">Telus</td><td style="padding:4px 6px;">Télé Optik</td><td style="padding:4px 6px;">—</td><td style="padding:4px 6px;">515</td></tr>
+                  <tr style="border-bottom:1px solid var(--line);"><td style="padding:4px 6px;">Rogers</td><td style="padding:4px 6px;">Rogers Xfinity (Ignite TV)</td><td style="padding:4px 6px;">—</td><td style="padding:4px 6px;">604 (Est) / 812 (Ouest)</td></tr>
+                  <tr style="border-bottom:1px solid var(--line);"><td style="padding:4px 6px;">Shaw Direct</td><td style="padding:4px 6px;">Décodeur Satellite</td><td style="padding:4px 6px;">736</td><td style="padding:4px 6px;">238 / 742</td></tr>
+                  <tr style="border-bottom:1px solid var(--line);"><td style="padding:4px 6px;">Fizz</td><td style="padding:4px 6px;">Appli Fizz Télé</td><td style="padding:4px 6px;">—</td><td style="padding:4px 6px;">Guide de l'appli</td></tr>
+                  <tr style="border-bottom:1px solid var(--line);"><td style="padding:4px 6px;">Virgin Plus</td><td style="padding:4px 6px;">Appli Virgin Plus TV</td><td style="padding:4px 6px;">—</td><td style="padding:4px 6px;">Guide de l'appli</td></tr>
+                  <tr><td style="padding:4px 6px;">EBOX</td><td style="padding:4px 6px;">EBOX TV (Android)</td><td style="padding:4px 6px;">—</td><td style="padding:4px 6px;">19</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
         </div>
-        <div class="press-card-footer">
-          <span class="press-upcoming-note">Diffusion prévue : samedi 2 janvier 2027 à 9 h 30 (en direct)</span>
+        <div class="press-card-footer" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+          <a href="https://ici.radio-canada.ca/en-direct" target="_blank" rel="noopener noreferrer" class="press-read-link">Regarder en direct (Radio-Canada)</a>
+          <a href="https://ici.tou.tv/chaine/ici-rdi?date=2027-01-02" target="_blank" rel="noopener noreferrer" class="press-read-link">Grille ICI TOU.TV (2 janv. 2027)</a>
         </div>
       </article>
 
