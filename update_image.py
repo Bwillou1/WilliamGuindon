@@ -86,7 +86,12 @@ function setup() {
   };
 }
 function evaluatePixel(sample) {
-  return [2.5 * sample.B04, 2.5 * sample.B03, 2.5 * sample.B02, sample.dataMask];
+  var gamma = 0.82;
+  var gain = 3.6;
+  var r = Math.pow(Math.min(1, Math.max(0, gain * sample.B04)), gamma);
+  var g = Math.pow(Math.min(1, Math.max(0, gain * sample.B03)), gamma);
+  var b = Math.pow(Math.min(1, Math.max(0, gain * sample.B02)), gamma);
+  return [r, g, b, sample.dataMask];
 }
 """
 
