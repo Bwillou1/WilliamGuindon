@@ -960,17 +960,25 @@
           }
 
           // Couche satellite Copernicus Sentinel-2 superposée par défaut (avec bouton Masquer/Afficher)
+          if (!document.getElementById('wg-sat-overlay-style')) {
+            const st = document.createElement('style');
+            st.id = 'wg-sat-overlay-style';
+            st.textContent = '.wg-sat-overlay{filter:brightness(1.45) contrast(1.08) saturate(1.12);}';
+            document.head.appendChild(st);
+          }
           const satBounds = [
             [45.670084, -73.88134],
             [45.712173, -73.8115699]
           ];
           const satOverlay = L.imageOverlay('/blainville_latest.png', satBounds, {
-            opacity: 0.85,
-            interactive: false
+            opacity: 1.0,
+            interactive: false,
+            className: 'wg-sat-overlay'
           }).addTo(map);
           let satVisible = true;
+          let pointsVisible = true;
 
-          // Toolbar controls: Center Blainville + Satellite toggle + Fullscreen
+          // Toolbar controls: Center Blainville + Satellite toggle + Points toggle + Fullscreen
           const btnCenter = document.createElement('button');
           btnCenter.type = 'button';
           btnCenter.className = 'wg-map-pill';
@@ -995,6 +1003,24 @@
             btnSat.textContent = satVisible ? 'Masquer satellite' : 'Afficher satellite';
           };
           toolbar.appendChild(btnSat);
+
+          const btnPoints = document.createElement('button');
+          btnPoints.type = 'button';
+          btnPoints.className = 'wg-map-pill active';
+          btnPoints.setAttribute('aria-pressed', 'true');
+          btnPoints.textContent = 'Masquer points';
+          btnPoints.onclick = () => {
+            pointsVisible = !pointsVisible;
+            if (pointsVisible) {
+              geoLayer.addTo(map);
+            } else {
+              map.removeLayer(geoLayer);
+            }
+            btnPoints.classList.toggle('active', pointsVisible);
+            btnPoints.setAttribute('aria-pressed', pointsVisible ? 'true' : 'false');
+            btnPoints.textContent = pointsVisible ? 'Masquer points' : 'Afficher points';
+          };
+          toolbar.appendChild(btnPoints);
 
           const btnFs = document.createElement('button');
           btnFs.type = 'button';
