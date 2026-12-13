@@ -885,7 +885,8 @@
           const map = L.map(canvas, {
             center: [45.6872, -73.8545],
             zoom: 13,
-            scrollWheelZoom: false
+            scrollWheelZoom: false,
+            zoomAnimation: false
           });
 
           L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -959,21 +960,14 @@
             geoLayer.addData({ type: 'FeatureCollection', features: filtered });
           }
 
-          // Couche satellite Copernicus Sentinel-2 superposée par défaut (avec bouton Masquer/Afficher)
-          if (!document.getElementById('wg-sat-overlay-style')) {
-            const st = document.createElement('style');
-            st.id = 'wg-sat-overlay-style';
-            st.textContent = '.wg-sat-overlay{filter:brightness(1.45) contrast(1.08) saturate(1.12);}';
-            document.head.appendChild(st);
-          }
+          // Couche satellite Copernicus Sentinel-2 brute superposée par défaut (avec bouton Masquer/Afficher)
           const satBounds = [
             [45.670084, -73.88134],
             [45.712173, -73.8115699]
           ];
           const satOverlay = L.imageOverlay('/blainville_latest.png', satBounds, {
             opacity: 1.0,
-            interactive: false,
-            className: 'wg-sat-overlay'
+            interactive: false
           }).addTo(map);
           let satVisible = true;
           let pointsVisible = true;
