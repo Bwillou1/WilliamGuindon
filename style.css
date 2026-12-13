@@ -7938,9 +7938,21 @@ body.dark-theme .carousel-dot {
 }
 
 @media (max-width: 600px) {
+  .press-carousel-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .press-carousel-container {
+    gap: 12px;
+    padding: 8px 0;
+  }
   .press-card {
-    flex: 0 0 calc(85% - 8px);
-    min-width: 260px;
+    flex: 0 0 calc(100vw - 48px);
+    width: calc(100vw - 48px);
+    min-width: 0;
+    max-width: calc(100vw - 48px);
+    scroll-snap-align: start;
   }
 }
 

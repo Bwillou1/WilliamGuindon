@@ -1217,6 +1217,27 @@
               });
             }
           }
+          var ua = navigator.userAgent || '';
+          var isInApp = /FBAN|FBAV|FB_IAB|Instagram/i.test(ua);
+          if (isInApp) {
+            var isAndroid = /Android/i.test(ua);
+            document.querySelectorAll('#agenda .agenda-btn-google, #agenda .agenda-btn-outlook').forEach(function (link) {
+              if (isAndroid && link.href && link.href.indexOf('https://') === 0) {
+                link.addEventListener('click', function (ev) {
+                  ev.preventDefault();
+                  var intentUrl = 'intent://' + link.href.slice(8) + '#Intent;scheme=https;action=android.intent.action.VIEW;end';
+                  window.location.href = intentUrl;
+                });
+              }
+            });
+            var agendaInner = document.querySelector('#agenda > div');
+            if (agendaInner && !isAndroid) {
+              var hint = document.createElement('p');
+              hint.style.cssText = 'margin:10px 0 0;font-size:0.78rem;color:var(--text-muted);line-height:1.45;';
+              hint.textContent = 'In the Facebook app: tap ⋯ at the top right → Open in Safari to launch Google Calendar or Outlook outside Facebook (or use Apple Webcal).';
+              agendaInner.appendChild(hint);
+            }
+          }
         } catch (_) {}
       })();
       </script>
