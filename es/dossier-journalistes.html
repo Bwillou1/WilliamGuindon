@@ -3294,6 +3294,10 @@ NOTE SUR L'ACCÈS :
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="maximize" focusable="false"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
             <span>Plein écran</span>
           </a>
+          <a id="btn-smry-ai" href="#" target="_blank" rel="noopener noreferrer" class="btn-preview-action" style="display: none;" title="Resumir este PDF con smry.ai (servicio externo gratuito — verificar los hechos en el documento original)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="sparkles" focusable="false"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            <span>Resumir (IA)</span>
+          </a>
           <select id="select-translate-lang" class="btn-preview-action" style="display: none; cursor: pointer;" aria-label="Choisir la langue de traduction (Français, English, Español)" title="Choisir la langue : Français (Original), English ou Español">
             <option value="fr">FR · Original</option>
             <option value="en">EN · English</option>
@@ -5061,7 +5065,7 @@ function getCleanDisplayName(fullPath) {
             stage.innerHTML = "";
 
             if (lower.endsWith(".png") || lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".webp") || lower.endsWith(".gif") || lower.endsWith(".svg")) {
-              if (fsViewerLink) fsViewerLink.style.display = "none";
+              if (fsViewerLink) fsViewerLink.style.display = "none"; const _smryHide = document.getElementById("btn-smry-ai"); if (_smryHide) _smryHide.style.display = "none";
               if (translateLink) translateLink.style.display = "none";
               const _stl = document.getElementById("select-translate-lang"); if (_stl) _stl.style.display = "none";
               const btnCopyLink = document.getElementById("btn-copy-doc-link");
@@ -5161,7 +5165,7 @@ function getCleanDisplayName(fullPath) {
                 window.SitePhotoViewer.setupSingleImage(img);
               }
             } else if (lower.endsWith(".mp4") || lower.endsWith(".mov")) {
-              if (fsViewerLink) fsViewerLink.style.display = "none";
+              if (fsViewerLink) fsViewerLink.style.display = "none"; const _smryHide = document.getElementById("btn-smry-ai"); if (_smryHide) _smryHide.style.display = "none";
               if (translateLink) translateLink.style.display = "none";
               const _stl = document.getElementById("select-translate-lang"); if (_stl) _stl.style.display = "none";
               stage.classList.add("is-media");
@@ -5184,7 +5188,7 @@ function getCleanDisplayName(fullPath) {
               vPlayer.appendChild(vSkin);
               stage.appendChild(vPlayer);
             } else if (lower.endsWith(".mp3") || lower.endsWith(".wav") || lower.endsWith(".ogg") || lower.endsWith(".opus") || lower.endsWith(".m4a")) {
-              if (fsViewerLink) fsViewerLink.style.display = "none";
+              if (fsViewerLink) fsViewerLink.style.display = "none"; const _smryHide = document.getElementById("btn-smry-ai"); if (_smryHide) _smryHide.style.display = "none";
               if (translateLink) translateLink.style.display = "none";
               const _stl = document.getElementById("select-translate-lang"); if (_stl) _stl.style.display = "none";
               stage.classList.add("is-media");
@@ -5206,7 +5210,7 @@ function getCleanDisplayName(fullPath) {
             } else if (lower.endsWith(".pdf")) {
               stage.classList.remove("is-media");
               if (!navigator.onLine && !res.blob) {
-                if (fsViewerLink) fsViewerLink.style.display = "none";
+                if (fsViewerLink) fsViewerLink.style.display = "none"; const _smryHide = document.getElementById("btn-smry-ai"); if (_smryHide) _smryHide.style.display = "none";
                 const _stlOff = document.getElementById("select-translate-lang"); if (_stlOff) _stlOff.style.display = "none";
                 stage.innerHTML = `<div class="no-preview" style="padding:36px 20px;text-align:center;"><p style="font-weight:700;color:#064e3b;margin-bottom:8px;">Documento no disponible sin conexión</p><p style="font-size:0.9rem;color:#52796f;">Este archivo no está guardado localmente (purgado o no sincronizado). Active el modo local con conexión para verlo sin internet.</p></div>`;
                 return;
@@ -5238,6 +5242,20 @@ function getCleanDisplayName(fullPath) {
                 fsViewerLink.href = isNative ? nativePdfUrl : viewerUrl;
                 fsViewerLink.style.display = "inline-flex";
               }
+              const smryLink = document.getElementById("btn-smry-ai");
+              if (smryLink) {
+                const rawPdfForSmry = String(embeddedPdfUrl || "").trim();
+                const isEligibleForSmry = !!rawPdfForSmry && !/pr84\.pdf$/i.test(rawPdfForSmry);
+                if (isEligibleForSmry) {
+                  const absPdfUrl = rawPdfForSmry.startsWith("http")
+                    ? rawPdfForSmry
+                    : ("https://williamguindon.me/" + rawPdfForSmry.replace(/^\/+/, ""));
+                  smryLink.href = "https://smry.ai/" + encodeURI(absPdfUrl);
+                  smryLink.style.display = "inline-flex";
+                } else {
+                  smryLink.style.display = "none";
+                }
+              }
               const _stlShow = document.getElementById("select-translate-lang");
               if (_stlShow) {
                 _stlShow.style.display = isNative ? "none" : "inline-flex";
@@ -5261,7 +5279,7 @@ function getCleanDisplayName(fullPath) {
               };
               stage.appendChild(iframe);
             } else if (lower.endsWith(".csv")) {
-              if (fsViewerLink) fsViewerLink.style.display = "none";
+              if (fsViewerLink) fsViewerLink.style.display = "none"; const _smryHide = document.getElementById("btn-smry-ai"); if (_smryHide) _smryHide.style.display = "none";
               if (translateLink) translateLink.style.display = "none";
               const _stl = document.getElementById("select-translate-lang"); if (_stl) _stl.style.display = "none";
               stage.classList.remove("is-media");
@@ -5317,7 +5335,7 @@ function getCleanDisplayName(fullPath) {
                   });
               }
             } else if (lower.endsWith(".txt") || lower.endsWith(".md") || lower.endsWith(".json") || lower.endsWith(".geojson") || lower.endsWith(".kml")) {
-              if (fsViewerLink) fsViewerLink.style.display = "none";
+              if (fsViewerLink) fsViewerLink.style.display = "none"; const _smryHide = document.getElementById("btn-smry-ai"); if (_smryHide) _smryHide.style.display = "none";
               if (translateLink) translateLink.style.display = "none";
               const _stl = document.getElementById("select-translate-lang"); if (_stl) _stl.style.display = "none";
               stage.classList.remove("is-media");
@@ -5343,7 +5361,7 @@ function getCleanDisplayName(fullPath) {
                 }
               })();
             } else {
-              if (fsViewerLink) fsViewerLink.style.display = "none";
+              if (fsViewerLink) fsViewerLink.style.display = "none"; const _smryHide = document.getElementById("btn-smry-ai"); if (_smryHide) _smryHide.style.display = "none";
               stage.classList.add("is-media");
               const box = document.createElement("div");
               box.className = "no-preview";
@@ -5831,7 +5849,7 @@ function renderCsvViewer(results, fileObj, fileUrl, stage) {
       currentFilename.textContent = "Déclaration vidéo officielle pour les journalistes";
     }
     if (actions) actions.style.display = "inline-flex";
-    if (fsViewerLink) fsViewerLink.style.display = "none";
+    if (fsViewerLink) fsViewerLink.style.display = "none"; const _smryHide = document.getElementById("btn-smry-ai"); if (_smryHide) _smryHide.style.display = "none";
     if (translateLink) translateLink.style.display = "none";
               const _stl = document.getElementById("select-translate-lang"); if (_stl) _stl.style.display = "none";
     if (zoomBtn) zoomBtn.style.display = "none";
