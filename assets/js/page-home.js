@@ -959,13 +959,42 @@
             geoLayer.addData({ type: 'FeatureCollection', features: filtered });
           }
 
-          // Toolbar controls: Center Blainville + Fullscreen
+          // Couche satellite Copernicus Sentinel-2 superposée par défaut (avec bouton Masquer/Afficher)
+          const satBounds = [
+            [45.670084, -73.88134],
+            [45.712173, -73.8115699]
+          ];
+          const satOverlay = L.imageOverlay('/blainville_latest.png', satBounds, {
+            opacity: 0.85,
+            interactive: false
+          }).addTo(map);
+          let satVisible = true;
+
+          // Toolbar controls: Center Blainville + Satellite toggle + Fullscreen
           const btnCenter = document.createElement('button');
           btnCenter.type = 'button';
           btnCenter.className = 'wg-map-pill';
           btnCenter.textContent = 'Centrer · Blainville';
           btnCenter.onclick = () => map.setView([45.6872, -73.8545], 13, { animate: true });
           toolbar.appendChild(btnCenter);
+
+          const btnSat = document.createElement('button');
+          btnSat.type = 'button';
+          btnSat.className = 'wg-map-pill active';
+          btnSat.setAttribute('aria-pressed', 'true');
+          btnSat.textContent = 'Masquer satellite';
+          btnSat.onclick = () => {
+            satVisible = !satVisible;
+            if (satVisible) {
+              satOverlay.addTo(map);
+            } else {
+              map.removeLayer(satOverlay);
+            }
+            btnSat.classList.toggle('active', satVisible);
+            btnSat.setAttribute('aria-pressed', satVisible ? 'true' : 'false');
+            btnSat.textContent = satVisible ? 'Masquer satellite' : 'Afficher satellite';
+          };
+          toolbar.appendChild(btnSat);
 
           const btnFs = document.createElement('button');
           btnFs.type = 'button';
