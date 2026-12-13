@@ -1686,7 +1686,11 @@ async function callTool(name, args = {}, env = {}) {
               {
                 id: "citizen-sampling-2023-12",
                 date: "Décembre 2023",
-                finding: "Concentrations de cadmium dans les fossés de drainage ceinturant le site jusqu'à 320× les critères provinciaux de protection de la vie aquatique (CVAC)."
+                station: "ST-07 (fossé de drainage en aval des cellules historiques)",
+                matrix: "Eau de surface",
+                criterion: "CVAC MELCCFP (0,00025 mg/L)",
+                measured_value: "0,080 mg/L",
+                finding: "Concentration de cadmium à la station ST-07 (0,080 mg/L), soit 320× le critère provincial de protection de la vie aquatique (CVAC = 0,00025 mg/L)."
               },
               {
                 id: "bureau-veritas-2025-08-21",
