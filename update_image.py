@@ -61,8 +61,8 @@ polygon_coords = [
     [-73.88134, 45.692871],
 ]
 
-# Date cible : capture Copernicus Sentinel-2 sans nuages demandée (par défaut 2026-10-21)
-TARGET_DATE = os.environ.get("TARGET_DATE", "2026-10-21")
+# Date cible : vide par défaut = capture Sentinel-2 la plus récente sans nuages (<= 15 %) sur les 30 derniers jours
+TARGET_DATE = os.environ.get("TARGET_DATE", "").strip()
 
 if TARGET_DATE:
     start_date = f"{TARGET_DATE}T00:00:00Z"
@@ -171,8 +171,11 @@ def fetch_layer(evalscript_code, target_file):
 
 try:
     ok1 = fetch_layer(evalscript_rgb, "blainville_latest.png")
-    if ok1:
-        shutil.copyfile("blainville_latest.png", "blainville_capture_1.png")
+    if not ok1:
+        print("Aucune nouvelle capture Sentinel-2 valide (>= 30 Ko, <= 15 % nuages). Conservation des fichiers et de meta.json actuels.")
+        sys.exit(0)
+
+    shutil.copyfile("blainville_latest.png", "blainville_capture_1.png")
     fetch_layer(evalscript_veg, "blainville_capture_2.png")
     fetch_layer(evalscript_water, "blainville_capture_3.png")
 
