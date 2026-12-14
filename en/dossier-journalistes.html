@@ -5229,14 +5229,12 @@ function getCleanDisplayName(fullPath) {
               const activeTranslateLang = shouldAutoTranslate ? _stickyLang : 'en';
               
               const officialTrans = getOfficialTranslation(fileObj.name, activeTranslateLang);
-              const isIosOrIpad = /iPad|iPhone|iPod/i.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-              const pdfViewerPage = isIosOrIpad ? "/en/lecteur.html" : "/en/viewer.html";
-              const baseViewerUrl = canUseNativeIframe ? nativePdfUrl : (pdfViewerPage + "?file=" + encodeURIComponent(embeddedPdfUrl) + "&theme=" + encodeURIComponent(currentTheme) + "&preview=1");
+              const baseViewerUrl = canUseNativeIframe ? nativePdfUrl : ("/en/viewer.html?file=" + encodeURIComponent(embeddedPdfUrl) + "&theme=" + encodeURIComponent(currentTheme) + "&preview=1");
               
               let translatedViewerUrl = "";
               if (officialTrans) {
                 const officialPdfPath = '/' + officialTrans.replace(/^\/+/, '');
-                translatedViewerUrl = canUseNativeIframe ? officialPdfPath : (pdfViewerPage + "?file=" + encodeURIComponent(officialPdfPath) + "&theme=" + encodeURIComponent(currentTheme) + "&preview=1");
+                translatedViewerUrl = canUseNativeIframe ? officialPdfPath : ("/en/viewer.html?file=" + encodeURIComponent(officialPdfPath) + "&theme=" + encodeURIComponent(currentTheme) + "&preview=1");
               } else {
                 translatedViewerUrl = "/en/lecteur.html?file=" + encodeURIComponent(embeddedPdfUrl) + "&tab=translation&lang=" + activeTranslateLang + "&theme=" + encodeURIComponent(currentTheme) + "&preview=1";
               }
