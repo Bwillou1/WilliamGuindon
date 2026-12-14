@@ -2059,7 +2059,7 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
       const smryExcludedRe = /(?:^|\/)(?:politiques|netiquette|deontologie|independance|ia-ethique|anti-slapp|embargo|experts|tracabilite|opsec|statut-mineur|age|vie-privee-parents|licence-et-charte|dependances-licences|privacy|terms|reciprocite|admin|console-admin|editeur|messagerie|studio)(?:\.html)?(?:$|\/)/i;
       const showSmryBtn = !smryExcludedRe.test(window.location.pathname || '');
       const cleanCanonicalPageUrl = 'https://williamguindon.me' + (window.location.pathname || '/');
-      const smryPageHref = 'https://smry.ai/?url=' + encodeURIComponent(cleanCanonicalPageUrl);
+      const smryPageHref = 'https://smry.ai/i' + encodeURI(cleanCanonicalPageUrl);
       const smryBtnTitle = liamText(siteLang, 'Résumer cette page avec smry.ai (service externe gratuit)', 'Summarize this page with smry.ai (free external service)', 'Resumir esta página con smry.ai (servicio externo gratuito)');
       const smryBtnHtml = showSmryBtn
         ? `<a href="${escapeHtmlPlain(smryPageHref)}" target="_blank" rel="noopener noreferrer" class="ai-header-icon-btn" id="ai-smry-page-btn" title="${escapeHtmlPlain(smryBtnTitle)}" aria-label="${escapeHtmlPlain(smryBtnTitle)}" style="text-decoration:none;"><svg class="svg-icon wg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wg-icon="sparkles" focusable="false"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></a>`

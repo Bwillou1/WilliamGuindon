@@ -2053,10 +2053,17 @@
       .btn-sidebar-wg-import,
       .archive-request-summary,
       .btn-archive-mailto,
-      #preview-header-actions a,
-      #preview-header-actions button,
       #dossier-scroll-top-btn {
         min-height: 44px !important;
+      }
+      #preview-header-actions .btn-preview-action,
+      #preview-header-actions #select-translate-lang {
+        min-height: 30px !important;
+        height: 30px !important;
+        padding: 3px 9px !important;
+        font-size: 11.5px !important;
+        line-height: 1.2 !important;
+        box-sizing: border-box !important;
       }
       .btn-local-icon,
       .tree-search-clear {
@@ -2065,9 +2072,7 @@
       }
       #tree-search-input,
       #wg-vault-passphrase-input,
-      #select-translate-lang,
       .drive-container input:not([type="checkbox"]):not([type="radio"]),
-      .drive-container select,
       .drive-container textarea {
         font-size: 16px !important;
         min-height: 44px !important;
@@ -5226,12 +5231,14 @@ function getCleanDisplayName(fullPath) {
               const activeTranslateLang = shouldAutoTranslate ? _stickyLang : 'es';
               
               const officialTrans = getOfficialTranslation(fileObj.name, activeTranslateLang);
-              const baseViewerUrl = canUseNativeIframe ? nativePdfUrl : ("/es/viewer.html?file=" + encodeURIComponent(embeddedPdfUrl) + "&theme=" + encodeURIComponent(currentTheme) + "&preview=1");
+              const isIosOrIpad = /iPad|iPhone|iPod/i.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+              const pdfViewerPage = isIosOrIpad ? "/es/lecteur.html" : "/es/viewer.html";
+              const baseViewerUrl = canUseNativeIframe ? nativePdfUrl : (pdfViewerPage + "?file=" + encodeURIComponent(embeddedPdfUrl) + "&theme=" + encodeURIComponent(currentTheme) + "&preview=1");
               
               let translatedViewerUrl = "";
               if (officialTrans) {
                 const officialPdfPath = '/' + officialTrans.replace(/^\/+/, '');
-                translatedViewerUrl = canUseNativeIframe ? officialPdfPath : ("/es/viewer.html?file=" + encodeURIComponent(officialPdfPath) + "&theme=" + encodeURIComponent(currentTheme) + "&preview=1");
+                translatedViewerUrl = canUseNativeIframe ? officialPdfPath : (pdfViewerPage + "?file=" + encodeURIComponent(officialPdfPath) + "&theme=" + encodeURIComponent(currentTheme) + "&preview=1");
               } else {
                 translatedViewerUrl = "/es/lecteur.html?file=" + encodeURIComponent(embeddedPdfUrl) + "&tab=translation&lang=" + activeTranslateLang + "&theme=" + encodeURIComponent(currentTheme) + "&preview=1";
               }
@@ -5250,7 +5257,7 @@ function getCleanDisplayName(fullPath) {
                   const absPdfUrl = rawPdfForSmry.startsWith("http")
                     ? rawPdfForSmry
                     : ("https://williamguindon.me/" + rawPdfForSmry.replace(/^\/+/, ""));
-                  smryLink.href = "https://smry.ai/?url=" + encodeURIComponent(absPdfUrl);
+                  smryLink.href = "https://smry.ai/i" + encodeURI(absPdfUrl);
                   smryLink.style.display = "inline-flex";
                 } else {
                   smryLink.style.display = "none";
