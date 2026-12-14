@@ -1560,6 +1560,16 @@ async function callTool(name, args = {}, env = {}) {
             registry_urls: { fr: `${BASE_URL}/deversements.html`, en: `${BASE_URL}/en/deversements.html`, es: `${BASE_URL}/es/deversements.html` },
             incidents: [
               {
+                id: "incident-2026-12-14-eccc-terrain",
+                date: "2026-12-14",
+                location: "Blainville (Québec)",
+                title: "Intervention terrain d'Environnement et Changement climatique Canada (ECCC) — Prélèvements d'eau (14 décembre 2026 après-midi)",
+                authority: "Environnement et Changement climatique Canada (ECCC)",
+                blog_url: `${BASE_URL}/blog.html#post-2026-12-14-eccc-prelevement-terrain`,
+                url: `${BASE_URL}/deversements.html#incident-2026-12-14-eccc-terrain`,
+                photos: [`${BASE_URL}/assets/media/eccc-prelevement-terrain-14-dec-2026.webp`]
+              },
+              {
                 id: "incident-2026-12-07-sediments",
                 date: "2026-12-07",
                 location: "Blainville (Québec)",
