@@ -5,7 +5,7 @@
   <script src="/assets/js/security-guard.js" defer></script>
   <script src="/assets/js/theme-core.js" defer></script>
   <script src="/assets/js/navbar-loader.js" defer></script>
-  <script src="/assets/js/veille-locke-head.js?v=20261215-13" defer></script>
+  <script src="/assets/js/veille-locke-head.js?v=20261215-14" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Veille hydro-météorologique Locke Head — William Guindon</title>
   <meta name="description" content="Indicateur hydro-météorologique exploratoire pour le secteur Ruisseau Locke Head / boul. Céloron (Blainville) : suivi en cours, délais de ruissellement, historique scellé OpenTimestamps (.ots), flux RSS dédié et notifications séparées.">
@@ -39,6 +39,7 @@
       <h2 style="font-size: 1.18rem; margin: 0 0 10px;">1. État en cours et anticipations (jusqu'à 7 jours)</h2>
       <div id="lockehead-live-status">Chargement de <code>/data/locke-head-alert.json</code>…</div>
       <div id="lockehead-future-box" style="margin-top: 12px;"></div>
+      <div id="lockehead-chart-box" style="margin-top: 12px;"></div>
       <div id="lockehead-embed-legal" style="margin-top: 12px; padding: 10px 12px; border: 1px solid rgba(217,119,6,0.45); border-left: 4px solid #d97706; border-radius: 8px; background: rgba(245,158,11,0.08); font-size: 0.78rem; line-height: 1.5;">
         <strong>Bonne foi &amp; non-diffamation (obligatoire) :</strong> indicateur hydro-météorologique exploratoire basé sur des données publiques (Open-Meteo, CEHQ, ECCC). Ne constitue ni une accusation ni une preuve de rejet. Outil gratuit et algorithme propriétaire de <a href="https://williamguindon.me/veille-locke-head.html" target="_blank" rel="noopener">William Guindon</a> (tous droits réservés, aucun fork ni copie autorisé) · <a href="https://williamguindon.me/politique-veille-hydro-meteo.html" target="_blank" rel="noopener">Politique complète</a>.
       </div>
@@ -112,7 +113,6 @@
       </details>
 
       <div id="lockehead-reliability-box"></div>
-      <div id="lockehead-chart-box" style="margin-bottom: 16px;"></div>
       <div id="lockehead-heatmap-box" style="margin-bottom: 16px;"></div>
       <div style="overflow-x: auto; border: 1px solid var(--border, #e2e8f0); border-radius: 12px; background: var(--panel-solid, #fff);">
         <table style="width: 100%; border-collapse: collapse; min-width: 760px;">
@@ -172,8 +172,9 @@
       <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
         <a href="mailto:contact@williamguindon.me?subject=Retour%20terrain%20Locke%20Head%20(photo%20%2F%20%C3%A9coulement)" class="btn btn-primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:6px;"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Envoyer une photo / observation terrain</a>
         <a href="mailto:contact@williamguindon.me?subject=Calibrage%20Locke%20Head%20(aucune%20anomalie%20%2F%20ajustement)" class="btn btn-outline-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:6px;"><path d="M9 3h6"/><path d="M10 3v5l-4.5 7.5A2 2 0 0 0 7.2 18.5h9.6a2 2 0 0 0 1.7-3L14 8V3"/></svg>Retour de calibrage (rien observé)</a>
-        <button type="button" id="btn-copy-embed" class="btn btn-outline-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:6px;"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Copier le widget iframe (?embed=1)</button>
+        <button type="button" id="btn-copy-embed" class="btn btn-outline-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:6px;"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Copier l'URL d'intégration (?embed=1)</button>
       </div>
+      <p style="margin: 0 0 8px; font-size: 0.82rem; color: var(--text-muted, #475569);">URL directe pour intégration : <a href="https://williamguindon.me/veille-locke-head.html?embed=1" target="_blank" rel="noopener"><code>https://williamguindon.me/veille-locke-head.html?embed=1</code></a></p>
       <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted, #64748b); line-height: 1.55;">
         Outil gratuit fourni par <strong>William Guindon</strong> (<a href="https://www.facebook.com/williamguindon.officiel" target="_blank" rel="me noopener noreferrer">Page Facebook officielle</a>). <strong>Code source, algorithme et modèle de seuils propriétaires (tous droits réservés : aucun fork, copie ou réutilisation commerciale autorisé).</strong> Cet outil expérimental peut être recalibré, modifié, suspendu ou retiré à tout moment et sans préavis.
       </p>

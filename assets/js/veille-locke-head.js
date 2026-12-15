@@ -40,11 +40,11 @@
         DESCALADE: "Baisse vers le vert"
       },
       modelNames: {
-        gem_seamless: "Modèle canadien (GEM)",
-        gfs_seamless: "Modèle américain (GFS)",
-        ecmwf_ifs: "Modèle européen (ECMWF)",
-        icon_seamless: "Modèle allemand (ICON)",
-        open_meteo_consensus: "Synthèse multi-modèles"
+        gem_seamless: "Météo Canada",
+        gfs_seamless: "Météo États-Unis",
+        ecmwf_ifs: "Météo Europe",
+        icon_seamless: "Météo Allemagne",
+        open_meteo_consensus: "Synthèse des modèles"
       },
       voteLabels: {
         ROUGE_EXPLORATOIRE: "Alerte élevée",
@@ -92,11 +92,11 @@
         DESCALADE: "Lowered to Green"
       },
       modelNames: {
-        gem_seamless: "Canadian model (GEM)",
-        gfs_seamless: "US model (GFS)",
-        ecmwf_ifs: "European model (ECMWF)",
-        icon_seamless: "German model (ICON)",
-        open_meteo_consensus: "Multi-model consensus"
+        gem_seamless: "Canada Weather",
+        gfs_seamless: "US Weather",
+        ecmwf_ifs: "Europe Weather",
+        icon_seamless: "Germany Weather",
+        open_meteo_consensus: "Models Summary"
       },
       voteLabels: {
         ROUGE_EXPLORATOIRE: "High watch",
@@ -144,11 +144,11 @@
         DESCALADE: "Bajada a verde"
       },
       modelNames: {
-        gem_seamless: "Modelo canadiense (GEM)",
-        gfs_seamless: "Modelo estadounidense (GFS)",
-        ecmwf_ifs: "Modelo europeo (ECMWF)",
-        icon_seamless: "Modelo alemán (ICON)",
-        open_meteo_consensus: "Consenso multimodelo"
+        gem_seamless: "Meteo Canadá",
+        gfs_seamless: "Meteo EE. UU.",
+        ecmwf_ifs: "Meteo Europa",
+        icon_seamless: "Meteo Alemania",
+        open_meteo_consensus: "Resumen de modelos"
       },
       voteLabels: {
         ROUGE_EXPLORATOIRE: "Alerta alta",
@@ -888,7 +888,9 @@
       yellow: "Yellow",
       green: "Green",
       rise: "Escalation",
-      drop: "Drop / easing"
+      drop: "Drop / easing",
+      rain: "Forecast rain",
+      river: "River level"
     } : LANG === "es" ? {
       title: "Gráfico de evolución de nivel (subida y bajada: Rojo / Amarillo / Verde)",
       sub: "Muestra cuándo las condiciones suben o bajan hacia la normalidad (pase o toque un punto para ver el detalle).",
@@ -896,7 +898,9 @@
       yellow: "Amarillo",
       green: "Verde",
       rise: "Subida",
-      drop: "Bajada / calma"
+      drop: "Bajada / calma",
+      rain: "Lluvia prevista",
+      river: "Nivel del río"
     } : {
       title: "Graphique d'évolution du niveau (montée et baisse : Rouge / Jaune / Vert)",
       sub: "Permet de voir quand les conditions montent ou redescendent vers le vert (survolez ou touchez un point).",
@@ -904,7 +908,9 @@
       yellow: "Jaune",
       green: "Vert",
       rise: "Montée",
-      drop: "Baisse / retour au calme"
+      drop: "Baisse / retour au calme",
+      rain: "Pluie prévue",
+      river: "Niveau de la rivière"
     };
 
     const firstDate = points[0].date;
@@ -921,6 +927,8 @@
           <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.76rem;font-weight:700;">
             <span style="color:#b91c1c;">${svgDot("#ef4444")}${esc(t.rise)}</span>
             <span style="color:#047857;">${svgDot("#10b981")}${esc(t.drop)}</span>
+            <span style="color:#2563eb;">${svgDot("rgba(59,130,246,0.65)")}${esc(t.rain)}</span>
+            <span style="color:#1d4ed8;">--- ${esc(t.river)}</span>
           </div>
         </div>
         <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(t.title)}" style="display:block;height:auto;max-height:220px;">
@@ -1123,12 +1131,31 @@
     const copyEmbedBtn = document.getElementById("btn-copy-embed");
     if (copyEmbedBtn) {
       copyEmbedBtn.addEventListener("click", async function () {
-        const code = `<iframe src="https://williamguindon.me/${LANG === "en" ? "en/" : LANG === "es" ? "es/" : ""}veille-locke-head?embed=1" title="Veille Locke Head — William Guindon" width="100%" height="420" style="border:0;border-radius:12px;" loading="lazy"></iframe>`;
+        const embedUrl = `https://williamguindon.me/${LANG === "en" ? "en/" : LANG === "es" ? "es/" : ""}veille-locke-head.html?embed=1`;
+        let copied = false;
         try {
-          await navigator.clipboard.writeText(code);
-          copyEmbedBtn.innerHTML = SVG_CHECK + (LANG === "en" ? "Iframe code copied!" : LANG === "es" ? "¡Código iframe copiado!" : "Code iframe copié !");
-        } catch (_) {
-          window.prompt("Code iframe :", code);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(embedUrl);
+            copied = true;
+          }
+        } catch (_) {}
+        if (!copied) {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = embedUrl;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            copied = document.execCommand("copy");
+            document.body.removeChild(ta);
+          } catch (_) {}
+        }
+        if (copied) {
+          copyEmbedBtn.innerHTML = SVG_CHECK + (LANG === "en" ? "Embed URL copied!" : LANG === "es" ? "¡URL embed copiada!" : "URL d'intégration copiée !");
+        } else {
+          window.prompt("URL :", embedUrl);
         }
       });
     }
