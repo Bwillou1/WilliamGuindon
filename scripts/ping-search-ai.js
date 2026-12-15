@@ -48,6 +48,10 @@ const PROTOCOL_URLS = [
   `https://${HOST}/api/v1/documents.json`,
   `https://${HOST}/.well-known/agent-skills/index.json`,
   `https://${HOST}/.well-known/mcp.json`,
+  `https://${HOST}/veille-locke-head.xml`,
+  `https://${HOST}/data/locke-head-alert.json`,
+  `https://${HOST}/data/locke-head-history.json`,
+  `https://${HOST}/data/locke-head-history.json.ots`,
   `https://${HOST}/.well-known/mcp/server-card.json`,
   `https://${HOST}/.well-known/webmcp/tools.json`,
   `https://${HOST}/agent-skills.json`,
@@ -176,6 +180,9 @@ async function main() {
   console.log('\n📰 [2/5] Notification WebSub / PubSubHubbub (Google News, agrégateurs temps réel)...');
   const googleHub = await pingWebSub('https://pubsubhubbub.appspot.com/publish', `https://${HOST}/feed.xml`);
   console.log(`   ➜ Google WebSub Hub (feed.xml) : HTTP ${googleHub.status} ${googleHub.error ? `(${googleHub.error})` : ''}`);
+
+  const googleHubVeille = await pingWebSub('https://pubsubhubbub.appspot.com/publish', `https://${HOST}/veille-locke-head.xml`);
+  console.log(`   ➜ Google WebSub Hub (veille-locke-head.xml) : HTTP ${googleHubVeille.status} ${googleHubVeille.error ? `(${googleHubVeille.error})` : ''}`);
 
   const superfeedrHub = await pingWebSub('https://pubsubhubbub.superfeedr.com/hub/publish', `https://${HOST}/feed.xml`);
   console.log(`   ➜ Superfeedr Hub (pubsubhubbub.superfeedr.com) : HTTP ${superfeedrHub.status} ${superfeedrHub.error ? `(${superfeedrHub.error})` : ''}`);
