@@ -194,6 +194,52 @@
     });
   }
 
+  function formatHumanDate(val) {
+    if (!val) return "—";
+    const s = String(val).trim();
+    const loc = LANG === "en" ? "en-CA" : LANG === "es" ? "es-ES" : "fr-CA";
+    // Case 1: ISO UTC or full timestamp
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)) {
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        const dPart = new Intl.DateTimeFormat(loc, { timeZone: "America/Toronto", weekday: "long", day: "numeric", month: "short" }).format(d);
+        const tPart = new Intl.DateTimeFormat(loc, { timeZone: "America/Toronto", hour: "2-digit", minute: "2-digit", hour12: false }).format(d);
+        return LANG === "fr" ? `${dPart} à ${tPart}` : `${dPart} ${tPart}`;
+      }
+    }
+    // Case 2: "YYYY-MM-DD HH h MM (America/Toronto)" or "YYYY-MM-DD HH:MM"
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2})(?:\s*h\s*|:)(\d{2})/);
+    if (m) {
+      const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0));
+      const dayPart = new Intl.DateTimeFormat(loc, { timeZone: "UTC", weekday: "long", day: "numeric", month: "short" }).format(d);
+      const timeStr = LANG === "fr" ? `${m[4]} h ${m[5]}` : `${m[4]}:${m[5]}`;
+      return LANG === "fr" ? `${dayPart} à ${timeStr}` : LANG === "es" ? `${dayPart} a las ${timeStr}` : `${dayPart} at ${timeStr}`;
+    }
+    return s;
+  }
+
+  function formatRainPlain(p1, p24) {
+    const v1 = p1 != null ? Number(p1) : null;
+    const v24 = p24 != null ? Number(p24) : null;
+    const f1 = v1 != null ? String(v1).replace(".", LANG === "en" ? "." : ",") : "—";
+    const f24 = v24 != null ? String(v24).replace(".", LANG === "en" ? "." : ",") : "—";
+    let desc = "";
+    if (v1 == null) {
+      desc = "";
+    } else if (v1 >= 5) {
+      desc = LANG === "en" ? "heavy rain" : LANG === "es" ? "lluvia fuerte" : "forte pluie";
+    } else if (v1 >= 1) {
+      desc = LANG === "en" ? "moderate rain" : LANG === "es" ? "lluvia moderada" : "pluie modérée";
+    } else if (v1 > 0) {
+      desc = LANG === "en" ? "light rain" : LANG === "es" ? "lluvia ligera" : "pluie légère";
+    } else {
+      desc = LANG === "en" ? "dry / trace" : LANG === "es" ? "seco / llovizna mínima" : "temps sec ou trace";
+    }
+    if (LANG === "en") return `${desc ? desc + " — " : ""}${f1} mm/h, ${f24} mm over 24h`;
+    if (LANG === "es") return `${desc ? desc + " — " : ""}${f1} mm/h, ${f24} mm en 24 h`;
+    return `${desc ? desc + " — " : ""}${f1} mm/h, cumul de ${f24} mm sur 24 h`;
+  }
+
   function badgeColor(level) {
     const u = String(level || "").toUpperCase();
     if (u.includes("ROUGE") || u.includes("RENFORCEE")) return { bg: "rgba(220,38,38,0.14)", border: "#ef4444", text: "#b91c1c" };
@@ -268,20 +314,20 @@
         <div style="border:1px solid ${c.border};border-left:5px solid ${c.border};background:${c.bg};border-radius:12px;padding:18px 20px;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
             <strong style="font-size:1.1rem;color:${c.text};">${labelHtml}</strong>
-            <span style="font-size:0.85rem;color:var(--text-muted,#475569);">${esc(I18N.updated)}: <code>${esc(data.updated_at)}</code></span>
+            <span style="font-size:0.85rem;color:var(--text-muted,#475569);">${esc(I18N.updated)}: <strong>${esc(formatHumanDate(data.updated_at))}</strong></span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px;">
             <div style="background:var(--panel-solid,#fff);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:10px 12px;">
-              <div style="font-size:0.78rem;color:var(--text-muted,#64748b);">${esc(I18N.currentHour)} (${esc(cur.time || "—")})</div>
-              <div style="font-weight:700;margin-top:4px;">${esc(cur.precip_1h ?? "—")} mm/h${cur.temp_c != null ? ` · ${esc(cur.temp_c)} °C` : ""}</div>
+              <div style="font-size:0.78rem;color:var(--text-muted,#64748b);">${esc(I18N.currentHour)} (${esc(formatHumanDate(cur.time))})</div>
+              <div style="font-weight:700;margin-top:4px;">${esc(formatRainPlain(cur.precip_1h, cur.precip_24h))}${cur.temp_c != null ? ` · ${esc(cur.temp_c)} °C` : ""}</div>
             </div>
             <div style="background:var(--panel-solid,#fff);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:10px 12px;">
               <div style="font-size:0.78rem;color:var(--text-muted,#64748b);">${esc(I18N.nextPeak)}</div>
-              <div style="font-weight:700;margin-top:4px;">${hi ? esc(hi.time + " (" + hi.precip_1h + " mm/h · 24h: " + hi.precip_24h + " mm)") : esc(I18N.nonePeak)}</div>
+              <div style="font-weight:700;margin-top:4px;">${hi ? esc(formatHumanDate(hi.time) + " : " + formatRainPlain(hi.precip_1h, hi.precip_24h)) : esc(I18N.nonePeak)}</div>
             </div>
             <div style="background:var(--panel-solid,#fff);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:10px 12px;">
               <div style="font-size:0.78rem;color:var(--text-muted,#64748b);">${esc(I18N.precip24h)}</div>
-              <div style="font-weight:700;margin-top:4px;">${esc(cur.precip_24h ?? "—")} mm / ${esc(cur.precip_3d ?? "—")} mm</div>
+              <div style="font-weight:700;margin-top:4px;">${esc(cur.precip_24h ?? "—")} mm (24 h) · ${esc(cur.precip_3d ?? "—")} mm (3 jours)</div>
             </div>
           </div>
           ${data.intervention_window_note ? `<p style="margin:0;font-size:0.86rem;color:var(--text-muted,#475569);">${esc(data.intervention_window_note)}</p>` : ""}
@@ -353,7 +399,7 @@
       }).join(" · ");
       items.push(`
         <div style="border:1px solid ${c.border};border-left:5px solid ${c.border};background:${c.bg};border-radius:10px;padding:14px 16px;">
-          <div style="font-weight:700;color:${c.text};margin-bottom:6px;">${esc(targetLabel)} : ${esc(latest.target_local)} — ${lvlHtml}</div>
+          <div style="font-weight:700;color:${c.text};margin-bottom:6px;">${esc(targetLabel)} : ${esc(formatHumanDate(latest.target_local))} — ${lvlHtml}</div>
           <div style="font-size:0.9rem;line-height:1.55;margin-bottom:6px;"><strong>${esc(plainSummary)}</strong>${latest.cehq_046502_m ? ` · ${esc(I18N.cehqLabel)} : <strong>${esc(latest.cehq_046502_m)} m</strong>` : ""}</div>
           <details style="font-size:0.8rem;color:var(--text-muted,#475569);margin-top:4px;">
             <summary style="cursor:pointer;font-weight:600;">${esc(I18N.detailsTech)}</summary>
