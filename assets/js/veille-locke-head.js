@@ -367,7 +367,7 @@
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px;">
             <div style="background:var(--panel-solid,#fff);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:10px 12px;">
-              <div style="font-size:0.78rem;color:var(--text-muted,#64748b);">${esc(I18N.currentHour)} (${esc(formatHumanDate(cur.time))})</div>
+              <div style="font-size:0.78rem;color:var(--text-muted,#64748b);">${esc(I18N.currentHour)}${isAlert && cur.time ? ` (${esc(formatHumanDate(cur.time))})` : ""}</div>
               <div style="font-weight:700;margin-top:4px;">${esc(formatRainPlain(cur.precip_1h, cur.precip_24h))}${cur.temp_c != null ? ` · ${esc(cur.temp_c)} °C` : ""}</div>
             </div>
             <div style="background:var(--panel-solid,#fff);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:10px 12px;">
