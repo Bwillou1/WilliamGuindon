@@ -293,25 +293,25 @@
     const yellows = events.filter(function (e) { return e.color === "yellow"; }).length;
 
     const labels = LANG === "en" ? {
-      title: "Observed Field Reliability Rate (Calibration in Progress)",
-      rate: "100% (1 / 1 verified episode)",
-      note: "14–15 Dec. 2026 episode: Red alert issued 48h ahead, followed by +58.4 cm CEHQ 046502 rise and spill observed Dec. 15 (exploratory sample, 0 false positives documented so far).",
+      title: "Field Logistics Tracking (Runoff Conditions)",
+      rate: "1 field episode monitored since launch",
+      note: "Dec. 14–15, 2026 log: critical runoff conditions flagged 48h ahead before 19.8 mm rain and +58.4 cm CEHQ 046502 rise. Citizen logistics aid only (rain & soil saturation radar, not an industrial discharge detector); on-site photos, videos, and samples remain the only evidence.",
       counts: `${reds} Red bulletins · ${yellows} Yellow bulletins archived`,
       fAll: `All (${events.length})`,
       fRed: svgDot("#ef4444") + `Red only (${reds})`,
       fYellow: svgDot("#f59e0b") + `Yellow only (${yellows})`
     } : LANG === "es" ? {
-      title: "Tasa de fiabilidad observada en terreno (calibración en curso)",
-      rate: "100 % (1 / 1 episodio verificado)",
-      note: "Episodio del 14–15 dic. 2026: alerta roja emitida 48 h antes, seguida de subida CEHQ +58,4 cm y derrame constatado el 15 dic. (muestra exploratoria, 0 falsos positivos documentados hasta hoy).",
+      title: "Seguimiento logístico en terreno (condiciones de escorrentía)",
+      rate: "1 episodio monitoreado en terreno desde el lanzamiento",
+      note: "Registro del 14–15 dic. 2026: condiciones críticas de escorrentía señaladas 48 h antes de la lluvia (19,8 mm) y la subida CEHQ +58,4 cm. Ayuda logística ciudadana (radar de lluvia y saturación del suelo, no un detector de vertidos industriales); solo las fotos, videos y muestreos en terreno constituyen prueba.",
       counts: `${reds} boletines Rojos · ${yellows} boletines Amarillos archivados`,
       fAll: `Todos (${events.length})`,
       fRed: svgDot("#ef4444") + `Solo Rojo (${reds})`,
       fYellow: svgDot("#f59e0b") + `Solo Amarillo (${yellows})`
     } : {
-      title: "Taux de fiabilité observé sur le terrain (calibrage en cours)",
-      rate: "100 % (1 / 1 épisode suivi vérifié)",
-      note: "Épisode du 14–15 déc. 2026 : alerte rouge émise 48 h avant, suivie d'une hausse CEHQ +58,4 cm et d'un déversement constaté le 15 déc. (échantillon exploratoire, 0 faux positif documenté à ce jour).",
+      title: "Suivi logistique sur le terrain (conditions de ruissellement)",
+      rate: "1 épisode suivi sur le terrain depuis la mise en ligne",
+      note: "Repère du 14–15 déc. 2026 : conditions critiques de ruissellement signalées 48 h avant la pluie (19,8 mm) et la hausse CEHQ +58,4 cm. Aide logistique citoyenne uniquement (radar de pluie et saturation des sols, non un détecteur de rejets industriels) ; seules les photos, vidéos et relevés sur place font foi.",
       counts: `${reds} bulletins Rouge · ${yellows} bulletins Jaune archivés`,
       fAll: `Toutes (${events.length})`,
       fRed: svgDot("#ef4444") + `Rouge seulement (${reds})`,
