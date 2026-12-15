@@ -22,10 +22,13 @@
     fr: {
       levelLabels: {
         AUCUNE: svgDot("#10b981") + "Normal — Rien de particulier",
+        PAS_DE_SIGNAL_SELON_HEURISTIQUE: svgDot("#10b981") + "Normal — Rien de particulier",
+        VERT: svgDot("#10b981") + "Normal — Rien de particulier",
         JAUNE: svgDot("#f59e0b") + "À surveiller — Pluie ou dégel en vue",
         SURVEILLANCE_METEO: svgDot("#f59e0b") + "À surveiller — Pluie ou dégel en vue",
         ROUGE: svgDot("#ef4444") + "Alerte élevée — Risque fort de ruissellement",
-        SURVEILLANCE_RENFORCEE: svgDot("#ef4444") + "Alerte élevée — Risque fort de ruissellement"
+        SURVEILLANCE_RENFORCEE: svgDot("#ef4444") + "Alerte élevée — Risque fort de ruissellement",
+        SURVEILLANCE_OBSERVATION_SOL: svgDot("#ef4444") + "Alerte élevée — Forte pluie observée au sol"
       },
       transitionLabels: {
         NOUVELLE_ALERTE: "Nouvelle alerte",
@@ -71,10 +74,13 @@
     en: {
       levelLabels: {
         AUCUNE: svgDot("#10b981") + "Normal — Nothing unusual",
+        PAS_DE_SIGNAL_SELON_HEURISTIQUE: svgDot("#10b981") + "Normal — Nothing unusual",
+        VERT: svgDot("#10b981") + "Normal — Nothing unusual",
         JAUNE: svgDot("#f59e0b") + "Watch — Rain or thaw ahead",
         SURVEILLANCE_METEO: svgDot("#f59e0b") + "Watch — Rain or thaw ahead",
         ROUGE: svgDot("#ef4444") + "High Watch — Strong runoff conditions",
-        SURVEILLANCE_RENFORCEE: svgDot("#ef4444") + "High Watch — Strong runoff conditions"
+        SURVEILLANCE_RENFORCEE: svgDot("#ef4444") + "High Watch — Strong runoff conditions",
+        SURVEILLANCE_OBSERVATION_SOL: svgDot("#ef4444") + "High Watch — Heavy rain observed on ground"
       },
       transitionLabels: {
         NOUVELLE_ALERTE: "New alert",
@@ -120,10 +126,13 @@
     es: {
       levelLabels: {
         AUCUNE: svgDot("#10b981") + "Normal — Sin novedad",
+        PAS_DE_SIGNAL_SELON_HEURISTIQUE: svgDot("#10b981") + "Normal — Sin novedad",
+        VERT: svgDot("#10b981") + "Normal — Sin novedad",
         JAUNE: svgDot("#f59e0b") + "En vigilancia — Lluvia o deshielo previsto",
         SURVEILLANCE_METEO: svgDot("#f59e0b") + "En vigilancia — Lluvia o deshielo previsto",
         ROUGE: svgDot("#ef4444") + "Alerta alta — Fuerte riesgo de escorrentía",
-        SURVEILLANCE_RENFORCEE: svgDot("#ef4444") + "Alerta alta — Fuerte riesgo de escorrentía"
+        SURVEILLANCE_RENFORCEE: svgDot("#ef4444") + "Alerta alta — Fuerte riesgo de escorrentía",
+        SURVEILLANCE_OBSERVATION_SOL: svgDot("#ef4444") + "Alerta alta — Lluvia fuerte observada en tierra"
       },
       transitionLabels: {
         NOUVELLE_ALERTE: "Nueva alerta",
@@ -318,6 +327,8 @@
               <a href="tel:+18662832333" class="btn btn-outline-sm">${svgPhone}ECCC Federal Enforcement (NEEC): 1-866-283-2333</a>
               <a href="tel:+18666945454" class="btn btn-outline-sm">${svgPhone}Urgence Environnement Québec: 1-866-694-5454</a>
               ${calBtn}
+              <a href="https://maps.app.goo.gl/QUF6V1xip1pECQhv7" target="_blank" rel="noopener" class="btn btn-outline-sm">Google Maps (45°40'43.1"N 73°51'48.0"W)</a>
+              <a href="https://ul.waze.com/ul?ll=45.67863900%2C-73.86333300&amp;navigate=yes" target="_blank" rel="noopener" class="btn btn-outline-sm">Waze</a>
             </div>
             <div style="margin-top:5px;font-size:0.78rem;color:var(--text-muted,#475569);">Observe from public roads only; never approach ditches or water.</div>
           </div>
@@ -328,6 +339,8 @@
               <a href="tel:+18662832333" class="btn btn-outline-sm">${svgPhone}Agentes federales ECCC (CNUE): 1-866-283-2333</a>
               <a href="tel:+18666945454" class="btn btn-outline-sm">${svgPhone}Urgence Environnement Québec: 1-866-694-5454</a>
               ${calBtn}
+              <a href="https://maps.app.goo.gl/QUF6V1xip1pECQhv7" target="_blank" rel="noopener" class="btn btn-outline-sm">Google Maps (45°40'43.1"N 73°51'48.0"W)</a>
+              <a href="https://ul.waze.com/ul?ll=45.67863900%2C-73.86333300&amp;navigate=yes" target="_blank" rel="noopener" class="btn btn-outline-sm">Waze</a>
             </div>
             <div style="margin-top:5px;font-size:0.78rem;color:var(--text-muted,#475569);">Observe solo desde la vía pública; nunca se acerque a zanjas o agua.</div>
           </div>
@@ -338,6 +351,8 @@
               <a href="tel:+18662832333" class="btn btn-outline-sm">${svgPhone}Agents fédéraux ECCC (CNUE) : 1 866 283-2333</a>
               <a href="tel:+18666945454" class="btn btn-outline-sm">${svgPhone}Urgence Environnement Québec : 1 866 694-5454</a>
               ${calBtn}
+              <a href="https://maps.app.goo.gl/QUF6V1xip1pECQhv7" target="_blank" rel="noopener" class="btn btn-outline-sm">Google Maps (45°40'43.1"N 73°51'48.0"W)</a>
+              <a href="https://ul.waze.com/ul?ll=45.67863900%2C-73.86333300&amp;navigate=yes" target="_blank" rel="noopener" class="btn btn-outline-sm">Waze</a>
             </div>
             <div style="margin-top:5px;font-size:0.78rem;color:var(--text-muted,#475569);">Observez uniquement depuis la voie publique ; ne vous approchez jamais des fossés ni des eaux.</div>
           </div>
