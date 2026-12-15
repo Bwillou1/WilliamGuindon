@@ -218,6 +218,110 @@
     el.innerHTML = items.join("") || "—";
   }
 
+  let ALL_EVENTS = [];
+  let ACTIVE_FILTER = "all";
+
+  function renderReliability(data) {
+    const box = document.getElementById("lockehead-reliability-box");
+    if (!box) return;
+    const events = (data && data.events) || [];
+    const reds = events.filter(function (e) { return e.color === "red"; }).length;
+    const yellows = events.filter(function (e) { return e.color === "yellow"; }).length;
+
+    const labels = LANG === "en" ? {
+      title: "Observed Field Reliability Rate (Calibration in Progress)",
+      rate: "100% (1 / 1 verified episode)",
+      note: "14–15 Dec. 2026 episode: Red alert issued 48h ahead → +58.4 cm CEHQ 046502 rise and spill observed Dec. 15 (exploratory sample, 0 false positives documented so far).",
+      counts: `${reds} Red bulletins · ${yellows} Yellow bulletins archived`,
+      fAll: `All (${events.length})`,
+      fRed: `🔴 Red only (${reds})`,
+      fYellow: `🟡 Yellow only (${yellows})`
+    } : LANG === "es" ? {
+      title: "Tasa de fiabilidad observada en terreno (calibración en curso)",
+      rate: "100 % (1 / 1 episodio verificado)",
+      note: "Episodio del 14–15 dic. 2026: alerta roja emitida 48 h antes → subida CEHQ +58,4 cm y derrame constatado el 15 dic. (muestra exploratoria, 0 falsos positivos documentados hasta hoy).",
+      counts: `${reds} boletines Rojos · ${yellows} boletines Amarillos archivados`,
+      fAll: `Todos (${events.length})`,
+      fRed: `🔴 Solo Rojo (${reds})`,
+      fYellow: `🟡 Solo Amarillo (${yellows})`
+    } : {
+      title: "Taux de fiabilité observé sur le terrain (calibrage en cours)",
+      rate: "100 % (1 / 1 épisode suivi vérifié)",
+      note: "Épisode du 14–15 déc. 2026 : alerte rouge émise 48 h avant → hausse CEHQ +58,4 cm et déversement constaté le 15 déc. (échantillon exploratoire, 0 faux positif documenté à ce jour).",
+      counts: `${reds} bulletins Rouge · ${yellows} bulletins Jaune archivés`,
+      fAll: `Toutes (${events.length})`,
+      fRed: `🔴 Rouge seulement (${reds})`,
+      fYellow: `🟡 Jaune seulement (${yellows})`
+    };
+
+    box.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-left:5px solid #10b981;border-radius:10px;background:rgba(16,185,129,0.07);margin-bottom:12px;">
+        <div>
+          <div style="font-size:0.82rem;color:var(--text-muted,#475569);font-weight:700;">${esc(labels.title)}</div>
+          <div style="font-size:1.15rem;font-weight:800;color:#047857;margin:2px 0;">${esc(labels.rate)}</div>
+          <div style="font-size:0.83rem;color:var(--text-muted,#475569);line-height:1.5;">${esc(labels.note)}</div>
+          <div style="font-size:0.82rem;font-weight:600;margin-top:4px;">${esc(labels.counts)}</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="btn btn-outline-sm" data-lh-filter="all">${esc(labels.fAll)}</button>
+          <button type="button" class="btn btn-outline-sm" data-lh-filter="red">${esc(labels.fRed)}</button>
+          <button type="button" class="btn btn-outline-sm" data-lh-filter="yellow">${esc(labels.fYellow)}</button>
+        </div>
+      </div>
+    `;
+
+    box.querySelectorAll("[data-lh-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        ACTIVE_FILTER = btn.getAttribute("data-lh-filter") || "all";
+        renderHistoryRows();
+      });
+    });
+  }
+
+  function renderHistoryRows() {
+    const tbody = document.getElementById("lockehead-history-body");
+    if (!tbody) return;
+    const events = ALL_EVENTS.filter(function (ev) {
+      if (ACTIVE_FILTER === "red") return ev.color === "red";
+      if (ACTIVE_FILTER === "yellow") return ev.color === "yellow";
+      return true;
+    }).slice().reverse();
+
+    tbody.innerHTML = events.map(function (ev) {
+      const c = badgeColor(ev.level);
+      const lvlName = (I18N.levelLabels && I18N.levelLabels[ev.level]) || ev.level;
+      const transName = (I18N.transitionLabels && I18N.transitionLabels[ev.transition]) || ev.transition;
+      const m = ev.models || {};
+      const keys = Object.keys(m);
+      const redCount = keys.filter(function (k) { return String(m[k].vote || "").includes("ROUGE"); }).length;
+      const yellowCount = keys.filter(function (k) { return String(m[k].vote || "").includes("JAUNE"); }).length;
+      const plainConsensus = I18N.consensusFmt ? I18N.consensusFmt(redCount, yellowCount, keys.length) : "";
+      const modelSummary = keys.map(function (k) {
+        const item = m[k];
+        return `${esc(k)}: ${esc(item.vote)} (24h=${esc(item.h24)}mm, 72h=${esc(item.h72)}mm)`;
+      }).join("<br>");
+      return `
+        <tr style="border-bottom:1px solid var(--border,#e2e8f0);">
+          <td style="padding:10px;white-space:nowrap;font-size:0.84rem;">${esc(ev.generated_local)}</td>
+          <td style="padding:10px;white-space:nowrap;font-size:0.84rem;"><strong>${esc(ev.target_local)}</strong></td>
+          <td style="padding:10px;font-size:0.84rem;">
+            <span style="display:inline-block;padding:3px 8px;border-radius:6px;background:${c.bg};border:1px solid ${c.border};color:${c.text};font-weight:700;">${esc(lvlName)}</span>
+            <div style="font-size:0.78rem;margin-top:4px;color:var(--text-muted,#475569);">${esc(transName)}</div>
+          </td>
+          <td style="padding:10px;white-space:nowrap;font-size:0.84rem;">${esc(ev.precip_1h_median_mm)} mm/h<br><small style="color:var(--text-muted,#64748b);">${esc(ev.temp_air_c)} °C</small></td>
+          <td style="padding:10px;font-size:0.82rem;line-height:1.45;">
+            <strong>${esc(plainConsensus)}</strong>
+            <details style="margin-top:4px;font-size:0.76rem;color:var(--text-muted,#64748b);">
+              <summary style="cursor:pointer;">${esc(I18N.detailsTech)}</summary>
+              <div style="margin-top:4px;">${modelSummary}</div>
+            </details>
+          </td>
+          <td style="padding:10px;white-space:nowrap;font-size:0.84rem;">${ev.cehq_046502_m ? `<strong>${esc(ev.cehq_046502_m)} m</strong>` : "n/d"}${ev.cehq_delta_3h_m != null ? `<br><small>${ev.cehq_delta_3h_m >= 0 ? "+" : ""}${esc(ev.cehq_delta_3h_m)} m (3 h)</small>` : ""}</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
   async function renderHistory() {
     const tbody = document.getElementById("lockehead-history-body");
     if (!tbody) return;
@@ -229,41 +333,10 @@
       if (!histRes.ok) throw new Error("HTTP " + histRes.status);
       const data = await histRes.json();
       const liveData = liveRes && liveRes.ok ? await liveRes.json() : null;
+      ALL_EVENTS = data.events || [];
       renderForecastFuture(data, liveData);
-      const events = (data.events || []).slice().reverse();
-      tbody.innerHTML = events.map(function (ev) {
-        const c = badgeColor(ev.level);
-        const lvlName = (I18N.levelLabels && I18N.levelLabels[ev.level]) || ev.level;
-        const transName = (I18N.transitionLabels && I18N.transitionLabels[ev.transition]) || ev.transition;
-        const m = ev.models || {};
-        const keys = Object.keys(m);
-        const redCount = keys.filter(function (k) { return String(m[k].vote || "").includes("ROUGE"); }).length;
-        const yellowCount = keys.filter(function (k) { return String(m[k].vote || "").includes("JAUNE"); }).length;
-        const plainConsensus = I18N.consensusFmt ? I18N.consensusFmt(redCount, yellowCount, keys.length) : "";
-        const modelSummary = keys.map(function (k) {
-          const item = m[k];
-          return `${esc(k)}: ${esc(item.vote)} (24h=${esc(item.h24)}mm, 72h=${esc(item.h72)}mm)`;
-        }).join("<br>");
-        return `
-          <tr style="border-bottom:1px solid var(--border,#e2e8f0);">
-            <td style="padding:10px;white-space:nowrap;font-size:0.84rem;">${esc(ev.generated_local)}</td>
-            <td style="padding:10px;white-space:nowrap;font-size:0.84rem;"><strong>${esc(ev.target_local)}</strong></td>
-            <td style="padding:10px;font-size:0.84rem;">
-              <span style="display:inline-block;padding:3px 8px;border-radius:6px;background:${c.bg};border:1px solid ${c.border};color:${c.text};font-weight:700;">${esc(lvlName)}</span>
-              <div style="font-size:0.78rem;margin-top:4px;color:var(--text-muted,#475569);">${esc(transName)}</div>
-            </td>
-            <td style="padding:10px;white-space:nowrap;font-size:0.84rem;">${esc(ev.precip_1h_median_mm)} mm/h<br><small style="color:var(--text-muted,#64748b);">${esc(ev.temp_air_c)} °C</small></td>
-            <td style="padding:10px;font-size:0.82rem;line-height:1.45;">
-              <strong>${esc(plainConsensus)}</strong>
-              <details style="margin-top:4px;font-size:0.76rem;color:var(--text-muted,#64748b);">
-                <summary style="cursor:pointer;">${esc(I18N.detailsTech)}</summary>
-                <div style="margin-top:4px;">${modelSummary}</div>
-              </details>
-            </td>
-            <td style="padding:10px;white-space:nowrap;font-size:0.84rem;">${ev.cehq_046502_m ? `<strong>${esc(ev.cehq_046502_m)} m</strong>` : "n/d"}${ev.cehq_delta_3h_m != null ? `<br><small>${ev.cehq_delta_3h_m >= 0 ? "+" : ""}${esc(ev.cehq_delta_3h_m)} m (3 h)</small>` : ""}</td>
-          </tr>
-        `;
-      }).join("");
+      renderReliability(data);
+      renderHistoryRows();
     } catch (err) {
       tbody.innerHTML = `<tr><td colspan="6" style="padding:12px;">Erreur de chargement : ${esc(err.message)}</td></tr>`;
     }

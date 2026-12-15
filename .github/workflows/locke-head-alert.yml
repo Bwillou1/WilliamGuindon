@@ -62,7 +62,7 @@ jobs:
         run: |
           git config --global user.name "Sentinel Bot"
           git config --global user.email "sentinel-bot@williamguindon.me"
-          git add data/locke-head-alert.json
+          git add data/locke-head-alert.json data/locke-head-history.json veille-locke-head.xml
           if ! git diff --quiet || ! git diff --staged --quiet; then
             git commit -m "chore(alert): mise à jour veille Locke Head [skip ci]"
             git push

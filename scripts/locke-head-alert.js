@@ -19,6 +19,8 @@ const LAT = 45.6786;
 const LON = -73.8634;
 const TIMEZONE = 'America/Toronto';
 const STATE_FILE = path.join(__dirname, '..', 'data', 'locke-head-alert.json');
+const HISTORY_FILE = path.join(__dirname, '..', 'data', 'locke-head-history.json');
+const RSS_FILE = path.join(__dirname, '..', 'veille-locke-head.xml');
 
 const OPEN_METEO_URL =
   `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}` +
@@ -204,6 +206,101 @@ async function main() {
 
   fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true });
   fs.writeFileSync(STATE_FILE, JSON.stringify(output, null, 2) + '\n', 'utf8');
+
+  if (isNewAlert && highestAlert) {
+    try {
+      const history = fs.existsSync(HISTORY_FILE)
+        ? JSON.parse(fs.readFileSync(HISTORY_FILE, 'utf8'))
+        : { schema_version: '1.0', events: [] };
+      if (!Array.isArray(history.events)) history.events = [];
+
+      const prevEv = history.events[history.events.length - 1];
+      let transition = 'NOUVELLE_ALERTE';
+      if (prevEv) {
+        if (highestAlert.level === 'ROUGE' && prevEv.color !== 'red') transition = 'HAUSSE_ROUGE';
+        else if (highestAlert.level === 'ROUGE') transition = 'MAINTIEN_ROUGE';
+        else if (highestAlert.level === 'JAUNE' && prevEv.color === 'red') transition = 'BAISSE_ROUGE_VERS_JAUNE';
+        else transition = 'MAINTIEN';
+      }
+
+      const newEvent = {
+        generated_utc: output.updated_at,
+        generated_local: `${current.time.replace('T', ' ')} HNE`,
+        target_local: `${highestAlert.time.replace('T', ' ')} HNE`,
+        level: highestAlert.level === 'ROUGE' ? 'SURVEILLANCE_RENFORCEE' : 'SURVEILLANCE_METEO',
+        color: highestAlert.level === 'ROUGE' ? 'red' : 'yellow',
+        transition,
+        summary: highestAlert.reason,
+        precip_1h_median_mm: highestAlert.precip_1h,
+        precip_1h_range_mm: [highestAlert.precip_1h, highestAlert.precip_1h],
+        temp_air_c: highestAlert.temp_c,
+        temp_soil_c: null,
+        rh_pct: highestAlert.rh_pct,
+        cehq_046502_m: null,
+        eccc_02oa003_m3s: null,
+        models: {
+          open_meteo_consensus: {
+            vote: highestAlert.level === 'ROUGE' ? 'ROUGE_EXPLORATOIRE' : 'JAUNE_EXPLORATOIRE',
+            h1: highestAlert.precip_1h,
+            h24: highestAlert.precip_24h,
+            h72: highestAlert.precip_3d
+          }
+        }
+      };
+
+      const dup = history.events.some(
+        (e) => e.target_local === newEvent.target_local && e.level === newEvent.level
+      );
+      if (!dup) {
+        history.events.push(newEvent);
+        fs.writeFileSync(HISTORY_FILE, JSON.stringify(history, null, 2) + '\n', 'utf8');
+
+        // Régénérer le flux RSS dédié veille-locke-head.xml
+        const escXml = (s) =>
+          String(s ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+        const rssItems = history.events
+          .slice()
+          .reverse()
+          .map((ev) => {
+            const title = `[${ev.level}] ${ev.transition} — Cible ${ev.target_local} (CEHQ ${ev.cehq_046502_m || 'n/d'} m)`;
+            const desc = `${ev.summary} | Précip 1h: ${ev.precip_1h_median_mm} mm/h | Temp air: ${ev.temp_air_c} °C | Généré: ${ev.generated_local}.`;
+            const pub = new Date(ev.generated_utc).toUTCString();
+            const guid = `https://williamguindon.me/veille-locke-head.html#${ev.generated_utc}`;
+            return [
+              '    <item>',
+              `      <title>${escXml(title)}</title>`,
+              '      <link>https://williamguindon.me/veille-locke-head.html</link>',
+              `      <guid isPermaLink="false">${escXml(guid)}</guid>`,
+              `      <pubDate>${pub}</pubDate>`,
+              `      <description>${escXml(desc)}</description>`,
+              '    </item>'
+            ].join('\n');
+          })
+          .join('\n');
+        const rssXml = [
+          '<?xml version="1.0" encoding="UTF-8"?>',
+          '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+          '  <channel>',
+          '    <title>Veille hydro-météorologique Locke Head — William Guindon</title>',
+          '    <link>https://williamguindon.me/veille-locke-head.html</link>',
+          '    <atom:link href="https://williamguindon.me/veille-locke-head.xml" rel="self" type="application/rss+xml"/>',
+          '    <description>Flux RSS dédié aux alertes hydro-météorologiques exploratoires du secteur Ruisseau Locke Head / boul. Céloron (Blainville). Indicateur d\'aide à l\'observation terrain — ne prouve pas un rejet.</description>',
+          '    <language>fr-ca</language>',
+          `    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>`,
+          rssItems,
+          '  </channel>',
+          '</rss>',
+          ''
+        ].join('\n');
+        fs.writeFileSync(RSS_FILE, rssXml, 'utf8');
+      }
+    } catch (histErr) {
+      console.warn('Avertissement mise à jour locke-head-history.json:', histErr.message);
+    }
+  }
 
   if (isNewAlert) {
     await sendWebhookIfConfigured(output);
