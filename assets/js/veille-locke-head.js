@@ -214,6 +214,39 @@
       const c = badgeColor(lvl);
       const labelHtml = (I18N.levelLabels && I18N.levelLabels[lvl]) || esc(lvl);
 
+      const isAlert = levelToScore(lvl) >= 1;
+      const svgPhone = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:5px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+      const enforcementBox = isAlert ? (
+        LANG === "en" ? `
+          <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--panel-solid,#fff);border:1px solid ${c.border};font-size:0.84rem;line-height:1.5;">
+            <strong>Federal Enforcement &amp; Environmental Emergency Numbers:</strong>
+            <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;">
+              <a href="tel:+18662832333" class="btn btn-outline-sm">${svgPhone}ECCC Federal Enforcement (NEEC): 1-866-283-2333</a>
+              <a href="tel:+18666945454" class="btn btn-outline-sm">${svgPhone}Urgence Environnement Québec: 1-866-694-5454</a>
+            </div>
+            <div style="margin-top:5px;font-size:0.78rem;color:var(--text-muted,#475569);">Observe from public roads only; never approach ditches or water.</div>
+          </div>
+        ` : LANG === "es" ? `
+          <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--panel-solid,#fff);border:1px solid ${c.border};font-size:0.84rem;line-height:1.5;">
+            <strong>Teléfonos federales de aplicación de la ley y emergencia ambiental:</strong>
+            <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;">
+              <a href="tel:+18662832333" class="btn btn-outline-sm">${svgPhone}Agentes federales ECCC (CNUE): 1-866-283-2333</a>
+              <a href="tel:+18666945454" class="btn btn-outline-sm">${svgPhone}Urgence Environnement Québec: 1-866-694-5454</a>
+            </div>
+            <div style="margin-top:5px;font-size:0.78rem;color:var(--text-muted,#475569);">Observe solo desde la vía pública; nunca se acerque a zanjas o agua.</div>
+          </div>
+        ` : `
+          <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--panel-solid,#fff);border:1px solid ${c.border};font-size:0.84rem;line-height:1.5;">
+            <strong>Numéros fédéraux des agents d'application de la loi (en cas d'écoulement suspect observé) :</strong>
+            <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;">
+              <a href="tel:+18662832333" class="btn btn-outline-sm">${svgPhone}Agents fédéraux ECCC (CNUE) : 1 866 283-2333</a>
+              <a href="tel:+18666945454" class="btn btn-outline-sm">${svgPhone}Urgence Environnement Québec : 1 866 694-5454</a>
+            </div>
+            <div style="margin-top:5px;font-size:0.78rem;color:var(--text-muted,#475569);">Observez uniquement depuis la voie publique ; ne vous approchez jamais des fossés ni des eaux.</div>
+          </div>
+        `
+      ) : "";
+
       box.innerHTML = `
         <div style="border:1px solid ${c.border};border-left:5px solid ${c.border};background:${c.bg};border-radius:12px;padding:18px 20px;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
@@ -235,6 +268,7 @@
             </div>
           </div>
           ${data.intervention_window_note ? `<p style="margin:0;font-size:0.86rem;color:var(--text-muted,#475569);">${esc(data.intervention_window_note)}</p>` : ""}
+          ${enforcementBox}
         </div>
       `;
 
