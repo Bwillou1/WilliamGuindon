@@ -14,10 +14,19 @@
       --text: #f8fafc;
       --text-muted: #cbd5e1;
     }
-    html[data-theme="dark"] details, html.dark details,
-    html[data-theme="dark"] .btn-outline-sm, html.dark .btn-outline-sm {
+    html[data-theme="dark"] details, html.dark details {
       color: #f8fafc;
       border-color: #475569;
+    }
+    html[data-theme="dark"] .btn-outline-sm, html.dark .btn-outline-sm {
+      background: #1e293b !important;
+      color: #f8fafc !important;
+      border: 1px solid #475569 !important;
+      box-shadow: none !important;
+    }
+    html[data-theme="dark"] .btn-outline-sm:hover, html.dark .btn-outline-sm:hover {
+      background: #334155 !important;
+      border-color: #64748b !important;
     }
   </style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
