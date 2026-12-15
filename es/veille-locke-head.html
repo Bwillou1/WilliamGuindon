@@ -26,7 +26,7 @@
       <p style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #0f766e; margin: 0 0 6px;">Sector Arroyo Locke Head · Blainville</p>
       <h1 style="margin: 0 0 8px; font-size: clamp(1.45rem, 3.2vw, 2.2rem); line-height: 1.18;">Vigilancia hidrometeo — Locke Head</h1>
       <p style="margin: 0; color: var(--text-muted, #475569); font-size: 0.94rem; line-height: 1.5;">
-        Radar ciudadano de <strong>condiciones de escorrentía</strong> (lluvia, deshielo y saturación del suelo). Avisa hasta 48 h antes <em>cuándo</em> verificar desde la vía pública. Acceso libre para todos (ciudadanía, autoridades y operador).
+        Radar ciudadano de <strong>condiciones de escorrentía</strong> (lluvia, deshielo y saturación del suelo). Vigila hasta <strong>7 días (168 h) antes</strong> <em>cuándo</em> verificar desde la vía pública. Acceso libre para todos (ciudadanía, autoridades y operador).
       </p>
       <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
         <a href="/es/deversements.html" class="btn btn-outline-sm">← Derrames</a>
@@ -36,7 +36,7 @@
     </header>
 
     <section style="margin-bottom: 22px;">
-      <h2 style="font-size: 1.18rem; margin: 0 0 10px;">1. Estado actual y pronósticos (24–72 h)</h2>
+      <h2 style="font-size: 1.18rem; margin: 0 0 10px;">1. Estado actual y pronósticos (hasta 7 días)</h2>
       <div id="lockehead-live-status">Cargando <code>/data/locke-head-alert.json</code>…</div>
       <div id="lockehead-future-box" style="margin-top: 12px;"></div>
       <div id="lockehead-embed-legal" style="margin-top: 12px; padding: 10px 12px; border: 1px solid rgba(217,119,6,0.45); border-left: 4px solid #d97706; border-radius: 8px; background: rgba(245,158,11,0.08); font-size: 0.78rem; line-height: 1.5;">
@@ -129,6 +129,7 @@
           </tbody>
         </table>
       </div>
+      <div id="lockehead-pagination" style="margin-top: 12px;"></div>
     </section>
 
     <section data-hide-on-embed="true" style="margin-bottom: 24px;">

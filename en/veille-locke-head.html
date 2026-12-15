@@ -26,7 +26,7 @@
       <p style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #0f766e; margin: 0 0 6px;">Locke Head Creek Sector · Blainville</p>
       <h1 style="margin: 0 0 8px; font-size: clamp(1.45rem, 3.2vw, 2.2rem); line-height: 1.18;">Hydro-Meteo Watch — Locke Head</h1>
       <p style="margin: 0; color: var(--text-muted, #475569); font-size: 0.94rem; line-height: 1.5;">
-        Citizen radar tracking <strong>runoff conditions</strong> (rain, snowmelt, soil saturation). Warns up to 48 hours ahead <em>when</em> to check conditions from public roads. Open access for all (citizens, authorities, operator).
+        Citizen radar tracking <strong>runoff conditions</strong> (rain, snowmelt, soil saturation). Monitors up to <strong>7 days (168h) ahead</strong> <em>when</em> to check conditions from public roads. Open access for all (citizens, authorities, operator).
       </p>
       <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
         <a href="/en/deversements.html" class="btn btn-outline-sm">← Spills Log</a>
@@ -36,7 +36,7 @@
     </header>
 
     <section style="margin-bottom: 22px;">
-      <h2 style="font-size: 1.18rem; margin: 0 0 10px;">1. Current Status &amp; Outlook (24–72h)</h2>
+      <h2 style="font-size: 1.18rem; margin: 0 0 10px;">1. Current Status &amp; Outlook (up to 7 days)</h2>
       <div id="lockehead-live-status">Loading <code>/data/locke-head-alert.json</code>…</div>
       <div id="lockehead-future-box" style="margin-top: 12px;"></div>
       <div id="lockehead-embed-legal" style="margin-top: 12px; padding: 10px 12px; border: 1px solid rgba(217,119,6,0.45); border-left: 4px solid #d97706; border-radius: 8px; background: rgba(245,158,11,0.08); font-size: 0.78rem; line-height: 1.5;">
@@ -129,6 +129,7 @@
           </tbody>
         </table>
       </div>
+      <div id="lockehead-pagination" style="margin-top: 12px;"></div>
     </section>
 
     <section data-hide-on-embed="true" style="margin-bottom: 24px;">

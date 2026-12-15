@@ -247,6 +247,32 @@
   function renderForecastFuture(historyData, liveData) {
     const el = document.getElementById("lockehead-future-box");
     if (!el) return;
+
+    if (liveData) {
+      const liveCur = liveData.current_hour || {};
+      const liveHi = liveData.highest_alert || null;
+      const liveLvl = liveHi ? liveHi.level : (liveCur.level || "AUCUNE");
+      if (levelToScore(liveLvl) === 0) {
+        const calmTitle = LANG === "en"
+          ? "Weather Outlook (up to 7 days / 168h)"
+          : LANG === "es"
+            ? "Pronóstico meteorológico (hasta 7 días / 168 h)"
+            : "Horizon météorologique (jusqu'à 7 jours / 168 h)";
+        const calmMsg = LANG === "en"
+          ? "Normal (Green) — No critical runoff window forecast ahead."
+          : LANG === "es"
+            ? "Normal (Verde) — Ninguna franja crítica de escorrentía prevista."
+            : "Normal (Vert) — Aucun créneau critique de ruissellement prévu à venir.";
+        el.innerHTML = `
+          <div style="border:1px solid #10b981;border-left:5px solid #10b981;background:rgba(16,185,129,0.09);border-radius:10px;padding:12px 16px;">
+            <div style="font-weight:700;color:#047857;margin-bottom:4px;">${svgDot("#10b981")}${esc(calmTitle)}</div>
+            <div style="font-size:0.9rem;color:#065f46;">${esc(calmMsg)}</div>
+          </div>
+        `;
+        return;
+      }
+    }
+
     const latest = (historyData && historyData.events && historyData.events.length)
       ? historyData.events[historyData.events.length - 1]
       : null;
@@ -290,6 +316,9 @@
 
   let ALL_EVENTS = [];
   let ACTIVE_FILTER = "all";
+  const PAGE_SIZE = 25;
+  let CURRENT_PAGE = 1;
+  let SHOW_ALL_ROWS = false;
 
   function renderReliability(data) {
     const box = document.getElementById("lockehead-reliability-box");
@@ -345,6 +374,56 @@
     box.querySelectorAll("[data-lh-filter]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         ACTIVE_FILTER = btn.getAttribute("data-lh-filter") || "all";
+        CURRENT_PAGE = 1;
+        renderHistoryRows();
+      });
+    });
+  }
+
+  function renderPagination(totalItems, totalPages) {
+    const pag = document.getElementById("lockehead-pagination");
+    if (!pag) return;
+    if (totalItems === 0) {
+      pag.innerHTML = "";
+      return;
+    }
+    const labels = LANG === "en" ? {
+      prev: "← Previous",
+      next: "Next →",
+      info: SHOW_ALL_ROWS ? `Showing all ${totalItems} entries` : `Page ${CURRENT_PAGE} / ${totalPages} (${totalItems} entries · ${PAGE_SIZE}/page)`,
+      toggle: SHOW_ALL_ROWS ? `Show ${PAGE_SIZE}/page` : `Show all (${totalItems})`
+    } : LANG === "es" ? {
+      prev: "← Anterior",
+      next: "Siguiente →",
+      info: SHOW_ALL_ROWS ? `Mostrando todos los ${totalItems} registros` : `Página ${CURRENT_PAGE} / ${totalPages} (${totalItems} registros · ${PAGE_SIZE}/pág.)`,
+      toggle: SHOW_ALL_ROWS ? `Ver ${PAGE_SIZE}/pág.` : `Ver todos (${totalItems})`
+    } : {
+      prev: "← Précédent",
+      next: "Suivant →",
+      info: SHOW_ALL_ROWS ? `Affichage complet (${totalItems} entrées)` : `Page ${CURRENT_PAGE} / ${totalPages} (${totalItems} entrées · ${PAGE_SIZE}/page)`,
+      toggle: SHOW_ALL_ROWS ? `Revenir à ${PAGE_SIZE}/page` : `Tout afficher (${totalItems})`
+    };
+
+    pag.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:0.84rem;">
+        <span style="color:var(--text-muted,#475569);font-weight:600;">${esc(labels.info)}</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          ${!SHOW_ALL_ROWS && totalPages > 1 ? `<button type="button" class="btn btn-outline-sm" data-lh-page="prev" ${CURRENT_PAGE <= 1 ? "disabled" : ""}>${esc(labels.prev)}</button>` : ""}
+          ${!SHOW_ALL_ROWS && totalPages > 1 ? `<button type="button" class="btn btn-outline-sm" data-lh-page="next" ${CURRENT_PAGE >= totalPages ? "disabled" : ""}>${esc(labels.next)}</button>` : ""}
+          ${totalItems > PAGE_SIZE ? `<button type="button" class="btn btn-outline-sm" data-lh-page="toggle">${esc(labels.toggle)}</button>` : ""}
+        </div>
+      </div>
+    `;
+
+    pag.querySelectorAll("[data-lh-page]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const act = btn.getAttribute("data-lh-page");
+        if (act === "prev" && CURRENT_PAGE > 1) CURRENT_PAGE -= 1;
+        else if (act === "next" && CURRENT_PAGE < totalPages) CURRENT_PAGE += 1;
+        else if (act === "toggle") {
+          SHOW_ALL_ROWS = !SHOW_ALL_ROWS;
+          CURRENT_PAGE = 1;
+        }
         renderHistoryRows();
       });
     });
@@ -353,18 +432,25 @@
   function renderHistoryRows() {
     const tbody = document.getElementById("lockehead-history-body");
     if (!tbody) return;
-    const events = ALL_EVENTS.filter(function (ev) {
+    const filtered = ALL_EVENTS.filter(function (ev) {
       if (ACTIVE_FILTER === "red") return ev.color === "red";
       if (ACTIVE_FILTER === "yellow") return ev.color === "yellow";
       if (ACTIVE_FILTER === "green") return ev.color === "green" || levelToScore(ev.level || ev.color) === 0;
       return true;
     }).slice().reverse();
 
-    if (!events.length) {
+    if (!filtered.length) {
       const emptyMsg = LANG === "en" ? "No bulletins in this category yet." : LANG === "es" ? "Aún no hay boletines en esta categoría." : "Aucun bulletin dans cette catégorie pour le moment.";
       tbody.innerHTML = `<tr><td colspan="6" style="padding:14px;color:var(--text-muted,#64748b);font-size:0.86rem;">${esc(emptyMsg)}</td></tr>`;
+      renderPagination(0, 1);
       return;
     }
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    if (CURRENT_PAGE > totalPages) CURRENT_PAGE = totalPages;
+    const startIdx = SHOW_ALL_ROWS ? 0 : (CURRENT_PAGE - 1) * PAGE_SIZE;
+    const events = SHOW_ALL_ROWS ? filtered : filtered.slice(startIdx, startIdx + PAGE_SIZE);
+    renderPagination(filtered.length, totalPages);
 
     tbody.innerHTML = events.map(function (ev) {
       const c = badgeColor(ev.level);
