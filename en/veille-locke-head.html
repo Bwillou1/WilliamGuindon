@@ -22,85 +22,85 @@
   <div id="navbar-placeholder"></div>
 
   <main class="wrap" style="max-width: 1020px; margin: 36px auto 72px; padding: 0 20px;">
-    <header data-hide-on-embed="true" style="margin-bottom: 26px; border-bottom: 1px solid var(--border, #e2e8f0); padding-bottom: 18px;">
-      <p style="font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #0f766e; margin: 0 0 8px;">Methodological Transparency · Locke Head Creek Sector</p>
-      <h1 style="margin: 0 0 12px; font-size: clamp(1.7rem, 3.2vw, 2.35rem); line-height: 1.18;">Exploratory Hydro-Meteorological Watch — Locke Head</h1>
-      <p style="margin: 0; color: var(--text-muted, #475569); line-height: 1.6;">
-        Public citizen logistics aid (rainfall, snowmelt, and soil saturation radar) for Locke Head Creek / Céloron Blvd in Blainville (<code>45.6786, -73.8634</code>), combining 4 Open-Meteo models (GEM Seamless, GFS Seamless, ECMWF IFS, ICON Seamless) and public hydrometric gauges CEHQ <code>046502</code> and ECCC <code>02OA003</code>. <strong>Purpose:</strong> avoid unnecessary trips in dry weather and warn up to 48 hours ahead when weather meets critical runoff conditions. <strong>Open public access:</strong> this page and its RSS feed are freely accessible without restriction to citizens, government authorities (ECCC, MELCCFP, City of Blainville), and the facility operator (Stablex Canada Inc.) for transparency and preventive monitoring.
+    <header data-hide-on-embed="true" style="margin-bottom: 18px; border-bottom: 1px solid var(--border, #e2e8f0); padding-bottom: 14px;">
+      <p style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #0f766e; margin: 0 0 6px;">Locke Head Creek Sector · Blainville</p>
+      <h1 style="margin: 0 0 8px; font-size: clamp(1.45rem, 3.2vw, 2.2rem); line-height: 1.18;">Hydro-Meteo Watch — Locke Head</h1>
+      <p style="margin: 0; color: var(--text-muted, #475569); font-size: 0.94rem; line-height: 1.5;">
+        Citizen radar tracking <strong>runoff conditions</strong> (rain, snowmelt, soil saturation). Warns up to 48 hours ahead <em>when</em> to check conditions from public roads. Open access for all (citizens, authorities, operator).
       </p>
-      <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
-        <a href="/en/deversements.html" class="btn btn-outline-sm">← Spills &amp; Field Log</a>
-        <a href="/veille-locke-head.xml" class="btn btn-outline-sm">Dedicated RSS Feed (.xml)</a>
+      <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
+        <a href="/en/deversements.html" class="btn btn-outline-sm">← Spills Log</a>
+        <a href="/veille-locke-head.xml" class="btn btn-outline-sm">RSS Feed (.xml)</a>
         <a href="/data/locke-head-history.json.ots" download class="btn btn-outline-sm">Bitcoin Proof (.ots)</a>
       </div>
     </header>
 
-    <section data-hide-on-embed="true" role="note" aria-label="Methodological and non-defamation notice" style="background: rgba(245,158,11,0.10); border: 1px solid rgba(245,158,11,0.45); border-left: 5px solid #d97706; border-radius: 12px; padding: 18px 20px; margin-bottom: 28px;">
-      <strong style="display: block; margin-bottom: 6px; font-size: 1rem;">Legal Notice — Non-Defamation, Public Interest &amp; Strict Limits</strong>
-      <p style="margin: 0; line-height: 1.6;">
-        This watch is a <strong>runoff-conditions indicator (rainfall, snowmelt, and soil saturation)</strong> based exclusively on public data (Open-Meteo, CEHQ, ECCC), designed solely as a logistics aid to know <em>when</em> to check conditions from public roads. It is <strong>not an industrial discharge detector</strong>, <strong>does not constitute defamation or an accusation</strong> against Stablex Canada Inc. or any third party, and is <strong>not calibrated as a spill probability</strong> (a red alert only indicates critical weather conditions, whether or not any discharge is visible). Official evidence remains exclusively on-site photos, videos, and field samples (<a href="/en/politique-veille-hydro-meteo.html">read the full policy</a>).
-      </p>
-    </section>
-
-    <section style="margin-bottom: 32px;">
-      <h2 style="font-size: 1.25rem; margin: 0 0 12px;">1. Current Status &amp; Future Outlook (24–72h)</h2>
+    <section style="margin-bottom: 22px;">
+      <h2 style="font-size: 1.18rem; margin: 0 0 10px;">1. Current Status &amp; Outlook (24–72h)</h2>
       <div id="lockehead-live-status">Loading <code>/data/locke-head-alert.json</code>…</div>
-      <div id="lockehead-future-box" style="margin-top: 14px;"></div>
+      <div id="lockehead-future-box" style="margin-top: 12px;"></div>
       <div id="lockehead-embed-legal" style="margin-top: 12px; padding: 10px 12px; border: 1px solid rgba(217,119,6,0.45); border-left: 4px solid #d97706; border-radius: 8px; background: rgba(245,158,11,0.08); font-size: 0.78rem; line-height: 1.5;">
         <strong>Good Faith &amp; Non-Defamation (Mandatory):</strong> exploratory hydro-meteorological indicator based on public data (Open-Meteo, CEHQ, ECCC). Neither an accusation nor proof of discharge. Free tool &amp; proprietary algorithm by <a href="https://williamguindon.me/en/veille-locke-head.html" target="_blank" rel="noopener">William Guindon</a> (all rights reserved, no fork or unauthorized reuse) · <a href="https://williamguindon.me/en/politique-veille-hydro-meteo.html" target="_blank" rel="noopener">Full Policy</a>.
       </div>
     </section>
 
-    <section data-hide-on-embed="true" style="margin-bottom: 32px;">
-      <h2 style="font-size: 1.25rem; margin: 0 0 12px;">2. Precise Lag &amp; Hydrological Inertia Model</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
-        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
-          <h3 style="margin: 0 0 8px; font-size: 1rem; color: #b45309;">Fast Surface Runoff Window (T+15 min to T+3 h)</h3>
-          <p style="margin: 0; font-size: 0.92rem; line-height: 1.6;">
-            During intense rainfall or over frozen/saturated ground, surface runoff can respond rapidly within <strong>T+15 min to T+3 h</strong> (observed field reference: beige turbidity peak ~T+30 min, black peak ~T+90 min, recession ~T+3 h).
+    <details data-hide-on-embed="true" style="background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.4); border-left: 4px solid #d97706; border-radius: 10px; padding: 12px 16px; margin-bottom: 24px;">
+      <summary style="cursor: pointer; font-weight: 700; font-size: 0.92rem; line-height: 1.4;">Legal Notice &amp; Limits: Citizen Logistics Aid (Not an Industrial Discharge Detector)</summary>
+      <p style="margin: 10px 0 0; font-size: 0.88rem; line-height: 1.55;">
+        This watch is a <strong>runoff-conditions indicator (rainfall, snowmelt, and soil saturation)</strong> based exclusively on public data (Open-Meteo, CEHQ, ECCC), designed solely as a logistics aid to know <em>when</em> to check conditions from public roads. It is <strong>not an industrial discharge detector</strong>, <strong>does not constitute defamation or an accusation</strong> against Stablex Canada Inc. or any third party, and is <strong>not calibrated as a spill probability</strong> (a red alert only indicates critical weather conditions, whether or not any discharge is visible). Official evidence remains exclusively on-site photos, videos, and field samples (<a href="/en/politique-veille-hydro-meteo.html">read the full policy</a>).
+      </p>
+    </details>
+
+    <details data-hide-on-embed="true" style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 12px 16px; margin-bottom: 12px;">
+      <summary style="cursor: pointer; font-weight: 700; font-size: 0.95rem;">Runoff lag &amp; hydrological inertia (T+15 min to T+36 h)</summary>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px;">
+        <div style="border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 14px;">
+          <h3 style="margin: 0 0 6px; font-size: 0.95rem; color: #b45309;">Fast Surface Runoff (T+15 min to T+3 h)</h3>
+          <p style="margin: 0; font-size: 0.88rem; line-height: 1.55;">
+            During intense rain or over frozen/saturated ground, surface runoff can respond within <strong>T+15 min to T+3 h</strong>.
           </p>
         </div>
-        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
-          <h3 style="margin: 0 0 8px; font-size: 1rem; color: #b91c1c;">Hydrological Inertia &amp; Delayed Drainage (T+12 h to T+36 h)</h3>
-          <p style="margin: 0; font-size: 0.92rem; line-height: 1.6;">
-            Discharges or overflows can also occur <strong>without rain at the exact hour of observation</strong>, driven by delayed basin saturation after 24–72 h totals or snowmelt/thaw (as verified on <strong>December 15, 2026</strong> after <strong>19.8 mm</strong> fell on December 14).
+        <div style="border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 14px;">
+          <h3 style="margin: 0 0 6px; font-size: 0.95rem; color: #b91c1c;">Delayed Drainage (T+12 h to T+36 h)</h3>
+          <p style="margin: 0; font-size: 0.88rem; line-height: 1.55;">
+            Runoff may occur <strong>without rain at the exact hour of observation</strong> due to 24–72 h basin saturation or thaw (e.g., Dec. 15, 2026 after 19.8 mm on Dec. 14).
           </p>
         </div>
-        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
-          <h3 style="margin: 0 0 8px; font-size: 1rem; color: #0f766e;">Public Feed Latency</h3>
-          <p style="margin: 0; font-size: 0.92rem; line-height: 1.6;">
-            Open-Meteo updates follow GEM / GFS / ECMWF / ICON model cycles; hydrometric stations <strong>CEHQ 046502 (Rivière aux Chiens)</strong> and <strong>ECCC 02OA003</strong> publish with official reporting latency (15 min to a few hours).
+        <div style="border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 14px;">
+          <h3 style="margin: 0 0 6px; font-size: 0.95rem; color: #0f766e;">Public Feed Latency</h3>
+          <p style="margin: 0; font-size: 0.88rem; line-height: 1.55;">
+            Open-Meteo follows GEM / GFS / ECMWF / ICON cycles; <strong>CEHQ 046502</strong> and <strong>ECCC 02OA003</strong> publish with 15 min to a few hours latency.
           </p>
         </div>
       </div>
-    </section>
+    </details>
 
-    <section data-hide-on-embed="true" style="margin-bottom: 32px;">
-      <h2 style="font-size: 1.25rem; margin: 0 0 12px;">3. How the Watch Works (In Plain Language)</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
-        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
-          <h3 style="margin: 0 0 8px; font-size: 1rem; color: #0f766e;">5 Live Government Sources + 4 Weather Models</h3>
-          <p style="margin: 0; font-size: 0.91rem; line-height: 1.6;">
-            The system cross-checks <strong>4 weather models</strong> (GEM, GFS, ECMWF, ICON) against <strong>5 live government feeds</strong>: Environment Canada's <strong>1 km × 1 km weather radar</strong> centered directly on Locke Head, ground weather stations, official weather alerts, <strong>Rivière aux Chiens</strong> (CEHQ), and <strong>Rivière des Mille Îles</strong> (ECCC).
+    <details data-hide-on-embed="true" style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 12px 16px; margin-bottom: 24px;">
+      <summary style="cursor: pointer; font-weight: 700; font-size: 0.95rem;">How the Watch Works (5 Live Public Feeds + 4 Weather Models)</summary>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px;">
+        <div style="border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 14px;">
+          <h3 style="margin: 0 0 6px; font-size: 0.95rem; color: #0f766e;">5 Public Feeds + 4 Models</h3>
+          <p style="margin: 0; font-size: 0.88rem; line-height: 1.55;">
+            Cross-checks 4 weather models against Environment Canada's 1 km radar on Locke Head, ground stations, official alerts, <strong>CEHQ 046502</strong>, and <strong>ECCC 02OA003</strong>.
           </p>
         </div>
-        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
-          <h3 style="margin: 0 0 8px; font-size: 1rem; color: #b45309;">Thresholds Adapted to Real Ground Conditions</h3>
-          <p style="margin: 0; font-size: 0.91rem; line-height: 1.6;">
-            Thresholds automatically adapt across <strong>4 physical regimes</strong>: rain-on-snow/thaw, cold or frozen ground (poor absorption), wet ground over the past 7 days, or dry ground. If live radar or ground stations detect heavy actual rainfall, a Red watch is triggered even if forecast models underestimated it.
+        <div style="border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 14px;">
+          <h3 style="margin: 0 0 6px; font-size: 0.95rem; color: #b45309;">Ground-Adapted Thresholds</h3>
+          <p style="margin: 0; font-size: 0.88rem; line-height: 1.55;">
+            Adapts across 4 regimes: rain-on-snow/thaw, frozen ground, 7-day wet ground, or dry ground. Live radar/ground observations override underestimated forecasts.
           </p>
         </div>
-        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
-          <h3 style="margin: 0 0 8px; font-size: 1rem; color: #1d4ed8;">Built-in Caution &amp; Transparency</h3>
-          <p style="margin: 0; font-size: 0.91rem; line-height: 1.6;">
-            When forecast models diverge significantly, the tool automatically flags the need for external verification. It also transparently notes there is <strong>no private sensor inside the creek itself</strong>—only public data and visual checks from public roads are authoritative.
+        <div style="border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 14px;">
+          <h3 style="margin: 0 0 6px; font-size: 0.95rem; color: #1d4ed8;">Caution &amp; Transparency</h3>
+          <p style="margin: 0; font-size: 0.88rem; line-height: 1.55;">
+            Flags model divergence and reminds users there is <strong>no private sensor inside the creek</strong>—only public-road observations are authoritative.
           </p>
         </div>
       </div>
-    </section>
+    </details>
 
     <section data-hide-on-embed="true" style="margin-bottom: 32px;">
-      <h2 style="font-size: 1.25rem; margin: 0 0 12px;">4. Runoff Conditions Log &amp; .ots Timestamped History (Dec 12–15, 2026)</h2>
+      <h2 style="font-size: 1.18rem; margin: 0 0 12px;">2. Evolution Chart, History &amp; .ots Proof</h2>
       <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;">
         <ul style="margin: 0; padding-left: 20px; line-height: 1.7; font-size: 0.94rem;">
           <li><strong>48-hour advance detection:</strong> starting <strong>Dec 12 at 20:00 EST</strong> (<code>2026-12-13T01:00:25Z</code>) and <strong>Dec 13 at 20:00 EST</strong> (<code>2026-12-14T01:00:37Z</code>), the watch issued <strong style="color:#b91c1c;"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:4px;"><circle cx="6" cy="6" r="5" fill="#ef4444"/></svg>High Watch (Red)</strong> targeting the evening of Dec 14 and overnight Dec 14–15 (<code>00:00–01:00 EST</code>, 25–30.7 mm forecast over 24 h).</li>

@@ -22,85 +22,85 @@
   <div id="navbar-placeholder"></div>
 
   <main class="wrap" style="max-width: 1020px; margin: 36px auto 72px; padding: 0 20px;">
-    <header data-hide-on-embed="true" style="margin-bottom: 26px; border-bottom: 1px solid var(--border, #e2e8f0); padding-bottom: 18px;">
-      <p style="font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #0f766e; margin: 0 0 8px;">Transparence méthodologique · Secteur Ruisseau Locke Head</p>
-      <h1 style="margin: 0 0 12px; font-size: clamp(1.7rem, 3.2vw, 2.35rem); line-height: 1.18;">Veille hydro-météorologique exploratoire — Locke Head</h1>
-      <p style="margin: 0; color: var(--text-muted, #475569); line-height: 1.6;">
-        Outil public d'aide logistique citoyenne (radar de pluie, fonte et saturation des sols) pour le secteur Ruisseau Locke Head / boul. Céloron à Blainville (<code>45.6786, -73.8634</code>), croisant 4 modèles météorologiques Open-Meteo (GEM Seamless, GFS Seamless, ECMWF IFS, ICON Seamless) et les stations hydrométriques publiques CEHQ <code>046502</code> et ECCC <code>02OA003</code>. <strong>Mission :</strong> éviter les déplacements inutiles par beau temps et signaler jusqu'à 48 h d'avance lorsque la météo réunit des conditions critiques de ruissellement. <strong>Accès public ouvert :</strong> cette page et son flux RSS sont librement consultables sans restriction par les citoyens, les autorités gouvernementales (ECCC, MELCCFP, Ville de Blainville) et l'exploitant (Stablex Canada inc.) à des fins de transparence et de vigilance préventive.
+    <header data-hide-on-embed="true" style="margin-bottom: 18px; border-bottom: 1px solid var(--border, #e2e8f0); padding-bottom: 14px;">
+      <p style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #0f766e; margin: 0 0 6px;">Secteur Ruisseau Locke Head · Blainville</p>
+      <h1 style="margin: 0 0 8px; font-size: clamp(1.45rem, 3.2vw, 2.2rem); line-height: 1.18;">Veille hydro-météo — Locke Head</h1>
+      <p style="margin: 0; color: var(--text-muted, #475569); font-size: 0.94rem; line-height: 1.5;">
+        Radar citoyen des <strong>conditions de ruissellement</strong> (pluie, fonte et saturation des sols). Indique jusqu'à 48 h d'avance <em>quand</em> sortir vérifier depuis la voie publique. Accès libre à tous (citoyens, autorités et exploitant).
       </p>
-      <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
-        <a href="/deversements.html" class="btn btn-outline-sm">← Registre des déversements</a>
-        <a href="/veille-locke-head.xml" class="btn btn-outline-sm">Flux RSS dédié (.xml)</a>
-        <a href="/data/locke-head-history.json.ots" download class="btn btn-outline-sm">Preuve Bitcoin (.ots)</a>
+      <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
+        <a href="/deversements.html" class="btn btn-outline-sm">← Déversements</a>
+        <a href="/veille-locke-head.xml" class="btn btn-outline-sm">Flux RSS (.xml)</a>
+        <a href="/data/locke-head-history.json.ots" download class="btn btn-outline-sm">Preuve (.ots)</a>
       </div>
     </header>
 
-    <section data-hide-on-embed="true" role="note" aria-label="Avertissement méthodologique et non-diffamation" style="background: rgba(245,158,11,0.10); border: 1px solid rgba(245,158,11,0.45); border-left: 5px solid #d97706; border-radius: 12px; padding: 18px 20px; margin-bottom: 28px;">
-      <strong style="display: block; margin-bottom: 6px; font-size: 1rem;">Avis juridique — Non-diffamation, intérêt public et limites strictes</strong>
-      <p style="margin: 0; line-height: 1.6;">
-        Cette veille est un <strong>indicateur de conditions de ruissellement (pluie, fonte et saturation des sols)</strong> fondé exclusivement sur des données publiques (Open-Meteo, CEHQ, ECCC), conçu comme aide logistique pour savoir <em>quand</em> sortir observer depuis la voie publique. Il ne s'agit <strong>ni d'un détecteur de rejets industriels, ni d'une diffamation, ni d'une accusation</strong> envers Stablex Canada inc. ou tout tiers, et <strong>il n'est pas calibré en probabilité de déversement</strong> (une alerte rouge signifie uniquement des conditions météo critiques, avec ou sans rejet visible). Les preuves officielles restent exclusivement les photos, vidéos et relevés effectués sur place (<a href="/politique-veille-hydro-meteo.html">lire la politique complète</a>).
-      </p>
-    </section>
-
-    <section style="margin-bottom: 32px;">
-      <h2 style="font-size: 1.25rem; margin: 0 0 12px;">1. État en cours et anticipations futures (24–72 h)</h2>
+    <section style="margin-bottom: 22px;">
+      <h2 style="font-size: 1.18rem; margin: 0 0 10px;">1. État en cours et anticipations (24–72 h)</h2>
       <div id="lockehead-live-status">Chargement de <code>/data/locke-head-alert.json</code>…</div>
-      <div id="lockehead-future-box" style="margin-top: 14px;"></div>
+      <div id="lockehead-future-box" style="margin-top: 12px;"></div>
       <div id="lockehead-embed-legal" style="margin-top: 12px; padding: 10px 12px; border: 1px solid rgba(217,119,6,0.45); border-left: 4px solid #d97706; border-radius: 8px; background: rgba(245,158,11,0.08); font-size: 0.78rem; line-height: 1.5;">
         <strong>Bonne foi &amp; non-diffamation (obligatoire) :</strong> indicateur hydro-météorologique exploratoire basé sur des données publiques (Open-Meteo, CEHQ, ECCC). Ne constitue ni une accusation ni une preuve de rejet. Outil gratuit et algorithme propriétaire de <a href="https://williamguindon.me/veille-locke-head.html" target="_blank" rel="noopener">William Guindon</a> (tous droits réservés, aucun fork ni copie autorisé) · <a href="https://williamguindon.me/politique-veille-hydro-meteo.html" target="_blank" rel="noopener">Politique complète</a>.
       </div>
     </section>
 
-    <section data-hide-on-embed="true" style="margin-bottom: 32px;">
-      <h2 style="font-size: 1.25rem; margin: 0 0 12px;">2. Modèle précis des délais et de l'inertie hydrologique</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
-        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
-          <h3 style="margin: 0 0 8px; font-size: 1rem; color: #b45309;">Fenêtre rapide de surface (T+15 min à T+3 h)</h3>
-          <p style="margin: 0; font-size: 0.92rem; line-height: 1.6;">
-            Lors de pluies intenses ou sur sol gelé/saturé, le ruissellement de surface peut réagir rapidement : repère de terrain observé entre <strong>T+15 min et T+3 h</strong> après le début de l'averse (pic de turbidité beige vers T+30 min, pic noir vers T+90 min, décroissance vers T+3 h).
+    <details data-hide-on-embed="true" style="background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.4); border-left: 4px solid #d97706; border-radius: 10px; padding: 12px 16px; margin-bottom: 24px;">
+      <summary style="cursor: pointer; font-weight: 700; font-size: 0.92rem; line-height: 1.4;">Avis juridique &amp; limites : aide logistique citoyenne (non un détecteur de rejets)</summary>
+      <p style="margin: 10px 0 0; font-size: 0.88rem; line-height: 1.55;">
+        Cette veille est un <strong>indicateur de conditions de ruissellement (pluie, fonte et saturation des sols)</strong> fondé exclusivement sur des données publiques (Open-Meteo, CEHQ, ECCC), conçu comme aide logistique pour savoir <em>quand</em> sortir observer depuis la voie publique. Il ne s'agit <strong>ni d'un détecteur de rejets industriels, ni d'une diffamation, ni d'une accusation</strong> envers Stablex Canada inc. ou tout tiers, et <strong>il n'est pas calibré en probabilité de déversement</strong> (une alerte rouge signifie uniquement des conditions météo critiques, avec ou sans rejet visible). Les preuves officielles restent exclusivement les photos, vidéos et relevés effectués sur place (<a href="/politique-veille-hydro-meteo.html">lire la politique complète</a>).
+      </p>
+    </details>
+
+    <details data-hide-on-embed="true" style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 12px 16px; margin-bottom: 12px;">
+      <summary style="cursor: pointer; font-weight: 700; font-size: 0.95rem;">Délais de ruissellement et inertie hydrologique (T+15 min à T+36 h)</summary>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px;">
+        <div style="border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 14px;">
+          <h3 style="margin: 0 0 6px; font-size: 0.95rem; color: #b45309;">Fenêtre rapide de surface (T+15 min à T+3 h)</h3>
+          <p style="margin: 0; font-size: 0.88rem; line-height: 1.55;">
+            Lors de pluies intenses ou sur sol gelé/saturé, le ruissellement de surface peut réagir entre <strong>T+15 min et T+3 h</strong> (pic beige vers T+30 min, pic noir vers T+90 min, décroissance vers T+3 h).
           </p>
         </div>
-        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
-          <h3 style="margin: 0 0 8px; font-size: 1rem; color: #b91c1c;">Inertie et drainage différé (T+12 h à T+36 h)</h3>
-          <p style="margin: 0; font-size: 0.92rem; line-height: 1.6;">
-            Un rejet ou débordement peut aussi survenir <strong>sans pluie à l'heure exacte de l'observation</strong>, par saturation différée après un cumul de 24–72 h ou un redoux/fonte (comme vérifié le <strong>15 décembre 2026</strong> après les <strong>19,8 mm</strong> tombés le 14 décembre).
+        <div style="border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 14px;">
+          <h3 style="margin: 0 0 6px; font-size: 0.95rem; color: #b91c1c;">Inertie et drainage différé (T+12 h à T+36 h)</h3>
+          <p style="margin: 0; font-size: 0.88rem; line-height: 1.55;">
+            Un écoulement peut survenir <strong>sans pluie à l'heure exacte de l'observation</strong>, par saturation différée après 24–72 h ou redoux/fonte (vérifié le <strong>15 déc. 2026</strong> après <strong>19,8 mm</strong> le 14 déc.).
           </p>
         </div>
-        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
-          <h3 style="margin: 0 0 8px; font-size: 1rem; color: #0f766e;">Latence des sources publiques</h3>
-          <p style="margin: 0; font-size: 0.92rem; line-height: 1.6;">
-            Les modèles Open-Meteo se rafraîchissent selon les sorties GEM / GFS / ECMWF / ICON ; la station hydrométrique <strong>CEHQ 046502 (Rivière aux Chiens)</strong> et la station <strong>ECCC 02OA003</strong> publient avec une latence officielle variable (15 min à quelques heures).
+        <div style="border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 14px;">
+          <h3 style="margin: 0 0 6px; font-size: 0.95rem; color: #0f766e;">Latence des sources publiques</h3>
+          <p style="margin: 0; font-size: 0.88rem; line-height: 1.55;">
+            Open-Meteo suit les sorties GEM / GFS / ECMWF / ICON ; <strong>CEHQ 046502</strong> et <strong>ECCC 02OA003</strong> publient avec une latence officielle de 15 min à quelques heures.
           </p>
         </div>
       </div>
-    </section>
+    </details>
 
-    <section data-hide-on-embed="true" style="margin-bottom: 32px;">
-      <h2 style="font-size: 1.25rem; margin: 0 0 12px;">3. Comment fonctionne la veille (en clair, sans code)</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
-        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
-          <h3 style="margin: 0 0 8px; font-size: 1rem; color: #0f766e;">5 sources officielles en direct + 4 modèles météo</h3>
-          <p style="margin: 0; font-size: 0.91rem; line-height: 1.6;">
-            L'outil croise <strong>4 modèles météo</strong> (GEM, GFS, ECMWF, ICON) avec <strong>5 capteurs gouvernementaux en direct</strong> : le <strong>radar 1 km × 1 km</strong> d'Environnement Canada centré exactement sur Locke Head, les stations météo au sol, les alertes météo officielles, la <strong>Rivière aux Chiens</strong> (CEHQ) et la <strong>Rivière des Mille Îles</strong> (ECCC).
+    <details data-hide-on-embed="true" style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 12px 16px; margin-bottom: 24px;">
+      <summary style="cursor: pointer; font-weight: 700; font-size: 0.95rem;">Comment fonctionne la veille (5 sources officielles + 4 modèles météo)</summary>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px;">
+        <div style="border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 14px;">
+          <h3 style="margin: 0 0 6px; font-size: 0.95rem; color: #0f766e;">5 capteurs publics + 4 modèles</h3>
+          <p style="margin: 0; font-size: 0.88rem; line-height: 1.55;">
+            Croisement de 4 modèles (GEM, GFS, ECMWF, ICON) avec le radar 1 km ECCC centré sur Locke Head, les stations météo au sol, les alertes officielles, <strong>CEHQ 046502</strong> et <strong>ECCC 02OA003</strong>.
           </p>
         </div>
-        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
-          <h3 style="margin: 0 0 8px; font-size: 1rem; color: #b45309;">Des seuils qui s'adaptent à l'état réel du sol</h3>
-          <p style="margin: 0; font-size: 0.91rem; line-height: 1.6;">
-            Le système ajuste automatiquement ses seuils selon <strong>4 situations physiques</strong> : pluie sur neige/fonte, sol froid ou gelé (qui absorbe moins), sol déjà mouillé sur les 7 derniers jours, ou sol sec. Si le radar ou une station au sol détecte une forte averse réelle, l'alerte passe au rouge même si les prévisions l'avaient sous-estimée.
+        <div style="border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 14px;">
+          <h3 style="margin: 0 0 6px; font-size: 0.95rem; color: #b45309;">Adaptation à l'état du sol</h3>
+          <p style="margin: 0; font-size: 0.88rem; line-height: 1.55;">
+            Ajustement selon 4 régimes : pluie sur neige/fonte, sol froid/gelé, sol humide sur 7 jours, ou sol sec. Priorité au radar et stations au sol si forte averse réelle.
           </p>
         </div>
-        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
-          <h3 style="margin: 0 0 8px; font-size: 1rem; color: #1d4ed8;">Prudence intégrée et transparence</h3>
-          <p style="margin: 0; font-size: 0.91rem; line-height: 1.6;">
-            Si les modèles divergent fortement entre eux, l'outil demande automatiquement une vérification externe. Il rappelle aussi honnêtement qu'il n'y a <strong>aucune sonde privée dans le ruisseau lui-même</strong> : seules les données publiques et les vérifications visuelles depuis la voie publique font foi.
+        <div style="border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 14px;">
+          <h3 style="margin: 0 0 6px; font-size: 0.95rem; color: #1d4ed8;">Prudence &amp; transparence</h3>
+          <p style="margin: 0; font-size: 0.88rem; line-height: 1.55;">
+            Signale si les modèles divergent. Rappelle qu'il n'y a <strong>aucune sonde privée dans le ruisseau</strong> : seules les observations depuis la voie publique font foi.
           </p>
         </div>
       </div>
-    </section>
+    </details>
 
     <section data-hide-on-embed="true" style="margin-bottom: 32px;">
-      <h2 style="font-size: 1.25rem; margin: 0 0 12px;">4. Suivi empirique des conditions de ruissellement et ancrage .ots (12–15 décembre 2026)</h2>
+      <h2 style="font-size: 1.18rem; margin: 0 0 12px;">2. Graphique d'évolution, historique et preuve .ots</h2>
       <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;">
         <ul style="margin: 0; padding-left: 20px; line-height: 1.7; font-size: 0.94rem;">
           <li><strong>Anticipation 48 h avant l'épisode :</strong> dès le <strong>12 décembre à 20 h 00 HNE</strong> (<code>2026-12-13T01:00:25Z</code>) puis le <strong>13 décembre à 20 h 00 HNE</strong> (<code>2026-12-14T01:00:37Z</code>), l'indicateur a émis le niveau <strong style="color:#b91c1c;"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:4px;"><circle cx="6" cy="6" r="5" fill="#ef4444"/></svg>Alerte élevée (rouge)</strong> ciblant la soirée du 14 décembre et la nuit du 14 au 15 décembre (<code>00 h 00 – 01 h 00</code> HNE, 25 à 30,7 mm prévus sur 24 h).</li>
