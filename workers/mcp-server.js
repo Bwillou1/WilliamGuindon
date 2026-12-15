@@ -1559,7 +1559,26 @@ async function callTool(name, args = {}, env = {}) {
           text: JSON.stringify({
             registry_url: `${BASE_URL}/deversements`,
             registry_urls: { fr: `${BASE_URL}/deversements.html`, en: `${BASE_URL}/en/deversements.html`, es: `${BASE_URL}/es/deversements.html` },
+            locke_head_watch: {
+              url: `${BASE_URL}/veille-locke-head.html`,
+              urls: { fr: `${BASE_URL}/veille-locke-head.html`, en: `${BASE_URL}/en/veille-locke-head.html`, es: `${BASE_URL}/es/veille-locke-head.html` },
+              rss_feed: `${BASE_URL}/veille-locke-head.xml`,
+              history_json: `${BASE_URL}/data/locke-head-history.json`,
+              ots_proof: `${BASE_URL}/data/locke-head-history.json.ots`,
+              policy_url: `${BASE_URL}/politique-veille-hydro-meteo.html`,
+              disclaimer: "Indicateur hydro-météorologique exploratoire non calibré en probabilité ; ne constitue pas une preuve de rejet ni une allégation d'infraction ; vérification terrain requise."
+            },
             incidents: [
+              {
+                id: "incident-2026-12-15-deversement",
+                date: "2026-12-15",
+                location: "Secteur Ruisseau Locke Head / Blainville (Québec)",
+                title: "Déversement constaté le 15 décembre 2026 (précédé par l'alerte ROUGE du 12–14 déc. et hausse CEHQ 046502 de +58,4 cm)",
+                safety_notice: "Personne ne doit s'approcher du secteur ni des eaux.",
+                authorities_to_alert: ["Urgence Environnement Québec (MELCCFP: 1-866-694-5454)", "ECCC / CNUE-NEEC (1-866-283-2333)"],
+                url: `${BASE_URL}/deversements.html#incident-2026-12-15-deversement`,
+                watch_url: `${BASE_URL}/veille-locke-head.html`
+              },
               {
                 id: "incident-2026-12-14-eccc-terrain",
                 date: "2026-12-14",
