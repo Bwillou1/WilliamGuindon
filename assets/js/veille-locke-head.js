@@ -279,6 +279,37 @@
 
       const isAlert = levelToScore(lvl) >= 1;
       const svgPhone = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:5px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+      const svgCal = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:5px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+
+      let icsHref = "";
+      if (isAlert && hi && hi.time) {
+        const mCal = String(hi.time).match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2})(?:\s*h\s*|:)(\d{2})/);
+        if (mCal) {
+          const dtStart = `${mCal[1]}${mCal[2]}${mCal[3]}T${mCal[4]}${mCal[5]}00`;
+          const endH = String(Math.min(23, Number(mCal[4]) + 2)).padStart(2, "0");
+          const dtEnd = `${mCal[1]}${mCal[2]}${mCal[3]}T${endH}${mCal[5]}00`;
+          const icsBody = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//William Guindon//Veille Locke Head//FR",
+            "BEGIN:VEVENT",
+            `UID:lockehead-${dtStart}@williamguindon.me`,
+            `DTSTAMP:${dtStart}Z`,
+            `DTSTART;TZID=America/Toronto:${dtStart}`,
+            `DTEND;TZID=America/Toronto:${dtEnd}`,
+            `SUMMARY:${LANG === "en" ? "Locke Head Runoff Watch" : LANG === "es" ? "Vigilancia escorrentía Locke Head" : "Veille ruissellement Locke Head"} (${lvl})`,
+            "LOCATION:45.678639,-73.863333 (Ruisseau Locke Head, Blainville — voie publique)",
+            "DESCRIPTION:Point d'observation public (Google Maps: https://maps.app.goo.gl/QUF6V1xip1pECQhv7). Veille météo exploratoire : observer uniquement depuis la voie publique.",
+            "END:VEVENT",
+            "END:VCALENDAR"
+          ].join("\r\n");
+          icsHref = "data:text/calendar;charset=utf-8," + encodeURIComponent(icsBody);
+        }
+      }
+      const calBtn = icsHref
+        ? `<a href="${icsHref}" download="veille-locke-head.ics" class="btn btn-outline-sm">${svgCal}${LANG === "en" ? "Add window to calendar (.ics)" : LANG === "es" ? "Añadir al calendario (.ics)" : "Ajouter au calendrier (.ics)"}</a>`
+        : "";
+
       const enforcementBox = isAlert ? (
         LANG === "en" ? `
           <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--panel-solid,#fff);border:1px solid ${c.border};font-size:0.84rem;line-height:1.5;">
@@ -286,6 +317,7 @@
             <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;">
               <a href="tel:+18662832333" class="btn btn-outline-sm">${svgPhone}ECCC Federal Enforcement (NEEC): 1-866-283-2333</a>
               <a href="tel:+18666945454" class="btn btn-outline-sm">${svgPhone}Urgence Environnement Québec: 1-866-694-5454</a>
+              ${calBtn}
             </div>
             <div style="margin-top:5px;font-size:0.78rem;color:var(--text-muted,#475569);">Observe from public roads only; never approach ditches or water.</div>
           </div>
@@ -295,6 +327,7 @@
             <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;">
               <a href="tel:+18662832333" class="btn btn-outline-sm">${svgPhone}Agentes federales ECCC (CNUE): 1-866-283-2333</a>
               <a href="tel:+18666945454" class="btn btn-outline-sm">${svgPhone}Urgence Environnement Québec: 1-866-694-5454</a>
+              ${calBtn}
             </div>
             <div style="margin-top:5px;font-size:0.78rem;color:var(--text-muted,#475569);">Observe solo desde la vía pública; nunca se acerque a zanjas o agua.</div>
           </div>
@@ -304,6 +337,7 @@
             <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;">
               <a href="tel:+18662832333" class="btn btn-outline-sm">${svgPhone}Agents fédéraux ECCC (CNUE) : 1 866 283-2333</a>
               <a href="tel:+18666945454" class="btn btn-outline-sm">${svgPhone}Urgence Environnement Québec : 1 866 694-5454</a>
+              ${calBtn}
             </div>
             <div style="margin-top:5px;font-size:0.78rem;color:var(--text-muted,#475569);">Observez uniquement depuis la voie publique ; ne vous approchez jamais des fossés ni des eaux.</div>
           </div>
@@ -563,9 +597,15 @@
       const noSpillLabel = ev.field_outcome === "NO_SPILL"
         ? (LANG === "en" ? "No visible discharge on site" : LANG === "es" ? "Sin vertido visible en terreno" : "Aucun rejet visible sur place")
         : "";
-      const outcomeBadge = noSpillLabel
-        ? `<div style="font-size:0.74rem;margin-top:4px;color:#047857;font-weight:700;">${svgDot("#10b981")}${esc(noSpillLabel)}</div>`
+      const isDec15Episode = /2026-12-1[45]/.test(String(ev.target_local || "")) && levelToScore(ev.level || ev.color) >= 1;
+      const verifiedHref = ev.verified_url || (isDec15Episode ? `/${LANG === "en" ? "en/" : LANG === "es" ? "es/" : ""}deversements.html#incident-2026-12-15-deversement` : "");
+      const verifiedLabel = LANG === "en" ? "Verified field observation" : LANG === "es" ? "Observación verificada" : "Observation vérifiée";
+      const verifiedBadge = verifiedHref
+        ? `<div style="margin-top:5px;"><a href="${esc(verifiedHref)}" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:rgba(16,185,129,0.14);border:1px solid #10b981;color:#047857;font-size:0.74rem;font-weight:700;text-decoration:none;">${svgDot("#10b981")}${esc(verifiedLabel)} →</a></div>`
         : "";
+      const outcomeBadge = (noSpillLabel
+        ? `<div style="font-size:0.74rem;margin-top:4px;color:#047857;font-weight:700;">${svgDot("#10b981")}${esc(noSpillLabel)}</div>`
+        : "") + verifiedBadge;
       const m = ev.models || {};
       const keys = Object.keys(m);
       const redCount = keys.filter(function (k) { return String(m[k].vote || "").includes("ROUGE"); }).length;
