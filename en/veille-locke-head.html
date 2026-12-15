@@ -5,7 +5,7 @@
   <script src="/assets/js/security-guard.js" defer></script>
   <script src="/assets/js/theme-core.js" defer></script>
   <script src="/assets/js/navbar-loader.js" defer></script>
-  <script src="/assets/js/veille-locke-head.js?v=20261215-12" defer></script>
+  <script src="/assets/js/veille-locke-head.js?v=20261215-13" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Locke Head Hydro-Meteorological Watch — William Guindon</title>
   <meta name="description" content="Exploratory hydro-meteorological watch for Locke Head Creek / Céloron Blvd (Blainville): live status, runoff lag windows, OpenTimestamps (.ots) verified history, dedicated RSS feed, and separate Push notifications.">
@@ -101,14 +101,15 @@
 
     <section data-hide-on-embed="true" style="margin-bottom: 32px;">
       <h2 style="font-size: 1.18rem; margin: 0 0 12px;">2. Evolution Chart, History &amp; .ots Proof</h2>
-      <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;">
-        <ul style="margin: 0; padding-left: 20px; line-height: 1.7; font-size: 0.94rem;">
+      <details style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 12px 16px; margin-bottom: 14px;">
+        <summary style="cursor: pointer; font-weight: 700; font-size: 0.92rem;">Dec. 12–15, 2026 Episode Details &amp; SHA-256 (.ots) Proof</summary>
+        <ul style="margin: 10px 0 0; padding-left: 20px; line-height: 1.65; font-size: 0.88rem;">
           <li><strong>48-hour advance detection:</strong> starting <strong>Dec 12 at 20:00 EST</strong> (<code>2026-12-13T01:00:25Z</code>) and <strong>Dec 13 at 20:00 EST</strong> (<code>2026-12-14T01:00:37Z</code>), the watch issued <strong style="color:#b91c1c;"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:4px;"><circle cx="6" cy="6" r="5" fill="#ef4444"/></svg>High Watch (Red)</strong> targeting the evening of Dec 14 and overnight Dec 14–15 (<code>00:00–01:00 EST</code>, 25–30.7 mm forecast over 24 h).</li>
           <li><strong>Measured rainfall &amp; thaw (Open-Meteo, Dec 14, 2026):</strong> <strong>19.8 mm</strong> cumulative rain between 02:00 and 23:00 EST, peaking at <strong>3.6 mm/h at 13:00</strong> with temperatures warming to <strong>12.3 °C at 23:00</strong>.</li>
-          <li><strong>Measured river rise (CEHQ 046502 — Rivière aux Chiens):</strong> rose from <strong>47.427 m</strong> (Dec 13, 20:00 EST) → <strong>47.884 m</strong> (Dec 14, 16:45) → <strong>47.914 m</strong> (Dec 14, 17:45) → <strong>48.011 m</strong> (Dec 15, 04:00 EST), a verified rise of <strong>+0.584 m (+58.4 cm)</strong> preceding the Dec 15 spill observation.</li>
+          <li><strong>Measured river rise (CEHQ 046502 — Rivière aux Chiens):</strong> rose from <strong>47.427 m</strong> (Dec 13, 20:00 EST) → <strong>47.884 m</strong> (Dec 14, 16:45) → <strong>47.914 m</strong> (Dec 14, 17:45) → <strong>48.011 m</strong> (Dec 15, 04:00 EST), a verified rise of <strong>+0.584 m (+58.4 cm)</strong> preceding the Dec 15 spill observation (<a href="/en/deversements.html#incident-2026-12-15-deversement">view field photos</a>).</li>
           <li><strong>Cryptographic integrity (OpenTimestamps):</strong> the full log <a href="/data/locke-head-history.json"><code>data/locke-head-history.json</code></a> is sealed by <code>SHA-256: 8be7054a08037040442252902792b1f56ec9230aed23ec795e29851ac3175dab</code> and anchored on the Bitcoin blockchain via <a href="/data/locke-head-history.json.ots" download><code>locke-head-history.json.ots</code></a>.</li>
         </ul>
-      </div>
+      </details>
 
       <div id="lockehead-reliability-box"></div>
       <div id="lockehead-chart-box" style="margin-bottom: 16px;"></div>

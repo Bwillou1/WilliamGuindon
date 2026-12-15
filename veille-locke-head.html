@@ -5,7 +5,7 @@
   <script src="/assets/js/security-guard.js" defer></script>
   <script src="/assets/js/theme-core.js" defer></script>
   <script src="/assets/js/navbar-loader.js" defer></script>
-  <script src="/assets/js/veille-locke-head.js?v=20261215-12" defer></script>
+  <script src="/assets/js/veille-locke-head.js?v=20261215-13" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Veille hydro-météorologique Locke Head — William Guindon</title>
   <meta name="description" content="Indicateur hydro-météorologique exploratoire pour le secteur Ruisseau Locke Head / boul. Céloron (Blainville) : suivi en cours, délais de ruissellement, historique scellé OpenTimestamps (.ots), flux RSS dédié et notifications séparées.">
@@ -101,14 +101,15 @@
 
     <section data-hide-on-embed="true" style="margin-bottom: 32px;">
       <h2 style="font-size: 1.18rem; margin: 0 0 12px;">2. Graphique d'évolution, historique et preuve .ots</h2>
-      <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;">
-        <ul style="margin: 0; padding-left: 20px; line-height: 1.7; font-size: 0.94rem;">
+      <details style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 12px 16px; margin-bottom: 14px;">
+        <summary style="cursor: pointer; font-weight: 700; font-size: 0.92rem;">Détails de l'épisode des 12–15 déc. 2026 &amp; preuve SHA-256 (.ots)</summary>
+        <ul style="margin: 10px 0 0; padding-left: 20px; line-height: 1.65; font-size: 0.88rem;">
           <li><strong>Anticipation 48 h avant l'épisode :</strong> dès le <strong>12 décembre à 20 h 00 HNE</strong> (<code>2026-12-13T01:00:25Z</code>) puis le <strong>13 décembre à 20 h 00 HNE</strong> (<code>2026-12-14T01:00:37Z</code>), l'indicateur a émis le niveau <strong style="color:#b91c1c;"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:4px;"><circle cx="6" cy="6" r="5" fill="#ef4444"/></svg>Alerte élevée (rouge)</strong> ciblant la soirée du 14 décembre et la nuit du 14 au 15 décembre (<code>00 h 00 – 01 h 00</code> HNE, 25 à 30,7 mm prévus sur 24 h).</li>
           <li><strong>Pluie et redoux réellement mesurés (Open-Meteo, 14 déc. 2026) :</strong> <strong>19,8 mm</strong> de pluie cumulés entre 02 h 00 et 23 h 00 HNE, avec pointe à <strong>3,6 mm/h à 13 h 00</strong> et réchauffement jusqu'à <strong>12,3 °C à 23 h 00</strong> (pluie + fonte).</li>
-          <li><strong>Montée hydrométrique réelle mesurée (CEHQ 046502 — Rivière aux Chiens) :</strong> passage de <strong>47,427 m</strong> (13 déc. 20 h HNE) → <strong>47,884 m</strong> (14 déc. 16 h 45) → <strong>47,914 m</strong> (14 déc. 17 h 45) → <strong>48,011 m</strong> (15 déc. 04 h 00 HNE), soit une hausse vérifiée de <strong>+0,584 m (+58,4 cm)</strong> précédant le déversement constaté le 15 décembre 2026.</li>
+          <li><strong>Montée hydrométrique réelle mesurée (CEHQ 046502 — Rivière aux Chiens) :</strong> passage de <strong>47,427 m</strong> (13 déc. 20 h HNE) → <strong>47,884 m</strong> (14 déc. 16 h 45) → <strong>47,914 m</strong> (14 déc. 17 h 45) → <strong>48,011 m</strong> (15 déc. 04 h 00 HNE), soit une hausse vérifiée de <strong>+0,584 m (+58,4 cm)</strong> précédant le déversement constaté le 15 décembre 2026 (<a href="/deversements.html#incident-2026-12-15-deversement">voir les photos terrain</a>).</li>
           <li><strong>Intégrité cryptographique (OpenTimestamps) :</strong> le journal complet <a href="/data/locke-head-history.json"><code>data/locke-head-history.json</code></a> est scellé par empreinte <code>SHA-256: 8be7054a08037040442252902792b1f56ec9230aed23ec795e29851ac3175dab</code> et ancré sur la blockchain Bitcoin via <a href="/data/locke-head-history.json.ots" download><code>locke-head-history.json.ots</code></a>.</li>
         </ul>
-      </div>
+      </details>
 
       <div id="lockehead-reliability-box"></div>
       <div id="lockehead-chart-box" style="margin-bottom: 16px;"></div>

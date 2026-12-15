@@ -707,11 +707,10 @@
       const noSpillLabel = ev.field_outcome === "NO_SPILL"
         ? (LANG === "en" ? "No visible discharge on site" : LANG === "es" ? "Sin vertido visible en terreno" : "Aucun rejet visible sur place")
         : "";
-      const isDec15Episode = /2026-12-1[45]/.test(String(ev.target_local || "")) && levelToScore(ev.level || ev.color) >= 1;
-      const verifiedHref = ev.verified_url || (isDec15Episode ? `/${LANG === "en" ? "en/" : LANG === "es" ? "es/" : ""}deversements.html#incident-2026-12-15-deversement` : "");
-      const verifiedLabel = LANG === "en" ? "Verified field observation" : LANG === "es" ? "Observación verificada" : "Observation vérifiée";
+      const verifiedHref = ev.verified_url || "";
+      const verifiedLabel = LANG === "en" ? "Verified observation" : LANG === "es" ? "Observación verificada" : "Observation vérifiée";
       const verifiedBadge = verifiedHref
-        ? `<div style="margin-top:5px;"><a href="${esc(verifiedHref)}" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:rgba(16,185,129,0.14);border:1px solid #10b981;color:#047857;font-size:0.74rem;font-weight:700;text-decoration:none;">${svgDot("#10b981")}${esc(verifiedLabel)} →</a></div>`
+        ? `<div style="margin-top:4px;font-size:0.75rem;"><a href="${esc(verifiedHref)}" style="color:#047857;font-weight:700;text-decoration:underline;">${esc(verifiedLabel)} →</a></div>`
         : "";
       const outcomeBadge = (noSpillLabel
         ? `<div style="font-size:0.74rem;margin-top:4px;color:#047857;font-weight:700;">${svgDot("#10b981")}${esc(noSpillLabel)}</div>`

@@ -5,7 +5,7 @@
   <script src="/assets/js/security-guard.js" defer></script>
   <script src="/assets/js/theme-core.js" defer></script>
   <script src="/assets/js/navbar-loader.js" defer></script>
-  <script src="/assets/js/veille-locke-head.js?v=20261215-12" defer></script>
+  <script src="/assets/js/veille-locke-head.js?v=20261215-13" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vigilancia hidrometeorológica Locke Head — William Guindon</title>
   <meta name="description" content="Indicador hidrometeorológico exploratorio para el sector Arroyo Locke Head / bulevar Céloron (Blainville): estado actual, retardos de escorrentía, historial sellado OpenTimestamps (.ots), RSS dedicado y notificaciones Push separadas.">
@@ -101,14 +101,15 @@
 
     <section data-hide-on-embed="true" style="margin-bottom: 32px;">
       <h2 style="font-size: 1.18rem; margin: 0 0 12px;">2. Gráfico de evolución, historial y prueba .ots</h2>
-      <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;">
-        <ul style="margin: 0; padding-left: 20px; line-height: 1.7; font-size: 0.94rem;">
+      <details style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 12px 16px; margin-bottom: 14px;">
+        <summary style="cursor: pointer; font-weight: 700; font-size: 0.92rem;">Detalles del episodio del 12–15 de dic. de 2026 y prueba SHA-256 (.ots)</summary>
+        <ul style="margin: 10px 0 0; padding-left: 20px; line-height: 1.65; font-size: 0.88rem;">
           <li><strong>Anticipación 48 h antes del episodio:</strong> desde el <strong>12 de dic. a las 20:00 EST</strong> (<code>2026-12-13T01:00:25Z</code>) y el <strong>13 de dic. a las 20:00 EST</strong> (<code>2026-12-14T01:00:37Z</code>), el indicador emitió el nivel <strong style="color:#b91c1c;"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:4px;"><circle cx="6" cy="6" r="5" fill="#ef4444"/></svg>Alerta alta (rojo)</strong> apuntando a la noche del 14 al 15 de diciembre (<code>00:00–01:00 EST</code>, 25–30,7 mm previstos en 24 h).</li>
           <li><strong>Lluvia y deshielo reales medidos (Open-Meteo, 14 dic. 2026):</strong> <strong>19,8 mm</strong> acumulados entre las 02:00 y las 23:00 EST, con pico de <strong>3,6 mm/h a las 13:00</strong> y temperatura hasta <strong>12,3 °C a las 23:00</strong>.</li>
-          <li><strong>Subida hidrométrica real medida (CEHQ 046502 — Rivière aux Chiens):</strong> pasó de <strong>47,427 m</strong> (13 dic. 20:00 EST) → <strong>47,884 m</strong> (14 dic. 16:45) → <strong>47,914 m</strong> (14 dic. 17:45) → <strong>48,011 m</strong> (15 dic. 04:00 EST), un aumento verificado de <strong>+0,584 m (+58,4 cm)</strong> previo al derrame constatado el 15 de diciembre.</li>
+          <li><strong>Subida hidrométrica real medida (CEHQ 046502 — Rivière aux Chiens):</strong> pasó de <strong>47,427 m</strong> (13 dic. 20:00 EST) → <strong>47,884 m</strong> (14 dic. 16:45) → <strong>47,914 m</strong> (14 dic. 17:45) → <strong>48,011 m</strong> (15 dic. 04:00 EST), un aumento verificado de <strong>+0,584 m (+58,4 cm)</strong> previo al derrame constatado el 15 de diciembre (<a href="/es/deversements.html#incident-2026-12-15-deversement">ver fotos en terreno</a>).</li>
           <li><strong>Integridad criptográfica (OpenTimestamps):</strong> el registro completo <a href="/data/locke-head-history.json"><code>data/locke-head-history.json</code></a> está sellado por <code>SHA-256: 8be7054a08037040442252902792b1f56ec9230aed23ec795e29851ac3175dab</code> y anclado en la cadena de bloques Bitcoin mediante <a href="/data/locke-head-history.json.ots" download><code>locke-head-history.json.ots</code></a>.</li>
         </ul>
-      </div>
+      </details>
 
       <div id="lockehead-reliability-box"></div>
       <div id="lockehead-chart-box" style="margin-bottom: 16px;"></div>
