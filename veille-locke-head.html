@@ -47,7 +47,7 @@
       <div id="lockehead-live-status">Chargement de <code>/data/locke-head-alert.json</code>…</div>
       <div id="lockehead-future-box" style="margin-top: 14px;"></div>
       <div id="lockehead-embed-legal" style="margin-top: 12px; padding: 10px 12px; border: 1px solid rgba(217,119,6,0.45); border-left: 4px solid #d97706; border-radius: 8px; background: rgba(245,158,11,0.08); font-size: 0.78rem; line-height: 1.5;">
-        <strong>Bonne foi &amp; non-diffamation (obligatoire) :</strong> indicateur hydro-météorologique exploratoire basé sur des données publiques (Open-Meteo, CEHQ, ECCC). Ne constitue ni une accusation ni une preuve de rejet. Outil gratuit de <a href="https://williamguindon.me/veille-locke-head.html" target="_blank" rel="noopener">William Guindon</a> · <a href="https://williamguindon.me/politique-veille-hydro-meteo.html" target="_blank" rel="noopener">Politique complète</a>.
+        <strong>Bonne foi &amp; non-diffamation (obligatoire) :</strong> indicateur hydro-météorologique exploratoire basé sur des données publiques (Open-Meteo, CEHQ, ECCC). Ne constitue ni une accusation ni une preuve de rejet. Outil gratuit et algorithme propriétaire de <a href="https://williamguindon.me/veille-locke-head.html" target="_blank" rel="noopener">William Guindon</a> (tous droits réservés, aucun fork ni copie autorisé) · <a href="https://williamguindon.me/politique-veille-hydro-meteo.html" target="_blank" rel="noopener">Politique complète</a>.
       </div>
     </section>
 
@@ -103,7 +103,7 @@
       <h2 style="font-size: 1.25rem; margin: 0 0 12px;">4. Preuves de véracité et vérification empirique (12–15 décembre 2026)</h2>
       <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;">
         <ul style="margin: 0; padding-left: 20px; line-height: 1.7; font-size: 0.94rem;">
-          <li><strong>Anticipation 48 h avant l'épisode :</strong> dès le <strong>12 décembre à 20 h 00 HNE</strong> (<code>2026-12-13T01:00:25Z</code>) puis le <strong>13 décembre à 20 h 00 HNE</strong> (<code>2026-12-14T01:00:37Z</code>), l'indicateur a émis le niveau <strong>🔴 SURVEILLANCE_RENFORCEE</strong> ciblant la soirée du 14 décembre et la nuit du 14 au 15 décembre (<code>00 h 00 – 01 h 00</code> HNE, 25 à 30,7 mm prévus sur 24 h).</li>
+          <li><strong>Anticipation 48 h avant l'épisode :</strong> dès le <strong>12 décembre à 20 h 00 HNE</strong> (<code>2026-12-13T01:00:25Z</code>) puis le <strong>13 décembre à 20 h 00 HNE</strong> (<code>2026-12-14T01:00:37Z</code>), l'indicateur a émis le niveau <strong style="color:#b91c1c;"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:4px;"><circle cx="6" cy="6" r="5" fill="#ef4444"/></svg>Alerte élevée (rouge)</strong> ciblant la soirée du 14 décembre et la nuit du 14 au 15 décembre (<code>00 h 00 – 01 h 00</code> HNE, 25 à 30,7 mm prévus sur 24 h).</li>
           <li><strong>Pluie et redoux réellement mesurés (Open-Meteo, 14 déc. 2026) :</strong> <strong>19,8 mm</strong> de pluie cumulés entre 02 h 00 et 23 h 00 HNE, avec pointe à <strong>3,6 mm/h à 13 h 00</strong> et réchauffement jusqu'à <strong>12,3 °C à 23 h 00</strong> (pluie + fonte).</li>
           <li><strong>Montée hydrométrique réelle mesurée (CEHQ 046502 — Rivière aux Chiens) :</strong> passage de <strong>47,427 m</strong> (13 déc. 20 h HNE) → <strong>47,884 m</strong> (14 déc. 16 h 45) → <strong>47,914 m</strong> (14 déc. 17 h 45) → <strong>48,011 m</strong> (15 déc. 04 h 00 HNE), soit une hausse vérifiée de <strong>+0,584 m (+58,4 cm)</strong> précédant le déversement constaté le 15 décembre 2026.</li>
           <li><strong>Intégrité cryptographique (OpenTimestamps) :</strong> le journal complet <a href="/data/locke-head-history.json"><code>data/locke-head-history.json</code></a> est scellé par empreinte <code>SHA-256: 8be7054a08037040442252902792b1f56ec9230aed23ec795e29851ac3175dab</code> et ancré sur la blockchain Bitcoin via <a href="/data/locke-head-history.json.ots" download><code>locke-head-history.json.ots</code></a>.</li>
@@ -154,7 +154,7 @@
           <p style="margin: 0 0 12px; font-size: 0.9rem; line-height: 1.55;">
             Activez uniquement les notifications locales pour la veille Locke Head, sans recevoir les autres alertes du site.
           </p>
-          <button type="button" id="btn-lockehead-push" class="btn btn-outline-sm" aria-pressed="false">🔔 Activer les notifications Push Locke Head (séparées)</button>
+          <button type="button" id="btn-lockehead-push" class="btn btn-outline-sm" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:6px;"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Activer les notifications Push Locke Head (séparées)</button>
           <p id="lockehead-push-status" style="margin: 8px 0 0; font-size: 0.82rem; color: var(--text-muted, #64748b);"></p>
         </div>
       </div>
@@ -166,12 +166,12 @@
         Vous êtes passé dans le secteur (depuis la voie publique uniquement, sans vous approcher des eaux) ? Que vous ayez constaté un écoulement <strong>ou au contraire rien du tout</strong>, votre retour aide à calibrer l'outil.
       </p>
       <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-        <a href="mailto:contact@williamguindon.me?subject=Retour%20terrain%20Locke%20Head%20(photo%20%2F%20%C3%A9coulement)" class="btn btn-primary">📸 Envoyer une photo / observation terrain</a>
-        <a href="mailto:contact@williamguindon.me?subject=Calibrage%20Locke%20Head%20(aucune%20anomalie%20%2F%20ajustement)" class="btn btn-outline-sm">🧪 Retour de calibrage (rien observé)</a>
-        <button type="button" id="btn-copy-embed" class="btn btn-outline-sm">🧩 Copier le widget iframe (?embed=1)</button>
+        <a href="mailto:contact@williamguindon.me?subject=Retour%20terrain%20Locke%20Head%20(photo%20%2F%20%C3%A9coulement)" class="btn btn-primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:6px;"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Envoyer une photo / observation terrain</a>
+        <a href="mailto:contact@williamguindon.me?subject=Calibrage%20Locke%20Head%20(aucune%20anomalie%20%2F%20ajustement)" class="btn btn-outline-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:6px;"><path d="M9 3h6"/><path d="M10 3v5l-4.5 7.5A2 2 0 0 0 7.2 18.5h9.6a2 2 0 0 0 1.7-3L14 8V3"/></svg>Retour de calibrage (rien observé)</a>
+        <button type="button" id="btn-copy-embed" class="btn btn-outline-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:6px;"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Copier le widget iframe (?embed=1)</button>
       </div>
       <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted, #64748b); line-height: 1.55;">
-        Outil gratuit fourni par <strong>William Guindon</strong> (<a href="https://www.facebook.com/williamguindon.officiel" target="_blank" rel="me noopener noreferrer">Page Facebook officielle</a>). Cet outil expérimental peut être recalibré, modifié, suspendu ou retiré à tout moment et sans préavis.
+        Outil gratuit fourni par <strong>William Guindon</strong> (<a href="https://www.facebook.com/williamguindon.officiel" target="_blank" rel="me noopener noreferrer">Page Facebook officielle</a>). <strong>Code source, algorithme et modèle de seuils propriétaires (tous droits réservés : aucun fork, copie ou réutilisation commerciale autorisé).</strong> Cet outil expérimental peut être recalibré, modifié, suspendu ou retiré à tout moment et sans préavis.
       </p>
     </section>
   </main>

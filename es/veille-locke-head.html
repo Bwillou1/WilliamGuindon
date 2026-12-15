@@ -47,7 +47,7 @@
       <div id="lockehead-live-status">Cargando <code>/data/locke-head-alert.json</code>…</div>
       <div id="lockehead-future-box" style="margin-top: 14px;"></div>
       <div id="lockehead-embed-legal" style="margin-top: 12px; padding: 10px 12px; border: 1px solid rgba(217,119,6,0.45); border-left: 4px solid #d97706; border-radius: 8px; background: rgba(245,158,11,0.08); font-size: 0.78rem; line-height: 1.5;">
-        <strong>Buena fe y no difamación (obligatorio):</strong> indicador hidrometeorológico exploratorio basado en datos públicos (Open-Meteo, CEHQ, ECCC). No constituye acusación ni prueba de vertido. Herramienta gratuita de <a href="https://williamguindon.me/es/veille-locke-head.html" target="_blank" rel="noopener">William Guindon</a> · <a href="https://williamguindon.me/es/politique-veille-hydro-meteo.html" target="_blank" rel="noopener">Política completa</a>.
+        <strong>Buena fe y no difamación (obligatorio):</strong> indicador hidrometeorológico exploratorio basado en datos públicos (Open-Meteo, CEHQ, ECCC). No constituye acusación ni prueba de vertido. Herramienta gratuita y algoritmo propietario de <a href="https://williamguindon.me/es/veille-locke-head.html" target="_blank" rel="noopener">William Guindon</a> (todos los derechos reservados, prohibido el fork o copia) · <a href="https://williamguindon.me/es/politique-veille-hydro-meteo.html" target="_blank" rel="noopener">Política completa</a>.
       </div>
     </section>
 
@@ -103,7 +103,7 @@
       <h2 style="font-size: 1.25rem; margin: 0 0 12px;">4. Pruebas de veracidad e historial verificado (12–15 de diciembre de 2026)</h2>
       <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;">
         <ul style="margin: 0; padding-left: 20px; line-height: 1.7; font-size: 0.94rem;">
-          <li><strong>Anticipación 48 h antes del episodio:</strong> desde el <strong>12 de dic. a las 20:00 EST</strong> (<code>2026-12-13T01:00:25Z</code>) y el <strong>13 de dic. a las 20:00 EST</strong> (<code>2026-12-14T01:00:37Z</code>), el indicador emitió el nivel <strong>🔴 SURVEILLANCE_RENFORCEE</strong> apuntando a la noche del 14 al 15 de diciembre (<code>00:00–01:00 EST</code>, 25–30,7 mm previstos en 24 h).</li>
+          <li><strong>Anticipación 48 h antes del episodio:</strong> desde el <strong>12 de dic. a las 20:00 EST</strong> (<code>2026-12-13T01:00:25Z</code>) y el <strong>13 de dic. a las 20:00 EST</strong> (<code>2026-12-14T01:00:37Z</code>), el indicador emitió el nivel <strong style="color:#b91c1c;"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:4px;"><circle cx="6" cy="6" r="5" fill="#ef4444"/></svg>Alerta alta (rojo)</strong> apuntando a la noche del 14 al 15 de diciembre (<code>00:00–01:00 EST</code>, 25–30,7 mm previstos en 24 h).</li>
           <li><strong>Lluvia y deshielo reales medidos (Open-Meteo, 14 dic. 2026):</strong> <strong>19,8 mm</strong> acumulados entre las 02:00 y las 23:00 EST, con pico de <strong>3,6 mm/h a las 13:00</strong> y temperatura hasta <strong>12,3 °C a las 23:00</strong>.</li>
           <li><strong>Subida hidrométrica real medida (CEHQ 046502 — Rivière aux Chiens):</strong> pasó de <strong>47,427 m</strong> (13 dic. 20:00 EST) → <strong>47,884 m</strong> (14 dic. 16:45) → <strong>47,914 m</strong> (14 dic. 17:45) → <strong>48,011 m</strong> (15 dic. 04:00 EST), un aumento verificado de <strong>+0,584 m (+58,4 cm)</strong> previo al derrame constatado el 15 de diciembre.</li>
           <li><strong>Integridad criptográfica (OpenTimestamps):</strong> el registro completo <a href="/data/locke-head-history.json"><code>data/locke-head-history.json</code></a> está sellado por <code>SHA-256: 8be7054a08037040442252902792b1f56ec9230aed23ec795e29851ac3175dab</code> y anclado en la cadena de bloques Bitcoin mediante <a href="/data/locke-head-history.json.ots" download><code>locke-head-history.json.ots</code></a>.</li>
@@ -154,7 +154,7 @@
           <p style="margin: 0 0 12px; font-size: 0.9rem; line-height: 1.55;">
             Active únicamente las notificaciones locales para Locke Head, sin recibir otras alertas del sitio.
           </p>
-          <button type="button" id="btn-lockehead-push" class="btn btn-outline-sm" aria-pressed="false">🔔 Activar notificaciones Push Locke Head (separadas)</button>
+          <button type="button" id="btn-lockehead-push" class="btn btn-outline-sm" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:6px;"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Activar notificaciones Push Locke Head (separadas)</button>
           <p id="lockehead-push-status" style="margin: 8px 0 0; font-size: 0.82rem; color: var(--text-muted, #64748b);"></p>
         </div>
       </div>
@@ -166,12 +166,12 @@
         ¿Pasó por el sector (solo desde la vía pública, sin acercarse al agua)? Tanto si observó escurrimiento <strong>como si no vio nada inusual</strong>, su reporte ayuda a calibrar la herramienta.
       </p>
       <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-        <a href="mailto:contact@williamguindon.me?subject=Reporte%20Locke%20Head%20(foto%20%2F%20escurrimiento)" class="btn btn-primary">📸 Enviar foto / observación</a>
-        <a href="mailto:contact@williamguindon.me?subject=Calibracion%20Locke%20Head%20(sin%20novedad)" class="btn btn-outline-sm">🧪 Reporte de calibración (sin novedad)</a>
-        <button type="button" id="btn-copy-embed" class="btn btn-outline-sm">🧩 Copiar widget iframe (?embed=1)</button>
+        <a href="mailto:contact@williamguindon.me?subject=Reporte%20Locke%20Head%20(foto%20%2F%20escurrimiento)" class="btn btn-primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:6px;"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Enviar foto / observación</a>
+        <a href="mailto:contact@williamguindon.me?subject=Calibracion%20Locke%20Head%20(sin%20novedad)" class="btn btn-outline-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:6px;"><path d="M9 3h6"/><path d="M10 3v5l-4.5 7.5A2 2 0 0 0 7.2 18.5h9.6a2 2 0 0 0 1.7-3L14 8V3"/></svg>Reporte de calibración (sin novedad)</a>
+        <button type="button" id="btn-copy-embed" class="btn btn-outline-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:6px;"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Copiar widget iframe (?embed=1)</button>
       </div>
       <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted, #64748b); line-height: 1.55;">
-        Herramienta gratuita proporcionada por <strong>William Guindon</strong> (<a href="https://www.facebook.com/williamguindon.officiel" target="_blank" rel="me noopener noreferrer">Página oficial de Facebook</a>). Esta herramienta experimental puede recalibrarse, modificarse, suspenderse o retirarse en cualquier momento sin previo aviso.
+        Herramienta gratuita proporcionada por <strong>William Guindon</strong> (<a href="https://www.facebook.com/williamguindon.officiel" target="_blank" rel="me noopener noreferrer">Página oficial de Facebook</a>). <strong>Código fuente, algoritmo y modelo de umbrales propietarios (todos los derechos reservados: prohibido el fork, copia o uso comercial).</strong> Esta herramienta experimental puede recalibrarse, modificarse, suspenderse o retirarse en cualquier momento sin previo aviso.
       </p>
     </section>
   </main>

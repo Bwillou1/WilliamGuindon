@@ -102,6 +102,16 @@ async function syncDossierStatus() {
     derniere_mise_a_jour: "11 décembre 2026",
     jalon_historique_fr: "Premier mineur à déposer et réussir dans l'histoire des Soumissions relatives aux questions d'exécution (SEM)",
     jalon_historique_en: "First minor in SEM history to file and achieve a positive determination",
+    etat_special: {
+      actif: true,
+      date: "2026-12-15",
+      titre_fr: "État spécial terrain (15 déc. 2026) : nouvel épisode de déversement constaté & mise en ligne publique de la veille Locke Head (.ots)",
+      titre_en: "Special Field Status (Dec. 15, 2026): new discharge episode observed & public launch of Locke Head Watch (.ots)",
+      resume_fr: "Épisode constaté le 15 déc. 2026 après 19,8 mm de pluie/redoux et hausse CEHQ 046502 de +58,4 cm (48,011 m), précédé par une alerte élevée dès le 12 déc. à 20 h. Autorités à alerter : Urgence Environnement Québec (1 866 694-5454) et ECCC (1 866 283-2333).",
+      resume_en: "Episode observed Dec. 15, 2026 after 19.8 mm rain/thaw and +58.4 cm CEHQ 046502 rise (48.011 m), preceded by a High Watch issued Dec. 12 at 8 PM EST. Authorities: Urgence Environnement Québec (1-866-694-5454) & ECCC (1-866-283-2333).",
+      url_veille: "https://williamguindon.me/veille-locke-head.html",
+      url_deversements: "https://williamguindon.me/deversements.html#incident-2026-12-15-deversement"
+    },
     derniere_action: {
       titre_fr: "Notification CCE du 11 décembre 2026 : Le Canada reporte sa réponse au fond au 19 février 2027 (186 jours depuis le 17 août 2026)",
       titre_en: "CEC Notification of Dec 11, 2026: Canada delays its merits response to February 19, 2027 (186 days since Aug 17, 2026)",

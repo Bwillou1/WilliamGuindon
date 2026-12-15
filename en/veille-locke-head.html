@@ -47,7 +47,7 @@
       <div id="lockehead-live-status">Loading <code>/data/locke-head-alert.json</code>…</div>
       <div id="lockehead-future-box" style="margin-top: 14px;"></div>
       <div id="lockehead-embed-legal" style="margin-top: 12px; padding: 10px 12px; border: 1px solid rgba(217,119,6,0.45); border-left: 4px solid #d97706; border-radius: 8px; background: rgba(245,158,11,0.08); font-size: 0.78rem; line-height: 1.5;">
-        <strong>Good Faith &amp; Non-Defamation (Mandatory):</strong> exploratory hydro-meteorological indicator based on public data (Open-Meteo, CEHQ, ECCC). Neither an accusation nor proof of discharge. Free tool by <a href="https://williamguindon.me/en/veille-locke-head.html" target="_blank" rel="noopener">William Guindon</a> · <a href="https://williamguindon.me/en/politique-veille-hydro-meteo.html" target="_blank" rel="noopener">Full Policy</a>.
+        <strong>Good Faith &amp; Non-Defamation (Mandatory):</strong> exploratory hydro-meteorological indicator based on public data (Open-Meteo, CEHQ, ECCC). Neither an accusation nor proof of discharge. Free tool &amp; proprietary algorithm by <a href="https://williamguindon.me/en/veille-locke-head.html" target="_blank" rel="noopener">William Guindon</a> (all rights reserved, no fork or unauthorized reuse) · <a href="https://williamguindon.me/en/politique-veille-hydro-meteo.html" target="_blank" rel="noopener">Full Policy</a>.
       </div>
     </section>
 
@@ -103,7 +103,7 @@
       <h2 style="font-size: 1.25rem; margin: 0 0 12px;">4. Empirical Verification &amp; Timestamped History (Dec 12–15, 2026)</h2>
       <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;">
         <ul style="margin: 0; padding-left: 20px; line-height: 1.7; font-size: 0.94rem;">
-          <li><strong>48-hour advance detection:</strong> starting <strong>Dec 12 at 20:00 EST</strong> (<code>2026-12-13T01:00:25Z</code>) and <strong>Dec 13 at 20:00 EST</strong> (<code>2026-12-14T01:00:37Z</code>), the watch issued <strong>🔴 SURVEILLANCE_RENFORCEE</strong> targeting the evening of Dec 14 and overnight Dec 14–15 (<code>00:00–01:00 EST</code>, 25–30.7 mm forecast over 24 h).</li>
+          <li><strong>48-hour advance detection:</strong> starting <strong>Dec 12 at 20:00 EST</strong> (<code>2026-12-13T01:00:25Z</code>) and <strong>Dec 13 at 20:00 EST</strong> (<code>2026-12-14T01:00:37Z</code>), the watch issued <strong style="color:#b91c1c;"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:4px;"><circle cx="6" cy="6" r="5" fill="#ef4444"/></svg>High Watch (Red)</strong> targeting the evening of Dec 14 and overnight Dec 14–15 (<code>00:00–01:00 EST</code>, 25–30.7 mm forecast over 24 h).</li>
           <li><strong>Measured rainfall &amp; thaw (Open-Meteo, Dec 14, 2026):</strong> <strong>19.8 mm</strong> cumulative rain between 02:00 and 23:00 EST, peaking at <strong>3.6 mm/h at 13:00</strong> with temperatures warming to <strong>12.3 °C at 23:00</strong>.</li>
           <li><strong>Measured river rise (CEHQ 046502 — Rivière aux Chiens):</strong> rose from <strong>47.427 m</strong> (Dec 13, 20:00 EST) → <strong>47.884 m</strong> (Dec 14, 16:45) → <strong>47.914 m</strong> (Dec 14, 17:45) → <strong>48.011 m</strong> (Dec 15, 04:00 EST), a verified rise of <strong>+0.584 m (+58.4 cm)</strong> preceding the Dec 15 spill observation.</li>
           <li><strong>Cryptographic integrity (OpenTimestamps):</strong> the full log <a href="/data/locke-head-history.json"><code>data/locke-head-history.json</code></a> is sealed by <code>SHA-256: 8be7054a08037040442252902792b1f56ec9230aed23ec795e29851ac3175dab</code> and anchored on the Bitcoin blockchain via <a href="/data/locke-head-history.json.ots" download><code>locke-head-history.json.ots</code></a>.</li>
@@ -154,7 +154,7 @@
           <p style="margin: 0 0 12px; font-size: 0.9rem; line-height: 1.55;">
             Enable local browser notifications solely for Locke Head watch updates, separate from other site notifications.
           </p>
-          <button type="button" id="btn-lockehead-push" class="btn btn-outline-sm" aria-pressed="false">🔔 Enable Locke Head Push notifications (separate)</button>
+          <button type="button" id="btn-lockehead-push" class="btn btn-outline-sm" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:6px;"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Enable Locke Head Push notifications (separate)</button>
           <p id="lockehead-push-status" style="margin: 8px 0 0; font-size: 0.82rem; color: var(--text-muted, #64748b);"></p>
         </div>
       </div>
@@ -166,12 +166,12 @@
         Passed by the area (strictly from public roads, without approaching water)? Whether you saw runoff <strong>or nothing unusual at all</strong>, your feedback helps calibrate the thresholds.
       </p>
       <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-        <a href="mailto:contact@williamguindon.me?subject=Locke%20Head%20Field%20Report%20(photo%20%2F%20runoff)" class="btn btn-primary">📸 Send photo / field observation</a>
-        <a href="mailto:contact@williamguindon.me?subject=Locke%20Head%20Calibration%20(nothing%20observed)" class="btn btn-outline-sm">🧪 Calibration feedback (nothing observed)</a>
-        <button type="button" id="btn-copy-embed" class="btn btn-outline-sm">🧩 Copy iframe widget (?embed=1)</button>
+        <a href="mailto:contact@williamguindon.me?subject=Locke%20Head%20Field%20Report%20(photo%20%2F%20runoff)" class="btn btn-primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:6px;"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Send photo / field observation</a>
+        <a href="mailto:contact@williamguindon.me?subject=Locke%20Head%20Calibration%20(nothing%20observed)" class="btn btn-outline-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:6px;"><path d="M9 3h6"/><path d="M10 3v5l-4.5 7.5A2 2 0 0 0 7.2 18.5h9.6a2 2 0 0 0 1.7-3L14 8V3"/></svg>Calibration feedback (nothing observed)</a>
+        <button type="button" id="btn-copy-embed" class="btn btn-outline-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:6px;"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Copy iframe widget (?embed=1)</button>
       </div>
       <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted, #64748b); line-height: 1.55;">
-        Free tool provided by <strong>William Guindon</strong> (<a href="https://www.facebook.com/williamguindon.officiel" target="_blank" rel="me noopener noreferrer">Official Facebook Page</a>). This experimental tool may be recalibrated, modified, suspended, or removed at any time without prior notice.
+        Free tool provided by <strong>William Guindon</strong> (<a href="https://www.facebook.com/williamguindon.officiel" target="_blank" rel="me noopener noreferrer">Official Facebook Page</a>). <strong>Proprietary source code, algorithm, and threshold model (all rights reserved: no fork, copying, or commercial reuse permitted).</strong> This experimental tool may be recalibrated, modified, suspended, or removed at any time without prior notice.
       </p>
     </section>
   </main>
