@@ -32,7 +32,9 @@
         MAINTIEN: "Maintien",
         HAUSSE_ROUGE: "Passage au rouge",
         MAINTIEN_ROUGE: "Maintien au rouge",
-        BAISSE_ROUGE_VERS_JAUNE: "Baisse (rouge vers jaune)"
+        BAISSE_ROUGE_VERS_JAUNE: "Baisse (rouge vers jaune)",
+        RETOUR_VERT: "Retour au vert (calme)",
+        DESCALADE: "Baisse vers le vert"
       },
       modelNames: {
         gem_seamless: "Modèle canadien (GEM)",
@@ -79,7 +81,9 @@
         MAINTIEN: "Maintained",
         HAUSSE_ROUGE: "Upgraded to Red",
         MAINTIEN_ROUGE: "Red maintained",
-        BAISSE_ROUGE_VERS_JAUNE: "Lowered (Red to Yellow)"
+        BAISSE_ROUGE_VERS_JAUNE: "Lowered (Red to Yellow)",
+        RETOUR_VERT: "Back to Green (calm)",
+        DESCALADE: "Lowered to Green"
       },
       modelNames: {
         gem_seamless: "Canadian model (GEM)",
@@ -126,7 +130,9 @@
         MAINTIEN: "Se mantiene",
         HAUSSE_ROUGE: "Subida a rojo",
         MAINTIEN_ROUGE: "Rojo mantenido",
-        BAISSE_ROUGE_VERS_JAUNE: "Bajada (rojo a amarillo)"
+        BAISSE_ROUGE_VERS_JAUNE: "Bajada (rojo a amarillo)",
+        RETOUR_VERT: "Vuelta a verde (calma)",
+        DESCALADE: "Bajada a verde"
       },
       modelNames: {
         gem_seamless: "Modelo canadiense (GEM)",
@@ -192,7 +198,7 @@
     const u = String(level || "").toUpperCase();
     if (u.includes("ROUGE") || u.includes("RENFORCEE")) return { bg: "rgba(220,38,38,0.14)", border: "#ef4444", text: "#b91c1c" };
     if (u.includes("JAUNE") || u.includes("METEO")) return { bg: "rgba(245,158,11,0.16)", border: "#f59e0b", text: "#b45309" };
-    return { bg: "rgba(100,116,139,0.12)", border: "#94a3b8", text: "#475569" };
+    return { bg: "rgba(16,185,129,0.12)", border: "#10b981", text: "#047857" };
   }
 
   async function renderLive() {
@@ -291,28 +297,33 @@
     const events = (data && data.events) || [];
     const reds = events.filter(function (e) { return e.color === "red"; }).length;
     const yellows = events.filter(function (e) { return e.color === "yellow"; }).length;
+    const greens = events.filter(function (e) { return e.color === "green" || levelToScore(e.level || e.color) === 0; }).length;
+    const noSpills = events.filter(function (e) { return e.field_outcome === "NO_SPILL"; }).length;
 
     const labels = LANG === "en" ? {
       title: "Archived Bulletins Log (Runoff Conditions)",
-      note: "Citizen logistics aid only (rainfall, snowmelt, and soil saturation radar — not an industrial discharge detector). On-site photos, videos, and field samples remain the only official evidence.",
-      counts: `${reds} Red bulletins · ${yellows} Yellow bulletins archived`,
+      note: "Citizen logistics aid only (rain, snowmelt & soil saturation radar — not an industrial discharge detector). For full credibility, weather alerts with no visible discharge on site and returns to Green are also archived here.",
+      countsHtml: `${svgDot("#ef4444")}${reds} Red · ${svgDot("#f59e0b")}${yellows} Yellow · ${svgDot("#10b981")}${greens} Green / calm${noSpills ? ` · ${noSpills} without visible spill` : ""}`,
       fAll: `All (${events.length})`,
-      fRed: svgDot("#ef4444") + `Red only (${reds})`,
-      fYellow: svgDot("#f59e0b") + `Yellow only (${yellows})`
+      fRed: svgDot("#ef4444") + `Red (${reds})`,
+      fYellow: svgDot("#f59e0b") + `Yellow (${yellows})`,
+      fGreen: svgDot("#10b981") + `Green (${greens})`
     } : LANG === "es" ? {
       title: "Historial de boletines archivados (condiciones de escorrentía)",
-      note: "Ayuda logística ciudadana únicamente (radar de lluvia, deshielo y saturación del suelo — no un detector de vertidos industriales). Solo las fotos, videos y muestreos en terreno constituyen prueba oficial.",
-      counts: `${reds} boletines Rojos · ${yellows} boletines Amarillos archivados`,
+      note: "Ayuda logística ciudadana únicamente (radar de lluvia, deshielo y saturación — no un detector de vertidos industriales). Para total credibilidad, también se archivan aquí las alertas sin vertido visible y las vueltas a Verde.",
+      countsHtml: `${svgDot("#ef4444")}${reds} Rojos · ${svgDot("#f59e0b")}${yellows} Amarillos · ${svgDot("#10b981")}${greens} Verdes / calma${noSpills ? ` · ${noSpills} sin vertido visible` : ""}`,
       fAll: `Todos (${events.length})`,
-      fRed: svgDot("#ef4444") + `Solo Rojo (${reds})`,
-      fYellow: svgDot("#f59e0b") + `Solo Amarillo (${yellows})`
+      fRed: svgDot("#ef4444") + `Rojo (${reds})`,
+      fYellow: svgDot("#f59e0b") + `Amarillo (${yellows})`,
+      fGreen: svgDot("#10b981") + `Verde (${greens})`
     } : {
       title: "Journal des bulletins archivés (conditions de ruissellement)",
-      note: "Aide logistique citoyenne uniquement (radar de pluie, fonte et saturation des sols — non un détecteur de rejets industriels). Seules les photos, vidéos et relevés sur place font foi.",
-      counts: `${reds} bulletins Rouge · ${yellows} bulletins Jaune archivés`,
+      note: "Aide logistique citoyenne uniquement (radar de pluie, fonte et saturation — non un détecteur de rejets industriels). Par souci de crédibilité, les alertes météo sans rejet visible sur place (« fausses alertes ») et les retours au Vert sont aussi conservés ici.",
+      countsHtml: `${svgDot("#ef4444")}${reds} Rouge · ${svgDot("#f59e0b")}${yellows} Jaune · ${svgDot("#10b981")}${greens} Vert / calme${noSpills ? ` · ${noSpills} sans rejet visible` : ""}`,
       fAll: `Toutes (${events.length})`,
-      fRed: svgDot("#ef4444") + `Rouge seulement (${reds})`,
-      fYellow: svgDot("#f59e0b") + `Jaune seulement (${yellows})`
+      fRed: svgDot("#ef4444") + `Rouge (${reds})`,
+      fYellow: svgDot("#f59e0b") + `Jaune (${yellows})`,
+      fGreen: svgDot("#10b981") + `Vert (${greens})`
     };
 
     box.innerHTML = `
@@ -320,12 +331,13 @@
         <div>
           <div style="font-size:0.88rem;color:var(--text,#0f172a);font-weight:800;margin-bottom:2px;">${esc(labels.title)}</div>
           <div style="font-size:0.83rem;color:var(--text-muted,#475569);line-height:1.5;">${esc(labels.note)}</div>
-          <div style="font-size:0.82rem;font-weight:600;margin-top:4px;">${esc(labels.counts)}</div>
+          <div style="font-size:0.82rem;font-weight:600;margin-top:4px;">${labels.countsHtml}</div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           <button type="button" class="btn btn-outline-sm" data-lh-filter="all">${esc(labels.fAll)}</button>
           <button type="button" class="btn btn-outline-sm" data-lh-filter="red">${labels.fRed}</button>
           <button type="button" class="btn btn-outline-sm" data-lh-filter="yellow">${labels.fYellow}</button>
+          <button type="button" class="btn btn-outline-sm" data-lh-filter="green">${labels.fGreen}</button>
         </div>
       </div>
     `;
@@ -344,13 +356,26 @@
     const events = ALL_EVENTS.filter(function (ev) {
       if (ACTIVE_FILTER === "red") return ev.color === "red";
       if (ACTIVE_FILTER === "yellow") return ev.color === "yellow";
+      if (ACTIVE_FILTER === "green") return ev.color === "green" || levelToScore(ev.level || ev.color) === 0;
       return true;
     }).slice().reverse();
+
+    if (!events.length) {
+      const emptyMsg = LANG === "en" ? "No bulletins in this category yet." : LANG === "es" ? "Aún no hay boletines en esta categoría." : "Aucun bulletin dans cette catégorie pour le moment.";
+      tbody.innerHTML = `<tr><td colspan="6" style="padding:14px;color:var(--text-muted,#64748b);font-size:0.86rem;">${esc(emptyMsg)}</td></tr>`;
+      return;
+    }
 
     tbody.innerHTML = events.map(function (ev) {
       const c = badgeColor(ev.level);
       const lvlHtml = (I18N.levelLabels && I18N.levelLabels[ev.level]) || esc(ev.level);
       const transName = (I18N.transitionLabels && I18N.transitionLabels[ev.transition]) || ev.transition;
+      const noSpillLabel = ev.field_outcome === "NO_SPILL"
+        ? (LANG === "en" ? "No visible discharge on site" : LANG === "es" ? "Sin vertido visible en terreno" : "Aucun rejet visible sur place")
+        : "";
+      const outcomeBadge = noSpillLabel
+        ? `<div style="font-size:0.74rem;margin-top:4px;color:#047857;font-weight:700;">${svgDot("#10b981")}${esc(noSpillLabel)}</div>`
+        : "";
       const m = ev.models || {};
       const keys = Object.keys(m);
       const redCount = keys.filter(function (k) { return String(m[k].vote || "").includes("ROUGE"); }).length;
@@ -369,6 +394,7 @@
           <td style="padding:10px;font-size:0.84rem;">
             <span style="display:inline-block;padding:3px 8px;border-radius:6px;background:${c.bg};border:1px solid ${c.border};color:${c.text};font-weight:700;">${lvlHtml}</span>
             <div style="font-size:0.78rem;margin-top:4px;color:var(--text-muted,#475569);">${esc(transName)}</div>
+            ${outcomeBadge}
           </td>
           <td style="padding:10px;white-space:nowrap;font-size:0.84rem;">${esc(ev.precip_1h_median_mm)} mm/h<br><small style="color:var(--text-muted,#64748b);">${esc(ev.temp_air_c)} °C</small></td>
           <td style="padding:10px;font-size:0.82rem;line-height:1.45;">
