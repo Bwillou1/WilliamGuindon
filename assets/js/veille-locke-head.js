@@ -293,25 +293,22 @@
     const yellows = events.filter(function (e) { return e.color === "yellow"; }).length;
 
     const labels = LANG === "en" ? {
-      title: "Field Logistics Tracking (Runoff Conditions)",
-      rate: "1 field episode monitored since launch",
-      note: "Dec. 14–15, 2026 log: critical runoff conditions flagged 48h ahead before 19.8 mm rain and +58.4 cm CEHQ 046502 rise. Citizen logistics aid only (rain & soil saturation radar, not an industrial discharge detector); on-site photos, videos, and samples remain the only evidence.",
+      title: "Archived Bulletins Log (Runoff Conditions)",
+      note: "Citizen logistics aid only (rainfall, snowmelt, and soil saturation radar — not an industrial discharge detector). On-site photos, videos, and field samples remain the only official evidence.",
       counts: `${reds} Red bulletins · ${yellows} Yellow bulletins archived`,
       fAll: `All (${events.length})`,
       fRed: svgDot("#ef4444") + `Red only (${reds})`,
       fYellow: svgDot("#f59e0b") + `Yellow only (${yellows})`
     } : LANG === "es" ? {
-      title: "Seguimiento logístico en terreno (condiciones de escorrentía)",
-      rate: "1 episodio monitoreado en terreno desde el lanzamiento",
-      note: "Registro del 14–15 dic. 2026: condiciones críticas de escorrentía señaladas 48 h antes de la lluvia (19,8 mm) y la subida CEHQ +58,4 cm. Ayuda logística ciudadana (radar de lluvia y saturación del suelo, no un detector de vertidos industriales); solo las fotos, videos y muestreos en terreno constituyen prueba.",
+      title: "Historial de boletines archivados (condiciones de escorrentía)",
+      note: "Ayuda logística ciudadana únicamente (radar de lluvia, deshielo y saturación del suelo — no un detector de vertidos industriales). Solo las fotos, videos y muestreos en terreno constituyen prueba oficial.",
       counts: `${reds} boletines Rojos · ${yellows} boletines Amarillos archivados`,
       fAll: `Todos (${events.length})`,
       fRed: svgDot("#ef4444") + `Solo Rojo (${reds})`,
       fYellow: svgDot("#f59e0b") + `Solo Amarillo (${yellows})`
     } : {
-      title: "Suivi logistique sur le terrain (conditions de ruissellement)",
-      rate: "1 épisode suivi sur le terrain depuis la mise en ligne",
-      note: "Repère du 14–15 déc. 2026 : conditions critiques de ruissellement signalées 48 h avant la pluie (19,8 mm) et la hausse CEHQ +58,4 cm. Aide logistique citoyenne uniquement (radar de pluie et saturation des sols, non un détecteur de rejets industriels) ; seules les photos, vidéos et relevés sur place font foi.",
+      title: "Journal des bulletins archivés (conditions de ruissellement)",
+      note: "Aide logistique citoyenne uniquement (radar de pluie, fonte et saturation des sols — non un détecteur de rejets industriels). Seules les photos, vidéos et relevés sur place font foi.",
       counts: `${reds} bulletins Rouge · ${yellows} bulletins Jaune archivés`,
       fAll: `Toutes (${events.length})`,
       fRed: svgDot("#ef4444") + `Rouge seulement (${reds})`,
@@ -319,10 +316,9 @@
     };
 
     box.innerHTML = `
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-left:5px solid #10b981;border-radius:10px;background:rgba(16,185,129,0.07);margin-bottom:12px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-left:5px solid #0f766e;border-radius:10px;background:rgba(15,118,110,0.06);margin-bottom:12px;">
         <div>
-          <div style="font-size:0.82rem;color:var(--text-muted,#475569);font-weight:700;">${esc(labels.title)}</div>
-          <div style="font-size:1.15rem;font-weight:800;color:#047857;margin:2px 0;">${esc(labels.rate)}</div>
+          <div style="font-size:0.88rem;color:var(--text,#0f172a);font-weight:800;margin-bottom:2px;">${esc(labels.title)}</div>
           <div style="font-size:0.83rem;color:var(--text-muted,#475569);line-height:1.5;">${esc(labels.note)}</div>
           <div style="font-size:0.82rem;font-weight:600;margin-top:4px;">${esc(labels.counts)}</div>
         </div>
