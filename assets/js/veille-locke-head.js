@@ -721,13 +721,34 @@
     const tbody = document.getElementById("lockehead-history-body");
     if (!tbody) return;
     try {
-      const [histRes, liveData] = await Promise.all([
-        fetch("/data/locke-head-history.json?_t=" + Date.now(), { cache: "no-store" }),
-        fetchLiveAlert().catch(function () { return null; })
+      const qs = "?_t=" + Date.now();
+      const [histRes, dynRes, liveData] = await Promise.all([
+        fetch("/data/locke-head-history.json" + qs, { cache: "no-store" }),
+        fetch("/api/locke-head-history" + qs, { cache: "no-store" }).catch(function () { return null; }),
+        fetchLiveAlert(true).catch(function () { return null; })
       ]);
       if (!histRes.ok) throw new Error("HTTP " + histRes.status);
       const data = await histRes.json();
-      ALL_EVENTS = data.events || [];
+      const dynData = dynRes && dynRes.ok ? await dynRes.json() : null;
+
+      const baseEvents = Array.isArray(data.events) ? data.events : [];
+      const dynEvents = dynData && Array.isArray(dynData.events) ? dynData.events : [];
+      const seen = new Set();
+      const merged = [];
+      baseEvents.concat(dynEvents).forEach(function (ev) {
+        const key = String(ev.generated_utc || ev.generated_local || "");
+        if (key && seen.has(key)) return;
+        if (key) seen.add(key);
+        merged.push(ev);
+      });
+      merged.sort(function (a, b) {
+        const ta = Date.parse(a.generated_utc || "") || 0;
+        const tb = Date.parse(b.generated_utc || "") || 0;
+        return ta - tb;
+      });
+      data.events = merged;
+
+      ALL_EVENTS = merged;
       renderForecastFuture(data, liveData);
       renderReliability(data);
       renderTimelineChart(data, liveData);
