@@ -1,0 +1,39 @@
+name: Ancrage OpenTimestamps Veille Locke Head
+
+on:
+  schedule:
+    - cron: '15 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  ots-stamp:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout du dépôt
+        uses: actions/checkout@v4
+
+      - name: Récupération de l'historique dynamique en direct
+        run: |
+          curl -sSf "https://williamguindon.me/api/locke-head-history" -o data/locke-head-history-live.json.tmp
+          python3 -c "import json; d=json.load(open('data/locke-head-history-live.json.tmp', encoding='utf-8')); assert 'events' in d"
+          mv data/locke-head-history-live.json.tmp data/locke-head-history-live.json
+
+      - name: Installation d'OpenTimestamps Client et ancrage Bitcoin (.ots)
+        run: |
+          python3 -m pip install --quiet opentimestamps-client
+          if [ ! -f data/locke-head-history-live.json.ots ] || ! git diff --quiet data/locke-head-history-live.json; then
+            ots stamp data/locke-head-history-live.json
+          fi
+
+      - name: Commit de l'instantané scellé (.json + .ots)
+        run: |
+          git config --global user.name "Sentinel Bot"
+          git config --global user.email "sentinel-bot@williamguindon.me"
+          git add data/locke-head-history-live.json data/locke-head-history-live.json.ots
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(ots): ancrage Bitcoin quotidien historique Locke Head [skip ci]"
+            git push
+          fi

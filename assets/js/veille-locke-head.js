@@ -359,11 +359,55 @@
         `
       ) : "";
 
+      const modelKeys = data && data.models ? Object.keys(data.models) : [];
+      let modelsBarsHtml = "";
+      if (modelKeys.length) {
+        const alertModelsCount = modelKeys.filter(function (k) {
+          const v = String((data.models[k] && data.models[k].vote) || "");
+          return v.includes("ROUGE") || v.includes("JAUNE");
+        }).length;
+        const falseStartBadge = (!isAlert && alertModelsCount === 1)
+          ? `<div style="margin-top:6px;padding:6px 10px;border-radius:6px;background:rgba(100,116,139,0.10);border:1px solid rgba(100,116,139,0.28);font-size:0.8rem;color:var(--text-muted,#475569);font-weight:600;">${svgDot("#64748b")}${esc(LANG === "en" ? "Possible false start (only 1 of 4 models flagged — unconfirmed)" : LANG === "es" ? "Posible falsa alarma inicial (solo 1 de 4 modelos — sin confirmar)" : "Faux départ possible (1 seul modèle sur 4 — à confirmer)")}</div>`
+          : "";
+        const bars = modelKeys.map(function (k) {
+          const item = data.models[k] || {};
+          const v = String(item.vote || "");
+          const barCol = v.includes("ROUGE") ? "#ef4444" : v.includes("JAUNE") ? "#f59e0b" : v.includes("GEL") ? "#38bdf8" : "#10b981";
+          const pct = Math.min(100, Math.max(8, Math.round((Number(item.h72 || 0) / 45) * 100)));
+          const mLabel = (I18N.modelNames && I18N.modelNames[k]) || k;
+          const vLabel = (I18N.voteLabels && I18N.voteLabels[v]) || v;
+          return `
+            <div style="font-size:0.78rem;">
+              <div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:2px;">
+                <span style="font-weight:600;">${esc(mLabel)}</span>
+                <span style="color:var(--text-muted,#475569);">${esc(vLabel)} (${esc(item.h24 ?? 0)} / ${esc(item.h72 ?? 0)} mm)</span>
+              </div>
+              <div style="height:6px;border-radius:999px;background:rgba(148,163,184,0.22);overflow:hidden;">
+                <div style="width:${pct}%;height:100%;background:${barCol};border-radius:999px;"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+        modelsBarsHtml = `
+          <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--panel-solid,#fff);border:1px solid var(--border,#e2e8f0);">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted,#475569);margin-bottom:8px;">${esc(LANG === "en" ? "4 Weather Models Comparison (24h / 72h)" : LANG === "es" ? "Comparación de los 4 modelos meteo (24 h / 72 h)" : "Accord des 4 modèles météo (cumul 24 h / 72 h)")}</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 14px;">${bars}</div>
+            ${falseStartBadge}
+          </div>
+        `;
+      }
+
+      const svgShare = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:5px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
+      const shareBtnHtml = `<button type="button" id="btn-lockehead-share" class="btn btn-outline-sm" style="font-size:0.78rem;padding:4px 10px;">${svgShare}${esc(LANG === "en" ? "Share status" : LANG === "es" ? "Compartir estado" : "Partager cette veille")}</button>`;
+
       box.innerHTML = `
         <div style="border:1px solid ${c.border};border-left:5px solid ${c.border};background:${c.bg};border-radius:12px;padding:18px 20px;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
             <strong style="font-size:1.1rem;color:${c.text};">${labelHtml}</strong>
-            <span style="font-size:0.85rem;color:var(--text-muted,#475569);">${esc(I18N.updated)}: <strong>${esc(formatHumanDate(data.updated_at))}</strong></span>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <span style="font-size:0.85rem;color:var(--text-muted,#475569);">${esc(I18N.updated)}: <strong>${esc(formatHumanDate(data.updated_at))}</strong></span>
+              ${shareBtnHtml}
+            </div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px;">
             <div style="background:var(--panel-solid,#fff);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:10px 12px;">
@@ -379,10 +423,29 @@
               <div style="font-weight:700;margin-top:4px;">${esc(cur.precip_24h ?? "—")} mm (24 h) · ${esc(cur.precip_3d ?? "—")} mm (3 jours)</div>
             </div>
           </div>
-          ${data.intervention_window_note ? `<p style="margin:0;font-size:0.86rem;color:var(--text-muted,#475569);">${esc(data.intervention_window_note)}</p>` : ""}
+          ${modelsBarsHtml}
+          ${data.intervention_window_note ? `<p style="margin:8px 0 0;font-size:0.86rem;color:var(--text-muted,#475569);">${esc(data.intervention_window_note)}</p>` : ""}
           ${enforcementBox}
         </div>
       `;
+
+      const shareBtn = document.getElementById("btn-lockehead-share");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", async function () {
+          const shareUrl = `https://williamguindon.me/${LANG === "en" ? "en/" : LANG === "es" ? "es/" : ""}veille-locke-head.html`;
+          const shareText = `Veille Locke Head (Blainville) — ${formatHumanDate(data.updated_at)} : ${shareUrl}`;
+          if (navigator.share) {
+            try {
+              await navigator.share({ title: document.title, text: shareText, url: shareUrl });
+              return;
+            } catch (_) {}
+          }
+          try {
+            await navigator.clipboard.writeText(shareText);
+            shareBtn.innerHTML = SVG_CHECK + esc(LANG === "en" ? "Copied!" : LANG === "es" ? "¡Copiado!" : "Copié !");
+          } catch (_) {}
+        });
+      }
 
       maybeNotifyNewAlert(data);
     } catch (err) {
@@ -511,18 +574,50 @@
     box.innerHTML = `
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-left:5px solid #0f766e;border-radius:10px;background:rgba(15,118,110,0.06);margin-bottom:12px;">
         <div>
-          <div style="font-size:0.88rem;color:var(--text,#0f172a);font-weight:800;margin-bottom:2px;">${esc(labels.title)}</div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:2px;">
+            <span style="font-size:0.88rem;color:var(--text,#0f172a);font-weight:800;">${esc(labels.title)}</span>
+            <a href="/data/locke-head-history.json.ots" download style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:rgba(16,185,129,0.14);border:1px solid #10b981;color:#047857;font-size:0.74rem;font-weight:700;text-decoration:none;">${svgDot("#10b981")}${esc(LANG === "en" ? "Bitcoin Verified (.ots)" : LANG === "es" ? "Verificado en Bitcoin (.ots)" : "Vérifié sur Bitcoin (.ots)")}</a>
+          </div>
           <div style="font-size:0.83rem;color:var(--text-muted,#475569);line-height:1.5;">${esc(labels.note)}</div>
           <div style="font-size:0.82rem;font-weight:600;margin-top:4px;">${labels.countsHtml}</div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
           <button type="button" class="btn btn-outline-sm" data-lh-filter="all">${esc(labels.fAll)}</button>
           <button type="button" class="btn btn-outline-sm" data-lh-filter="red">${labels.fRed}</button>
           <button type="button" class="btn btn-outline-sm" data-lh-filter="yellow">${labels.fYellow}</button>
           <button type="button" class="btn btn-outline-sm" data-lh-filter="green">${labels.fGreen}</button>
+          <button type="button" class="btn btn-outline-sm" id="btn-lh-export-csv">Export CSV</button>
+          <button type="button" class="btn btn-outline-sm" id="btn-lh-export-json">Export JSON</button>
         </div>
       </div>
     `;
+
+    const csvBtn = document.getElementById("btn-lh-export-csv");
+    if (csvBtn) {
+      csvBtn.addEventListener("click", function () {
+        const hdr = ["generated_utc", "generated_local", "target_local", "level", "color", "transition", "precip_1h_median_mm", "cehq_046502_m"];
+        const rows = ALL_EVENTS.map(function (ev) {
+          return hdr.map(function (k) {
+            return '"' + String(ev[k] ?? "").replace(/"/g, '""') + '"';
+          }).join(",");
+        });
+        const blob = new Blob([hdr.join(",") + "\n" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "veille-locke-head-historique.csv";
+        a.click();
+      });
+    }
+    const jsonBtn = document.getElementById("btn-lh-export-json");
+    if (jsonBtn) {
+      jsonBtn.addEventListener("click", function () {
+        const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), events: ALL_EVENTS }, null, 2)], { type: "application/json;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "veille-locke-head-historique.json";
+        a.click();
+      });
+    }
 
     box.querySelectorAll("[data-lh-filter]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -682,9 +777,11 @@
       return {
         ts: ts,
         score: score,
+        rain: ev.precip_1h_median_mm != null ? Number(ev.precip_1h_median_mm) : 0,
+        cehq: ev.cehq_046502_m != null ? Number(ev.cehq_046502_m) : null,
         date: formatHumanDate(ev.generated_utc || ev.generated_local),
         lvlText: lvlText,
-        detail: `${formatHumanDate(ev.generated_utc || ev.generated_local)} · ${lvlText}${transName ? " (" + transName + ")" : ""}${ev.precip_1h_median_mm != null ? " · " + ev.precip_1h_median_mm + " mm/h" : ""}`
+        detail: `${formatHumanDate(ev.generated_utc || ev.generated_local)} · ${lvlText}${transName ? " (" + transName + ")" : ""}${ev.precip_1h_median_mm != null ? " · " + ev.precip_1h_median_mm + " mm/h" : ""}${ev.cehq_046502_m != null ? " · CEHQ " + ev.cehq_046502_m + " m" : ""}`
       };
     });
 
@@ -701,6 +798,8 @@
       points.push({
         ts: liveTs,
         score: score,
+        rain: cur.precip_1h != null ? Number(cur.precip_1h) : 0,
+        cehq: liveData.cehq_046502_m != null ? Number(liveData.cehq_046502_m) : null,
         date: liveTag,
         lvlText: lvlText,
         detail: `${liveTag} (${formatHumanDate(liveData.updated_at)}) · ${lvlText}${cur.precip_1h != null ? " · " + cur.precip_1h + " mm/h" : ""}`
@@ -752,6 +851,30 @@
       if (Math.abs(b.y - a.y) > 0.5) {
         segments.push(`<line x1="${b.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2 2"/>`);
       }
+    }
+
+    // Barres bleues de pluie (mm/h) en bas du graphique
+    const maxRain = Math.max(5, Math.max.apply(null, coords.map(function (c) { return c.p.rain || 0; })));
+    const rainBars = coords.map(function (c) {
+      if (!c.p.rain || c.p.rain <= 0) return "";
+      const bh = Math.max(3, (c.p.rain / maxRain) * (plotH * 0.28));
+      const by = padT + plotH - bh;
+      return `<rect x="${(c.x - 4).toFixed(1)}" y="${by.toFixed(1)}" width="8" height="${bh.toFixed(1)}" rx="2" fill="rgba(59,130,246,0.35)"><title>${esc(c.p.rain + " mm/h")}</title></rect>`;
+    }).join("");
+
+    // Courbe bleue foncée du niveau Rivière aux Chiens (CEHQ 046502) si >= 2 mesures
+    const cehqPts = coords.filter(function (c) { return typeof c.p.cehq === "number" && isFinite(c.p.cehq); });
+    let cehqLine = "";
+    if (cehqPts.length >= 2) {
+      const vals = cehqPts.map(function (c) { return c.p.cehq; });
+      const minC = Math.min.apply(null, vals);
+      const maxC = Math.max.apply(null, vals);
+      const spanC = Math.max(0.05, maxC - minC);
+      const poly = cehqPts.map(function (c) {
+        const cy = padT + plotH * 0.92 - ((c.p.cehq - minC) / spanC) * (plotH * 0.32);
+        return `${c.x.toFixed(1)},${cy.toFixed(1)}`;
+      }).join(" ");
+      cehqLine = `<polyline points="${poly}" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3" opacity="0.85"/>`;
     }
 
     const dots = coords.map(function (c, idx) {
@@ -811,6 +934,8 @@
           <line x1="${padL}" y1="${yFor(2).toFixed(1)}" x2="${W - padR}" y2="${yFor(2).toFixed(1)}" stroke="rgba(239,68,68,0.22)" stroke-dasharray="4 4"/>
           <line x1="${padL}" y1="${yFor(1).toFixed(1)}" x2="${W - padR}" y2="${yFor(1).toFixed(1)}" stroke="rgba(245,158,11,0.25)" stroke-dasharray="4 4"/>
           <line x1="${padL}" y1="${yFor(0).toFixed(1)}" x2="${W - padR}" y2="${yFor(0).toFixed(1)}" stroke="rgba(16,185,129,0.25)" stroke-dasharray="4 4"/>
+          ${rainBars}
+          ${cehqLine}
           ${segments.join("")}
           ${dots}
           <text x="${padL}" y="${H - 8}" text-anchor="start" font-size="10.5" fill="#64748b">${esc(firstDate)}</text>
@@ -831,6 +956,40 @@
         el.addEventListener("click", update);
       });
     }
+  }
+
+  function renderHeatmap(data) {
+    const box = document.getElementById("lockehead-heatmap-box");
+    if (!box) return;
+    const events = (data && data.events) || [];
+    const byDay = {};
+    events.forEach(function (ev) {
+      const iso = String(ev.generated_utc || ev.generated_local || "").slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return;
+      const sc = levelToScore(ev.level || ev.color);
+      if (byDay[iso] == null || sc > byDay[iso]) byDay[iso] = sc;
+    });
+
+    const today = new Date();
+    const cells = [];
+    for (let d = 29; d >= 0; d--) {
+      const dt = new Date(today.getTime() - d * 86400000);
+      const iso = dt.toISOString().slice(0, 10);
+      const sc = byDay[iso];
+      const bg = sc === 2 ? "#ef4444" : sc === 1 ? "#f59e0b" : sc === 0 ? "#10b981" : "rgba(148,163,184,0.22)";
+      const lbl = sc === 2 ? "Rouge" : sc === 1 ? "Jaune" : sc === 0 ? "Vert" : "Sans alerte";
+      cells.push(`<div title="${esc(iso + " : " + lbl)}" style="width:16px;height:16px;border-radius:4px;background:${bg};" aria-label="${esc(iso + " " + lbl)}"></div>`);
+    }
+    const title = LANG === "en" ? "30-Day Activity Calendar (Heatmap)" : LANG === "es" ? "Calendario de 30 días (Heatmap)" : "Calendrier des 30 derniers jours (Heatmap)";
+    box.innerHTML = `
+      <div style="border:1px solid var(--border,#e2e8f0);border-radius:12px;background:var(--panel-solid,#fff);padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <div style="font-size:0.88rem;font-weight:800;">${esc(title)}</div>
+          <div style="font-size:0.78rem;color:var(--text-muted,#64748b);">${esc(LANG === "en" ? "1 square = 1 day (hover for date & max level)" : LANG === "es" ? "1 cuadro = 1 día (pase el cursor para ver la fecha)" : "1 carré = 1 jour (survolez pour voir la date et le niveau)")}</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;">${cells.join("")}</div>
+      </div>
+    `;
   }
 
   async function renderHistory() {
@@ -868,6 +1027,7 @@
       renderForecastFuture(data, liveData);
       renderReliability(data);
       renderTimelineChart(data, liveData);
+      renderHeatmap(data);
       renderHistoryRows();
     } catch (err) {
       tbody.innerHTML = `<tr><td colspan="6" style="padding:12px;">Erreur de chargement : ${esc(err.message)}</td></tr>`;
@@ -946,7 +1106,20 @@
     });
   }
 
+  function applyNightModeAuto() {
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved) return;
+      const h = new Date().getHours();
+      if (h >= 19 || h < 6 || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.classList.add("dark");
+      }
+    } catch (_) {}
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    applyNightModeAuto();
     applyEmbedMode();
     const copyEmbedBtn = document.getElementById("btn-copy-embed");
     if (copyEmbedBtn) {
