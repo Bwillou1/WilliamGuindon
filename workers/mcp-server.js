@@ -1242,6 +1242,7 @@ async function callTool(name, args = {}, env = {}) {
             channels: {
               website: `${BASE_URL}/`,
               facebook: "https://www.facebook.com/williamguindon.officiel",
+              messenger: "https://m.me/1209680772225884",
               rss: `${BASE_URL}/feed.xml`,
               mcp: `${BASE_URL}/mcp`,
               github: "https://github.com/Bwillou1/WilliamGuindon"
