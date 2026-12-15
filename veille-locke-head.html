@@ -5,7 +5,21 @@
   <script src="/assets/js/security-guard.js" defer></script>
   <script src="/assets/js/theme-core.js" defer></script>
   <script src="/assets/js/navbar-loader.js" defer></script>
-  <script src="/assets/js/veille-locke-head.js?v=20261215-14" defer></script>
+  <script src="/assets/js/veille-locke-head.js?v=20261215-15" defer></script>
+  <style>
+    html[data-theme="dark"], html.dark {
+      --panel-solid: #111827;
+      --card: #111827;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
+    html[data-theme="dark"] details, html.dark details,
+    html[data-theme="dark"] .btn-outline-sm, html.dark .btn-outline-sm {
+      color: #f8fafc;
+      border-color: #475569;
+    }
+  </style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Veille hydro-météorologique Locke Head — William Guindon</title>
   <meta name="description" content="Indicateur hydro-météorologique exploratoire pour le secteur Ruisseau Locke Head / boul. Céloron (Blainville) : suivi en cours, délais de ruissellement, historique scellé OpenTimestamps (.ots), flux RSS dédié et notifications séparées.">
@@ -40,6 +54,11 @@
       <div id="lockehead-live-status">Chargement de <code>/data/locke-head-alert.json</code>…</div>
       <div id="lockehead-future-box" style="margin-top: 12px;"></div>
       <div id="lockehead-chart-box" style="margin-top: 12px;"></div>
+      <div style="margin-top: 12px; padding: 10px 12px; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; background: var(--panel-solid, #fff); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.84rem;">
+        <strong>Autorités à alerter (écoulement suspect) :</strong>
+        <a href="tel:+18662832333" class="btn btn-outline-sm">Agents fédéraux ECCC (CNUE) : 1 866 283-2333</a>
+        <a href="tel:+18666945454" class="btn btn-outline-sm">Urgence Environnement Québec : 1 866 694-5454</a>
+      </div>
       <div id="lockehead-embed-legal" style="margin-top: 12px; padding: 10px 12px; border: 1px solid rgba(217,119,6,0.45); border-left: 4px solid #d97706; border-radius: 8px; background: rgba(245,158,11,0.08); font-size: 0.78rem; line-height: 1.5;">
         <strong>Bonne foi &amp; non-diffamation (obligatoire) :</strong> indicateur hydro-météorologique exploratoire basé sur des données publiques (Open-Meteo, CEHQ, ECCC). Ne constitue ni une accusation ni une preuve de rejet. Outil gratuit et algorithme propriétaire de <a href="https://williamguindon.me/veille-locke-head.html" target="_blank" rel="noopener">William Guindon</a> (tous droits réservés, aucun fork ni copie autorisé) · <a href="https://williamguindon.me/politique-veille-hydro-meteo.html" target="_blank" rel="noopener">Politique complète</a>.
       </div>
