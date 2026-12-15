@@ -202,8 +202,8 @@
   }
 
   let LIVE_PROMISE = null;
-  function fetchLiveAlert() {
-    if (!LIVE_PROMISE) {
+  function fetchLiveAlert(forceRefresh) {
+    if (forceRefresh || !LIVE_PROMISE) {
       const qs = "?_t=" + Date.now();
       LIVE_PROMISE = fetch("/api/locke-head-live" + qs, { cache: "no-store" })
         .then(function (r) {
@@ -220,11 +220,11 @@
     return LIVE_PROMISE;
   }
 
-  async function renderLive() {
+  async function renderLive(forceRefresh) {
     const box = document.getElementById("lockehead-live-status");
     if (!box) return;
     try {
-      const data = await fetchLiveAlert();
+      const data = await fetchLiveAlert(forceRefresh);
       const cur = data.current_hour || {};
       const hi = data.highest_alert || null;
       const lvl = hi ? hi.level : (cur.level || "AUCUNE");
@@ -824,7 +824,17 @@
       });
     }
     initPushButton();
-    renderLive();
+    renderLive(true);
     renderHistory();
+
+    function refreshNow() {
+      if (document.hidden) return;
+      renderLive(true);
+      renderHistory();
+    }
+    setInterval(refreshNow, 60000);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) refreshNow();
+    });
   });
 })();

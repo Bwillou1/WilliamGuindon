@@ -249,8 +249,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 1b. Accélération locale pour les images, styles, polices, scripts et données JSON (hors /assets/docs/ et sentinelle temps réel)
-  const isRealtimeSecurityFile = url.pathname === '/data/site-state.json' || url.pathname === '/assets/js/security-guard.js';
+  // 1b. Accélération locale pour les images, styles, polices, scripts et données JSON (hors /assets/docs/, sentinelle temps réel et veille Locke Head)
+  const isRealtimeSecurityFile = url.pathname === '/data/site-state.json' ||
+                                 url.pathname === '/assets/js/security-guard.js' ||
+                                 url.pathname.startsWith('/api/locke-head-live') ||
+                                 url.pathname.includes('veille-locke-head') ||
+                                 url.pathname === '/data/locke-head-alert.json' ||
+                                 url.pathname === '/data/locke-head-history.json';
   if (isRealtimeSecurityFile) {
     return;
   }
