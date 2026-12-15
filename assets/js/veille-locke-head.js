@@ -384,6 +384,169 @@
     }).join("");
   }
 
+  function levelToScore(level) {
+    const u = String(level || "").toUpperCase();
+    if (u.includes("ROUGE") || u.includes("RENFORCEE") || u === "RED") return 2;
+    if (u.includes("JAUNE") || u.includes("METEO") || u === "YELLOW") return 1;
+    return 0;
+  }
+
+  function scoreColor(score) {
+    if (score === 2) return "#ef4444";
+    if (score === 1) return "#f59e0b";
+    return "#10b981";
+  }
+
+  function renderTimelineChart(data, liveData) {
+    const box = document.getElementById("lockehead-chart-box");
+    if (!box) return;
+    const events = (data && data.events) || [];
+    const points = events.map(function (ev) {
+      const score = levelToScore(ev.level || ev.color);
+      const transName = (I18N.transitionLabels && I18N.transitionLabels[ev.transition]) || ev.transition || "";
+      const lvlText = score === 2 ? (LANG === "en" ? "Red" : LANG === "es" ? "Rojo" : "Rouge")
+        : score === 1 ? (LANG === "en" ? "Yellow" : LANG === "es" ? "Amarillo" : "Jaune")
+        : (LANG === "en" ? "Green" : LANG === "es" ? "Verde" : "Vert");
+      return {
+        score: score,
+        date: ev.generated_local || "—",
+        lvlText: lvlText,
+        detail: `${ev.generated_local || "—"} · ${lvlText}${transName ? " (" + transName + ")" : ""}${ev.precip_1h_median_mm != null ? " · " + ev.precip_1h_median_mm + " mm/h" : ""}`
+      };
+    });
+
+    if (liveData) {
+      const cur = liveData.current_hour || {};
+      const hi = liveData.highest_alert || null;
+      const lvl = hi ? hi.level : (cur.level || "AUCUNE");
+      const score = levelToScore(lvl);
+      const lvlText = score === 2 ? (LANG === "en" ? "Red" : LANG === "es" ? "Rojo" : "Rouge")
+        : score === 1 ? (LANG === "en" ? "Yellow" : LANG === "es" ? "Amarillo" : "Jaune")
+        : (LANG === "en" ? "Green" : LANG === "es" ? "Verde" : "Vert");
+      const liveTag = LANG === "en" ? "Live now" : LANG === "es" ? "En directo" : "En direct";
+      points.push({
+        score: score,
+        date: liveTag,
+        lvlText: lvlText,
+        detail: `${liveTag} (${liveData.updated_at || "—"}) · ${lvlText}${cur.precip_1h != null ? " · " + cur.precip_1h + " mm/h" : ""}`
+      });
+    }
+
+    if (points.length < 2) {
+      box.innerHTML = "";
+      return;
+    }
+
+    const W = 760;
+    const H = 200;
+    const padL = 78;
+    const padR = 26;
+    const padT = 22;
+    const padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const yFor = function (s) {
+      if (s === 2) return padT + plotH * 0.16;
+      if (s === 1) return padT + plotH * 0.50;
+      return padT + plotH * 0.84;
+    };
+    const xFor = function (i) {
+      return padL + (i / (points.length - 1)) * plotW;
+    };
+
+    const coords = points.map(function (p, i) {
+      return { x: xFor(i), y: yFor(p.score), p: p };
+    });
+
+    const segments = [];
+    for (let i = 0; i < coords.length - 1; i++) {
+      const a = coords[i];
+      const b = coords[i + 1];
+      let segColor = scoreColor(b.p.score);
+      if (b.p.score < a.p.score) segColor = "#10b981";
+      else if (b.p.score > a.p.score) segColor = "#ef4444";
+      segments.push(`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${segColor}" stroke-width="3" stroke-linecap="round"/>`);
+    }
+
+    const dots = coords.map(function (c, idx) {
+      const col = scoreColor(c.p.score);
+      return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="5.5" fill="${col}" stroke="#ffffff" stroke-width="2" style="cursor:pointer;" data-lh-pt="${idx}"><title>${esc(c.p.detail)}</title></circle>`;
+    }).join("");
+
+    const t = LANG === "en" ? {
+      title: "Level Evolution Chart (Rise & Drop: Red / Yellow / Green)",
+      sub: "Tracks when runoff conditions escalate or drop back toward normal (hover or tap a point for details).",
+      red: "Red",
+      yellow: "Yellow",
+      green: "Green",
+      rise: "Escalation",
+      drop: "Drop / easing"
+    } : LANG === "es" ? {
+      title: "Gráfico de evolución de nivel (subida y bajada: Rojo / Amarillo / Verde)",
+      sub: "Muestra cuándo las condiciones suben o bajan hacia la normalidad (pase o toque un punto para ver el detalle).",
+      red: "Rojo",
+      yellow: "Amarillo",
+      green: "Verde",
+      rise: "Subida",
+      drop: "Bajada / calma"
+    } : {
+      title: "Graphique d'évolution du niveau (montée et baisse : Rouge / Jaune / Vert)",
+      sub: "Permet de voir quand les conditions montent ou redescendent vers le vert (survolez ou touchez un point).",
+      red: "Rouge",
+      yellow: "Jaune",
+      green: "Vert",
+      rise: "Montée",
+      drop: "Baisse / retour au calme"
+    };
+
+    const firstDate = points[0].date;
+    const lastDate = points[points.length - 1].date;
+    const lastDetail = points[points.length - 1].detail;
+
+    box.innerHTML = `
+      <div style="border:1px solid var(--border,#e2e8f0);border-radius:12px;background:var(--panel-solid,#fff);padding:14px 16px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <div>
+            <div style="font-size:0.95rem;font-weight:800;color:var(--text,#0f172a);">${esc(t.title)}</div>
+            <div style="font-size:0.8rem;color:var(--text-muted,#475569);">${esc(t.sub)}</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.76rem;font-weight:700;">
+            <span style="color:#b91c1c;">${svgDot("#ef4444")}${esc(t.rise)}</span>
+            <span style="color:#047857;">${svgDot("#10b981")}${esc(t.drop)}</span>
+          </div>
+        </div>
+        <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(t.title)}" style="display:block;height:auto;max-height:220px;">
+          <rect x="${padL}" y="${padT}" width="${plotW}" height="${(plotH * 0.33).toFixed(1)}" fill="rgba(239,68,68,0.08)" rx="4"/>
+          <rect x="${padL}" y="${(padT + plotH * 0.33).toFixed(1)}" width="${plotW}" height="${(plotH * 0.34).toFixed(1)}" fill="rgba(245,158,11,0.08)"/>
+          <rect x="${padL}" y="${(padT + plotH * 0.67).toFixed(1)}" width="${plotW}" height="${(plotH * 0.33).toFixed(1)}" fill="rgba(16,185,129,0.08)" rx="4"/>
+          <text x="${padL - 10}" y="${(yFor(2) + 4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="#b91c1c">${esc(t.red)}</text>
+          <text x="${padL - 10}" y="${(yFor(1) + 4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="#b45309">${esc(t.yellow)}</text>
+          <text x="${padL - 10}" y="${(yFor(0) + 4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="#047857">${esc(t.green)}</text>
+          <line x1="${padL}" y1="${yFor(2).toFixed(1)}" x2="${W - padR}" y2="${yFor(2).toFixed(1)}" stroke="rgba(239,68,68,0.22)" stroke-dasharray="4 4"/>
+          <line x1="${padL}" y1="${yFor(1).toFixed(1)}" x2="${W - padR}" y2="${yFor(1).toFixed(1)}" stroke="rgba(245,158,11,0.25)" stroke-dasharray="4 4"/>
+          <line x1="${padL}" y1="${yFor(0).toFixed(1)}" x2="${W - padR}" y2="${yFor(0).toFixed(1)}" stroke="rgba(16,185,129,0.25)" stroke-dasharray="4 4"/>
+          ${segments.join("")}
+          ${dots}
+          <text x="${padL}" y="${H - 8}" text-anchor="start" font-size="10.5" fill="#64748b">${esc(firstDate)}</text>
+          <text x="${W - padR}" y="${H - 8}" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f172a">${esc(lastDate)}</text>
+        </svg>
+        <div id="lockehead-chart-detail" style="margin-top:8px;font-size:0.8rem;color:var(--text-muted,#475569);background:rgba(15,23,42,0.03);padding:6px 10px;border-radius:6px;">${esc(lastDetail)}</div>
+      </div>
+    `;
+
+    const detailEl = document.getElementById("lockehead-chart-detail");
+    if (detailEl) {
+      box.querySelectorAll("[data-lh-pt]").forEach(function (el) {
+        const update = function () {
+          const idx = Number(el.getAttribute("data-lh-pt"));
+          if (points[idx]) detailEl.textContent = points[idx].detail;
+        };
+        el.addEventListener("mouseenter", update);
+        el.addEventListener("click", update);
+      });
+    }
+  }
+
   async function renderHistory() {
     const tbody = document.getElementById("lockehead-history-body");
     if (!tbody) return;
@@ -398,6 +561,7 @@
       ALL_EVENTS = data.events || [];
       renderForecastFuture(data, liveData);
       renderReliability(data);
+      renderTimelineChart(data, liveData);
       renderHistoryRows();
     } catch (err) {
       tbody.innerHTML = `<tr><td colspan="6" style="padding:12px;">Erreur de chargement : ${esc(err.message)}</td></tr>`;
