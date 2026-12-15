@@ -41,4 +41,4 @@ jobs:
           git config --global user.name "Wikimedia Sync Bot"
           git config --global user.email "bot@williamguindon.me"
           git add data/wikimedia-sync-log.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(sync): mise à jour du registre de synchronisation Wikimedia Commons [skip ci]" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(sync): mise à jour du registre de synchronisation Wikimedia Commons [skip ci]" && bash scripts/push-to-main.sh)

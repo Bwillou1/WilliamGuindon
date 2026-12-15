@@ -36,7 +36,7 @@ jobs:
           git add data/sentinel-report.json
           if ! git diff --quiet || ! git diff --staged --quiet; then
             git commit -m "chore(sentinel): grand audit hebdomadaire du lundi et contrôle Ahrefs [skip ci]"
-            git push
+            bash scripts/push-to-main.sh
             echo "Rapport sentinelle synchronisé avec succès."
           else
             echo "Aucun changement à commiter, infrastructure stable."

@@ -33,5 +33,5 @@ jobs:
           git add -A
           if ! git diff --quiet || ! git diff --staged --quiet; then
             git commit -m "chore(sync): propagation automatique depuis site-metrics.txt [skip ci]"
-            git push
+            bash scripts/push-to-main.sh
           fi

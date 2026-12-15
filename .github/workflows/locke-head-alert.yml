@@ -65,5 +65,5 @@ jobs:
           git add data/locke-head-alert.json
           if ! git diff --quiet || ! git diff --staged --quiet; then
             git commit -m "chore(alert): mise à jour veille Locke Head [skip ci]"
-            git push
+            bash scripts/push-to-main.sh
           fi

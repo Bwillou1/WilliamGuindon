@@ -54,5 +54,5 @@ jobs:
             echo "Aucune modification de pré-rendu à commiter."
           else
             git commit -m "chore(prerender): actualisation du rendu statique et notification IndexNow [skip ci]"
-            git push origin main
+            bash scripts/push-to-main.sh main
           fi

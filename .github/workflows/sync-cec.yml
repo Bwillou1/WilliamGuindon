@@ -31,7 +31,7 @@ jobs:
           git add status.json
           if ! git diff --quiet || ! git diff --staged --quiet; then
             git commit -m "chore(sync): mise à jour automatique du statut CCE [skip ci]"
-            git push
+            bash scripts/push-to-main.sh
             echo "Statut CCE modifié : notification immédiate des IA et moteurs..."
             node scripts/ping-search-ai.js
           fi

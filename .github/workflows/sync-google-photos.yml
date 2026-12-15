@@ -41,4 +41,4 @@ jobs:
           git config --global user.name "Google Photos Sync Bot"
           git config --global user.email "bot@williamguindon.me"
           git add data/google-photos-sync-log.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(sync): mise à jour du registre de synchronisation Google Photos [skip ci]" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(sync): mise à jour du registre de synchronisation Google Photos [skip ci]" && bash scripts/push-to-main.sh)
