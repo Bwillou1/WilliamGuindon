@@ -8,90 +8,111 @@
   const I18N = {
     fr: {
       levelLabels: {
-        AUCUNE: "AUCUNE ALERTE",
-        JAUNE: "🟡 SURVEILLANCE MÉTÉO (JAUNE)",
-        SURVEILLANCE_METEO: "🟡 SURVEILLANCE MÉTÉO (JAUNE)",
-        ROUGE: "🔴 SURVEILLANCE RENFORCÉE (ROUGE)",
-        SURVEILLANCE_RENFORCEE: "🔴 SURVEILLANCE RENFORCÉE (ROUGE)"
+        AUCUNE: "🟢 Normal — Rien de particulier",
+        JAUNE: "🟡 À surveiller — Pluie ou dégel en vue",
+        SURVEILLANCE_METEO: "🟡 À surveiller — Pluie ou dégel en vue",
+        ROUGE: "🔴 Alerte élevée — Risque fort de ruissellement",
+        SURVEILLANCE_RENFORCEE: "🔴 Alerte élevée — Risque fort de ruissellement"
       },
-      updated: "Dernière mise à jour du capteur public",
-      currentHour: "Heure courante",
-      nextPeak: "Prochain créneau ciblé",
-      precip1h: "Pluie / précip. 1 h",
-      precip24h: "Cumul 24 h / 3 j",
-      temp: "Air / Sol",
-      cehq: "Station CEHQ 046502 (Rivière aux Chiens)",
-      nonePeak: "Aucun créneau au-dessus des seuils sur les prochaines 24 h",
+      transitionLabels: {
+        NOUVELLE_ALERTE: "Nouvelle alerte",
+        MAINTIEN: "Maintien",
+        HAUSSE_ROUGE: "Passage au rouge",
+        MAINTIEN_ROUGE: "Maintien au rouge",
+        BAISSE_ROUGE_VERS_JAUNE: "Baisse (rouge → jaune)"
+      },
+      updated: "Mis à jour",
+      currentHour: "En ce moment",
+      nextPeak: "Prochain moment à surveiller",
+      precip1h: "Pluie",
+      precip24h: "Pluie accumulée (24 h / 3 jours)",
+      temp: "Température",
+      cehq: "Niveau de la Rivière aux Chiens (CEHQ)",
+      nonePeak: "Rien à signaler dans les prochaines 24 h",
+      consensusFmt: function (r, y, tot) {
+        if (r >= 2) return `${r} modèles météo sur ${tot} en alerte rouge`;
+        if (y + r >= 2) return `${y + r} modèles météo sur ${tot} à surveiller`;
+        return `Situation calme (${tot} modèles vérifiés)`;
+      },
+      detailsTech: "Voir les détails techniques",
       pushOn: "✅ Notifications Push Locke Head activées (canal séparé)",
       pushOff: "🔔 Activer les notifications Push Locke Head (séparées)",
       pushDenied: "Notifications bloquées par votre navigateur (autorisez-les dans les réglages).",
       pushUnsupported: "Votre navigateur ne supporte pas les notifications Web Push.",
       pushTestTitle: "Veille Locke Head — Canal séparé activé",
-      pushTestBody: "Vous recevrez uniquement les alertes hydro-météorologiques Locke Head lors d'une mise à jour.",
-      colGen: "Généré (HNE)",
-      colTarget: "Créneau visé",
-      colLevel: "Niveau",
-      colRain: "1 h médiane",
-      colModels: "Votes modèles (24 h / 72 h)",
-      colCehq: "CEHQ 046502"
+      pushTestBody: "Vous recevrez uniquement les alertes hydro-météorologiques Locke Head lors d'une mise à jour."
     },
     en: {
       levelLabels: {
-        AUCUNE: "NO ALERT",
-        JAUNE: "🟡 WEATHER WATCH (YELLOW)",
-        SURVEILLANCE_METEO: "🟡 WEATHER WATCH (YELLOW)",
-        ROUGE: "🔴 HEIGHTENED WATCH (RED)",
-        SURVEILLANCE_RENFORCEE: "🔴 HEIGHTENED WATCH (RED)"
+        AUCUNE: "🟢 Normal — Nothing unusual",
+        JAUNE: "🟡 Watch — Rain or thaw ahead",
+        SURVEILLANCE_METEO: "🟡 Watch — Rain or thaw ahead",
+        ROUGE: "🔴 High Watch — Strong runoff conditions",
+        SURVEILLANCE_RENFORCEE: "🔴 High Watch — Strong runoff conditions"
       },
-      updated: "Last public feed update",
-      currentHour: "Current hour",
-      nextPeak: "Next targeted window",
-      precip1h: "1h precip.",
-      precip24h: "24h / 3d total",
-      temp: "Air / Soil",
-      cehq: "CEHQ 046502 (Rivière aux Chiens)",
-      nonePeak: "No window above thresholds in the next 24h",
+      transitionLabels: {
+        NOUVELLE_ALERTE: "New alert",
+        MAINTIEN: "Maintained",
+        HAUSSE_ROUGE: "Upgraded to Red",
+        MAINTIEN_ROUGE: "Red maintained",
+        BAISSE_ROUGE_VERS_JAUNE: "Lowered (Red → Yellow)"
+      },
+      updated: "Updated",
+      currentHour: "Right now",
+      nextPeak: "Next window to watch",
+      precip1h: "1h rain",
+      precip24h: "Total rain (24h / 3 days)",
+      temp: "Temperature",
+      cehq: "Rivière aux Chiens level (CEHQ)",
+      nonePeak: "Nothing unusual in the next 24h",
+      consensusFmt: function (r, y, tot) {
+        if (r >= 2) return `${r} out of ${tot} weather models on Red alert`;
+        if (y + r >= 2) return `${y + r} out of ${tot} weather models on Watch`;
+        return `Calm conditions (${tot} models checked)`;
+      },
+      detailsTech: "Technical details",
       pushOn: "✅ Locke Head Push notifications enabled (separate channel)",
       pushOff: "🔔 Enable Locke Head Push notifications (separate)",
       pushDenied: "Notifications are blocked by your browser settings.",
       pushUnsupported: "Your browser does not support Web Push notifications.",
       pushTestTitle: "Locke Head Watch — Separate channel enabled",
-      pushTestBody: "You will only receive Locke Head hydro-meteorological watch alerts on updates.",
-      colGen: "Generated (EST)",
-      colTarget: "Target window",
-      colLevel: "Level",
-      colRain: "1h median",
-      colModels: "Model votes (24h / 72h)",
-      colCehq: "CEHQ 046502"
+      pushTestBody: "You will only receive Locke Head hydro-meteorological watch alerts on updates."
     },
     es: {
       levelLabels: {
-        AUCUNE: "SIN ALERTA",
-        JAUNE: "🟡 VIGILANCIA METEO (AMARILLA)",
-        SURVEILLANCE_METEO: "🟡 VIGILANCIA METEO (AMARILLA)",
-        ROUGE: "🔴 VIGILANCIA REFORZADA (ROJA)",
-        SURVEILLANCE_RENFORCEE: "🔴 VIGILANCIA REFORZADA (ROJA)"
+        AUCUNE: "🟢 Normal — Sin novedad",
+        JAUNE: "🟡 En vigilancia — Lluvia o deshielo previsto",
+        SURVEILLANCE_METEO: "🟡 En vigilancia — Lluvia o deshielo previsto",
+        ROUGE: "🔴 Alerta alta — Fuerte riesgo de escorrentía",
+        SURVEILLANCE_RENFORCEE: "🔴 Alerta alta — Fuerte riesgo de escorrentía"
       },
-      updated: "Última actualización pública",
-      currentHour: "Hora actual",
-      nextPeak: "Próxima franja prevista",
-      precip1h: "Precip. 1 h",
-      precip24h: "Acumulado 24 h / 3 d",
-      temp: "Aire / Suelo",
-      cehq: "Estación CEHQ 046502 (Rivière aux Chiens)",
-      nonePeak: "Ninguna franja sobre los umbrales en las próximas 24 h",
+      transitionLabels: {
+        NOUVELLE_ALERTE: "Nueva alerta",
+        MAINTIEN: "Se mantiene",
+        HAUSSE_ROUGE: "Subida a rojo",
+        MAINTIEN_ROUGE: "Rojo mantenido",
+        BAISSE_ROUGE_VERS_JAUNE: "Bajada (rojo → amarillo)"
+      },
+      updated: "Actualizado",
+      currentHour: "Ahora mismo",
+      nextPeak: "Próximo momento a vigilar",
+      precip1h: "Lluvia 1 h",
+      precip24h: "Lluvia acumulada (24 h / 3 días)",
+      temp: "Temperatura",
+      cehq: "Nivel Rivière aux Chiens (CEHQ)",
+      nonePeak: "Nada particular en las próximas 24 h",
+      consensusFmt: function (r, y, tot) {
+        if (r >= 2) return `${r} de ${tot} modelos en alerta roja`;
+        if (y + r >= 2) return `${y + r} de ${tot} modelos en vigilancia`;
+        return `Situación tranquila (${tot} modelos revisados)`;
+      },
+      detailsTech: "Detalles técnicos",
       pushOn: "✅ Notificaciones Push Locke Head activadas (canal separado)",
       pushOff: "🔔 Activar notificaciones Push Locke Head (separadas)",
       pushDenied: "Notificaciones bloqueadas por el navegador.",
       pushUnsupported: "Su navegador no admite notificaciones Web Push.",
       pushTestTitle: "Vigilancia Locke Head — Canal separado activado",
-      pushTestBody: "Solo recibirá alertas hidrometeorológicas de Locke Head cuando haya cambios.",
-      colGen: "Generado (EST)",
-      colTarget: "Franja prevista",
-      colLevel: "Nivel",
-      colRain: "Mediana 1 h",
-      colModels: "Votos modelos (24 h / 72 h)",
-      colCehq: "CEHQ 046502"
+      pushTestBody: "Solo recibirá alertas hidrometeorológicas de Locke Head cuando haya cambios."
     }
   }[LANG] || {};
 
@@ -167,16 +188,23 @@
     const items = [];
     if (latest) {
       const c = badgeColor(latest.level);
+      const lvlName = (I18N.levelLabels && I18N.levelLabels[latest.level]) || latest.level;
       const m = latest.models || {};
-      const mLine = Object.keys(m).map(function (k) {
+      const keys = Object.keys(m);
+      const redCount = keys.filter(function (k) { return String(m[k].vote || "").includes("ROUGE"); }).length;
+      const yellowCount = keys.filter(function (k) { return String(m[k].vote || "").includes("JAUNE"); }).length;
+      const plainSummary = I18N.consensusFmt ? I18N.consensusFmt(redCount, yellowCount, keys.length) : "";
+      const mLine = keys.map(function (k) {
         return `${esc(k)}: ${esc(m[k].vote)} (48h=${esc(m[k].h48 ?? "—")}mm, 72h=${esc(m[k].h72 ?? "—")}mm)`;
       }).join(" · ");
       items.push(`
         <div style="border:1px solid ${c.border};border-left:5px solid ${c.border};background:${c.bg};border-radius:10px;padding:14px 16px;">
-          <div style="font-weight:700;color:${c.text};margin-bottom:6px;">${esc(targetLabel)} : ${esc(latest.target_local)} (${esc(latest.level)})</div>
-          <div style="font-size:0.88rem;line-height:1.55;margin-bottom:6px;">${esc(latest.summary)}</div>
-          <div style="font-size:0.82rem;color:var(--text-muted,#475569);"><strong>${esc(modelLabel)} :</strong> ${mLine}</div>
-          ${latest.cehq_046502_m ? `<div style="font-size:0.82rem;margin-top:4px;"><strong>${esc(cehqLabel)} :</strong> CEHQ 046502 = ${esc(latest.cehq_046502_m)} m</div>` : ""}
+          <div style="font-weight:700;color:${c.text};margin-bottom:6px;">${esc(targetLabel)} : ${esc(latest.target_local)} — ${esc(lvlName)}</div>
+          <div style="font-size:0.9rem;line-height:1.55;margin-bottom:6px;"><strong>${esc(plainSummary)}</strong>${latest.cehq_046502_m ? ` · ${esc(cehqLabel)} : <strong>${esc(latest.cehq_046502_m)} m</strong>` : ""}</div>
+          <details style="font-size:0.8rem;color:var(--text-muted,#475569);margin-top:4px;">
+            <summary style="cursor:pointer;font-weight:600;">${esc(I18N.detailsTech)}</summary>
+            <div style="margin-top:6px;">${esc(latest.summary)}<br>${mLine}</div>
+          </details>
         </div>
       `);
     }
@@ -205,22 +233,34 @@
       const events = (data.events || []).slice().reverse();
       tbody.innerHTML = events.map(function (ev) {
         const c = badgeColor(ev.level);
+        const lvlName = (I18N.levelLabels && I18N.levelLabels[ev.level]) || ev.level;
+        const transName = (I18N.transitionLabels && I18N.transitionLabels[ev.transition]) || ev.transition;
         const m = ev.models || {};
-        const modelSummary = Object.keys(m).map(function (k) {
+        const keys = Object.keys(m);
+        const redCount = keys.filter(function (k) { return String(m[k].vote || "").includes("ROUGE"); }).length;
+        const yellowCount = keys.filter(function (k) { return String(m[k].vote || "").includes("JAUNE"); }).length;
+        const plainConsensus = I18N.consensusFmt ? I18N.consensusFmt(redCount, yellowCount, keys.length) : "";
+        const modelSummary = keys.map(function (k) {
           const item = m[k];
           return `${esc(k)}: ${esc(item.vote)} (24h=${esc(item.h24)}mm, 72h=${esc(item.h72)}mm)`;
         }).join("<br>");
         return `
           <tr style="border-bottom:1px solid var(--border,#e2e8f0);">
-            <td style="padding:10px;white-space:nowrap;font-size:0.84rem;">${esc(ev.generated_local)}<br><code style="font-size:0.74rem;color:var(--text-muted,#64748b);">${esc(ev.generated_utc)}</code></td>
+            <td style="padding:10px;white-space:nowrap;font-size:0.84rem;">${esc(ev.generated_local)}</td>
             <td style="padding:10px;white-space:nowrap;font-size:0.84rem;"><strong>${esc(ev.target_local)}</strong></td>
             <td style="padding:10px;font-size:0.84rem;">
-              <span style="display:inline-block;padding:3px 8px;border-radius:6px;background:${c.bg};border:1px solid ${c.border};color:${c.text};font-weight:700;">${esc(ev.level)}</span>
-              <div style="font-size:0.78rem;margin-top:4px;color:var(--text-muted,#475569);">${esc(ev.transition)}</div>
+              <span style="display:inline-block;padding:3px 8px;border-radius:6px;background:${c.bg};border:1px solid ${c.border};color:${c.text};font-weight:700;">${esc(lvlName)}</span>
+              <div style="font-size:0.78rem;margin-top:4px;color:var(--text-muted,#475569);">${esc(transName)}</div>
             </td>
-            <td style="padding:10px;white-space:nowrap;font-size:0.84rem;">${esc(ev.precip_1h_median_mm)} mm/h<br><small style="color:var(--text-muted,#64748b);">[${esc((ev.precip_1h_range_mm || []).join("–"))}]</small><br>${esc(ev.temp_air_c)} °C</td>
-            <td style="padding:10px;font-size:0.78rem;line-height:1.45;">${modelSummary}</td>
-            <td style="padding:10px;white-space:nowrap;font-size:0.84rem;">${ev.cehq_046502_m ? `<strong>${esc(ev.cehq_046502_m)} m</strong>` : "n/d"}${ev.cehq_delta_3h_m != null ? `<br><small>Δ3h: ${esc(ev.cehq_delta_3h_m)} m</small>` : ""}</td>
+            <td style="padding:10px;white-space:nowrap;font-size:0.84rem;">${esc(ev.precip_1h_median_mm)} mm/h<br><small style="color:var(--text-muted,#64748b);">${esc(ev.temp_air_c)} °C</small></td>
+            <td style="padding:10px;font-size:0.82rem;line-height:1.45;">
+              <strong>${esc(plainConsensus)}</strong>
+              <details style="margin-top:4px;font-size:0.76rem;color:var(--text-muted,#64748b);">
+                <summary style="cursor:pointer;">${esc(I18N.detailsTech)}</summary>
+                <div style="margin-top:4px;">${modelSummary}</div>
+              </details>
+            </td>
+            <td style="padding:10px;white-space:nowrap;font-size:0.84rem;">${ev.cehq_046502_m ? `<strong>${esc(ev.cehq_046502_m)} m</strong>` : "n/d"}${ev.cehq_delta_3h_m != null ? `<br><small>${ev.cehq_delta_3h_m >= 0 ? "+" : ""}${esc(ev.cehq_delta_3h_m)} m (3 h)</small>` : ""}</td>
           </tr>
         `;
       }).join("");
