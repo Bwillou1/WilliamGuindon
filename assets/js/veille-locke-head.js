@@ -152,13 +152,56 @@
     }
   }
 
+  function renderForecastFuture(historyData, liveData) {
+    const el = document.getElementById("lockehead-future-box");
+    if (!el) return;
+    const latest = (historyData && historyData.events && historyData.events.length)
+      ? historyData.events[historyData.events.length - 1]
+      : null;
+    const hi = liveData && liveData.highest_alert ? liveData.highest_alert : null;
+
+    const targetLabel = LANG === "en" ? "Next targeted window (forecast)" : LANG === "es" ? "Próxima franja prevista (pronóstico)" : "Prochain créneau anticipé (prévision)";
+    const modelLabel = LANG === "en" ? "48h / 72h outlook" : LANG === "es" ? "Acumulado 48h / 72h" : "Perspectives 48 h / 72 h";
+    const cehqLabel = LANG === "en" ? "Last measured gauge" : LANG === "es" ? "Último nivel medido" : "Dernier niveau mesuré";
+
+    const items = [];
+    if (latest) {
+      const c = badgeColor(latest.level);
+      const m = latest.models || {};
+      const mLine = Object.keys(m).map(function (k) {
+        return `${esc(k)}: ${esc(m[k].vote)} (48h=${esc(m[k].h48 ?? "—")}mm, 72h=${esc(m[k].h72 ?? "—")}mm)`;
+      }).join(" · ");
+      items.push(`
+        <div style="border:1px solid ${c.border};border-left:5px solid ${c.border};background:${c.bg};border-radius:10px;padding:14px 16px;">
+          <div style="font-weight:700;color:${c.text};margin-bottom:6px;">${esc(targetLabel)} : ${esc(latest.target_local)} (${esc(latest.level)})</div>
+          <div style="font-size:0.88rem;line-height:1.55;margin-bottom:6px;">${esc(latest.summary)}</div>
+          <div style="font-size:0.82rem;color:var(--text-muted,#475569);"><strong>${esc(modelLabel)} :</strong> ${mLine}</div>
+          ${latest.cehq_046502_m ? `<div style="font-size:0.82rem;margin-top:4px;"><strong>${esc(cehqLabel)} :</strong> CEHQ 046502 = ${esc(latest.cehq_046502_m)} m</div>` : ""}
+        </div>
+      `);
+    }
+    if (hi && (!latest || hi.time !== latest.target_local)) {
+      items.push(`
+        <div style="border:1px solid var(--border,#e2e8f0);border-radius:10px;padding:12px 14px;background:var(--panel-solid,#fff);margin-top:10px;font-size:0.88rem;">
+          <strong>24h Peak (${esc(hi.time)}) :</strong> ${esc(hi.level)} — ${esc(hi.precip_1h)} mm/h · 24h: ${esc(hi.precip_24h)} mm · ${esc(hi.reason || "")}
+        </div>
+      `);
+    }
+    el.innerHTML = items.join("") || "—";
+  }
+
   async function renderHistory() {
     const tbody = document.getElementById("lockehead-history-body");
     if (!tbody) return;
     try {
-      const res = await fetch("/data/locke-head-history.json?_t=" + Date.now(), { cache: "no-store" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
+      const [histRes, liveRes] = await Promise.all([
+        fetch("/data/locke-head-history.json?_t=" + Date.now(), { cache: "no-store" }),
+        fetch("/data/locke-head-alert.json?_t=" + Date.now(), { cache: "no-store" }).catch(function () { return null; })
+      ]);
+      if (!histRes.ok) throw new Error("HTTP " + histRes.status);
+      const data = await histRes.json();
+      const liveData = liveRes && liveRes.ok ? await liveRes.json() : null;
+      renderForecastFuture(data, liveData);
       const events = (data.events || []).slice().reverse();
       tbody.innerHTML = events.map(function (ev) {
         const c = badgeColor(ev.level);
