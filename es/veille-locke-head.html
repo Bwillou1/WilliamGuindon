@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="/assets/js/security-guard.js" defer></script>
+  <script src="/assets/js/theme-core.js" defer></script>
+  <script src="/assets/js/navbar-loader.js" defer></script>
+  <script src="/assets/js/veille-locke-head.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vigilancia hidrometeorológica Locke Head — William Guindon</title>
+  <meta name="description" content="Indicador hidrometeorológico exploratorio para el sector Arroyo Locke Head / bulevar Céloron (Blainville): estado actual, retardos de escorrentía, historial sellado OpenTimestamps (.ots), RSS dedicado y notificaciones Push separadas.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://williamguindon.me/es/veille-locke-head.html">
+  <link rel="alternate" hreflang="fr" href="https://williamguindon.me/veille-locke-head.html">
+  <link rel="alternate" hreflang="en" href="https://williamguindon.me/en/veille-locke-head.html">
+  <link rel="alternate" hreflang="es" href="https://williamguindon.me/es/veille-locke-head.html">
+  <link rel="alternate" type="application/rss+xml" title="Canal RSS dedicado — Vigilancia Locke Head" href="https://williamguindon.me/veille-locke-head.xml">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <main class="wrap" style="max-width: 1020px; margin: 36px auto 72px; padding: 0 20px;">
+    <header style="margin-bottom: 26px; border-bottom: 1px solid var(--border, #e2e8f0); padding-bottom: 18px;">
+      <p style="font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #0f766e; margin: 0 0 8px;">Transparencia metodológica · Sector Arroyo Locke Head</p>
+      <h1 style="margin: 0 0 12px; font-size: clamp(1.7rem, 3.2vw, 2.35rem); line-height: 1.18;">Vigilancia hidrometeorológica exploratoria — Locke Head</h1>
+      <p style="margin: 0; color: var(--text-muted, #475569); line-height: 1.6;">
+        Herramienta pública de apoyo a la observación de campo en el sector Arroyo Locke Head / bulevar Céloron en Blainville (<code>45.6786, -73.8634</code>), que cruza 4 modelos Open-Meteo (GEM Seamless, GFS Seamless, ECMWF IFS, ICON Seamless) y las estaciones hidrométricas públicas CEHQ <code>046502</code> y ECCC <code>02OA003</code>.
+      </p>
+      <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="/es/deversements.html" class="btn btn-outline-sm">← Registro de derrames</a>
+        <a href="/veille-locke-head.xml" class="btn btn-outline-sm">Canal RSS dedicado (.xml)</a>
+        <a href="/data/locke-head-history.json.ots" download class="btn btn-outline-sm">Prueba Bitcoin (.ots)</a>
+      </div>
+    </header>
+
+    <section role="note" aria-label="Aviso metodológico y jurídico" style="background: rgba(245,158,11,0.10); border: 1px solid rgba(245,158,11,0.45); border-left: 5px solid #d97706; border-radius: 12px; padding: 18px 20px; margin-bottom: 28px;">
+      <strong style="display: block; margin-bottom: 6px; font-size: 1rem;">Límites estrictos y valor probatorio</strong>
+      <p style="margin: 0; line-height: 1.6;">
+        Esta vigilancia es un <strong>indicador hidrometeorológico exploratorio</strong> diseñado únicamente para orientar <em>cuándo</em> realizar una verificación visual en el terreno. <strong>No está calibrado estadísticamente como probabilidad de derrame</strong>, <strong>no constituye prueba de infracción ni de vertido</strong> y nunca predice la hora exacta de un vertido. Solo prevalecen las observaciones directas, fotografías fechadas y muestras de laboratorio tomadas en el lugar.
+      </p>
+    </section>
+
+    <section style="margin-bottom: 32px;">
+      <h2 style="font-size: 1.25rem; margin: 0 0 12px;">1. Estado actual y próxima franja vigilada</h2>
+      <div id="lockehead-live-status">Cargando <code>/data/locke-head-alert.json</code>…</div>
+    </section>
+
+    <section style="margin-bottom: 32px;">
+      <h2 style="font-size: 1.25rem; margin: 0 0 12px;">2. Modelo preciso de retardos e inercia hidrológica</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
+          <h3 style="margin: 0 0 8px; font-size: 1rem; color: #b45309;">Ventana rápida superficial (T+15 min a T+3 h)</h3>
+          <p style="margin: 0; font-size: 0.92rem; line-height: 1.6;">
+            Durante lluvias intensas o sobre suelo helado/saturado, la escorrentía superficial puede responder entre <strong>T+15 min y T+3 h</strong> (referencia de campo: pico turbio beige ~T+30 min, pico negro ~T+90 min, descenso ~T+3 h).
+          </p>
+        </div>
+        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
+          <h3 style="margin: 0 0 8px; font-size: 1rem; color: #b91c1c;">Inercia y drenaje diferido (T+12 h a T+36 h)</h3>
+          <p style="margin: 0; font-size: 0.92rem; line-height: 1.6;">
+            Un vertido o desbordamiento también puede producirse <strong>sin lluvia en la hora exacta de la observación</strong>, por saturación diferida tras acumulados de 24–72 h o deshielo (como se verificó el <strong>15 de diciembre de 2026</strong> tras los <strong>19,8 mm</strong> caídos el 14 de diciembre).
+          </p>
+        </div>
+        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
+          <h3 style="margin: 0 0 8px; font-size: 1rem; color: #0f766e;">Latencia de fuentes públicas</h3>
+          <p style="margin: 0; font-size: 0.92rem; line-height: 1.6;">
+            Open-Meteo se actualiza según los ciclos GEM / GFS / ECMWF / ICON; las estaciones hidrométricas <strong>CEHQ 046502 (Rivière aux Chiens)</strong> y <strong>ECCC 02OA003</strong> publican con latencia oficial (de 15 min a varias horas).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-bottom: 32px;">
+      <h2 style="font-size: 1.25rem; margin: 0 0 12px;">3. Pruebas de veracidad e historial verificado (12–15 de diciembre de 2026)</h2>
+      <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;">
+        <ul style="margin: 0; padding-left: 20px; line-height: 1.7; font-size: 0.94rem;">
+          <li><strong>Anticipación 48 h antes del episodio:</strong> desde el <strong>12 de dic. a las 20:00 EST</strong> (<code>2026-12-13T01:00:25Z</code>) y el <strong>13 de dic. a las 20:00 EST</strong> (<code>2026-12-14T01:00:37Z</code>), el indicador emitió el nivel <strong>🔴 SURVEILLANCE_RENFORCEE</strong> apuntando a la noche del 14 al 15 de diciembre (<code>00:00–01:00 EST</code>, 25–30,7 mm previstos en 24 h).</li>
+          <li><strong>Lluvia y deshielo reales medidos (Open-Meteo, 14 dic. 2026):</strong> <strong>19,8 mm</strong> acumulados entre las 02:00 y las 23:00 EST, con pico de <strong>3,6 mm/h a las 13:00</strong> y temperatura hasta <strong>12,3 °C a las 23:00</strong>.</li>
+          <li><strong>Subida hidrométrica real medida (CEHQ 046502 — Rivière aux Chiens):</strong> pasó de <strong>47,427 m</strong> (13 dic. 20:00 EST) → <strong>47,884 m</strong> (14 dic. 16:45) → <strong>47,914 m</strong> (14 dic. 17:45) → <strong>48,011 m</strong> (15 dic. 04:00 EST), un aumento verificado de <strong>+0,584 m (+58,4 cm)</strong> previo al derrame constatado el 15 de diciembre.</li>
+          <li><strong>Integridad criptográfica (OpenTimestamps):</strong> el registro completo <a href="/data/locke-head-history.json"><code>data/locke-head-history.json</code></a> está sellado por <code>SHA-256: 8be7054a08037040442252902792b1f56ec9230aed23ec795e29851ac3175dab</code> y anclado en la cadena de bloques Bitcoin mediante <a href="/data/locke-head-history.json.ots" download><code>locke-head-history.json.ots</code></a>.</li>
+        </ul>
+      </div>
+
+      <div style="overflow-x: auto; border: 1px solid var(--border, #e2e8f0); border-radius: 12px; background: var(--panel-solid, #fff);">
+        <table style="width: 100%; border-collapse: collapse; min-width: 760px;">
+          <thead>
+            <tr style="background: rgba(15,23,42,0.04); border-bottom: 1px solid var(--border, #e2e8f0); text-align: left; font-size: 0.82rem;">
+              <th style="padding: 10px;">Generado (EST / UTC)</th>
+              <th style="padding: 10px;">Franja prevista</th>
+              <th style="padding: 10px;">Nivel / Transición</th>
+              <th style="padding: 10px;">Mediana 1 h / Aire</th>
+              <th style="padding: 10px;">Votos modelos (24 h / 72 h)</th>
+              <th style="padding: 10px;">CEHQ 046502</th>
+            </tr>
+          </thead>
+          <tbody id="lockehead-history-body">
+            <tr><td colspan="6" style="padding: 12px;">Cargando historial…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section style="margin-bottom: 24px;">
+      <h2 style="font-size: 1.25rem; margin: 0 0 12px;">4. Suscribirse por separado (Correo, RSS dedicado, Push separado)</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
+          <h3 style="margin: 0 0 8px; font-size: 1rem;">Alertas por correo (bajo solicitud)</h3>
+          <p style="margin: 0 0 12px; font-size: 0.9rem; line-height: 1.55;">
+            Para recibir las alertas de Locke Head por correo electrónico, <strong>debe contactarme directamente</strong> para que le añada a la lista dedicada.
+          </p>
+          <a href="/es/contact.html" class="btn btn-outline-sm">Contactarme (contact@williamguindon.me)</a>
+        </div>
+
+        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
+          <h3 style="margin: 0 0 8px; font-size: 1rem;">Canal RSS dedicado (separado)</h3>
+          <p style="margin: 0 0 12px; font-size: 0.9rem; line-height: 1.55;">
+            Este canal RSS incluye <strong>únicamente</strong> los boletines de vigilancia Locke Head (separado de <code>/feed.xml</code>).
+          </p>
+          <a href="/veille-locke-head.xml" class="btn btn-outline-sm">Abrir / Copiar veille-locke-head.xml</a>
+        </div>
+
+        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
+          <h3 style="margin: 0 0 8px; font-size: 1rem;">Notificaciones Push (canal separado)</h3>
+          <p style="margin: 0 0 12px; font-size: 0.9rem; line-height: 1.55;">
+            Active únicamente las notificaciones locales para Locke Head, sin recibir otras alertas del sitio.
+          </p>
+          <button type="button" id="btn-lockehead-push" class="btn btn-outline-sm" aria-pressed="false">🔔 Activar notificaciones Push Locke Head (separadas)</button>
+          <p id="lockehead-push-status" style="margin: 8px 0 0; font-size: 0.82rem; color: var(--text-muted, #64748b);"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap" style="text-align:center; padding: 24px 20px 48px; color: var(--text-muted, #64748b); font-size: 0.85rem;">
+    <p>© William Guindon (<a href="https://williamguindon.me/es/">williamguindon.me</a>) · CC BY-NC-ND 4.0 · <a href="/es/contact.html">Contacto y Prensa</a></p>
+  </footer>
+</body>
+</html>

@@ -195,12 +195,28 @@ export default {
         const baseDir = `archives/${year}/${month}/veille-lockehead/${folder}`;
         const commitMsg = `archive(lockehead): ${String(payload?.subject || statutSlug).slice(0, 65)}`;
         await putGitHubFile(env.GITHUB_ARCHIVE_TOKEN, env.GITHUB_ARCHIVE_REPO, `${baseDir}/alerte.json`, uint8ToBase64(jsonBytes), commitMsg);
+        let otsAnchored = false;
+        try {
+          const otsRes = await fetch("https://alice.btc.calendar.opentimestamps.org/digest", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/vnd.opentimestamps.v1" },
+            body: hashBuf
+          });
+          if (otsRes.ok) {
+            const otsBytes = new Uint8Array(await otsRes.arrayBuffer());
+            await sleep(300);
+            await putGitHubFile(env.GITHUB_ARCHIVE_TOKEN, env.GITHUB_ARCHIVE_REPO, `${baseDir}/alerte.json.ots`, uint8ToBase64(otsBytes), `archive(ots): ${statutSlug}`);
+            otsAnchored = true;
+          }
+        } catch (otsErr) {
+          console.warn("[archive-probatoire] OTS lockehead :", otsErr);
+        }
         if (payload?.htmlBody) {
           await sleep(400);
           const htmlBytes = new TextEncoder().encode(String(payload.htmlBody));
           await putGitHubFile(env.GITHUB_ARCHIVE_TOKEN, env.GITHUB_ARCHIVE_REPO, `${baseDir}/alerte.html`, uint8ToBase64(htmlBytes), commitMsg);
         }
-        return new Response(JSON.stringify({ ok: true, path: baseDir, sha256: shaHex }), { status: 200, headers: { "Content-Type": "application/json" } });
+        return new Response(JSON.stringify({ ok: true, path: baseDir, sha256: shaHex, opentimestamps: otsAnchored }), { status: 200, headers: { "Content-Type": "application/json" } });
       } catch (err) {
         console.error("[archive-probatoire] Échec archivage lockehead :", err);
         return new Response(JSON.stringify({ ok: false, error: "Internal archive error" }), { status: 500, headers: { "Content-Type": "application/json" } });
