@@ -663,11 +663,13 @@
       const lvlText = score === 2 ? (LANG === "en" ? "Red" : LANG === "es" ? "Rojo" : "Rouge")
         : score === 1 ? (LANG === "en" ? "Yellow" : LANG === "es" ? "Amarillo" : "Jaune")
         : (LANG === "en" ? "Green" : LANG === "es" ? "Verde" : "Vert");
+      const ts = Date.parse(ev.generated_utc || "") || null;
       return {
+        ts: ts,
         score: score,
-        date: ev.generated_local || "—",
+        date: formatHumanDate(ev.generated_utc || ev.generated_local),
         lvlText: lvlText,
-        detail: `${ev.generated_local || "—"} · ${lvlText}${transName ? " (" + transName + ")" : ""}${ev.precip_1h_median_mm != null ? " · " + ev.precip_1h_median_mm + " mm/h" : ""}`
+        detail: `${formatHumanDate(ev.generated_utc || ev.generated_local)} · ${lvlText}${transName ? " (" + transName + ")" : ""}${ev.precip_1h_median_mm != null ? " · " + ev.precip_1h_median_mm + " mm/h" : ""}`
       };
     });
 
@@ -680,11 +682,13 @@
         : score === 1 ? (LANG === "en" ? "Yellow" : LANG === "es" ? "Amarillo" : "Jaune")
         : (LANG === "en" ? "Green" : LANG === "es" ? "Verde" : "Vert");
       const liveTag = LANG === "en" ? "Live now" : LANG === "es" ? "En directo" : "En direct";
+      const liveTs = Date.parse(liveData.updated_at || "") || Date.now();
       points.push({
+        ts: liveTs,
         score: score,
         date: liveTag,
         lvlText: lvlText,
-        detail: `${liveTag} (${liveData.updated_at || "—"}) · ${lvlText}${cur.precip_1h != null ? " · " + cur.precip_1h + " mm/h" : ""}`
+        detail: `${liveTag} (${formatHumanDate(liveData.updated_at)}) · ${lvlText}${cur.precip_1h != null ? " · " + cur.precip_1h + " mm/h" : ""}`
       });
     }
 
@@ -706,22 +710,33 @@
       if (s === 1) return padT + plotH * 0.50;
       return padT + plotH * 0.84;
     };
-    const xFor = function (i) {
+
+    const validTs = points.map(function (p) { return p.ts; }).filter(function (v) { return typeof v === "number" && isFinite(v); });
+    const minTs = validTs.length >= 2 ? Math.min.apply(null, validTs) : 0;
+    const maxTs = validTs.length >= 2 ? Math.max.apply(null, validTs) : 0;
+    const spanTs = maxTs - minTs;
+
+    const xFor = function (p, i) {
+      if (spanTs > 0 && typeof p.ts === "number" && isFinite(p.ts)) {
+        return padL + ((p.ts - minTs) / spanTs) * plotW;
+      }
       return padL + (i / (points.length - 1)) * plotW;
     };
 
     const coords = points.map(function (p, i) {
-      return { x: xFor(i), y: yFor(p.score), p: p };
+      return { x: xFor(p, i), y: yFor(p.score), p: p };
     });
 
+    // Step-after (palier horizontal par durée réelle + transition verticale discrète)
     const segments = [];
     for (let i = 0; i < coords.length - 1; i++) {
       const a = coords[i];
       const b = coords[i + 1];
-      let segColor = scoreColor(b.p.score);
-      if (b.p.score < a.p.score) segColor = "#10b981";
-      else if (b.p.score > a.p.score) segColor = "#ef4444";
-      segments.push(`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${segColor}" stroke-width="3" stroke-linecap="round"/>`);
+      const palierCol = scoreColor(a.p.score);
+      segments.push(`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${a.y.toFixed(1)}" stroke="${palierCol}" stroke-width="3.5" stroke-linecap="butt"/>`);
+      if (Math.abs(b.y - a.y) > 0.5) {
+        segments.push(`<line x1="${b.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2 2"/>`);
+      }
     }
 
     const dots = coords.map(function (c, idx) {
