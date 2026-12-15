@@ -4,6 +4,33 @@
   const LANG = (document.documentElement.lang || "fr").toLowerCase().slice(0, 2);
   const PUSH_KEY = "wg_lockehead_push_enabled";
   const LAST_KEY = "wg_lockehead_last_seen_alert";
+  let IS_EMBED = false;
+  try {
+    IS_EMBED = (window.self !== window.top) || new URLSearchParams(window.location.search).has("embed");
+  } catch (_) {
+    IS_EMBED = true;
+  }
+
+  function applyEmbedMode() {
+    if (!IS_EMBED) return;
+    document.documentElement.classList.add("wg-lockehead-embed");
+    const hideTargets = document.querySelectorAll("[data-hide-on-embed=\"true\"], #navbar-placeholder");
+    hideTargets.forEach(function (el) {
+      el.style.setProperty("display", "none", "important");
+    });
+    const main = document.querySelector("main");
+    if (main) {
+      main.style.margin = "10px auto";
+      main.style.padding = "0 12px";
+      main.style.maxWidth = "680px";
+    }
+    const embedLegal = document.getElementById("lockehead-embed-legal");
+    if (embedLegal) {
+      embedLegal.style.setProperty("display", "block", "important");
+      embedLegal.style.setProperty("visibility", "visible", "important");
+      embedLegal.style.setProperty("opacity", "1", "important");
+    }
+  }
 
   const I18N = {
     fr: {
@@ -415,6 +442,19 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    applyEmbedMode();
+    const copyEmbedBtn = document.getElementById("btn-copy-embed");
+    if (copyEmbedBtn) {
+      copyEmbedBtn.addEventListener("click", async function () {
+        const code = `<iframe src="https://williamguindon.me/${LANG === "en" ? "en/" : LANG === "es" ? "es/" : ""}veille-locke-head?embed=1" title="Veille Locke Head — William Guindon" width="100%" height="420" style="border:0;border-radius:12px;" loading="lazy"></iframe>`;
+        try {
+          await navigator.clipboard.writeText(code);
+          copyEmbedBtn.textContent = LANG === "en" ? "✅ Iframe code copied!" : LANG === "es" ? "✅ ¡Código iframe copiado!" : "✅ Code iframe copié !";
+        } catch (_) {
+          window.prompt("Code iframe :", code);
+        }
+      });
+    }
     initPushButton();
     renderLive();
     renderHistory();
