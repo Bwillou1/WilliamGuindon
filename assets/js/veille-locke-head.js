@@ -201,13 +201,30 @@
     return { bg: "rgba(16,185,129,0.12)", border: "#10b981", text: "#047857" };
   }
 
+  let LIVE_PROMISE = null;
+  function fetchLiveAlert() {
+    if (!LIVE_PROMISE) {
+      const qs = "?_t=" + Date.now();
+      LIVE_PROMISE = fetch("/api/locke-head-live" + qs, { cache: "no-store" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .catch(function () {
+          return fetch("/data/locke-head-alert.json" + qs, { cache: "no-store" }).then(function (r2) {
+            if (!r2.ok) throw new Error("HTTP " + r2.status);
+            return r2.json();
+          });
+        });
+    }
+    return LIVE_PROMISE;
+  }
+
   async function renderLive() {
     const box = document.getElementById("lockehead-live-status");
     if (!box) return;
     try {
-      const res = await fetch("/data/locke-head-alert.json?_t=" + Date.now(), { cache: "no-store" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
+      const data = await fetchLiveAlert();
       const cur = data.current_hour || {};
       const hi = data.highest_alert || null;
       const lvl = hi ? hi.level : (cur.level || "AUCUNE");
@@ -256,7 +273,7 @@
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px;">
             <div style="background:var(--panel-solid,#fff);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:10px 12px;">
               <div style="font-size:0.78rem;color:var(--text-muted,#64748b);">${esc(I18N.currentHour)} (${esc(cur.time || "—")})</div>
-              <div style="font-weight:700;margin-top:4px;">${esc(cur.precip_1h ?? "—")} mm/h · ${esc(cur.temp_c ?? "—")} °C</div>
+              <div style="font-weight:700;margin-top:4px;">${esc(cur.precip_1h ?? "—")} mm/h${cur.temp_c != null ? ` · ${esc(cur.temp_c)} °C` : ""}</div>
             </div>
             <div style="background:var(--panel-solid,#fff);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:10px 12px;">
               <div style="font-size:0.78rem;color:var(--text-muted,#64748b);">${esc(I18N.nextPeak)}</div>
@@ -307,10 +324,17 @@
       }
     }
 
-    const latest = (historyData && historyData.events && historyData.events.length)
-      ? historyData.events[historyData.events.length - 1]
-      : null;
     const hi = liveData && liveData.highest_alert ? liveData.highest_alert : null;
+    const latest = (liveData && liveData.models && hi)
+      ? {
+          target_local: hi.time,
+          level: hi.level,
+          models: liveData.models,
+          cehq_046502_m: liveData.cehq_046502_m
+        }
+      : ((historyData && historyData.events && historyData.events.length)
+          ? historyData.events[historyData.events.length - 1]
+          : null);
 
     const targetLabel = LANG === "en" ? "Next targeted window (forecast)" : LANG === "es" ? "Próxima franja prevista (pronóstico)" : "Prochain créneau anticipé (prévision)";
     const items = [];
@@ -697,13 +721,12 @@
     const tbody = document.getElementById("lockehead-history-body");
     if (!tbody) return;
     try {
-      const [histRes, liveRes] = await Promise.all([
+      const [histRes, liveData] = await Promise.all([
         fetch("/data/locke-head-history.json?_t=" + Date.now(), { cache: "no-store" }),
-        fetch("/data/locke-head-alert.json?_t=" + Date.now(), { cache: "no-store" }).catch(function () { return null; })
+        fetchLiveAlert().catch(function () { return null; })
       ]);
       if (!histRes.ok) throw new Error("HTTP " + histRes.status);
       const data = await histRes.json();
-      const liveData = liveRes && liveRes.ok ? await liveRes.json() : null;
       ALL_EVENTS = data.events || [];
       renderForecastFuture(data, liveData);
       renderReliability(data);
