@@ -398,7 +398,8 @@ async function syncDossierStatus() {
     JSON.stringify(existingData.cce_officiel?.timeline_fr) !== JSON.stringify(data.cce_officiel?.timeline_fr) ||
     existingData.etat_fr !== data.etat_fr ||
     existingData.prochaine_echeance !== data.prochaine_echeance ||
-    existingData.echeance_depassee !== data.echeance_depassee;
+    existingData.echeance_depassee !== data.echeance_depassee ||
+    JSON.stringify(existingData.contact_cce) !== JSON.stringify(data.contact_cce);
 
   if (hasChanged) {
     data.timestamp_sync = new Date().toISOString();
