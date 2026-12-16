@@ -307,8 +307,8 @@
             `DTSTART;TZID=America/Toronto:${dtStart}`,
             `DTEND;TZID=America/Toronto:${dtEnd}`,
             `SUMMARY:${LANG === "en" ? "Locke Head Runoff Watch" : LANG === "es" ? "Vigilancia escorrentía Locke Head" : "Veille ruissellement Locke Head"} (${lvl})`,
-            "LOCATION:45.678639,-73.863333 (Ruisseau Locke Head, Blainville — voie publique)",
-            "DESCRIPTION:Point d'observation public (Google Maps: https://maps.app.goo.gl/QUF6V1xip1pECQhv7). Veille météo exploratoire : observer uniquement depuis la voie publique.",
+            "LOCATION:45.679517,-73.864329 (Ruisseau Locke Head, Blainville — voie publique)",
+            "DESCRIPTION:Point d'observation public (Google Maps: https://www.google.com/maps?q=45.679517,-73.864329). Veille météo exploratoire : observer uniquement depuis la voie publique.",
             "END:VEVENT",
             "END:VCALENDAR"
           ].join("\r\n");
@@ -327,8 +327,8 @@
               <a href="tel:+18662832333" class="btn btn-outline-sm">${svgPhone}ECCC Federal Enforcement (NEEC): 1-866-283-2333</a>
               <a href="tel:+18666945454" class="btn btn-outline-sm">${svgPhone}Urgence Environnement Québec: 1-866-694-5454</a>
               ${calBtn}
-              <a href="https://maps.app.goo.gl/QUF6V1xip1pECQhv7" target="_blank" rel="noopener" class="btn btn-outline-sm">Google Maps (45°40'43.1"N 73°51'48.0"W)</a>
-              <a href="https://ul.waze.com/ul?ll=45.67863900%2C-73.86333300&amp;navigate=yes" target="_blank" rel="noopener" class="btn btn-outline-sm">Waze</a>
+              <a href="https://www.google.com/maps?q=45.679517,-73.864329" target="_blank" rel="noopener" class="btn btn-outline-sm">Google Maps (45°40'46.3"N 73°51'51.6"W)</a>
+              <a href="https://ul.waze.com/ul?ll=45.679517%2C-73.864329&amp;navigate=yes" target="_blank" rel="noopener" class="btn btn-outline-sm">Waze</a>
             </div>
             <div style="margin-top:5px;font-size:0.78rem;color:var(--text-muted,#475569);">Observe from public roads only; never approach ditches or water.</div>
           </div>
@@ -339,8 +339,8 @@
               <a href="tel:+18662832333" class="btn btn-outline-sm">${svgPhone}Agentes federales ECCC (CNUE): 1-866-283-2333</a>
               <a href="tel:+18666945454" class="btn btn-outline-sm">${svgPhone}Urgence Environnement Québec: 1-866-694-5454</a>
               ${calBtn}
-              <a href="https://maps.app.goo.gl/QUF6V1xip1pECQhv7" target="_blank" rel="noopener" class="btn btn-outline-sm">Google Maps (45°40'43.1"N 73°51'48.0"W)</a>
-              <a href="https://ul.waze.com/ul?ll=45.67863900%2C-73.86333300&amp;navigate=yes" target="_blank" rel="noopener" class="btn btn-outline-sm">Waze</a>
+              <a href="https://www.google.com/maps?q=45.679517,-73.864329" target="_blank" rel="noopener" class="btn btn-outline-sm">Google Maps (45°40'46.3"N 73°51'51.6"W)</a>
+              <a href="https://ul.waze.com/ul?ll=45.679517%2C-73.864329&amp;navigate=yes" target="_blank" rel="noopener" class="btn btn-outline-sm">Waze</a>
             </div>
             <div style="margin-top:5px;font-size:0.78rem;color:var(--text-muted,#475569);">Observe solo desde la vía pública; nunca se acerque a zanjas o agua.</div>
           </div>
@@ -351,8 +351,8 @@
               <a href="tel:+18662832333" class="btn btn-outline-sm">${svgPhone}Agents fédéraux ECCC (CNUE) : 1 866 283-2333</a>
               <a href="tel:+18666945454" class="btn btn-outline-sm">${svgPhone}Urgence Environnement Québec : 1 866 694-5454</a>
               ${calBtn}
-              <a href="https://maps.app.goo.gl/QUF6V1xip1pECQhv7" target="_blank" rel="noopener" class="btn btn-outline-sm">Google Maps (45°40'43.1"N 73°51'48.0"W)</a>
-              <a href="https://ul.waze.com/ul?ll=45.67863900%2C-73.86333300&amp;navigate=yes" target="_blank" rel="noopener" class="btn btn-outline-sm">Waze</a>
+              <a href="https://www.google.com/maps?q=45.679517,-73.864329" target="_blank" rel="noopener" class="btn btn-outline-sm">Google Maps (45°40'46.3"N 73°51'51.6"W)</a>
+              <a href="https://ul.waze.com/ul?ll=45.679517%2C-73.864329&amp;navigate=yes" target="_blank" rel="noopener" class="btn btn-outline-sm">Waze</a>
             </div>
             <div style="margin-top:5px;font-size:0.78rem;color:var(--text-muted,#475569);">Observez uniquement depuis la voie publique ; ne vous approchez jamais des fossés ni des eaux.</div>
           </div>
