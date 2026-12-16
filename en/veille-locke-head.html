@@ -7,12 +7,29 @@
   <script src="/assets/js/navbar-loader.js" defer></script>
   <script src="/assets/js/veille-locke-head.js?v=20261215-15" defer></script>
   <style>
+    html, body {
+      background: #f8fafc;
+      color: #0f172a;
+    }
     html[data-theme="dark"], html.dark {
+      --bg: #0b1120;
+      --bg-card: #111827;
+      --line: #334155;
       --panel-solid: #111827;
       --card: #111827;
       --border: #334155;
       --text: #f8fafc;
       --text-muted: #cbd5e1;
+    }
+    html[data-theme="dark"], html[data-theme="dark"] body,
+    html.dark, html.dark body {
+      background: #0b1120 !important;
+      color: #f8fafc !important;
+    }
+    html[data-theme="dark"] header.site, html.dark header.site {
+      background: #0f172a !important;
+      color: #f8fafc !important;
+      border-bottom-color: #334155 !important;
     }
     html[data-theme="dark"] details, html.dark details {
       color: #f8fafc;
