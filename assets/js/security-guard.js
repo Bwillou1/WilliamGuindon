@@ -1478,6 +1478,11 @@
     if (state.disableAnimations) {
       css.push('* { animation: none !important; transition: none !important; }');
     }
+    if (state.disableWaves) {
+      css.push('.bg-blob-container, .bg-blob, .hero-curtains-container, .ai-bubble-pulse, .live-pulse-ring { display: none !important; }');
+      css.push('.doc-badge-dot, .docu-pulse-dot, .mini-mirror-dot, .ai-live-dot, .bio-player-live-dot, .live-dot, .pulse-dot, [class*="pulse-dot"], [class*="live-dot"] { animation: none !important; box-shadow: none !important; }');
+      css.push('.doc-badge-dot::after, .docu-pulse-dot::after, .mini-mirror-dot::after, .ai-live-dot::after, .bio-player-live-dot::after, .live-dot::after, .pulse-dot::after { display: none !important; animation: none !important; }');
+    }
     if (state.disableMedia) {
       css.push('img, video, audio, picture, source, svg:not(.nav-icon):not(.theme-icon) { display: none !important; }');
     }
