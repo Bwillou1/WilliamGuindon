@@ -1120,3 +1120,26 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountInAppBanner, { once: true });
   else mountInAppBanner();
 })();
+
+/* ============================================================================
+   WG_COPYRIGHT_ROLLOVER — Bascule automatique © 2026 -> © 2026–2027 dès le 1er janv. 2027 00:00
+   ============================================================================ */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+  var yr = new Date().getFullYear();
+  if (yr < 2027) return;
+  function updateFooterYear() {
+    document.querySelectorAll('footer').forEach(function (ft) {
+      var w = document.createTreeWalker(ft, NodeFilter.SHOW_TEXT, null);
+      var n;
+      while ((n = w.nextNode())) {
+        if (n.nodeValue && n.nodeValue.indexOf('© 2026') !== -1 && n.nodeValue.indexOf('2026–') === -1) {
+          n.nodeValue = n.nodeValue.replace(/© 2026(?!\s*[–-]\s*20\d{2})/g, '© 2026–' + yr);
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updateFooterYear, { once: true });
+  else updateFooterYear();
+})();
