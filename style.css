@@ -7252,6 +7252,19 @@ h1, h2, h3, h4, h5, h6 {
 
 /* --- Gutenberg High-Precision Print Stylesheet --- */
 /* ==========================================================================
+   CHARGEMENT PROGRESSIF EN COUCHES (Texte -> Images haut-bas -> Interactif)
+   ========================================================================== */
+#documents,
+#social-sync,
+#revue-presse,
+#faq,
+.social-sync-section,
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+
+/* ==========================================================================
    MODE OPSEC / CONFIDENTIALITÉ STRICTE (?opsec=1)
    ========================================================================== */
 html.wg-opsec-active,

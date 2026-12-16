@@ -996,3 +996,40 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initActiveMode, { once: true });
   else initActiveMode();
 })(typeof window !== 'undefined' ? window : globalThis);
+
+/* ============================================================================
+   WG_PROGRESSIVE — Chargement en 3 couches (1: Texte, 2: Images haut->bas, 3: Interactif)
+   ============================================================================ */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  var root = document.documentElement;
+  root.setAttribute('data-wg-layer', '1');
+
+  function prioritizeImagesTopDown() {
+    root.setAttribute('data-wg-layer', '2');
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('img'));
+    imgs.forEach(function (img, idx) {
+      if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
+      if (idx > 2 && !img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+      if (idx <= 1 && !img.hasAttribute('fetchpriority')) img.setAttribute('fetchpriority', 'high');
+    });
+  }
+
+  function markInteractiveReady() {
+    var finish = function () { root.setAttribute('data-wg-layer', '3'); };
+    if ('requestIdleCallback' in window) window.requestIdleCallback(finish, { timeout: 1500 });
+    else setTimeout(finish, 150);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      requestAnimationFrame(prioritizeImagesTopDown);
+    }, { once: true });
+  } else {
+    requestAnimationFrame(prioritizeImagesTopDown);
+  }
+
+  if (document.readyState === 'complete') markInteractiveReady();
+  else window.addEventListener('load', markInteractiveReady, { once: true });
+})();
