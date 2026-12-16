@@ -2198,28 +2198,54 @@
               <span class="social-card-badge fb-badge">En direct</span>
             </div>
 
-            <div class="social-card-body fb-body-container" id="fb-embed-container" style="display:flex; justify-content:center; align-items:center; min-height:380px; padding:24px; text-align:center;">
-              <div class="fb-consent-placeholder" id="fb-consent-box" style="max-width:440px; width:100%; padding:28px 22px; border:1px solid var(--line, #e2e8f0); border-radius:14px; background:var(--bg-card, #ffffff); display:flex; flex-direction:column; align-items:center; gap:14px; box-shadow: 0 4px 18px rgba(0,0,0,0.03);">
-                <div style="width:44px; height:44px; border-radius:50%; background:rgba(16, 185, 129, 0.12); display:flex; align-items:center; justify-content:center; color:#059669;">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="shield-check" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-                </div>
-                <div>
-                  <h4 style="margin:0 0 6px 0; font-size:1.05rem; font-weight:750; color:var(--text);">Protection de votre vie privée</h4>
-                  <p style="margin:0; font-size:0.88rem; color:var(--text-muted); line-height:1.5;">
-                    Pour protéger vos données personnelles, aucun contenu ni cookie Facebook n'est chargé automatiquement en arrière-plan.
-                  </p>
-                </div>
-                <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; align-items:center;">
-                  <button type="button" id="btn-load-fb-embed" class="btn btn-primary" onclick="window.loadFacebookEmbed && window.loadFacebookEmbed()" style="padding:9px 18px; font-weight:700; cursor:pointer; border-radius:8px; display:inline-flex; align-items:center; gap:8px;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="eye" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                    <span>Afficher le fil Facebook</span>
-                  </button>
-                  <a href="https://www.facebook.com/williamguindon.officiel" target="_blank" rel="me noopener" class="btn btn-outline" style="padding:9px 16px; font-size:12.5px; font-weight:700; border-radius:8px; text-decoration:none;">
-                    <span>Ouvrir la page officielle <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
-                  </a>
-                </div>
-                <span style="font-size:0.75rem; color:var(--text-muted);">En cliquant, Facebook (Meta) déposera ses témoins nécessaires à l'affichage.</span>
+            <div class="social-card-body fb-body-container" id="fb-embed-container" style="padding:20px;">
+              <div class="fb-photo-wall" role="list" aria-label="Aperçu visuel récent sans pistage">
+                <a href="photos.html" class="fb-wall-item" role="listitem">
+                  <div class="fb-wall-thumb">
+                    <img src="assets/media/tourbiere-hero-3d-hiver.webp" alt="Grande Tourbière de Blainville enneigée en hiver" loading="lazy" />
+                  </div>
+                  <div class="fb-wall-caption">
+                    <span class="fb-wall-tag">Secteur enneigé</span>
+                    <strong>Grande Tourbière en hiver</strong>
+                    <span>Relevés terrain &amp; galerie photo</span>
+                  </div>
+                </a>
+                <a href="veille-locke-head.html" class="fb-wall-item" role="listitem">
+                  <div class="fb-wall-thumb fb-wall-thumb-chart" aria-hidden="true">
+                    <svg viewBox="0 0 320 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                      <rect width="320" height="180" fill="#0f172a"/>
+                      <line x1="24" y1="36" x2="296" y2="36" stroke="#1e293b" stroke-width="1"/>
+                      <line x1="24" y1="84" x2="296" y2="84" stroke="#1e293b" stroke-width="1"/>
+                      <line x1="24" y1="132" x2="296" y2="132" stroke="#1e293b" stroke-width="1"/>
+                      <path d="M24,132 L85,128 L145,102 L205,52 L255,40 L296,68" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M24,142 L95,136 L160,92 L225,46 L296,34" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+                      <circle cx="205" cy="52" r="5" fill="#ef4444"/>
+                      <circle cx="255" cy="40" r="5" fill="#ef4444"/>
+                      <text x="24" y="24" fill="#e2e8f0" font-size="11" font-weight="700" font-family="system-ui,sans-serif">Veille Locke Head · +58,4 cm (CEHQ 046502)</text>
+                      <text x="24" y="164" fill="#94a3b8" font-size="10" font-family="system-ui,sans-serif">12 déc. (Alerte rouge) → 15 déc. 2026 (48,011 m)</text>
+                    </svg>
+                  </div>
+                  <div class="fb-wall-caption">
+                    <span class="fb-wall-tag">Graphique en direct</span>
+                    <strong>Veille Ruisseau Locke Head</strong>
+                    <span>Courbe pluie &amp; niveau d'eau (.ots)</span>
+                  </div>
+                </a>
+                <a href="apparitions-publiques.html" class="fb-wall-item" role="listitem">
+                  <div class="fb-wall-thumb">
+                    <img src="assets/media/coulisses-tournage-tvbl-tourbiere-2026.webp" alt="Entrevue terrain avec TVBL sur la passerelle de la tourbière" loading="lazy" />
+                  </div>
+                  <div class="fb-wall-caption">
+                    <span class="fb-wall-tag">Entrevue</span>
+                    <strong>Entrevue terrain (TVBL)</strong>
+                    <span>Prochain direct : ICI RDI, 2 janv. 2027</span>
+                  </div>
+                </a>
               </div>
+              <p class="fb-wall-privacy-note">
+                <span>0 pistage · aucun témoin Facebook chargé automatiquement.</span>
+                <button type="button" id="btn-load-fb-embed" class="fb-wall-inline-btn" onclick="window.loadFacebookEmbed && window.loadFacebookEmbed()">Charger le lecteur Facebook interactif</button>
+              </p>
             </div>
 
             <div class="social-card-footer">

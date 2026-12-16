@@ -4314,10 +4314,21 @@ body.stage2-active .cce-alert-banner.dashboard-unified {
   background: #121814 !important;
   border-color: rgba(16, 185, 129, 0.3) !important;
 }
+.docs-grid > .doc-card-featured + .doc-card:last-child {
+  grid-column: 1 / -1;
+}
 .docs-registry-cta {
   background: var(--bg-card, #ffffff) !important;
   border: 1px solid var(--line, #e2e8f0) !important;
-  border-left: 3px solid var(--accent, #10b981) !important;
+  border-left: 4px solid var(--accent, #10b981) !important;
+  border-radius: 14px !important;
+  padding: 22px 24px !important;
+  margin: 20px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 18px !important;
+  flex-wrap: wrap !important;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03) !important;
 }
 [data-theme="dark"] .docs-registry-cta {
@@ -4341,12 +4352,178 @@ body.stage2-active .cce-alert-banner.dashboard-unified {
   font-size: 13px !important;
   padding: 8px 16px !important;
 }
+/* Mur de 3 vignettes sans pistage (remplace l'encadré gris Facebook) */
+.fb-photo-wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  text-align: left;
+}
+@media (max-width: 780px) {
+  .fb-photo-wall {
+    grid-template-columns: 1fr;
+  }
+}
+.fb-wall-item {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-card, #ffffff);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.fb-wall-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent, #059669);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+.fb-wall-thumb {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  background: #0f172a;
+}
+.fb-wall-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.fb-wall-caption {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.fb-wall-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent, #059669);
+}
+.fb-wall-caption strong {
+  font-size: 0.94rem;
+  color: var(--text);
+  line-height: 1.3;
+}
+.fb-wall-caption span:last-child {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.fb-wall-privacy-note {
+  margin: 14px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.fb-wall-inline-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent, #059669);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .fb-consent-placeholder {
   border: 1px solid var(--line, #e2e8f0) !important;
   background: var(--bg-card, #ffffff) !important;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04) !important;
 }
-[data-theme="dark"] .fb-consent-placeholder {
+[data-theme="dark"] /* Mur de 3 vignettes sans pistage (remplace l'encadré gris Facebook) */
+.fb-photo-wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  text-align: left;
+}
+@media (max-width: 780px) {
+  .fb-photo-wall {
+    grid-template-columns: 1fr;
+  }
+}
+.fb-wall-item {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-card, #ffffff);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.fb-wall-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent, #059669);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+.fb-wall-thumb {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  background: #0f172a;
+}
+.fb-wall-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.fb-wall-caption {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.fb-wall-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent, #059669);
+}
+.fb-wall-caption strong {
+  font-size: 0.94rem;
+  color: var(--text);
+  line-height: 1.3;
+}
+.fb-wall-caption span:last-child {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.fb-wall-privacy-note {
+  margin: 14px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.fb-wall-inline-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent, #059669);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.fb-consent-placeholder {
   background: #121814 !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
 }
@@ -7076,7 +7253,7 @@ h1, h2, h3, h4, h5, h6 {
 /* --- Gutenberg High-Precision Print Stylesheet --- */
 @media print {
   @page {
-    margin: 0.8cm 1cm;
+    margin: 1.4cm 1.5cm;
     size: portrait;
   }
   
@@ -7091,8 +7268,8 @@ h1, h2, h3, h4, h5, h6 {
   html, body {
     background: #ffffff !important;
     color: #000000 !important;
-    font-size: 8.5pt;
-    line-height: 1.25;
+    font-size: 10pt;
+    line-height: 1.45;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     orphans: 3;
     widows: 3;
@@ -7101,10 +7278,9 @@ h1, h2, h3, h4, h5, h6 {
   /* Masquage absolu des éléments interactifs, navigation et widgets parasites */
   .site, header.site, footer, .scroll-progress-bar, .bg-blob-container,
   .tv-ticker-bar, .media-ticker-banner, .skip-link, .pr-action-row,
-  .communique-action-bar, .btn-open-doc, .hero, nav, .dialog-footer,
+  .communique-action-bar, .btn-open-doc, nav, .dialog-footer,
   .pr-closing-text, .pr-btn-action, .ref-highlight-link,
-  .contact-section-padded, #contact, #references, #faq,
-  .btn, .nav-dropdown, .communique-hero, .srcnote,
+  .btn, .nav-dropdown, .srcnote,
   .floating-ai-btn, #js-floating-ai-btn, .ai-modal-overlay, .ai-copy-alert,
   .ai-bubble-inner, .ai-bubble-pulse, .ai-modal-card, #ai-chat-box,
   .menu-toggle, .theme-toggle-btn, .nav-notif-dropdown, .nav-notif-panel, .mobile-nav-header,
@@ -7113,14 +7289,37 @@ h1, h2, h3, h4, h5, h6 {
   #anticapture-toast, .anticapture-toast, .anticapture-shield-overlay, .anticapture-shield-card, #wg-screenshot-shield, #translation-shield-overlay, .site-deadline-topbar,
   .legal-print-button, button, input, select, textarea,
   .docu-poster-wrap, .docu-actions-bar, .docu-poster-badge, .btn-docu-cal,
-  .event-speaking-card, .events-banner-grid .event-speaking-card,
-  .blog-preview-section, .felt-map-section, #carte, #documents, #apropos, #dernier-post,
-  .hero-curtains-container, .hero-curtains-plane, .hero-curtains-overlay, .citation-hero, .audio-player-widget,
-  .hero-portrait-badge, .hero-cta-group, .hero-actions, .stage2-doc-btn-row, .notice-compact-actions,
-  .hero-pills-row, .hero-stage3-actions, .hero-stage3-card, #hero-stage3-card, .cce-alert-banner div[style*="display:flex"],
+  .hero-curtains-container, .hero-curtains-plane, .hero-curtains-overlay, .audio-player-widget,
+  .hero-cta-group, .hero-actions, .stage2-doc-btn-row, .notice-compact-actions,
+  .hero-pills-row, .hero-stage3-actions, .cce-alert-banner div[style*="display:flex"],
   .press-carousel-controls, .blog-tab-switcher, .footer-social-row, .newsletter-card-wrapper,
-  .steps-sub-badge, .docu-badge-live, .scroll-indicator {
+  .steps-sub-badge, .docu-badge-live, .scroll-indicator,
+  .social-tabs-nav, .fb-wall-privacy-note, canvas, video {
     display: none !important;
+  }
+
+  .docs-grid, .doc-proofs-grid, .fb-photo-wall, .resource-grid {
+    display: block !important;
+  }
+
+  .doc-card, .doc-proof-strip, .docs-registry-cta, .card, .fb-wall-item, .action-accordion {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    padding: 10pt 12pt !important;
+    margin-bottom: 10pt !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+    break-inside: avoid;
   }
   
   main {

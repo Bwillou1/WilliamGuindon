@@ -2055,24 +2055,54 @@
               <span class="social-card-badge fb-badge">Live</span>
             </div>
 
-            <div class="social-card-body fb-body-container" id="fb-embed-container" style="display:flex; justify-content:center; align-items:center; min-height:380px; padding:24px; text-align:center;">
-              <div class="fb-consent-placeholder" id="fb-consent-box" style="max-width:440px; width:100%; padding:28px 22px; border:1px solid var(--line, #e2e8f0); border-radius:14px; background:var(--bg-card, #ffffff); display:flex; flex-direction:column; align-items:center; gap:14px;">
-                <div style="width:40px; height:40px; border-radius:50%; background:rgba(5, 150, 105, 0.1); display:flex; align-items:center; justify-content:center; color:#059669;">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="shield-check" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-                </div>
-                <div>
-                  <h4 style="margin:0 0 6px 0; font-size:1.05rem; font-weight:700; color:var(--text, #0f172a);">Privacy Protection</h4>
-                  <p style="margin:0; font-size:0.88rem; color:var(--text-muted, #64748b); line-height:1.45;">To protect your personal data, no Facebook (Meta) content or cookies are loaded automatically in the background. Click below to display the live feed or open it directly.</p>
-                </div>
-                <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:4px;">
-                  <button type="button" id="btn-load-fb-embed" class="btn btn-primary" onclick="window.loadFacebookEmbed && window.loadFacebookEmbed()" style="padding:9px 18px; font-weight:700; font-size:0.88rem; cursor:pointer; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
-                    <span>Show live Facebook feed</span>
-                  </button>
-                  <a href="https://www.facebook.com/williamguindon.officiel" target="_blank" rel="me external noopener noreferrer" class="btn btn-outline" style="padding:9px 16px; font-weight:600; font-size:0.88rem; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
-                    <span>Open official page <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
-                  </a>
-                </div>
+            <div class="social-card-body fb-body-container" id="fb-embed-container" style="padding:20px;">
+              <div class="fb-photo-wall" role="list" aria-label="Recent visual highlights without tracking">
+                <a href="photos.html" class="fb-wall-item" role="listitem">
+                  <div class="fb-wall-thumb">
+                    <img src="../assets/media/tourbiere-hero-3d-hiver.webp" alt="Snow-covered Great Blainville Bog in winter" loading="lazy" />
+                  </div>
+                  <div class="fb-wall-caption">
+                    <span class="fb-wall-tag">Winter field</span>
+                    <strong>Great Bog in Winter</strong>
+                    <span>Field photos &amp; visual archive</span>
+                  </div>
+                </a>
+                <a href="../veille-locke-head.html" class="fb-wall-item" role="listitem">
+                  <div class="fb-wall-thumb fb-wall-thumb-chart" aria-hidden="true">
+                    <svg viewBox="0 0 320 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                      <rect width="320" height="180" fill="#0f172a"/>
+                      <line x1="24" y1="36" x2="296" y2="36" stroke="#1e293b" stroke-width="1"/>
+                      <line x1="24" y1="84" x2="296" y2="84" stroke="#1e293b" stroke-width="1"/>
+                      <line x1="24" y1="132" x2="296" y2="132" stroke="#1e293b" stroke-width="1"/>
+                      <path d="M24,132 L85,128 L145,102 L205,52 L255,40 L296,68" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M24,142 L95,136 L160,92 L225,46 L296,34" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+                      <circle cx="205" cy="52" r="5" fill="#ef4444"/>
+                      <circle cx="255" cy="40" r="5" fill="#ef4444"/>
+                      <text x="24" y="24" fill="#e2e8f0" font-size="11" font-weight="700" font-family="system-ui,sans-serif">Locke Head Watch · +58.4 cm (CEHQ 046502)</text>
+                      <text x="24" y="164" fill="#94a3b8" font-size="10" font-family="system-ui,sans-serif">Dec 12 (Red Watch) → Dec 15, 2026 (48.011 m)</text>
+                    </svg>
+                  </div>
+                  <div class="fb-wall-caption">
+                    <span class="fb-wall-tag">Live chart</span>
+                    <strong>Locke Head Creek Watch</strong>
+                    <span>Rain &amp; water-level curve (.ots)</span>
+                  </div>
+                </a>
+                <a href="apparitions-publiques.html" class="fb-wall-item" role="listitem">
+                  <div class="fb-wall-thumb">
+                    <img src="../assets/media/coulisses-tournage-tvbl-tourbiere-2026.webp" alt="Field interview with TVBL on the peatland boardwalk" loading="lazy" />
+                  </div>
+                  <div class="fb-wall-caption">
+                    <span class="fb-wall-tag">Interview</span>
+                    <strong>Field Interview (TVBL)</strong>
+                    <span>Next live: ICI RDI, Jan 2, 2027</span>
+                  </div>
+                </a>
               </div>
+              <p class="fb-wall-privacy-note">
+                <span>Zero tracking · no Facebook cookies loaded automatically.</span>
+                <button type="button" id="btn-load-fb-embed" class="fb-wall-inline-btn" onclick="window.loadFacebookEmbed && window.loadFacebookEmbed()">Load interactive Facebook feed</button>
+              </p>
             </div>
 
             <div class="social-card-footer" style="display:none;">
