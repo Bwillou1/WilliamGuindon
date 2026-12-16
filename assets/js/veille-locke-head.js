@@ -1115,10 +1115,13 @@
 
   function applyNightModeAuto() {
     try {
-      const saved = localStorage.getItem("theme");
-      if (saved) return;
-      const h = new Date().getHours();
-      if (h >= 19 || h < 6 || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      const saved = localStorage.getItem("wg_theme") || localStorage.getItem("theme");
+      if (saved === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+        document.documentElement.classList.remove("dark");
+        return;
+      }
+      if (saved === "dark" || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
         document.documentElement.setAttribute("data-theme", "dark");
         document.documentElement.classList.add("dark");
       }
