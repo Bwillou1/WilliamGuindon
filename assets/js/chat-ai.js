@@ -354,6 +354,7 @@ Privacy rule: NEVER ask users to upload files or share confidential/personal dat
 STRICT ANTI-HALLUCINATION & INSTITUTIONAL DISAMBIGUATION RULES:
 1. INSTITUTIONS & ENTITIES:
    - CCE / CEC = Commission de coopération environnementale / Commission for Environmental Cooperation (permanent trinational Secretariat in Montreal created under CUSMA / ACEUM / T-MEC Chapter 24, Articles 24.27 & 24.28). NEVER confuse the CEC with a "Canadian Environment Commission" or the UN.
+   - CEC Leadership Transition (Dec 2026): Paolo Solano concludes his mandate and leaves the CEC on December 23, 2026 (he signed earlier 2026 rulings including 89/PP on Nov 25, 2026). Current CEC official contact for SEM-26-003: Graciela Jasa Silveira (gjasa@cec.org), alongside sem@cec.org.
    - UN / ONU = Formal Deposition and Urgent Appeal submitted in May 2026 to Dr. Marcos A. Orellana, UN Special Rapporteur on toxics and human rights (Geneva).
    - Stablex = Exclusively Stablex Canada inc. (hazardous inorganic waste treatment and landfill facility in Blainville, Quebec, subsidiary of US Ecology / Republic Services, promoter of "Cellule 6" / Cell 6). NEVER confuse with Turkish crypto exchange "StableX" or financial tickers.
 

@@ -127,6 +127,14 @@ async function syncDossierStatus() {
       accuse_reception_cce_fr: "https://williamguindon.me/viewer.html?file=assets/docs/73-rec_fr.pdf"
     },
     progression: computeProgression(4, 10),
+    contact_cce: {
+      nom: "Graciela Jasa Silveira",
+      courriel: "gjasa@cec.org",
+      greffe: "sem@cec.org",
+      fin_mandat_paolo_solano: "2026-12-23",
+      note_fr: "Paolo Solano termine son mandat et quitte la CCE le 23 décembre 2026 (signataire des actes antérieurs, dont 89/PP du 25 nov. 2026). Contact officiel CCE actuel : Graciela Jasa Silveira (gjasa@cec.org) et sem@cec.org.",
+      note_en: "Paolo Solano concludes his mandate and leaves the CEC on December 23, 2026 (signatory of earlier 2026 rulings, including 89/PP of Nov 25, 2026). Current CEC official contact: Graciela Jasa Silveira (gjasa@cec.org) and sem@cec.org."
+    },
     registre_url_fr: REGISTRY_URL_FR,
     registre_url_en: REGISTRY_URL_EN,
     legislation_fr: [
