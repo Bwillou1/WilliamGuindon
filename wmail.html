@@ -85,7 +85,7 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  height: 100vh; height: 100dvh;
   overflow: hidden;
 }
 
@@ -990,7 +990,7 @@ header.site {
 /* Modale de pièce probatoire (Evidence Modal) */
 .evidence-modal-backdrop {
   position: fixed;
-  top: 0; left: 0; width: 100vw; height: 100vh;
+  top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh;
   background: rgba(0, 0, 0, 0.75);
   backdrop-filter: blur(8px);
   z-index: 99999;
@@ -1118,6 +1118,10 @@ header.site {
 <!-- BRANDKIT:END -->
   <link rel="stylesheet" href="/assets/css/site-icons.css?v=20261207">
   <script src="/assets/js/site-icons.js?v=20261207"></script>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wmail — Registre des correspondances &amp; démarches citoyennes · William Guindon">
+  <meta name="twitter:description" content="Registre officiel interactif et caviardé des 92 correspondances citoyennes, signalements et requêtes formelles (ECCC, MPO, CCE, AIPRP) dans le cadre du dossier SEM-26-003.">
+  <meta name="twitter:image" content="https://williamguindon.me/assets/media/william-guindon.jpg">
 </head>
 <body>
 
@@ -1125,6 +1129,7 @@ header.site {
 <div id="navbar-placeholder"></div>
 
 <main id="main-content" style="flex: 1; display: flex; flex-direction: column; min-height: 0;">
+  <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Wmail — Registre des correspondances et démarches citoyennes (SEM-26-003)</h1>
   <!-- HUD Métriques probatoires -->
   <div class="wmail-hud">
     <div class="hud-card">
