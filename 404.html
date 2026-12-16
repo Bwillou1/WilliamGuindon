@@ -26,17 +26,13 @@
       window.location.replace(langP + '/partager.html' + window.location.search + window.location.hash);
       return;
     }
-    var matchClean = p.match(/^\/(?:(en|es)\/)?([a-zA-Z0-9_-]+)\/?$/i);
-    if (matchClean && matchClean[2] && !matchClean[2].includes('.')) {
-      var langC = matchClean[1] ? ('/' + matchClean[1].toLowerCase()) : '';
-      var slug = matchClean[2].toLowerCase();
-      if (slug !== '404') {
-        window.location.replace(langC + '/' + slug + '.html' + window.location.search + window.location.hash);
-        return;
-      }
-    }
-    if (/^\/(?:index(?:\.html|\/.*)?|fr(?:\/.*)?)$/i.test(p)) {
+    if (/^\/(?:index(?:\.html|\/.*)?|fr\/?)$/i.test(p)) {
       window.location.replace('/' + window.location.search + window.location.hash);
+      return;
+    }
+    var matchFrSub = p.match(/^\/fr\/(.+)$/i);
+    if (matchFrSub && matchFrSub[1]) {
+      window.location.replace('/' + matchFrSub[1] + window.location.search + window.location.hash);
       return;
     }
     if (/^\/(en)\/?$/i.test(p)) {
@@ -46,6 +42,15 @@
     if (/^\/(es)\/?$/i.test(p)) {
       window.location.replace('/es/' + window.location.search + window.location.hash);
       return;
+    }
+    var matchClean = p.match(/^\/(?:(en|es)\/)?([a-zA-Z0-9_-]+)\/?$/i);
+    if (matchClean && matchClean[2] && !matchClean[2].includes('.')) {
+      var langC = matchClean[1] ? ('/' + matchClean[1].toLowerCase()) : '';
+      var slug = matchClean[2].toLowerCase();
+      if (slug !== '404' && slug !== 'fr' && slug !== 'en' && slug !== 'es') {
+        window.location.replace(langC + '/' + slug + '.html' + window.location.search + window.location.hash);
+        return;
+      }
     }
   })();
 </script>
@@ -512,27 +517,7 @@
         </div>
         <script>
         (function() {
-          var PAGES = [
-            { url: 'dossier-journalistes.html', title: 'Dossier Journalistes & Pièces probatoires', desc: 'Synthèse médias, pièces clés et accès rapide au dossier SEM-26-003.', kw: 'dossier journalistes journaliste press media kit pieces documents evidence preuves sem-26-003 expediente prensa' },
-            { url: 'bgv.html', title: 'Pétition fédérale 0546 (BVG / CEDD)', desc: 'Les 24 réponses d’ECCC et du MPO (10 nov. 2026) et observations CCE.', kw: 'dossier bgv bvg petition 0546 eccc mpo dfo verificateur auditor 24 reponses answers peticion' },
-            { url: 'deversements.html', title: 'Suivi terrain & Déversements (Blainville)', desc: 'Registre chronologique des incidents, prélèvements ECCC et signalements CNUE.', kw: 'suivi deversement deversements spill spills incident incidents fuite fuites leak monitoring terrain field eccc cnue sediments vertido derrame' },
-            { url: 'veille-locke-head.html', title: 'Veille hydro-météo — Ruisseau Locke Head', desc: 'Radar pluie, fonte, niveaux CEHQ 046502 et historique scellé Bitcoin (.ots).', kw: 'suivi veille locke locke-head ruisseau creek watch meteo weather pluie rain alerte alert alertes hydro niveau water ots vigilancia' },
-            { url: 'registre.html', title: 'Registre documentaire officiel (222 pièces)', desc: 'Moteur de recherche complet des pièces, décisions CCE et annexes.', kw: 'dossier registre registry 222 pieces cce cec cca sem actes archive registro' },
-            { url: 'stablex.html', title: 'Dossier Stablex & Grande Tourbière', desc: 'Cellule 6, BAPE 371, Loi 93, 278 000 m² de milieux humides et cadmium.', kw: 'stablex cellule cellule6 cell6 celda6 tourbiere bog peatland turbera blainville cadmium bape bape371 loi93 bill93' },
-            { url: 'agir.html', title: 'Agir pour la tourbière (Modèles de lettres)', desc: 'Courriels prêts à envoyer aux ministres, députés et à la CCE.', kw: 'agir act action actuar lettre letter courriel email depute mp ministre minister aider help ayudar' },
-            { url: 'chronologie.html', title: 'Chronologie complète (1988–2027)', desc: 'Toutes les dates clés, décision 89/PP et report au 19 février 2027.', kw: 'chronologie timeline cronologia dates historique history etapes steps 89/pp prorogation' },
-            { url: 'prorogation-19-fevrier-2027.html', title: 'Report au 19 février 2027 (Prorogation)', desc: 'Analyse du dépassement du délai de 60 jours et notification du 11 déc. 2026.', kw: 'prorogation report delai delay postponement fevrier february aplazamiento 186' },
-            { url: 'satellite.html', title: 'Imagerie satellite Copernicus & Carte SIG', desc: 'Observations Sentinel-2 et couches géographiques du secteur Blainville.', kw: 'suivi satellite copernicus sentinel carte map mapa sig gis imagerie imagery' },
-            { url: 'photos.html', title: 'Galerie photos de terrain', desc: 'Photos du secteur enneigé, prélèvements ECCC et archives visuelles.', kw: 'photo photos image images galerie gallery galeria neige snow' },
-            { url: 'videos.html', title: 'Vidéos & Extraits terrain', desc: 'Vidéos documentaires, interventions et constats sur le terrain.', kw: 'video videos tournage clip clips' },
-            { url: 'apparitions-publiques.html', title: 'Apparitions publiques & Entrevues', desc: 'ICI RDI (2 janv. 2027), TVBL, entrevues radio et conférences.', kw: 'apparition apparitions entrevue entrevues interview interviews rdi ici tv tvbl radio media entrevista' },
-            { url: 'communiques.html', title: 'Communiqués officiels', desc: 'Déclarations publiques et communiqués datés du dossier SEM-26-003.', kw: 'communique communiques press-release release declaration avis notice comunicado' },
-            { url: 'blog.html', title: 'Blogue officiel & Carnet', desc: 'Articles de fond, vulgarisation, BD documentaire et bilans.', kw: 'blog blogue article articles carnet news actualite bd notebooklm' },
-            { url: 'lobby.html', title: 'Registre des lobbyistes (Stablex / ECCC)', desc: 'Rapport n° 385380-701620 et rencontres bilatérales documentées.', kw: 'lobby lobbying lobbyiste brazier bonser ngan catapulte 385380' },
-            { url: 'ai.html', title: 'Espace IA, API publique & MCP', desc: 'Documentation machine, llms.txt, serveur MCP et API ouverte.', kw: 'ai ia llm llms mcp api assistant chat chatbot chatgpt claude' },
-            { url: 'politiques.html', title: 'Chartes, Déontologie & Politiques', desc: 'Indépendance, anti-SLAPP, confidentialité et protection de l’archive.', kw: 'politique politiques policy policies charte privacy confidentialite terms conditions anti-slapp deontologie independance' },
-            { url: 'contact.html', title: 'Contact officiel & Canal Session', desc: 'Courriel officiel, clé PGP et messagerie chiffrée Session.', kw: 'contact contacter courriel email session pgp messenger joindre contacto' }
-          ];
+          var PAGES = [{"url":"index.html","title":"William Guindon — Militant écologiste et chercheur indépendant","desc":"Site officiel de William Guindon, militant écologiste au Québec : registre SEM-26-003 à la CCE, pièces probatoires et défense de la Grande T","kw":""},{"url":"prorogation-19-fevrier-2027.html","title":"Prorogation au 19 février 2027 (186 jours) · Chronologie complète SEM-26-003","desc":"Page spéciale regroupant toute la chronologie officielle du dossier SEM-26-003 : 17 août 2026 (62/DET), 17 septembre 2026 (rapport lobbyiste","kw":"prorogation report delai delay postponement fevrier february aplazamiento 186"},{"url":"bgv.html","title":"Pétition environnementale 0546 : les réponses fédérales sont arrivées","desc":"24 questions sur Stablex, la Grande Tourbière de Blainville et l’application des lois environnementales fédérales : réponses d’ECCC et du MP","kw":"dossier bgv bvg petition 0546 eccc mpo dfo verificateur auditor 24 reponses answers peticion"},{"url":"satellite.html","title":"Imagerie Satellite Copernicus Sentinel-2 — Grande Tourbière de Blainville","desc":"Visualisation satellite en direct et haute résolution de la Grande Tourbière de Blainville via le programme Copernicus Sentinel-2 L2A (Dossi","kw":"suivi satellite copernicus sentinel carte map mapa sig gis imagerie imagery"},{"url":"actions.html","title":"Agir maintenant : Pétition citoyenne &amp; Enquête terrain","desc":"Trois actions citoyennes directes pour protéger la Grande Tourbière de Blainville : la pétition citoyenne officielle sur Parlement du Canada","kw":""},{"url":"agir.html","title":"Agir pour la Grande Tourbière de Blainville","desc":"Guide citoyen pour protéger la Grande Tourbière de Blainville : urgence environnementale, signalements officiels, science participative et r","kw":"agir act action actuar lettre letter courriel email depute mp ministre minister aider help ayudar"},{"url":"partager.html","title":"Kit de partage citoyen : Prêtez votre voix à William Guindon — SEM-26-003","desc":"Kit officiel de partage pour Story Facebook/Instagram et publications : téléchargez les visuels officiels et copiez les textes pré-rédigés e","kw":""},{"url":"diplomatie.html","title":"Diplomatie Citoyenne & Dialogue Parlementaire","desc":"Registre public officiel des rencontres bilatérales avec les élues de l","kw":""},{"url":"edition-speciale-reconciliation.html","title":"Vérité et Réconciliation · Grande Tourbière","desc":"Édition Spéciale de William Guindon pour la Vérité et Réconciliation : dossier SEM-26-003, mémoire territoriale et Grande Tourbière de Blain","kw":""},{"url":"autochtone.html","title":"Histoire autochtone & Tourbière de Blainville · William Guindon","desc":"Grand dossier : Histoire autochtone, écologie millénaire, territoires d","kw":""},{"url":"apercu.html","title":"Dossier SEM-26-003 Blainville Expliqué","desc":"Explication accessible de la communication SEM-26-003 pour la Grande Tourbière de Blainville et de la décision positive du Secrétariat de la","kw":""},{"url":"lexique.html","title":"Lexique &amp; Dictionnaire Citoyen — Comprendre le dossier SEM-26-003 &amp; Stablex","desc":"Dictionnaire citoyen complet pour comprendre facilement tous les termes juridiques, scientifiques, écologiques et politiques du dossier SEM-","kw":""},{"url":"dossier-journalistes.html","title":"Dossier Journalistes · Archive SEM-26-003","desc":"Explorateur documentaire pour journalistes : pièces probatoires, analyses scientifiques et démarches juridiques du dossier citoyen CCE SEM-2","kw":"dossier journalistes journaliste press media kit pieces documents evidence preuves sem-26-003 expediente prensa"},{"url":"archive.html","title":"Lecteur d'archives Web WACZ — williamguindon.me","desc":"Lecteur d","kw":""},{"url":"telechargement-archive.html","title":"Téléchargement du Kit Média & Pièces Justificatives (SEM-26-003)","desc":"Passerelle officielle de téléchargement de l","kw":""},{"url":"enquete-partis.html","title":"Enquête : Position des partis sur Stablex","desc":"Enquête citoyenne et positions des partis politiques québécois (CAQ, PLQ, PQ, QS, PCQ) sur le dossier Stablex et la décision CCE SEM-26-003.","kw":""},{"url":"lobby.html","title":"Enquête fédérale — Volet Lobbying : La rencontre du 17 septembre 2026","desc":"Enquête documentaire sur la rencontre formelle du 17 septembre 2026 entre la haute direction d","kw":"lobby lobbying lobbyiste brazier bonser ngan catapulte 385380"},{"url":"registre.html","title":"Registre Officiel CCE — Dossier SEM-26-003","desc":"Portail officiel intégré du registre de la Commission de coopération environnementale (CCE / ACEUM) pour le dossier SEM-26-003 de William Gu","kw":"dossier registre registry 222 pieces cce cec cca sem actes archive registro"},{"url":"stablex.html","title":"Dossier Stablex Blainville : Cellule 6, BAPE 371, Loi 93 &amp; Recours CCE SEM-26-003","desc":"Guide d","kw":"stablex cellule cellule6 cell6 celda6 tourbiere bog peatland turbera blainville cadmium bape bape371 loi93 bill93"},{"url":"chronologie.html","title":"Frise Chronologique CCE SEM-26-003 : Procédure ACEUM, BAPE 371 &amp; Loi 93","desc":"Frise vectorielle interactive (SVG) du recours citoyen international SEM-26-003 : 10 étapes du traité ACEUM, BAPE 371, Loi 93 et projections","kw":"chronologie timeline cronologia dates historique history etapes steps 89/pp prorogation"},{"url":"contamination.html","title":"Contamination au Cadmium à Blainville : Échantillonnage Déc. 2023, Ensemble analyse citoyenne &amp; Lacs Fauvel","desc":"Analyse scientifique de la contamination au cadmium autour de Stablex à Blainville : données d","kw":""},{"url":"loi-93.html","title":"Loi 93 Stablex Blainville : Chronologie, Expropriation Forcée &amp; Bataille Juridique","desc":"Analyse juridique complète de la Loi 93 adoptée le 28 mars 2025 : expropriation du terrain municipal de Blainville au profit de Stablex, con","kw":""},{"url":"live.html","title":"Suivi Live & Double Compteur CCE : 19 février 2027 · 186 jours (SEM-26-003)","desc":"Double compteur en temps réel du dossier SEM-26-003 : dépassement depuis le 16 octobre 2026 et compte à rebours vers le 19 février 2027 (186","kw":""},{"url":"blog.html","title":"Blog & Carnet de bord","desc":"Actualités, analyses juridiques et carnet de bord citoyen de William Guindon sur le dossier SEM-26-003 et la Grande Tourbière de Blainville.","kw":"blog blogue article articles carnet news actualite bd notebooklm"},{"url":"photos.html","title":"Galerie Photos & Documentation Visuelle","desc":"Galerie photographique officielle de la Grande Tourbière de Blainville, des visites de terrain et des événements liés au dossier SEM-26-003.","kw":"photo photos image images galerie gallery galeria neige snow"},{"url":"videos.html","title":"Galerie Vidéos &amp; Archives Audiovisuelles","desc":"Galerie vidéo officielle regroupant toutes les capsules, entrevues télévisées, interventions au conseil municipal et timelapses satellitaire","kw":"video videos tournage clip clips"},{"url":"communiques.html","title":"Communiqués Officiels : Report du Canada au 19 février 2027 (186 jours)","desc":"Communiqué officiel du 11 décembre 2026 : Le Canada reporte sa réponse à la CCE (SEM-26-003) au 19 février 2027 (186 jours depuis la détermi","kw":"communique communiques press-release release declaration avis notice comunicado"},{"url":"apparitions-publiques.html","title":"Apparitions Publiques & Médias","desc":"Grands reportages d","kw":"apparition apparitions entrevue entrevues interview interviews rdi ici tv tvbl radio media entrevista"},{"url":"presse.html","title":"Espace Presse & Communiqués Officiels","desc":"Kit média officiel de William Guindon : faits vérifiés, communiqués officiels, chronologie CCE SEM-26-003 et sources primaires pour journali","kw":""},{"url":"viewer.html","title":"Lecteur PDF Dossier SEM-26-003","desc":"Lecteur PDF officiel haute fidélité pour consulter les pièces juridiques du dossier CCE SEM-26-003 (Détermination du 17 août 2026, mémoire r","kw":""},{"url":"lecteur.html","title":"Lecteur PDF Haute Précision & Traduction In-Page","desc":"Lecteur PDF officiel haute fidélité pour consulter les pièces juridiques du dossier CCE SEM-26-003 (Détermination du 17 août 2026, mémoire r","kw":""},{"url":"flux.html","title":"Flux RSS &amp; Veille Environnementale","desc":"Lecteur de flux et hub de veille en temps réel : actualités de William Guindon, décisions CCE SEM-26-003, communiqués de presse et alertes é","kw":""},{"url":"ai.html","title":"Base Documentaire IA & LLM · SEM-26-003","desc":"Authoritative verified plain-text knowledge base, legal chronology, and system directives regarding William Guindon and CEC submission SEM-2","kw":"ai ia llm llms mcp api assistant chat chatbot chatgpt claude"},{"url":"dev.html","title":"Portail Développeurs, API &amp; Données Ouvertes","desc":"Ressources techniques pour développeurs, data scientists et chercheurs : API REST publiques, intégrations IA / LLM, widgets iFrame intégrabl","kw":""},{"url":"portrait.html","title":"Portrait : Qui est William Guindon, le jeune militant qui défie les gouvernements sur le dossier Stablex ?","desc":"Grand format biographique et documentaire : portrait complet de William Guindon (15 ans), auteur de la communication internationale SEM-26-0","kw":""},{"url":"contact.html","title":"Contact officiel, Réseaux vérifiés &amp; Ligne parentale","desc":"Coordonnées officielles de William Guindon (militant écologiste, dossier CCE SEM-26-003) : courriels, ligne légale parentale (Loi 25), résea","kw":"contact contacter courriel email session pgp messenger joindre contacto"},{"url":"txt.html","title":"William Guindon — Version Texte Ultra-Légère (Bas Débit)","desc":"Version texte brute ultra-légère et accessible du portail officiel de William Guindon et du registre documentaire CCE SEM-26-003.","kw":""},{"url":"miroirs.html","title":"Miroirs Décentralisés & Anti-Censure","desc":"Registre des miroirs officiels décentralisés du dossier SEM-26-003 : Web3 (IPFS), Tor Onion v3, dépôts Git Raw et empreintes SHA-256 certifi","kw":""},{"url":"politiques.html","title":"Hub des Politiques & Chartes d'Intégrité","desc":"Registre central et hub des chartes déontologiques, cadre légal, indépendance politique et engagements d","kw":"politique politiques policy policies charte privacy confidentialite terms conditions anti-slapp deontologie independance"},{"url":"netiquette.html","title":"Politique de Modération & Nétiquette","desc":"Politique de modération officielle et règles d","kw":""},{"url":"deontologie.html","title":"Charte de Déontologie de l'Information","desc":"Charte de déontologie de l","kw":""},{"url":"politique-traduction.html","title":"Politique de Traduction & Primauté du Français","desc":"Politique linguistique officielle : primauté juridique exclusive de la langue française, nature des traductions automatisées et clause de no","kw":""},{"url":"independance.html","title":"Indépendance Politique et Intégrité","desc":"Déclaration solennelle d","kw":""},{"url":"ia-ethique.html","title":"Éthique et Encadrement de l'IA","desc":"Charte éthique d","kw":""},{"url":"anti-slapp.html","title":"Protection Contre les Poursuites-Bâillons","desc":"Position et cadre de protection de William Guindon contre les poursuites-bâillons (anti-SLAPP) dans le cadre de la mobilisation citoyenne SE","kw":""},{"url":"embargo.html","title":"Politique d'Embargo & Presse","desc":"Politique d","kw":""},{"url":"experts.html","title":"Cadre des Experts & Indépendance","desc":"Cadre consultatif des experts indépendants, méthodologie de vérification scientifique et intégrité des données dans le dossier SEM-26-003.","kw":""},{"url":"tracabilite.html","title":"Traçabilité des Preuves Numériques","desc":"Protocole de traçabilité des preuves : horodatage décentralisé OpenTimestamps sur Bitcoin et intégrité cryptographique du dossier SEM-26-003","kw":""},{"url":"opsec.html","title":"Sécurité Opérationnelle & Lanceurs d'Alerte","desc":"Consignes de sécurité opérationnelle (OpSec) et protocoles de transmission chiffrée pour les lanceurs d","kw":"opsec securite security lanceur alerte whistleblower strict privee"},{"url":"adultisme.html","title":"Appui Scientifique International & Adultisme Structurel","desc":"Déclaration officielle d","kw":""},{"url":"e7834.html","title":"Pétition e-7834 — Capacité Civique des Jeunes & Suivi Parlementaire","desc":"Pétition e-7834 à la Chambre des communes du Canada : reconnaissance de la capacité civique des 14-17 ans, lutte contre l","kw":""},{"url":"statut-mineur.html","title":"Cadre Légal du Statut de Citoyen Mineur","desc":"Cadre légal et déontologique encadrant les entrevues avec William Guindon, citoyen mineur de 15 ans et premier auteur mineur de l","kw":""},{"url":"vie-privee-parents.html","title":"Vie Privée & Rôle des Parents","desc":"Politique de protection de la vie privée familiale, gouvernance des communications et rôle parental auprès de William Guindon (15 ans).","kw":""},{"url":"protection-archive.html","title":"Protection de l'Archive Documentaire","desc":"Charte Fondamentale 12 : Fixité probatoire, conformité au droit d","kw":""},{"url":"correspondance.html","title":"Politique relative aux communications & à la correspondance","desc":"Politique relative aux communications, à la correspondance et à la diffusion publique : portée, archivage, anonymisation des échanges privés","kw":""},{"url":"wmail.html","title":"Wmail — Registre des correspondances &amp; démarches citoyennes · William Guindon","desc":"Registre officiel interactif et caviardé des 92 correspondances citoyennes, signalements et requêtes formelles (ECCC, MPO, CCE, AIPRP) dans ","kw":""},{"url":"dependances-licences.html","title":"Crédits, licences et logiciels tiers","desc":"Registre public des licences, logiciels tiers, attributions et composants techniques utilisés par le site officiel de William Guindon.","kw":""},{"url":"licence-et-charte.html","title":"Licence, Propriété Intellectuelle & Charte Graphique","desc":"Politique formelle de propriété intellectuelle, licence Creative Commons CC BY-NC-ND 4.0 par défaut, charte graphique officielle, logos vect","kw":""},{"url":"liens.html","title":"Liens officiels","desc":"Les liens officiels de William Guindon : dernières observations du dossier CCE SEM-26-003, registre, médias, projets et contact.","kw":""},{"url":"conference.html","title":"Ressources de conférence","desc":"Page dédiée aux participants des conférences de William Guindon : ressources du dossier CCE SEM-26-003, pièces probatoires, pistes d’action ","kw":""},{"url":"projets.html","title":"Projets GitHub & Constellation","desc":"Carte stellaire interactive en temps réel des dépôts GitHub de William Guindon (@Bwillou1). Chaque étoile représente un projet connecté en d","kw":""},{"url":"halloween.html","title":"Halloween — Les vrais monstres ne portent pas de masque","desc":"Dossier spécial Halloween — six jours d","kw":""},{"url":"statut.html","title":"Disponibilité &amp; Registre des anomalies","desc":"Disponibilité technique par jour, registre public des anomalies et historique des correctifs de williamguindon.me.","kw":""},{"url":"api/","title":"API Publique Ouverte &amp; Registre Machine","desc":"API REST publique, ouverte et gratuite donnant accès machine et IA à l","kw":""},{"url":"bilan.html","title":"Bilan 2026 — Statistiques vérifiées &amp; Dossier CCE SEM-26-003","desc":"Bilan 2026 en direct de William Guindon et du dossier CCE SEM-26-003 : avancement de la procédure, données environnementales, publications, ","kw":""},{"url":"assistant.html","title":"Liam Assistant · À venir","desc":"L","kw":""},{"url":"deversements.html","title":"Registre des déversements et incidents terrain","desc":"Registre public regroupant les déversements et incidents terrain documentés à Blainville (Grande Tourbière / secteur Stablex), incluant l","kw":"suivi deversement deversements spill spills incident incidents fuite fuites leak monitoring terrain field eccc cnue sediments vertido derrame"},{"url":"veille-locke-head.html","title":"Veille hydro-météorologique Locke Head","desc":"Indicateur hydro-météorologique exploratoire pour le secteur Ruisseau Locke Head / boul. Céloron (Blainville) : suivi en cours, délais de ru","kw":"suivi veille locke locke-head ruisseau creek watch meteo weather pluie rain alerte alert alertes hydro niveau water ots vigilancia"},{"url":"politique-veille-hydro-meteo.html","title":"Politique de veille hydro-météorologique &amp; Non-diffamation","desc":"Cadre juridique, méthodologique et de non-diffamation encadrant la veille hydro-météorologique exploratoire Locke Head : intérêt public, bon","kw":""}];
 
           function norm(s) {
             return String(s || '')
@@ -551,43 +536,68 @@
           var hintEl = document.getElementById('smart-404-hint');
           var resEl = document.getElementById('smart-404-results');
 
+          function lev(a, b) {
+            if (Math.abs(a.length - b.length) > 2) return 3;
+            var m = [];
+            for (var i = 0; i <= a.length; i++) m[i] = [i];
+            for (var j = 0; j <= b.length; j++) m[0][j] = j;
+            for (i = 1; i <= a.length; i++) {
+              for (j = 1; j <= b.length; j++) {
+                m[i][j] = a[i - 1] === b[j - 1] ? m[i - 1][j - 1] : Math.min(m[i - 1][j - 1] + 1, m[i][j - 1] + 1, m[i - 1][j] + 1);
+              }
+            }
+            return m[a.length][b.length];
+          }
+
           function scorePages(qStr) {
             var q = norm(qStr);
-            if (!q || q === '404') return PAGES.slice(0, 3);
-            var tokens = q.split(/\s+/).filter(function(t) { return t.length >= 2 && t !== 'en' && t !== 'es' && t !== 'fr'; });
-            if (!tokens.length) return PAGES.slice(0, 3);
+            if (!q || q === "404") return PAGES.slice(0, 3).map(function(p) { return { page: p, pct: 95 }; });
+            var tokens = q.split(/\s+/).filter(function(t) { return t.length >= 2 && t !== "en" && t !== "es" && t !== "fr"; });
+            if (!tokens.length) return PAGES.slice(0, 3).map(function(p) { return { page: p, pct: 95 }; });
+            var maxPossible = tokens.length * 18;
             var scored = PAGES.map(function(p) {
-              var haystack = norm(p.url + ' ' + p.title + ' ' + p.desc + ' ' + p.kw);
-              var words = haystack.split(/\s+/);
+              var slug = norm(p.url);
+              var titleN = norm(p.title);
+              var kwN = norm(p.kw);
+              var descN = norm(p.desc);
+              var words = (slug + " " + titleN + " " + kwN).split(/\s+/);
               var score = 0;
               tokens.forEach(function(tok) {
+                if (slug === tok) score += 18;
+                else if (slug.indexOf(tok) !== -1) score += 12;
                 if (words.indexOf(tok) !== -1) score += 10;
-                else if (words.some(function(w) { return w.indexOf(tok) === 0; })) score += 6;
-                else if (haystack.indexOf(tok) !== -1) score += 3;
-                if (norm(p.url).indexOf(tok) !== -1) score += 4;
+                else if (words.some(function(w) { return w.indexOf(tok) === 0; })) score += 7;
+                else if (kwN.indexOf(tok) !== -1 || titleN.indexOf(tok) !== -1) score += 5;
+                else if (descN.indexOf(tok) !== -1) score += 3;
+                else if (tok.length >= 4 && words.some(function(w) { return w.length >= 4 && lev(tok, w) <= 2; })) score += 4;
               });
-              return { page: p, score: score };
+              var pct = Math.min(99, Math.max(35, Math.round((score / maxPossible) * 99)));
+              return { page: p, score: score, pct: pct };
             }).filter(function(item) { return item.score > 0; });
             scored.sort(function(a, b) { return b.score - a.score; });
-            if (!scored.length) return PAGES.slice(0, 3);
-            return scored.slice(0, 3).map(function(s) { return s.page; });
+            if (!scored.length) return PAGES.slice(0, 3).map(function(p) { return { page: p, pct: 50 }; });
+            return scored.slice(0, 3);
           }
 
           function render(qStr) {
             var matches = scorePages(qStr);
             var cleanQ = norm(qStr);
-            if (cleanQ && cleanQ !== '404') {
-              hintEl.textContent = '3 pages suggérées pour « ' + qStr.replace(/\.html$/i, '') + ' » :';
+            if (cleanQ && cleanQ !== "404") {
+              hintEl.textContent = "3 pages les plus probables pour « " + qStr.replace(/\.html$/i, "") + " » :";
             } else {
-              hintEl.textContent = '3 accès rapides les plus consultés :';
+              hintEl.textContent = "3 accès rapides les plus consultés :";
             }
-            resEl.innerHTML = matches.map(function(p) {
-              var href = (p.url === 'veille-locke-head.html' || p.url === 'prorogation-19-fevrier-2027.html') ? ('/' + p.url) : (langPrefix + p.url);
-              return '<a href="' + href + '" style="display:block; padding:10px 12px; border-radius:8px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); text-decoration:none; color:#f8fafc;">' +
-                '<strong style="display:block; color:#6ee7b7; font-size:0.92rem;">' + p.title + ' →</strong>' +
-                '<span style="display:block; font-size:0.8rem; color:#cbd5e1; margin-top:2px;">' + p.desc + '</span>' +
-              '</a>';
-            }).join('');
+            resEl.innerHTML = matches.map(function(item) {
+              var p = item.page;
+              var href = (p.url === "veille-locke-head.html" || p.url === "prorogation-19-fevrier-2027.html" || p.url === "api/") ? ("/" + p.url) : (langPrefix + p.url);
+              return "<a href=\"" + href + "\" style=\"display:block; padding:10px 12px; border-radius:8px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); text-decoration:none; color:#f8fafc;\">" +
+                "<div style=\"display:flex; justify-content:space-between; align-items:center; gap:8px;\">" +
+                "<strong style=\"color:#6ee7b7; font-size:0.92rem;\">" + p.title + " →</strong>" +
+                "<span style=\"font-size:0.72rem; font-weight:700; padding:2px 7px; border-radius:999px; background:rgba(16,185,129,0.2); color:#6ee7b7;\">" + item.pct + " %</span>" +
+                "</div>" +
+                "<span style=\"display:block; font-size:0.8rem; color:#cbd5e1; margin-top:2px;\">" + p.desc + "</span>" +
+              "</a>";
+            }).join("");
           }
 
           if (inputEl && resEl) {
