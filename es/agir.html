@@ -1988,8 +1988,8 @@ Mientras las obras de la celda 6 continúan y se han reportado incidentes ambien
 Atentamente,</div>
 
         <div style="margin: 10px 0 4px; font-size: 0.82rem; color: var(--text-muted);">
-          <span><strong>CC incluidos automáticamente:</strong> <code>sem@cec.org</code>, <code>gjasa@cec.org</code> (Graciela Jasa Silveira, CCA), <code>Susan.Brazier@ec.gc.ca</code>, <code>Michael.Bonser@ec.gc.ca</code>, <code>madeleine.chenette@parl.gc.ca</code>, <code>Turner.Usha@epa.gov</code>, <code>camila.zepeda@semarnat.gob.mx</code> y <code>contact@williamguindon.me</code></span>
-          <div style="margin-top: 4px; font-size: 0.78rem;"><em>Nota CCA:</em> Paolo Solano finaliza su mandato el 23 de diciembre de 2026; la correspondencia ante la CCA se dirige ahora a <strong>Graciela Jasa Silveira</strong> (<code>gjasa@cec.org</code>) y a <code>sem@cec.org</code>.</div>
+          <span><strong>CC incluidos automáticamente:</strong> <code>sem@cec.org</code>, <code>gjasa@cec.org</code> (Graciela Jasa Silveira, CCA), <span id="cc-paolo-tag"><code>psolano@cec.org</code> (Paolo Solano, hasta el 23 de dic. de 2026), </span><code>Susan.Brazier@ec.gc.ca</code>, <code>Michael.Bonser@ec.gc.ca</code>, <code>madeleine.chenette@parl.gc.ca</code>, <code>Turner.Usha@epa.gov</code>, <code>camila.zepeda@semarnat.gob.mx</code> y <code>contact@williamguindon.me</code></span>
+          <div style="margin-top: 4px; font-size: 0.78rem;"><em>Nota CCA:</em> Paolo Solano finaliza su mandato el 23 de diciembre de 2026 (retirado automáticamente el 24 de diciembre); la correspondencia ante la CCA se dirige a <strong>Graciela Jasa Silveira</strong> (<code>gjasa@cec.org</code>) y a <code>sem@cec.org</code>.</div>
         </div>
 
         <div style="margin-top: 14px; padding: 12px 14px; border-radius: 10px; border: 1px dashed var(--border-color); background: var(--bg-secondary, rgba(0,0,0,0.02));">
@@ -2031,7 +2031,10 @@ Atentamente,</div>
       if (!subjEl || !box || !mailtoBtn) return;
 
       var TO = 'julie.dabrusin@parl.gc.ca,ministre-minister@ec.gc.ca';
-      var CC_ALL = 'sem@cec.org,gjasa@cec.org,Susan.Brazier@ec.gc.ca,Michael.Bonser@ec.gc.ca,madeleine.chenette@parl.gc.ca,Turner.Usha@epa.gov,camila.zepeda@semarnat.gob.mx,contact@williamguindon.me';
+      var includePaolo = new Date() < new Date('2026-12-24T00:00:00-05:00');
+      var paoloTag = document.getElementById('cc-paolo-tag');
+      if (paoloTag && !includePaolo) paoloTag.style.display = 'none';
+      var CC_ALL = 'sem@cec.org,gjasa@cec.org,' + (includePaolo ? 'psolano@cec.org,' : '') + 'Susan.Brazier@ec.gc.ca,Michael.Bonser@ec.gc.ca,madeleine.chenette@parl.gc.ca,Turner.Usha@epa.gov,camila.zepeda@semarnat.gob.mx,contact@williamguindon.me';
       var VARIANTS = [
         {
           subject: 'Petición CCA SEM-26-003 (Gran Turbera de Blainville) – Aplazamiento injustificado de Canadá',

@@ -1988,8 +1988,8 @@ While Cell 6 landfill works continue and recent environmental incidents have bee
 Sincerely,</div>
 
         <div style="margin: 10px 0 4px; font-size: 0.82rem; color: var(--text-muted);">
-          <span><strong>CC automatically included:</strong> <code>sem@cec.org</code>, <code>gjasa@cec.org</code> (Graciela Jasa Silveira, CEC), <code>Susan.Brazier@ec.gc.ca</code>, <code>Michael.Bonser@ec.gc.ca</code>, <code>madeleine.chenette@parl.gc.ca</code>, <code>Turner.Usha@epa.gov</code>, <code>camila.zepeda@semarnat.gob.mx</code> and <code>contact@williamguindon.me</code></span>
-          <div style="margin-top: 4px; font-size: 0.78rem;"><em>CEC Note:</em> Paolo Solano concludes his mandate on December 23, 2026; CEC correspondence is now directed to <strong>Graciela Jasa Silveira</strong> (<code>gjasa@cec.org</code>) and <code>sem@cec.org</code>.</div>
+          <span><strong>CC automatically included:</strong> <code>sem@cec.org</code>, <code>gjasa@cec.org</code> (Graciela Jasa Silveira, CEC), <span id="cc-paolo-tag"><code>psolano@cec.org</code> (Paolo Solano, through Dec 23, 2026), </span><code>Susan.Brazier@ec.gc.ca</code>, <code>Michael.Bonser@ec.gc.ca</code>, <code>madeleine.chenette@parl.gc.ca</code>, <code>Turner.Usha@epa.gov</code>, <code>camila.zepeda@semarnat.gob.mx</code> and <code>contact@williamguindon.me</code></span>
+          <div style="margin-top: 4px; font-size: 0.78rem;"><em>CEC Note:</em> Paolo Solano concludes his mandate on December 23, 2026 (automatically removed from CC on Dec 24); CEC correspondence is directed to <strong>Graciela Jasa Silveira</strong> (<code>gjasa@cec.org</code>) and <code>sem@cec.org</code>.</div>
         </div>
 
         <div style="margin-top: 14px; padding: 12px 14px; border-radius: 10px; border: 1px dashed var(--border-color); background: var(--bg-secondary, rgba(0,0,0,0.02));">
@@ -2031,7 +2031,10 @@ Sincerely,</div>
       if (!subjEl || !box || !mailtoBtn) return;
 
       var TO = 'julie.dabrusin@parl.gc.ca,ministre-minister@ec.gc.ca';
-      var CC_ALL = 'sem@cec.org,gjasa@cec.org,Susan.Brazier@ec.gc.ca,Michael.Bonser@ec.gc.ca,madeleine.chenette@parl.gc.ca,Turner.Usha@epa.gov,camila.zepeda@semarnat.gob.mx,contact@williamguindon.me';
+      var includePaolo = new Date() < new Date('2026-12-24T00:00:00-05:00');
+      var paoloTag = document.getElementById('cc-paolo-tag');
+      if (paoloTag && !includePaolo) paoloTag.style.display = 'none';
+      var CC_ALL = 'sem@cec.org,gjasa@cec.org,' + (includePaolo ? 'psolano@cec.org,' : '') + 'Susan.Brazier@ec.gc.ca,Michael.Bonser@ec.gc.ca,madeleine.chenette@parl.gc.ca,Turner.Usha@epa.gov,camila.zepeda@semarnat.gob.mx,contact@williamguindon.me';
       var VARIANTS = [
         {
           subject: 'CEC Submission SEM-26-003 (Great Blainville Bog) – Unjustified Delay of Canada\'s Response',
