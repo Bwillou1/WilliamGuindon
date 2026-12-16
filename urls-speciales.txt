@@ -1,0 +1,109 @@
+# VARIABLES ET PARAMÈTRES D'URL SPÉCIAUX — williamguindon.me
+# Référence vérifiée dans le code source du dépôt Bwillou1/WilliamGuindon
+# Dernière mise à jour : 15 décembre 2026
+# ==============================================================================
+
+================================================================================
+1. MODE OPSEC / CONFIDENTIALITÉ STRICTE (GLOBAL — TOUTES LES PAGES)
+================================================================================
+Implémenté dans : assets/js/site-icons.js (WG_OPSEC) + style.css (.wg-opsec-active)
+Contrôles visuels : privacy.html, en/privacy.html, es/privacy.html, opsec.html
+
+- ?opsec=1  (ou ?strict=1 / ?opsec=true)
+  Active le mode OpSec strict sur tout le site :
+  * Bloque les scripts/CDN tiers (Umami JS, cloudflareinsights, Google Fonts, unpkg, GTranslate)
+  * Force les polices système natives et coupe les animations/vagues 3D
+  * Bloque le lecteur PDF natif du navigateur (conserve uniquement le lecteur interne)
+  * Désactive les liens Wayback Machine (web.archive.org) et les exports .wg
+  * Bloque et masque tous les liens mailto: (ex. dans agir.html)
+  * Bloque les commentaires, le chat IA, les vidéos/audio/iframes et fige les compteurs
+  * Purge localStorage, sessionStorage, caches, Service Workers et IndexedDB
+  * Affiche un sas d'avertissement avant toute ouverture d'URL externe
+  * Conserve la sentinelle de sécurité (assets/js/security-guard.js) active
+  * Affiche un bandeau permanent en haut de page pour purger ou quitter le mode
+  Exemple : https://williamguindon.me/?opsec=1
+  Exemple : https://williamguindon.me/opsec.html?opsec=1
+
+- ?opsec=0  (ou ?strict=0 / ?opsec=false)
+  Désactive le mode OpSec strict, purge les données locales temporaires et revient
+  au fonctionnement normal du site.
+  Exemple : https://williamguindon.me/?opsec=0
+
+================================================================================
+2. LECTEURS PDF, DOSSIER JOURNALISTES & CITATIONS PROBATOIRES
+================================================================================
+Pages : viewer.html, lecteur.html, dossier-journalistes.html (et /en/, /es/)
+
+- ?file=<chemin>
+  Ouvre un PDF précis dans le lecteur intégré ou le dossier journalistes.
+  Exemple : https://williamguindon.me/viewer.html?file=assets/docs/89-pp_fr.pdf
+
+- ?doc=<identifiant-ou-chemin>
+  Ouvre directement une pièce par identifiant ou chemin (ou /d/<id> via 404.html).
+  Exemple : https://williamguindon.me/dossier-journalistes.html?doc=89-pp_fr.pdf
+
+- ?page=<numero>
+  Ouvre directement le document PDF à une page précise (assets/js/wg-probatory-tools.js).
+  Exemple : https://williamguindon.me/viewer.html?file=assets/docs/89-pp_fr.pdf&page=5
+
+- ?q=<citation>  (ou ?cite=<citation>)
+  Surligne / cible une citation ou recherche dans les outils probatoires, et sert de
+  requête de suggestion sur 404.html (?q=dossier, ?q=suivi, ?q=spills).
+  Exemple : https://williamguindon.me/404.html?q=dossier
+
+- ?engine=pdfjs  |  ?tab=translation  |  ?preview=1  |  ?legacy=1
+  Force le moteur PDF.js ou l'onglet traduction dans viewer.html / lecteur.html.
+
+- ?sig=72rsp  |  ?doc=sem26003
+  Raccourcis directs de pièces clés dans viewer.html / lecteur.html.
+
+- ?r=<salle>  (ou ?room=<salle>, ou #r=<salle>)
+  Rejoint une salle de lecture collaborative P2P dans dossier-journalistes.html
+  (assets/js/collab-p2p-live.js).
+
+================================================================================
+3. INTÉGRATION (EMBED / WIDGET / IFRAME)
+================================================================================
+Pages : dossier-journalistes.html, viewer.html, lecteur.html, live.html,
+        satellite.html, veille-locke-head.html, chronologie-viewer.js
+
+- ?embed=1  |  ?widget=1  |  ?iframe=1
+  Active l'affichage épuré pour intégration en iframe / widget (masque l'en-tête et
+  les barres de navigation selon la page).
+  Exemple : https://williamguindon.me/veille-locke-head.html?embed=1
+
+================================================================================
+4. APPARENCE, LANGUE & SAISON
+================================================================================
+- ?mode=hiver  |  ?mode=automne
+  Force l'affichage hivernal ou automnal (assets/js/hero-depth-3d.js, halloween.html?frozen=1).
+  Exemple : https://williamguindon.me/?mode=hiver
+
+- ?lang=fr  |  ?lang=en  |  ?lang=es
+  Sélectionne la langue sur les pages multi-vues (dossier-journalistes.html, a-venir.html,
+  partager.html, delegation.html, embed-chronologie.html).
+
+- ?theme=dark  |  ?theme=light
+  Paramètre de thème visuel.
+
+================================================================================
+5. MAINTENANCE, CACHE & DIAGNOSTIC
+================================================================================
+- ?nuke=1  |  ?purge=1  |  ?reload=1  |  ?reset=1
+  Paramètres reconnus par reload.html / outils de maintenance pour vider le cache
+  local ou réinitialiser l'état d'affichage.
+  Exemple : https://williamguindon.me/reload.html
+
+- ?urgence=1  |  ?alerte=1  |  ?crise=1  |  ?mode=urgence
+  Active l'affichage d'urgence dans offline.html.
+
+- ?notour=1  (ou ?nt=1)
+  Désactive la visite guidée automatique dans dossier-journalistes.html.
+
+================================================================================
+6. NETTOYAGE AUTOMATIQUE DES TRAQUEURS PUBLICITAIRES
+================================================================================
+Sur toutes les pages publiques, un script en tête de document supprime automatiquement
+les paramètres de pistage courants de l'URL (sans rechargement) :
+fbclid, fbadid, gclid, gbraid, wbraid, _ga, _gl, igshid, twclid, ttclid, msclkid,
+mc_cid, mc_eid, yclid, dclid, ref_src, gad_source, gclsrc, utm_*, fb_*, _aem*.
