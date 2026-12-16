@@ -1033,3 +1033,90 @@
   if (document.readyState === 'complete') markInteractiveReady();
   else window.addEventListener('load', markInteractiveReady, { once: true });
 })();
+
+/* ============================================================================
+   WG_INAPP — Détection des lecteurs internes (Facebook, Messenger, Instagram, TikTok, LinkedIn)
+   Affiche un bandeau discret (non bloquant) avec ouverture Chrome (Android) ou guide iOS •••
+   ============================================================================ */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined' || typeof document === 'undefined' || typeof navigator === 'undefined') return;
+  var ua = navigator.userAgent || '';
+  var isInApp = /FBAN|FBAV|FB_IAB|Messenger|Instagram|LinkedInApp|BytedanceWebview|TikTok|Snapchat/i.test(ua);
+  if (!isInApp) return;
+
+  var root = document.documentElement;
+  root.classList.add('wg-inapp-browser');
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+  var lang = (root.getAttribute('lang') || '').toLowerCase();
+  var isEn = lang.indexOf('en') === 0 || window.location.pathname.indexOf('/en/') === 0;
+  var isEs = lang.indexOf('es') === 0 || window.location.pathname.indexOf('/es/') === 0;
+
+  function mountInAppBanner() {
+    if (document.getElementById('wg-inapp-banner')) return;
+    if (sessionStorage.getItem('wg_inapp_dismissed') === '1') return;
+
+    // Masquer les boutons Push non supportés dans les WebViews
+    if (!('PushManager' in window)) {
+      document.querySelectorAll('.btn-enable-push, #lockehead-push-btn').forEach(function (btn) {
+        btn.style.display = 'none';
+      });
+    }
+
+    var cleanUrl = window.location.href;
+    var intentUrl = 'intent://' + window.location.host + window.location.pathname + window.location.search + window.location.hash +
+      '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(cleanUrl) + ';end';
+
+    var text = isEn
+      ? (isIOS
+          ? 'Opened in social app browser. Tap <strong>•••</strong> (top right) → <strong>Open in external browser</strong> (or long-press any link → Safari) for PDF downloads.'
+          : 'Opened in social app browser. Open in your main browser for PDF downloads & notifications.')
+      : isEs
+      ? (isIOS
+          ? 'Abierto en el navegador de la app. Toca <strong>•••</strong> (arriba) → <strong>Abrir en navegador externo</strong> para descargar PDF.'
+          : 'Abierto en el navegador de la app. Ábrelo en tu navegador principal para descargar PDF.')
+      : (isIOS
+          ? 'Navigateur intégré détecté : touchez <strong>•••</strong> en haut à droite → <strong>Ouvrir dans un navigateur externe</strong> (ou appui long sur un lien → Safari) pour télécharger les PDF.'
+          : 'Navigateur intégré détecté : ouvrez dans votre navigateur principal pour télécharger les PDF et activer les alertes.');
+
+    var copyLabel = isEn ? 'Copy link' : isEs ? 'Copiar enlace' : 'Copier le lien';
+    var copiedLabel = isEn ? 'Copied!' : isEs ? '¡Copiado!' : 'Copié !';
+    var openLabel = isEn ? 'Open in Chrome' : isEs ? 'Abrir en Chrome' : 'Ouvrir dans Chrome';
+
+    var bar = document.createElement('div');
+    bar.id = 'wg-inapp-banner';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', isEn ? 'External browser tip' : 'Conseil navigateur externe');
+    bar.innerHTML =
+      '<span class="wg-inapp-text">' + text + '</span>' +
+      '<span class="wg-inapp-actions">' +
+      (isAndroid ? '<a href="' + intentUrl + '" class="wg-inapp-btn wg-inapp-btn-primary">' + openLabel + '</a>' : '') +
+      '<button type="button" id="wg-inapp-copy" class="wg-inapp-btn">' + copyLabel + '</button>' +
+      '<button type="button" id="wg-inapp-close" class="wg-inapp-close" aria-label="Fermer">×</button>' +
+      '</span>';
+
+    var target = document.querySelector('main') || document.body;
+    if (target === document.body) document.body.insertBefore(bar, document.body.firstChild);
+    else target.insertBefore(bar, target.firstChild);
+
+    var copyBtn = document.getElementById('wg-inapp-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cleanUrl).then(function () { copyBtn.textContent = copiedLabel; }).catch(function () {});
+        }
+      });
+    }
+    var closeBtn = document.getElementById('wg-inapp-close');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        try { sessionStorage.setItem('wg_inapp_dismissed', '1'); } catch (_) {}
+        bar.remove();
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountInAppBanner, { once: true });
+  else mountInAppBanner();
+})();
