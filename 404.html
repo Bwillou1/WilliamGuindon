@@ -500,6 +500,104 @@
         <p class="lead lead-404">
           La page que vous cherchez n'existe pas ou a été déplacée. Comme dans la Grande Tourbière de Blainville, mieux vaut rester sur les chemins balisés :
         </p>
+
+        <!-- Suggestions intelligentes (FR / EN / ES) basées sur l'URL ou la recherche -->
+        <div id="smart-404-box" style="margin: 14px 0 18px; padding: 14px 16px; border-radius: 10px; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(52, 211, 153, 0.35); text-align: left;">
+          <label for="smart-404-input" style="display:block; font-size:0.82rem; font-weight:700; color:#6ee7b7; margin-bottom:6px;">
+            Recherche rapide / Quick find (FR · EN · ES) :
+          </label>
+          <input id="smart-404-input" type="search" placeholder="Ex. : dossier, suivi, spills, press, stablex, veille..." autocomplete="off" style="width:100%; box-sizing:border-box; padding:8px 12px; border-radius:8px; border:1px solid rgba(148,163,184,0.35); background:rgba(2,6,23,0.7); color:#f8fafc; font-size:0.9rem; margin-bottom:10px;">
+          <div id="smart-404-hint" style="font-size:0.8rem; color:#cbd5e1; margin-bottom:8px;"></div>
+          <div id="smart-404-results" style="display:grid; gap:8px;"></div>
+        </div>
+        <script>
+        (function() {
+          var PAGES = [
+            { url: 'dossier-journalistes.html', title: 'Dossier Journalistes & Pièces probatoires', desc: 'Synthèse médias, pièces clés et accès rapide au dossier SEM-26-003.', kw: 'dossier journalistes journaliste press media kit pieces documents evidence preuves sem-26-003 expediente prensa' },
+            { url: 'bgv.html', title: 'Pétition fédérale 0546 (BVG / CEDD)', desc: 'Les 24 réponses d’ECCC et du MPO (10 nov. 2026) et observations CCE.', kw: 'dossier bgv bvg petition 0546 eccc mpo dfo verificateur auditor 24 reponses answers peticion' },
+            { url: 'deversements.html', title: 'Suivi terrain & Déversements (Blainville)', desc: 'Registre chronologique des incidents, prélèvements ECCC et signalements CNUE.', kw: 'suivi deversement deversements spill spills incident incidents fuite fuites leak monitoring terrain field eccc cnue sediments vertido derrame' },
+            { url: 'veille-locke-head.html', title: 'Veille hydro-météo — Ruisseau Locke Head', desc: 'Radar pluie, fonte, niveaux CEHQ 046502 et historique scellé Bitcoin (.ots).', kw: 'suivi veille locke locke-head ruisseau creek watch meteo weather pluie rain alerte alert alertes hydro niveau water ots vigilancia' },
+            { url: 'registre.html', title: 'Registre documentaire officiel (222 pièces)', desc: 'Moteur de recherche complet des pièces, décisions CCE et annexes.', kw: 'dossier registre registry 222 pieces cce cec cca sem actes archive registro' },
+            { url: 'stablex.html', title: 'Dossier Stablex & Grande Tourbière', desc: 'Cellule 6, BAPE 371, Loi 93, 278 000 m² de milieux humides et cadmium.', kw: 'stablex cellule cellule6 cell6 celda6 tourbiere bog peatland turbera blainville cadmium bape bape371 loi93 bill93' },
+            { url: 'agir.html', title: 'Agir pour la tourbière (Modèles de lettres)', desc: 'Courriels prêts à envoyer aux ministres, députés et à la CCE.', kw: 'agir act action actuar lettre letter courriel email depute mp ministre minister aider help ayudar' },
+            { url: 'chronologie.html', title: 'Chronologie complète (1988–2027)', desc: 'Toutes les dates clés, décision 89/PP et report au 19 février 2027.', kw: 'chronologie timeline cronologia dates historique history etapes steps 89/pp prorogation' },
+            { url: 'prorogation-19-fevrier-2027.html', title: 'Report au 19 février 2027 (Prorogation)', desc: 'Analyse du dépassement du délai de 60 jours et notification du 11 déc. 2026.', kw: 'prorogation report delai delay postponement fevrier february aplazamiento 186' },
+            { url: 'satellite.html', title: 'Imagerie satellite Copernicus & Carte SIG', desc: 'Observations Sentinel-2 et couches géographiques du secteur Blainville.', kw: 'suivi satellite copernicus sentinel carte map mapa sig gis imagerie imagery' },
+            { url: 'photos.html', title: 'Galerie photos de terrain', desc: 'Photos du secteur enneigé, prélèvements ECCC et archives visuelles.', kw: 'photo photos image images galerie gallery galeria neige snow' },
+            { url: 'videos.html', title: 'Vidéos & Extraits terrain', desc: 'Vidéos documentaires, interventions et constats sur le terrain.', kw: 'video videos tournage clip clips' },
+            { url: 'apparitions-publiques.html', title: 'Apparitions publiques & Entrevues', desc: 'ICI RDI (2 janv. 2027), TVBL, entrevues radio et conférences.', kw: 'apparition apparitions entrevue entrevues interview interviews rdi ici tv tvbl radio media entrevista' },
+            { url: 'communiques.html', title: 'Communiqués officiels', desc: 'Déclarations publiques et communiqués datés du dossier SEM-26-003.', kw: 'communique communiques press-release release declaration avis notice comunicado' },
+            { url: 'blog.html', title: 'Blogue officiel & Carnet', desc: 'Articles de fond, vulgarisation, BD documentaire et bilans.', kw: 'blog blogue article articles carnet news actualite bd notebooklm' },
+            { url: 'lobby.html', title: 'Registre des lobbyistes (Stablex / ECCC)', desc: 'Rapport n° 385380-701620 et rencontres bilatérales documentées.', kw: 'lobby lobbying lobbyiste brazier bonser ngan catapulte 385380' },
+            { url: 'ai.html', title: 'Espace IA, API publique & MCP', desc: 'Documentation machine, llms.txt, serveur MCP et API ouverte.', kw: 'ai ia llm llms mcp api assistant chat chatbot chatgpt claude' },
+            { url: 'politiques.html', title: 'Chartes, Déontologie & Politiques', desc: 'Indépendance, anti-SLAPP, confidentialité et protection de l’archive.', kw: 'politique politiques policy policies charte privacy confidentialite terms conditions anti-slapp deontologie independance' },
+            { url: 'contact.html', title: 'Contact officiel & Canal Session', desc: 'Courriel officiel, clé PGP et messagerie chiffrée Session.', kw: 'contact contacter courriel email session pgp messenger joindre contacto' }
+          ];
+
+          function norm(s) {
+            return String(s || '')
+              .toLowerCase()
+              .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+              .replace(/\.html?$/i, '')
+              .replace(/[^a-z0-9]+/g, ' ')
+              .trim();
+          }
+
+          var path = window.location.pathname || '';
+          var langPrefix = /^\/(en|es)\//i.test(path) ? ('/' + path.match(/^\/(en|es)\//i)[1].toLowerCase() + '/') : '/';
+          var qs = new URLSearchParams(window.location.search);
+          var rawQuery = qs.get('q') || path.replace(/^\/(?:en|es)\//i, '').replace(/^\//, '');
+          var inputEl = document.getElementById('smart-404-input');
+          var hintEl = document.getElementById('smart-404-hint');
+          var resEl = document.getElementById('smart-404-results');
+
+          function scorePages(qStr) {
+            var q = norm(qStr);
+            if (!q || q === '404') return PAGES.slice(0, 3);
+            var tokens = q.split(/\s+/).filter(function(t) { return t.length >= 2 && t !== 'en' && t !== 'es' && t !== 'fr'; });
+            if (!tokens.length) return PAGES.slice(0, 3);
+            var scored = PAGES.map(function(p) {
+              var haystack = norm(p.url + ' ' + p.title + ' ' + p.desc + ' ' + p.kw);
+              var words = haystack.split(/\s+/);
+              var score = 0;
+              tokens.forEach(function(tok) {
+                if (words.indexOf(tok) !== -1) score += 10;
+                else if (words.some(function(w) { return w.indexOf(tok) === 0; })) score += 6;
+                else if (haystack.indexOf(tok) !== -1) score += 3;
+                if (norm(p.url).indexOf(tok) !== -1) score += 4;
+              });
+              return { page: p, score: score };
+            }).filter(function(item) { return item.score > 0; });
+            scored.sort(function(a, b) { return b.score - a.score; });
+            if (!scored.length) return PAGES.slice(0, 3);
+            return scored.slice(0, 3).map(function(s) { return s.page; });
+          }
+
+          function render(qStr) {
+            var matches = scorePages(qStr);
+            var cleanQ = norm(qStr);
+            if (cleanQ && cleanQ !== '404') {
+              hintEl.textContent = '3 pages suggérées pour « ' + qStr.replace(/\.html$/i, '') + ' » :';
+            } else {
+              hintEl.textContent = '3 accès rapides les plus consultés :';
+            }
+            resEl.innerHTML = matches.map(function(p) {
+              var href = (p.url === 'veille-locke-head.html' || p.url === 'prorogation-19-fevrier-2027.html') ? ('/' + p.url) : (langPrefix + p.url);
+              return '<a href="' + href + '" style="display:block; padding:10px 12px; border-radius:8px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); text-decoration:none; color:#f8fafc;">' +
+                '<strong style="display:block; color:#6ee7b7; font-size:0.92rem;">' + p.title + ' →</strong>' +
+                '<span style="display:block; font-size:0.8rem; color:#cbd5e1; margin-top:2px;">' + p.desc + '</span>' +
+              '</a>';
+            }).join('');
+          }
+
+          if (inputEl && resEl) {
+            var initQ = rawQuery && norm(rawQuery) !== '404' ? rawQuery.replace(/\.html$/i, '') : '';
+            inputEl.value = initQ;
+            render(initQ);
+            inputEl.addEventListener('input', function() { render(inputEl.value); });
+          }
+        })();
+        </script>
         <p style="font-size:0.85rem;color:#cbd5e1;margin-top:-6px;margin-bottom:16px;">
           <strong lang="en">EN:</strong> Page not found — <a href="/en/" style="color:#6ee7b7;text-decoration:underline;">English home</a> ·
           <strong lang="es">ES:</strong> Página no encontrada — <a href="/es/" style="color:#6ee7b7;text-decoration:underline;">Inicio en español</a>
