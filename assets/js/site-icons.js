@@ -781,3 +781,218 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
   else start();
 })(typeof window !== 'undefined' ? window : globalThis);
+
+/* ============================================================================
+   WG_OPSEC — Mode Confidentialité Stricte / Lanceurs d'alerte (?opsec=1 / ?opsec=0)
+   Conserve security-guard.js actif tout en bloquant tiers, CDN, mailto, .wg,
+   Wayback, lecteur natif PDF, commentaires, compteurs et liens externes directs.
+   ============================================================================ */
+(function (global) {
+  'use strict';
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+  var KEY = 'wg_opsec_mode';
+
+  function readParam() {
+    try {
+      var p = new URLSearchParams(window.location.search);
+      var v = p.get('opsec') || p.get('strict');
+      if (v === '1' || v === 'true') return true;
+      if (v === '0' || v === 'false') return false;
+    } catch (_) {}
+    return null;
+  }
+
+  function isActive() {
+    try {
+      return sessionStorage.getItem(KEY) === '1' || localStorage.getItem(KEY) === '1';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function purgeLocalData(keepOpsec) {
+    try {
+      var wasOpsec = keepOpsec && isActive();
+      localStorage.clear();
+      sessionStorage.clear();
+      if (wasOpsec) {
+        sessionStorage.setItem(KEY, '1');
+        localStorage.setItem(KEY, '1');
+      }
+      if ('caches' in window) {
+        caches.keys().then(function (names) {
+          names.forEach(function (n) { caches.delete(n); });
+        }).catch(function () {});
+      }
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          regs.forEach(function (r) { r.unregister(); });
+        }).catch(function () {});
+      }
+      if (window.indexedDB && window.indexedDB.databases) {
+        window.indexedDB.databases().then(function (dbs) {
+          dbs.forEach(function (d) { if (d.name) window.indexedDB.deleteDatabase(d.name); });
+        }).catch(function () {});
+      }
+    } catch (_) {}
+  }
+
+  function enableOpsec(reload) {
+    try {
+      sessionStorage.setItem(KEY, '1');
+      localStorage.setItem(KEY, '1');
+    } catch (_) {}
+    if (reload) {
+      var u = new URL(window.location.href);
+      u.searchParams.delete('opsec');
+      u.searchParams.delete('strict');
+      window.location.replace(u.toString());
+    }
+  }
+
+  function disableOpsec(reload) {
+    purgeLocalData(false);
+    if (reload) {
+      var u = new URL(window.location.href);
+      u.searchParams.delete('opsec');
+      u.searchParams.delete('strict');
+      window.location.replace(u.toString());
+    }
+  }
+
+  var param = readParam();
+  if (param === true) {
+    try { sessionStorage.setItem(KEY, '1'); localStorage.setItem(KEY, '1'); } catch (_) {}
+  } else if (param === false) {
+    purgeLocalData(false);
+  }
+
+  var active = isActive();
+  global.__WG_OPSEC_ACTIVE__ = active;
+  global.WG_OPSEC = {
+    isActive: isActive,
+    enable: function () { enableOpsec(true); },
+    disable: function () { disableOpsec(true); },
+    purge: function () { purgeLocalData(true); }
+  };
+
+  if (!active) return;
+
+  document.documentElement.setAttribute('data-wg-opsec', '1');
+  document.documentElement.classList.add('wg-opsec-active');
+
+  // Bloquer Umami, Google Fonts, unpkg, GTranslate dès le chargement
+  function stripThirdParty() {
+    var badSrc = /umami\.is|cloudflareinsights\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|unpkg\.com|translate\.google|gtranslate\.net|archive\.org/i;
+    document.querySelectorAll('link[href], script[src]').forEach(function (el) {
+      var ref = el.getAttribute('href') || el.getAttribute('src') || '';
+      if (badSrc.test(ref)) el.remove();
+    });
+  }
+  stripThirdParty();
+
+  // Arrêter les compteurs / horloges dynamiques (semi-désactivation JS ciblée, sans toucher security-guard.js)
+  function freezeTimersAndElements() {
+    stripThirdParty();
+    // Bloquer les liens mailto dans agir et partout ailleurs
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+      if (a.dataset.opsecMailBlocked) return;
+      a.dataset.opsecMailBlocked = '1';
+      a.setAttribute('aria-disabled', 'true');
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }, true);
+    });
+    // Bloquer Wayback Machine, .wg, lecteur PDF natif
+    document.querySelectorAll('a[href*="web.archive.org"], #wayback-link, a[href*=".wg"], button[onclick*=".wg"], .btn-native-pdf, #btn-pdf-native, [data-pdf-mode="native"]').forEach(function (el) {
+      el.setAttribute('aria-disabled', 'true');
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }, true);
+    });
+    // Désactiver formulaires de commentaires
+    document.querySelectorAll('#comment-form, .comment-form').forEach(function (f) {
+      f.addEventListener('submit', function (e) { e.preventDefault(); e.stopImmediatePropagation(); }, true);
+    });
+    // Geler les compteurs visuels
+    document.querySelectorAll('#countdown, .countdown-card, #live-clock, .live-timer, [data-countdown]').forEach(function (el) {
+      if (!el.dataset.opsecFrozen) {
+        el.dataset.opsecFrozen = '1';
+        el.textContent = 'Compteur suspendu (Mode OpSec)';
+      }
+    });
+  }
+
+  // Sas de sortie pour tout lien externe
+  function setupExitGate() {
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (!/^https?:\/\//i.test(href)) return;
+      try {
+        var url = new URL(href);
+        if (url.hostname === window.location.hostname || url.hostname === 'williamguindon.me' || url.hostname === 'www.williamguindon.me') return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (/web\.archive\.org/i.test(url.hostname)) return;
+        showExitModal(href, url.hostname);
+      } catch (_) {}
+    }, true);
+  }
+
+  function showExitModal(href, host) {
+    var existing = document.getElementById('wg-opsec-exit-modal');
+    if (existing) existing.remove();
+    var overlay = document.createElement('div');
+    overlay.id = 'wg-opsec-exit-modal';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.innerHTML =
+      '<div class="wg-opsec-modal-card">' +
+      '<h3>Sas de sortie OpSec — Lien externe</h3>' +
+      '<p>Vous êtes sur le point de quitter <strong>williamguindon.me</strong> vers un domaine externe (<strong>' + host.replace(/</g, '&lt;') + '</strong>) :</p>' +
+      '<code>' + href.replace(/</g, '&lt;') + '</code>' +
+      '<div class="wg-opsec-modal-actions">' +
+      '<button type="button" id="wg-opsec-exit-cancel" class="btn btn-ghost">Annuler</button>' +
+      '<a href="' + href.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer" id="wg-opsec-exit-go" class="btn btn-primary">Ouvrir le lien externe</a>' +
+      '</div></div>';
+    document.body.appendChild(overlay);
+    document.getElementById('wg-opsec-exit-cancel').addEventListener('click', function () { overlay.remove(); });
+    document.getElementById('wg-opsec-exit-go').addEventListener('click', function () { overlay.remove(); });
+  }
+
+  function mountBanner() {
+    if (document.getElementById('wg-opsec-banner')) return;
+    var bar = document.createElement('div');
+    bar.id = 'wg-opsec-banner';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Mode OpSec actif');
+    bar.innerHTML =
+      '<span><strong>Mode OpSec actif :</strong> tiers, mailto, .wg, Wayback, lecteur natif, commentaires et compteurs bloqués (sécurité active).</span>' +
+      '<span class="wg-opsec-banner-btns">' +
+      '<button type="button" id="wg-opsec-purge-btn">Purger données</button>' +
+      '<button type="button" id="wg-opsec-exit-btn">Revenir au site normal</button>' +
+      '</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+    document.getElementById('wg-opsec-exit-btn').addEventListener('click', function () { disableOpsec(true); });
+    document.getElementById('wg-opsec-purge-btn').addEventListener('click', function () {
+      purgeLocalData(true);
+      this.textContent = 'Données purgées';
+    });
+  }
+
+  function initActiveMode() {
+    purgeLocalData(true);
+    freezeTimersAndElements();
+    setupExitGate();
+    mountBanner();
+    setInterval(freezeTimersAndElements, 1500);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initActiveMode, { once: true });
+  else initActiveMode();
+})(typeof window !== 'undefined' ? window : globalThis);

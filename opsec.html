@@ -636,6 +636,21 @@
       </div>
 
 
+      <div class="legal-callout" id="mode-opsec-navigateur" style="border-left: 4px solid #10b981; margin-bottom: 24px;">
+        <h3 class="legal-callout-title">Accès OpSec strict du site (Mode lanceur d'alerte)</h3>
+        <p class="legal-callout-desc">
+          Vous pouvez activer le <strong>mode OpSec strict</strong> directement sur <code>williamguindon.me</code> : il coupe les traceurs/CDN externes (Umami, Google Fonts, GTranslate, unpkg), désactive <code>wg-blackbox</code> et le stockage local, bloque le lecteur PDF natif, les liens <code>mailto:</code>, <code>.wg</code>, Wayback, les commentaires et les compteurs, et affiche un sas d'avertissement avant toute URL externe — tout en conservant la sentinelle de sécurité active.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin:12px 0;">
+          <button type="button" class="btn btn-primary" onclick="window.WG_OPSEC && window.WG_OPSEC.enable()">Activer le mode OpSec strict</button>
+          <button type="button" class="btn btn-ghost" onclick="window.WG_OPSEC && window.WG_OPSEC.disable()">Revenir au site normal</button>
+        </div>
+        <p style="font-size:0.85rem; margin:6px 0 0;">
+          <strong>Lien direct OpSec à partager :</strong> <code>https://williamguindon.me/?opsec=1</code><br>
+          <strong>Lien de déblocage / retour normal :</strong> <code>https://williamguindon.me/?opsec=0</code>
+        </p>
+      </div>
+
       <div class="legal-callout">
         <h3 class="legal-callout-title">Avertissement de responsabilité</h3>
         <p class="legal-callout-desc">

@@ -507,6 +507,25 @@
         </button>
       </div>
       
+      <div class="legal-callout" id="controle-opsec" style="border-left: 4px solid #10b981; margin-bottom: 24px;">
+        <h3 class="legal-callout-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="shield-check" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+          Centre de contrôle — Mode OpSec &amp; Confidentialité stricte
+        </h3>
+        <p class="legal-callout-desc">
+          Activez le mode strict pour bloquer les scripts tiers (Umami, Google Fonts, GTranslate, unpkg), le journal local (<code>wg-blackbox</code>), le stockage persistant, le lecteur PDF natif, les archives <code>.wg</code> / Wayback, les liens <code>mailto:</code>, les commentaires, les compteurs et ouvrir un sas d'avertissement avant toute URL externe (tout en gardant la sentinelle de sécurité active).
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin:12px 0;">
+          <button type="button" class="btn btn-primary" onclick="window.WG_OPSEC && window.WG_OPSEC.enable()">Activer le mode OpSec strict</button>
+          <button type="button" class="btn btn-ghost" onclick="window.WG_OPSEC && window.WG_OPSEC.disable()">Revenir au site normal</button>
+          <button type="button" class="btn btn-ghost" onclick="window.WG_OPSEC && window.WG_OPSEC.purge(); this.textContent='Données locales purgées';">Purger mes données locales</button>
+        </div>
+        <p style="font-size:0.85rem; margin:6px 0 0;">
+          <strong>URL directe d'activation (lanceurs d'alerte) :</strong> <code>https://williamguindon.me/?opsec=1</code><br>
+          <strong>URL de retour au mode normal :</strong> <code>https://williamguindon.me/?opsec=0</code>
+        </p>
+      </div>
+
       <div class="legal-callout">
         <h3 class="legal-callout-title">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="shield-lock" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>

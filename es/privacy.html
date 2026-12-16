@@ -483,6 +483,25 @@
         </button>
       </div>
       
+      <div class="legal-callout" id="controle-opsec" style="border-left: 4px solid #10b981; margin-bottom: 24px;">
+        <h3 class="legal-callout-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="shield-check" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+          Centro de control — Modo OpSec y Privacidad estricta
+        </h3>
+        <p class="legal-callout-desc">
+          Active el modo estricto para bloquear scripts de terceros (Umami, Google Fonts, GTranslate, unpkg), el registro local (<code>wg-blackbox</code>), almacenamiento persistente, lector PDF nativo, enlaces <code>.wg</code> / Wayback, enlaces <code>mailto:</code>, comentarios y contadores, y mostrar una advertencia antes de cualquier URL externa (manteniendo activa la protección de seguridad).
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin:12px 0;">
+          <button type="button" class="btn btn-primary" onclick="window.WG_OPSEC && window.WG_OPSEC.enable()">Activar modo OpSec estricto</button>
+          <button type="button" class="btn btn-ghost" onclick="window.WG_OPSEC && window.WG_OPSEC.disable()">Volver al sitio normal</button>
+          <button type="button" class="btn btn-ghost" onclick="window.WG_OPSEC && window.WG_OPSEC.purge(); this.textContent='Datos locales borrados';">Borrar datos locales</button>
+        </div>
+        <p style="font-size:0.85rem; margin:6px 0 0;">
+          <strong>URL directa de activación (alertadores):</strong> <code>https://williamguindon.me/es/?opsec=1</code><br>
+          <strong>URL para volver al modo normal:</strong> <code>https://williamguindon.me/es/?opsec=0</code>
+        </p>
+      </div>
+
       <div class="legal-callout">
         <h3 class="legal-callout-title">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="wg-icon" data-wg-icon="shield-lock" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
