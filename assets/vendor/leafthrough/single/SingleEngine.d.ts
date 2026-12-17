@@ -1,0 +1,78 @@
+import * as THREE from 'three';
+import { type Engine, type EngineContext } from '../engine.js';
+/**
+ * One page at a time: turned pages swing round the spine and roll up behind the magazine.
+ */
+export declare class SingleEngine implements Engine {
+    readonly group: THREE.Group<THREE.Object3DEventMap>;
+    readonly maxPosition: number;
+    private readonly settings;
+    private readonly halfHeight;
+    private readonly liftHeight;
+    private readonly input;
+    private readonly metrics;
+    private readonly requestFrame;
+    private readonly geometry;
+    private readonly releaseGeometry;
+    private readonly sheets;
+    private readonly count;
+    private readonly radiusSpacing;
+    private readonly catchUp;
+    private readonly fallDelay;
+    private readonly fallDuration;
+    private readonly abort;
+    private readonly shading;
+    private current;
+    private turned;
+    private flights;
+    private drag;
+    private press;
+    private hold;
+    private touch;
+    private dirty;
+    private last;
+    private readonly ray;
+    private readonly hit;
+    constructor(ctx: EngineContext);
+    get position(): number;
+    get turning(): boolean;
+    readonly activeSide = "both";
+    pagesInView(): {
+        from: number;
+        to: number;
+    };
+    private pileTop;
+    setPageTexture(page: number, texture: THREE.Texture): void;
+    cancelInput(): void;
+    setShadows(on: boolean): void;
+    dispose(): void;
+    private randomWobble;
+    private seconds;
+    private wake;
+    private pileHeight;
+    private pileReach;
+    private paced;
+    private closing;
+    private shutting;
+    private fallOf;
+    private inFlight;
+    private busy;
+    private pointAt;
+    private grab;
+    private canTurn;
+    private sheetAt;
+    private commit;
+    private fly;
+    flip(forward: boolean): boolean;
+    jumpTo(position: number): void;
+    private bindInput;
+    private moved;
+    private cancelHold;
+    private holdTick;
+    private release;
+    private settleBack;
+    update(now: number): boolean;
+    private pileEdge;
+    private applyUniforms;
+    private shapeTurn;
+}

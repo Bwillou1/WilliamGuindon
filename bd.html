@@ -3,29 +3,130 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bande dessinée · À venir — William Guindon</title>
+    <title>Bande dessinée · SEM-26-003 — William Guindon</title>
     <meta
       name="description"
-      content="La bande dessinée illustrée de William Guindon sur la protection de la Grande Tourbière de Blainville et le dossier Stablex (SEM-26-003) arrive prochainement."
+      content="La bande dessinée illustrée de William Guindon sur la protection de la Grande Tourbière de Blainville et le dossier Stablex (SEM-26-003)."
     />
     <link rel="canonical" href="https://williamguindon.me/bd.html" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Bande dessinée · À venir — William Guindon" />
-    <meta property="og:description" content="La bande dessinée illustrée de William Guindon sur la protection de la Grande Tourbière de Blainville et le dossier Stablex (SEM-26-003) arrive prochainement." />
+    <meta property="og:title" content="Bande dessinée · SEM-26-003 — William Guindon" />
+    <meta property="og:description" content="La bande dessinée illustrée de William Guindon sur la protection de la Grande Tourbière de Blainville et le dossier Stablex (SEM-26-003)." />
     <meta property="og:url" content="https://williamguindon.me/bd.html" />
     <meta property="og:image" content="https://williamguindon.me/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Bande dessinée · À venir — William Guindon" />
-    <meta name="twitter:description" content="La bande dessinée illustrée de William Guindon sur la protection de la Grande Tourbière de Blainville et le dossier Stablex (SEM-26-003) arrive prochainement." />
+    <meta name="twitter:title" content="Bande dessinée · SEM-26-003 — William Guindon" />
+    <meta name="twitter:description" content="La bande dessinée illustrée de William Guindon sur la protection de la Grande Tourbière de Blainville et le dossier Stablex (SEM-26-003)." />
     <meta name="twitter:image" content="https://williamguindon.me/og-image.jpg" />
-    <meta http-equiv="refresh" content="0; url=/a-venir.html?mode=bd" />
     <script>
-      window.location.replace('/a-venir.html?mode=bd');
+      (function () {
+        // Interrupteur principal : passer à false (ou utiliser ?preview=1) pour afficher la vraie page BD
+        window.WG_BD_COMING_SOON = true;
+        var params = new URLSearchParams(window.location.search);
+        var preview = params.get('preview') === '1' || params.get('live') === '1';
+        if (window.WG_BD_COMING_SOON && !preview) {
+          window.location.replace('/a-venir.html?mode=bd');
+        }
+      })();
     </script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="/style.css" />
+    <style>
+      .bd-shell {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background: #0b0f0c;
+        color: #f0f4f1;
+      }
+      .bd-stage {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        gap: 16px;
+      }
+      .bd-reader-box {
+        width: min(1100px, 100%);
+        height: min(76vh, 720px);
+        height: min(76dvh, 720px);
+        border-radius: 16px;
+        border: 1px solid #1c2620;
+        background: radial-gradient(circle at 50% 35%, #16221b 0%, #0b0f0c 75%);
+        overflow: hidden;
+        position: relative;
+      }
+      leaf-through {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .bd-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
   </head>
-  <body style="background:#0b0f0c;color:#f0f4f1;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;margin:0;">
-    <h1 style="font-size:1.25rem;margin-bottom:0.5rem;">Bande dessinée · À venir</h1>
-    <p>Redirection vers <a href="/a-venir.html?mode=bd" style="color:#4ade80;">la page de présentation de la bande dessinée</a>…</p>
+  <body class="bd-shell">
+    <div id="navbar-placeholder"></div>
+    <main class="bd-stage">
+      <header style="text-align:center;max-width:720px;">
+        <p style="font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#4ade80;margin:0 0 6px;">Édition citoyenne · SEM-26-003</p>
+        <h1 style="margin:0 0 8px;font-size:clamp(1.5rem,3vw,2.1rem);">Bande dessinée — Grande Tourbière de Blainville</h1>
+        <p style="margin:0;color:#9bb0a2;font-size:0.95rem;">Feuilletez la bande dessinée en 3D (propulsée par <code>leafthrough</code>).</p>
+      </header>
+
+      <div class="bd-reader-box">
+        <leaf-through id="wg-bd-reader" keyboard="true" page-aspect="0.707" label="Bande dessinée — William Guindon">
+          <section style="padding:32px;background:#121814;color:#f0f4f1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+            <p style="color:#4ade80;font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 10px;">Couverture · En préparation</p>
+            <h2 style="margin:0 0 12px;">Bande dessinée citoyenne</h2>
+            <p style="color:#9bb0a2;max-width:340px;">Les planches illustrées seront intégrées ici dès la mise en ligne finale.</p>
+          </section>
+          <section style="padding:32px;background:#f8fafc;color:#0f172a;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+            <p style="font-size:0.85rem;color:#475569;">Page intérieure — Aperçu du lecteur 3D <code>leafthrough</code></p>
+          </section>
+        </leaf-through>
+      </div>
+
+      <div class="bd-controls">
+        <button type="button" class="btn btn-outline-sm" id="bd-prev-btn">← Page précédente</button>
+        <button type="button" class="btn btn-outline-sm" id="bd-next-btn">Page suivante →</button>
+      </div>
+    </main>
+
+    <script type="module" src="/assets/vendor/leafthrough/element.js"></script>
+    <script>
+      (function () {
+        var reader = document.getElementById('wg-bd-reader');
+        var prev = document.getElementById('bd-prev-btn');
+        var next = document.getElementById('bd-next-btn');
+        if (reader && prev && next) {
+          prev.addEventListener('click', function () {
+            if (typeof reader.prevPage === 'function') reader.prevPage();
+            else if (typeof reader.prev === 'function') reader.prev();
+          });
+          next.addEventListener('click', function () {
+            if (typeof reader.nextPage === 'function') reader.nextPage();
+            else if (typeof reader.next === 'function') reader.next();
+          });
+        }
+      })();
+    </script>
+    <script src="/assets/js/navbar-loader.js" defer></script>
   </body>
 </html>
