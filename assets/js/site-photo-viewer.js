@@ -37,6 +37,48 @@
     link.rel = 'stylesheet';
     link.href = VIEWER_CSS_PATH;
     document.head.appendChild(link);
+
+    if (!document.getElementById('wg-viewer-editorial-style')) {
+      const style = document.createElement('style');
+      style.id = 'wg-viewer-editorial-style';
+      style.textContent = `
+        .viewer-backdrop {
+          background-color: rgba(15, 23, 42, 0.72) !important;
+          -webkit-backdrop-filter: blur(12px) saturate(140%);
+          backdrop-filter: blur(12px) saturate(140%);
+        }
+        .viewer-canvas img {
+          border-radius: 10px;
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+        .viewer-title {
+          background: transparent !important;
+          color: #f8fafc !important;
+          font-size: 0.94rem !important;
+          font-weight: 500 !important;
+          line-height: 1.45 !important;
+          text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+          padding: 8px 18px !important;
+          margin-bottom: 6px !important;
+          white-space: normal !important;
+          max-width: min(760px, 90vw);
+        }
+        .viewer-toolbar > ul {
+          background: rgba(15, 23, 42, 0.65) !important;
+          -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          border-radius: 999px !important;
+          padding: 4px 8px !important;
+        }
+        .viewer-button {
+          background-color: rgba(15, 23, 42, 0.65) !important;
+          border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+      `;
+      document.head.appendChild(style);
+    }
   }
 
   // 2. Chargement asynchrone non-bloquant du JS de Viewer.js
@@ -193,37 +235,35 @@
     zIndex: 999999,
     zIndexInline: 999999,
     backdrop: true, // Permet de fermer en cliquant sur le fond noir
-    title: [1, (image, imageData) => {
-      const caption = image.alt || image.title || 'Photographie — William Guindon';
-      const dimensions = imageData.naturalWidth && imageData.naturalHeight ? ` (${imageData.naturalWidth} × ${imageData.naturalHeight})` : '';
-      return `${caption}${dimensions}`;
+    title: [1, (image) => {
+      return image.alt || image.title || 'Photographie — William Guindon';
     }],
     toolbar: {
       zoomIn: 1,
       zoomOut: 1,
-      oneToOne: 1,
-      reset: 1,
+      oneToOne: 0,
+      reset: 0,
       prev: 1,
       play: 0,
       next: 1,
-      rotateLeft: 1,
-      rotateRight: 1,
-      flipHorizontal: 1,
-      flipVertical: 1,
+      rotateLeft: 0,
+      rotateRight: 0,
+      flipHorizontal: 0,
+      flipVertical: 0,
     },
     tooltip: true,
     movable: true,
     zoomable: true,
-    rotatable: true,
-    scalable: true,
+    rotatable: false,
+    scalable: false,
     transition: false, // DÉSACTIVÉ : évite le blocage mortel de transitionend lors de hide()
-    fullscreen: true,
+    fullscreen: false,
     keyboard: true, // Raccourci Échap pour fermer
     loading: true,
     loop: true,
-    zoomRatio: 0.15,
-    minZoomRatio: 0.1,
-    maxZoomRatio: 10,
+    zoomRatio: 0.2,
+    minZoomRatio: 0.2,
+    maxZoomRatio: 2.5,
     url(image) {
       return getHighResUrl(image);
     },
@@ -387,15 +427,15 @@
       toolbar: {
         zoomIn: 1,
         zoomOut: 1,
-        oneToOne: 1,
-        reset: 1,
+        oneToOne: 0,
+        reset: 0,
         prev: 0,
         play: 0,
         next: 0,
-        rotateLeft: 1,
-        rotateRight: 1,
-        flipHorizontal: 1,
-        flipVertical: 1,
+        rotateLeft: 0,
+        rotateRight: 0,
+        flipHorizontal: 0,
+        flipVertical: 0,
       }
     });
 

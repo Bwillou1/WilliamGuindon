@@ -710,51 +710,87 @@
       btnLoadHeroReel.addEventListener('click', loadHeroReel);
     }
 
-    // 6c. Gestionnaire de consentement 2-clics pour le fil YouTube (sessionStorage uniquement, zéro traceur sans clic)
+    // 6c. Lecteur vidéo natif alimenté par les vidéos du site (/data/videos.json), sans erreur YouTube 153
     const btnLoadYt = document.getElementById('btn-load-yt-embed');
-    function loadYouTubeEmbed() {
+    function escVideoAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    async function loadYouTubeEmbed() {
       const container = document.getElementById('yt-embed-container');
       if (!container) return;
       try {
         sessionStorage.setItem('wg_yt_consent', 'granted');
       } catch (e) {}
+
+      let videos = [];
+      try {
+        const res = await fetch('/data/videos.json', { cache: 'no-store' });
+        if (res.ok) videos = await res.json();
+      } catch (_) {}
+
+      if (Array.isArray(videos) && videos.length > 0) {
+        const first = videos[0];
+        const choices = videos.slice(0, 4).map((v, idx) => `
+          <button type="button" class="yt-quick-item wg-home-vid-pick" data-idx="${idx}" style="text-align:left;cursor:pointer;border:1px solid var(--border,#cbd5e1);background:var(--card,#ffffff);${idx === 0 ? 'border-left:3px solid #059669;' : ''}">
+            <span class="yt-quick-title">${escVideoAttr(v.title)}</span>
+            <span style="font-size:0.78rem;color:var(--text-muted,#64748b);margin-left:auto;">${escVideoAttr(v.date || '')}</span>
+          </button>
+        `).join('');
+
+        container.innerHTML = `
+          <div style="width: 100%; display: flex; flex-direction: column; align-items: stretch; text-align: left;">
+            <div style="position: relative; aspect-ratio: 16/9; width: 100%; background: #0f172a; border-radius: 10px; overflow: hidden;">
+              <video id="wg-home-site-video" controls playsinline preload="metadata" poster="${escVideoAttr(first.posterUrl || '/assets/media/grande-tourbiere-couverture.avif')}" style="width: 100%; height: 100%; object-fit: contain; display: block;">
+                <source src="${escVideoAttr(first.videoUrl)}" type="video/mp4">
+              </video>
+            </div>
+            <div class="yt-info-card" style="width: 100%; margin-top: 14px; text-align: left;">
+              <div class="yt-info-title" id="wg-home-vid-title">${escVideoAttr(first.title)}</div>
+              <p class="yt-info-text" id="wg-home-vid-desc">${escVideoAttr(first.description || '')}</p>
+              <div class="yt-quick-links">${choices}</div>
+              <div style="margin-top: 10px;">
+                <a href="/videos.html" style="font-size: 0.85rem; font-weight: 700; color: var(--accent, #059669); text-decoration: underline;">Voir toutes les vidéos du site →</a>
+              </div>
+            </div>
+          </div>`;
+
+        container.querySelectorAll('.wg-home-vid-pick').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const v = videos[Number(btn.dataset.idx)];
+            if (!v) return;
+            const player = document.getElementById('wg-home-site-video');
+            const titleEl = document.getElementById('wg-home-vid-title');
+            const descEl = document.getElementById('wg-home-vid-desc');
+            if (player) {
+              player.pause();
+              player.poster = v.posterUrl || '';
+              player.src = v.videoUrl;
+              player.load();
+              player.play().catch(() => {});
+            }
+            if (titleEl) titleEl.textContent = v.title || '';
+            if (descEl) descEl.textContent = v.description || '';
+            container.querySelectorAll('.wg-home-vid-pick').forEach((b) => { b.style.borderLeft = ''; });
+            btn.style.borderLeft = '3px solid #059669';
+          });
+        });
+        return;
+      }
+
+      // Repli YouTube sans blocage Referer (évite l'erreur 153)
       container.innerHTML = `
         <div style="width: 100%; display: flex; flex-direction: column; align-items: stretch;">
           <div class="youtube-player-wrap" style="position: relative; aspect-ratio: 16/9; min-height: 240px; width: 100%; background: #000; border-radius: 8px; overflow: hidden;">
-            <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUwyMQWt9CHN12kkWmzIiogw&amp;autoplay=1"
-                    title="Dernière vidéo officielle — Chaîne YouTube William Guindon"
+            <iframe src="https://www.youtube-nocookie.com/embed/lC7uBOXQsQs?autoplay=1"
+                    title="Entrevue — William Guindon"
                     width="560"
                     height="315"
                     style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowfullscreen
-                    credentialless="true"
-                    referrerpolicy="no-referrer"
-                    sandbox="allow-scripts allow-same-origin allow-presentation"
+                    referrerpolicy="strict-origin-when-cross-origin"
                     loading="eager">
             </iframe>
-          </div>
-          <div class="yt-info-card" style="width: 100%; margin-top: 14px; text-align: left;">
-            <div class="yt-info-title">Prises de parole citoyennes &amp; entrevues</div>
-            <p class="yt-info-text">Retrouvez les vidéos documentaires, prises de parole publiques et entrevues consacrées au dossier SEM-26-003 et à la préservation de la Grande Tourbière de Blainville.</p>
-            <div class="yt-quick-links">
-              <a href="https://youtube.com/shorts/WbJj7S6M4Ic?si=mNZ8IlDWraSfEVkX" target="_blank" rel="noopener noreferrer" class="yt-quick-item" style="border-left: 3px solid #dc2626;">
-                <span class="yt-quick-title" style="font-weight: 700; color: #dc2626;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block; vertical-align:text-bottom; margin-right:4px;" class="wg-icon" data-wg-icon="video-call" focusable="false"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2"/></svg>Déclaration aux journalistes (Short)</span>
-                <span class="yt-quick-arrow" aria-hidden="true"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
-              </a>
-              <a href="https://www.youtube.com/watch?v=lC7uBOXQsQs&amp;t=30s" target="_blank" rel="noopener noreferrer" class="yt-quick-item">
-                <span class="yt-quick-title">Entrevue TVBL — Dossier Stablex</span>
-                <span class="yt-quick-arrow" aria-hidden="true"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
-              </a>
-              <a href="https://www.youtube.com/watch?v=jegYlVFOW2Y&amp;t=6s" target="_blank" rel="noopener noreferrer" class="yt-quick-item">
-                <span class="yt-quick-title">Conseil de Blainville — Période de questions</span>
-                <span class="yt-quick-arrow" aria-hidden="true"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
-              </a>
-              <a href="https://www.youtube.com/playlist?list=PLfwkPEn8BO1s" target="_blank" rel="noopener noreferrer" class="yt-quick-item">
-                <span class="yt-quick-title">Conseil de Blainville — Playlist complète</span>
-                <span class="yt-quick-arrow" aria-hidden="true"><svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="external-link" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></span>
-              </a>
-            </div>
           </div>
         </div>`;
     }

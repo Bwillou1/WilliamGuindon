@@ -609,9 +609,10 @@
 
       if (window.Panzoom && mount && zoomToggleBtn && zoomControls) {
         var pz = window.Panzoom(mount, {
-          maxScale: 4,
+          maxScale: 2.5,
           minScale: 1,
-          step: 0.35,
+          step: 0.3,
+          contain: 'outside',
           disablePan: true,
           disableZoom: true,
           cursor: 'default'
