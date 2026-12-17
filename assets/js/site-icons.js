@@ -1190,3 +1190,90 @@
     img.src = link.href;
   });
 })();
+
+/* ============================================================================
+   WG_WINTER_SNOW — Neige CSS légère (18 flocons lents, opacity 0.35, bouton on/off)
+   Respecte @media (prefers-reduced-motion: reduce).
+   ============================================================================ */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+  var STORAGE_KEY = 'wg_snow_off';
+
+  function injectSnowCSS() {
+    if (document.getElementById('wg-winter-snow-css')) return;
+    var style = document.createElement('style');
+    style.id = 'wg-winter-snow-css';
+    style.textContent =
+      '.wg-snow-layer{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden;opacity:0.35;}' +
+      '.wg-snow-off .wg-snow-layer{display:none!important;}' +
+      '.wg-snowflake{position:fixed;top:-12px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0.95) 0%,rgba(226,232,240,0.6) 70%,transparent 100%);pointer-events:none;will-change:transform;animation:wg-snow-fall linear infinite;}' +
+      '@keyframes wg-snow-fall{0%{transform:translate3d(0,-10px,0);}50%{transform:translate3d(18px,52vh,0);}100%{transform:translate3d(-12px,104vh,0);}}' +
+      '.wg-snow-toggle-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line,#cbd5e1);background:transparent;color:var(--text-muted,#475569);cursor:pointer;padding:0;transition:color .15s,border-color .15s,opacity .15s;}' +
+      '.wg-snow-toggle-btn:hover{color:var(--accent,#059669);border-color:var(--accent,#059669);}' +
+      '.wg-snow-off .wg-snow-toggle-btn{opacity:0.48;}' +
+      '@media (prefers-reduced-motion:reduce){.wg-snow-layer{display:none!important;}}';
+    document.head.appendChild(style);
+  }
+
+  function isOff() {
+    try { return localStorage.getItem(STORAGE_KEY) === '1'; } catch (_) { return false; }
+  }
+
+  function setOff(off) {
+    document.documentElement.classList.toggle('wg-snow-off', off);
+    try { localStorage.setItem(STORAGE_KEY, off ? '1' : '0'); } catch (_) {}
+    document.querySelectorAll('.wg-snow-toggle-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', off ? 'false' : 'true');
+      btn.title = off ? 'Activer la neige légère' : 'Désactiver la neige légère';
+    });
+  }
+
+  function mountSnowLayer() {
+    injectSnowCSS();
+    setOff(isOff());
+    if (!document.getElementById('wg-snow-layer') && document.body) {
+      var layer = document.createElement('div');
+      layer.id = 'wg-snow-layer';
+      layer.className = 'wg-snow-layer';
+      layer.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < 18; i++) {
+        var flake = document.createElement('span');
+        flake.className = 'wg-snowflake';
+        var size = (3 + (i % 4) * 1.5).toFixed(1);
+        var left = ((i * 5.7 + (i % 3) * 2.1) % 98).toFixed(1);
+        var dur = (16 + (i % 6) * 3.5).toFixed(1);
+        var delay = (-(i * 1.7)).toFixed(1);
+        flake.style.cssText = 'left:' + left + '%;width:' + size + 'px;height:' + size + 'px;animation-duration:' + dur + 's;animation-delay:' + delay + 's;';
+        layer.appendChild(flake);
+      }
+      document.body.appendChild(layer);
+    }
+  }
+
+  function mountSnowButton() {
+    var themeBtn = document.querySelector('header.site .theme-toggle-btn');
+    if (!themeBtn || !themeBtn.parentNode || document.getElementById('wg-snow-toggle')) return;
+    var btn = document.createElement('button');
+    btn.id = 'wg-snow-toggle';
+    btn.type = 'button';
+    btn.className = 'wg-snow-toggle-btn';
+    btn.setAttribute('aria-label', 'Activer ou désactiver la neige légère');
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20"/><path d="m4.93 7 14.14 10"/><path d="m19.07 7-14.14 10"/></svg>';
+    btn.addEventListener('click', function () {
+      setOff(!document.documentElement.classList.contains('wg-snow-off'));
+    });
+    themeBtn.parentNode.insertBefore(btn, themeBtn.nextSibling);
+    setOff(isOff());
+  }
+
+  function init() {
+    mountSnowLayer();
+    mountSnowButton();
+    setTimeout(mountSnowButton, 400);
+    setTimeout(mountSnowButton, 1200);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();

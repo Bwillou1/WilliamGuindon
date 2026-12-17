@@ -336,7 +336,7 @@
             .then(posts => {
               if (!posts || posts.length === 0) return;
               posts.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
-              blogTrack.innerHTML = posts.map(p => {
+              blogTrack.innerHTML = posts.slice(0, 6).map(p => {
                 const title = isEn ? (p.title_en || p.title) : (isEs ? (p.title_es || p.title) : p.title);
                 const summary = isEn ? (p.summary_en || p.summary || (p.content_en || p.content || '').substring(0, 120) + '...') :
                                 (isEs ? (p.summary_es || p.summary || (p.content_es || p.content || '').substring(0, 120) + '...') :
