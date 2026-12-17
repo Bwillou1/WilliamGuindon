@@ -1,373 +1,559 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bande dessinée · SEM-26-003 — William Guindon</title>
-    <meta
-      name="description"
-      content="La bande dessinée illustrée de William Guindon sur la protection de la Grande Tourbière de Blainville et le dossier Stablex (SEM-26-003)."
-    />
-    <link rel="canonical" href="https://williamguindon.me/bd.html" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Bande dessinée · SEM-26-003 — William Guindon" />
-    <meta property="og:description" content="La bande dessinée illustrée de William Guindon sur la protection de la Grande Tourbière de Blainville et le dossier Stablex (SEM-26-003)." />
-    <meta property="og:url" content="https://williamguindon.me/bd.html" />
-    <meta property="og:image" content="https://williamguindon.me/og-image.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Bande dessinée · SEM-26-003 — William Guindon" />
-    <meta name="twitter:description" content="La bande dessinée illustrée de William Guindon sur la protection de la Grande Tourbière de Blainville et le dossier Stablex (SEM-26-003)." />
-    <meta name="twitter:image" content="https://williamguindon.me/og-image.jpg" />
-    <script>
-      (function () {
-        // Interrupteur principal : true = redirection « À venir » pour le public
-        window.WG_BD_COMING_SOON = true;
-        var STORAGE_KEY = 'wg_bd_access';
-        var UNLOCK_TOKEN = 'wg-bd-2026';
-        var params = new URLSearchParams(window.location.search);
-        var hashParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
-        var acces = params.get('acces') || hashParams.get('acces') || '';
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      // Interrupteur principal : true = redirection « À venir » pour le public
+      window.WG_BD_COMING_SOON = true;
+      var STORAGE_KEY = 'wg_bd_access';
+      var UNLOCK_TOKEN = 'wg-bd-2026';
+      var params = new URLSearchParams(window.location.search);
+      var hashParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+      var acces = params.get('acces') || hashParams.get('acces') || '';
 
-        if (acces === 'lock' || acces === 'reset') {
-          try {
-            localStorage.removeItem(STORAGE_KEY);
-            sessionStorage.removeItem(STORAGE_KEY);
-            document.cookie = STORAGE_KEY + '=; path=/; max-age=0; SameSite=Lax';
-          } catch (_) {}
-          window.location.replace('/a-venir.html?mode=bd');
-          return;
-        }
-
-        if (acces === UNLOCK_TOKEN) {
-          try {
-            localStorage.setItem(STORAGE_KEY, '1');
-            sessionStorage.setItem(STORAGE_KEY, '1');
-            document.cookie = STORAGE_KEY + '=1; path=/; max-age=31536000; SameSite=Lax';
-          } catch (_) {}
-          try {
-            params.delete('acces');
-            var clean = params.toString();
-            window.history.replaceState(null, '', window.location.pathname + (clean ? '?' + clean : ''));
-          } catch (_) {}
-        }
-
-        var unlocked = false;
+      if (acces === 'lock' || acces === 'reset') {
         try {
-          unlocked =
-            localStorage.getItem(STORAGE_KEY) === '1' ||
-            sessionStorage.getItem(STORAGE_KEY) === '1' ||
-            document.cookie.indexOf(STORAGE_KEY + '=1') !== -1;
+          localStorage.removeItem(STORAGE_KEY);
+          sessionStorage.removeItem(STORAGE_KEY);
+          document.cookie = STORAGE_KEY + '=; path=/; max-age=0; SameSite=Lax';
         } catch (_) {}
+        window.location.replace('/a-venir.html?mode=bd');
+        return;
+      }
 
-        if (window.WG_BD_COMING_SOON && !unlocked) {
-          window.location.replace('/a-venir.html?mode=bd');
-        }
-      })();
-    </script>
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-        }
+      if (acces === UNLOCK_TOKEN) {
+        try {
+          localStorage.setItem(STORAGE_KEY, '1');
+          sessionStorage.setItem(STORAGE_KEY, '1');
+          document.cookie = STORAGE_KEY + '=1; path=/; max-age=31536000; SameSite=Lax';
+        } catch (_) {}
+        try {
+          params.delete('acces');
+          var clean = params.toString();
+          window.history.replaceState(null, '', window.location.pathname + (clean ? '?' + clean : ''));
+        } catch (_) {}
       }
-    </script>
-    <link rel="stylesheet" href="/style.css" />
-    <style>
-      .bd-shell {
-        min-height: 100vh;
-        min-height: 100dvh;
-        display: flex;
-        flex-direction: column;
-        background: #0b0f0c;
-        color: #f0f4f1;
-      }
-      .bd-stage {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 20px 16px 36px;
-        gap: 14px;
-      }
-      .bd-reader-box {
-        width: min(1140px, 100%);
-        height: min(72vh, 720px);
-        height: min(72dvh, 720px);
-        border-radius: 16px;
-        border: 1px solid #1c2620;
-        background: radial-gradient(circle at 50% 35%, #16221b 0%, #0b0f0c 75%);
-        overflow: hidden;
-        position: relative;
-      }
-      leaf-through {
-        display: block;
-        width: 100%;
-        height: 100%;
-      }
-      .bd-progress-wrap {
-        width: min(1140px, 100%);
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-      .bd-progress-track {
-        width: 100%;
-        height: 6px;
-        border-radius: 999px;
-        background: #1c2620;
-        overflow: hidden;
-      }
-      .bd-progress-fill {
-        height: 100%;
-        width: 0%;
-        background: linear-gradient(90deg, #22c55e, #4ade80);
-        transition: width 0.25s ease;
-      }
-      .bd-controls {
-        width: min(1140px, 100%);
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .bd-btn-group {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        align-items: center;
-      }
-      .bd-page-indicator {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 0.88rem;
-        color: #9bb0a2;
-      }
-      .bd-file-label {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 8px 14px;
-        border-radius: 999px;
-        border: 1px solid #2a3930;
-        background: #121814;
-        color: #f0f4f1;
-        font-size: 0.85rem;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .bd-file-label:hover {
-        border-color: #22c55e;
-      }
-      .bd-status {
-        font-size: 0.82rem;
-        color: #9bb0a2;
-      }
-    </style>
-  </head>
-  <body class="bd-shell">
-    <div id="navbar-placeholder"></div>
-    <main class="bd-stage">
-      <header style="text-align:center;max-width:740px;">
-        <p style="font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#4ade80;margin:0 0 6px;">Édition citoyenne · SEM-26-003 · Accès privé activé</p>
-        <h1 style="margin:0 0 6px;font-size:clamp(1.4rem,3vw,2rem);">Bande dessinée — Grande Tourbière de Blainville</h1>
-        <p id="bd-status" class="bd-status">Document de démonstration (6 pages) · Double page sur ordinateur, simple page sur mobile.</p>
-      </header>
 
-      <div class="bd-reader-box">
-        <leaf-through
-          id="wg-bd-reader"
-          keyboard="global"
-          spread-query="(min-width: 768px)"
-          page-aspect="0.707"
-          label="Bande dessinée — William Guindon"
-        ></leaf-through>
+      var unlocked = false;
+      try {
+        unlocked =
+          localStorage.getItem(STORAGE_KEY) === '1' ||
+          sessionStorage.getItem(STORAGE_KEY) === '1' ||
+          document.cookie.indexOf(STORAGE_KEY + '=1') !== -1;
+      } catch (_) {}
+
+      if (window.WG_BD_COMING_SOON && !unlocked) {
+        window.location.replace('/a-venir.html?mode=bd');
+      }
+    })();
+  </script>
+  <script src="/assets/js/security-guard.js" defer></script>
+  <script src="/assets/js/theme-core.js" defer></script>
+  <script src="/assets/js/navbar-loader.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bande dessinée · SEM-26-003 — William Guindon</title>
+  <meta name="description" content="La bande dessinée illustrée de William Guindon sur la protection de la Grande Tourbière de Blainville et le dossier Stablex (SEM-26-003).">
+  <link rel="canonical" href="https://williamguindon.me/bd.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bande dessinée · SEM-26-003 — William Guindon">
+  <meta property="og:description" content="La bande dessinée illustrée de William Guindon sur la protection de la Grande Tourbière de Blainville et le dossier Stablex (SEM-26-003).">
+  <meta property="og:url" content="https://williamguindon.me/bd.html">
+  <meta property="og:image" content="https://williamguindon.me/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bande dessinée · SEM-26-003 — William Guindon">
+  <meta name="twitter:description" content="La bande dessinée illustrée de William Guindon sur la protection de la Grande Tourbière de Blainville et le dossier Stablex (SEM-26-003).">
+  <meta name="twitter:image" content="https://williamguindon.me/og-image.jpg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    .bd-main {
+      max-width: 1140px;
+      margin: 28px auto 64px;
+      padding: 0 20px;
+    }
+    .bd-header {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+    }
+    .bd-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-deep, #047857);
+      margin: 0 0 6px;
+    }
+    .bd-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      line-height: 1.18;
+      color: var(--text, #0f172a);
+    }
+    .bd-lead {
+      margin: 0;
+      color: var(--text-muted, #475569);
+      line-height: 1.6;
+      max-width: 72ch;
+    }
+
+    /* Scène papier chaleureuse inspirée de la démo officielle leafthrough */
+    .bd-stage-card {
+      position: relative;
+      border-radius: 18px;
+      border: 1px solid var(--border, #e2e8f0);
+      background: radial-gradient(circle at 50% 42%, #faf8f2 0%, #efeae0 100%);
+      padding: clamp(14px, 2.5vw, 28px);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+    html.dark .bd-stage-card {
+      background: radial-gradient(circle at 50% 42%, #1d241f 0%, #121714 100%);
+    }
+    .bd-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(380px, 64vh, 660px);
+      height: clamp(380px, 64dvh, 660px);
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+    }
+    .bd-reader-mount {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      container-type: size;
+    }
+    .bd-magazine {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      display: block;
+      filter: drop-shadow(0 24px 22px rgba(57, 48, 31, 0.14));
+    }
+    /* Repli exact de leafthrough en mode simple page sur mobile */
+    .bd-stage[data-layout="single"] .bd-magazine {
+      --page: min(100cqh / 1.377, 82cqw);
+      position: absolute;
+      left: calc(50cqw - 0.84 * var(--page));
+      top: calc(50cqh - 1.2 * var(--page));
+      width: calc(1.56 * var(--page));
+      height: calc(2.4 * var(--page));
+    }
+
+    /* Barre de navigation & progression intégrée */
+    .bd-toolbar {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bd-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.1);
+      overflow: hidden;
+    }
+    html.dark .bd-progress-track {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .bd-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #059669, #22c55e);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .bd-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .bd-nav-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bd-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border, #cbd5e1);
+      background: var(--card, #ffffff);
+      color: var(--text, #0f172a);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .bd-arrow-btn:hover:not(:disabled) {
+      border-color: var(--accent, #16a34a);
+      background: rgba(22, 163, 74, 0.08);
+    }
+    .bd-arrow-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+    .bd-page-indicator {
+      min-width: 90px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text, #0f172a);
+    }
+    .bd-actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .bd-tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border, #cbd5e1);
+      background: var(--card, #ffffff);
+      color: var(--text, #0f172a);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .bd-tool-btn:hover {
+      border-color: var(--accent, #16a34a);
+      background: rgba(22, 163, 74, 0.08);
+    }
+    .bd-lock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid #dc2626;
+      background: #fef2f2;
+      color: #991b1b;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bd-lock-btn:hover {
+      background: #fee2e2;
+    }
+    html.dark .bd-lock-btn {
+      background: rgba(153, 27, 27, 0.2);
+      color: #fca5a5;
+    }
+
+    /* Mise en contexte */
+    .bd-context {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .bd-context-card {
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 14px;
+      padding: 18px 20px;
+      background: var(--card, #ffffff);
+    }
+    .bd-context-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--text, #0f172a);
+    }
+    .bd-context-card p,
+    .bd-context-card li {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text-muted, #475569);
+    }
+    .bd-context-card ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <main class="bd-main">
+    <header class="bd-header">
+      <p class="bd-kicker">Édition citoyenne · Dossier SEM-26-003 · Accès privé</p>
+      <h1 class="bd-title">Bande dessinée — La Grande Tourbière de Blainville</h1>
+      <p class="bd-lead" id="bd-status">
+        Récit illustré en préparation. Mode lecture adaptatif : double page sur ordinateur, simple page repliée sur mobile.
+      </p>
+    </header>
+
+    <section class="bd-stage-card" aria-label="Lecteur 3D de bande dessinée">
+      <div class="bd-stage" id="bd-stage" data-layout="spread">
+        <div class="bd-reader-mount">
+          <leaf-through
+            id="wg-bd-reader"
+            class="bd-magazine"
+            keyboard="global"
+            spread-query="(min-width: 768px)"
+            page-aspect="0.707"
+            label="Bande dessinée — William Guindon"
+          ></leaf-through>
+        </div>
       </div>
 
-      <div class="bd-progress-wrap">
+      <div class="bd-toolbar">
         <div class="bd-progress-track" aria-hidden="true">
           <div class="bd-progress-fill" id="bd-progress-fill"></div>
         </div>
-        <div class="bd-controls">
-          <div class="bd-btn-group">
-            <button type="button" class="btn btn-outline-sm" id="bd-prev-btn">← Page précédente</button>
+        <div class="bd-controls-row">
+          <div class="bd-nav-group">
+            <button type="button" class="bd-arrow-btn" id="bd-prev-btn" aria-label="Page précédente">← Précédente</button>
             <span class="bd-page-indicator" id="bd-page-indicator">Page 1 / 6</span>
-            <button type="button" class="btn btn-outline-sm" id="bd-next-btn">Page suivante →</button>
+            <button type="button" class="bd-arrow-btn" id="bd-next-btn" aria-label="Page suivante">Suivante →</button>
           </div>
-          <div class="bd-btn-group">
-            <label class="bd-file-label" title="Tester un fichier PDF ou CBZ localement">
+
+          <div class="bd-actions-group">
+            <label class="bd-tool-btn" title="Charger un fichier PDF ou CBZ pour tester les planches">
               Tester un PDF / CBZ
-              <input type="file" id="bd-file-input" accept=".pdf,.cbz,application/pdf,application/vnd.comicbook+zip" hidden />
+              <input type="file" id="bd-file-input" accept=".pdf,.cbz,application/pdf,application/vnd.comicbook+zip" hidden>
             </label>
-            <button type="button" class="btn btn-outline-sm" id="bd-lock-btn" style="border-color:#7f1d1d;color:#fca5a5;">Rebloquer (mode À venir)</button>
+            <button type="button" class="bd-lock-btn" id="bd-lock-btn">Rebloquer (mode À venir)</button>
           </div>
         </div>
       </div>
-    </main>
+    </section>
 
-    <script src="/assets/vendor/pdfjs/pdf.min.js"></script>
-    <script type="module" src="/assets/vendor/leafthrough/element.js"></script>
-    <script>
-      (function () {
-        var reader = document.getElementById('wg-bd-reader');
-        var prevBtn = document.getElementById('bd-prev-btn');
-        var nextBtn = document.getElementById('bd-next-btn');
-        var indicator = document.getElementById('bd-page-indicator');
-        var progressFill = document.getElementById('bd-progress-fill');
-        var statusEl = document.getElementById('bd-status');
-        var fileInput = document.getElementById('bd-file-input');
-        var lockBtn = document.getElementById('bd-lock-btn');
+    <section class="bd-context" aria-label="Mise en contexte">
+      <article class="bd-context-card">
+        <h2>Mise en contexte</h2>
+        <p>
+          Cette bande dessinée citoyenne raconte de manière accessible l'histoire de la <strong>Grande Tourbière de Blainville</strong>, les enjeux autour du projet Stablex et la démarche juridique internationale <strong>SEM-26-003</strong> déposée auprès de la Commission de coopération environnementale (CCE / ACEUM).
+        </p>
+      </article>
 
-        function updateProgress(currentZeroBased, total) {
-          var count = total || reader.pageCount || 1;
-          var pageNum = Math.min(count, Math.max(1, (currentZeroBased || 0) + 1));
-          indicator.textContent = 'Page ' + pageNum + ' / ' + count;
-          var pct = count > 1 ? Math.round(((pageNum - 1) / (count - 1)) * 100) : 100;
-          progressFill.style.width = Math.max(8, pct) + '%';
+      <article class="bd-context-card">
+        <h2>Comment lire la BD</h2>
+        <ul>
+          <li><strong>Glisser ou cliquer</strong> sur le coin d'une page pour la tourner en 3D.</li>
+          <li>Utiliser les flèches <strong>← / →</strong> du clavier ou les boutons ci-dessus.</li>
+          <li>Sur <strong>mobile</strong>, l'album bascule automatiquement en mode simple page.</li>
+        </ul>
+      </article>
+
+      <article class="bd-context-card">
+        <h2>Ressources liées</h2>
+        <p>
+          Pour consulter les pièces officielles citées dans le récit, rendez-vous sur le <a href="/registre-cce-sem26003.html">Registre CCE SEM-26-003</a>, l'<a href="/live.html">horloge en direct</a> ou le <a href="/deversements.html">registre des déversements</a>.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="wrap" style="text-align:center; padding: 24px 20px 48px; color: var(--text-muted, #64748b); font-size: 0.85rem;">
+    <p>© William Guindon (<a href="https://williamguindon.me/">williamguindon.me</a>) · Licence CC BY-NC-ND 4.0 · Moteur 3D <a href="/dependances-licences.html">leafthrough (MIT)</a> · <a href="/contact.html">Contact &amp; Presse</a></p>
+  </footer>
+
+  <script src="/assets/vendor/pdfjs/pdf.min.js"></script>
+  <script type="module" src="/assets/vendor/leafthrough/element.js"></script>
+  <script>
+    (function () {
+      var stage = document.getElementById('bd-stage');
+      var reader = document.getElementById('wg-bd-reader');
+      var prevBtn = document.getElementById('bd-prev-btn');
+      var nextBtn = document.getElementById('bd-next-btn');
+      var indicator = document.getElementById('bd-page-indicator');
+      var progressFill = document.getElementById('bd-progress-fill');
+      var statusEl = document.getElementById('bd-status');
+      var fileInput = document.getElementById('bd-file-input');
+      var lockBtn = document.getElementById('bd-lock-btn');
+
+      function syncLayoutAttr() {
+        if (!stage) return;
+        var layout = (reader && reader.layout) || (window.matchMedia('(min-width: 768px)').matches ? 'spread' : 'single');
+        stage.setAttribute('data-layout', layout);
+      }
+
+      function updateProgress(currentZeroBased, total) {
+        var count = total || (reader && reader.pageCount) || 1;
+        var pageNum = Math.min(count, Math.max(1, (currentZeroBased || 0) + 1));
+        indicator.textContent = 'Page ' + pageNum + ' / ' + count;
+        var pct = count > 1 ? Math.round(((pageNum - 1) / (count - 1)) * 100) : 100;
+        progressFill.style.width = Math.max(8, pct) + '%';
+        if (prevBtn) prevBtn.disabled = pageNum <= 1;
+        if (nextBtn) nextBtn.disabled = pageNum >= count;
+        syncLayoutAttr();
+      }
+
+      function buildDemoPages() {
+        var titles = [
+          ['COUVERTURE', 'La Grande Tourbière de Blainville', 'Document de test · Lecteur 3D leafthrough'],
+          ['CHAPITRE 1', '12 000 ans d’histoire naturelle', 'Un écosystème ombrotrophe unique au Québec'],
+          ['CHAPITRE 2', 'Le dossier SEM-26-003', 'Première soumission citoyenne déposée par un mineur'],
+          ['CHAPITRE 3', 'L’eau et le ruisseau Locke Head', 'Suivi hydro-météorologique et constats terrain'],
+          ['CHAPITRE 4', 'Transparence et science ouverte', 'Données publiques, cartes et pièces officielles'],
+          ['FIN DE L’APERÇU', 'À suivre bientôt', 'Importez un PDF ou un CBZ pour tester vos planches']
+        ];
+        return titles.map(function (item, idx) {
+          var canvas = document.createElement('canvas');
+          canvas.width = 900;
+          canvas.height = 1273;
+          var ctx = canvas.getContext('2d');
+          var isCover = idx === 0 || idx === titles.length - 1;
+          ctx.fillStyle = isCover ? '#123524' : '#fcfaf4';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.strokeStyle = isCover ? '#4ade80' : '#059669';
+          ctx.lineWidth = 6;
+          ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
+
+          ctx.fillStyle = isCover ? '#86efac' : '#047857';
+          ctx.font = 'bold 28px sans-serif';
+          ctx.fillText(item[0], 76, 120);
+
+          ctx.fillStyle = isCover ? '#ffffff' : '#0f172a';
+          ctx.font = 'bold 52px sans-serif';
+          ctx.fillText(item[1], 76, 220, canvas.width - 152);
+
+          ctx.fillStyle = isCover ? '#d1fae5' : '#475569';
+          ctx.font = '30px sans-serif';
+          ctx.fillText(item[2], 76, 300, canvas.width - 152);
+
+          ctx.fillStyle = isCover ? '#4ade80' : '#059669';
+          ctx.font = 'bold 26px monospace';
+          ctx.fillText('Page ' + (idx + 1) + ' / ' + titles.length + ' · williamguindon.me/bd', 76, canvas.height - 80);
+
+          return { src: canvas.toDataURL('image/webp', 0.9), alt: item[1] };
+        });
+      }
+
+      async function loadPdfFile(file) {
+        if (!window.pdfjsLib) throw new Error('PDF.js non chargé');
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.js';
+        var buf = await file.arrayBuffer();
+        var pdf = await window.pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
+        var pages = [];
+        for (var p = 1; p <= pdf.numPages; p++) {
+          statusEl.textContent = 'Rendu PDF en cours : page ' + p + ' / ' + pdf.numPages + '…';
+          var page = await pdf.getPage(p);
+          var vp = page.getViewport({ scale: 1.6 });
+          var c = document.createElement('canvas');
+          c.width = vp.width;
+          c.height = vp.height;
+          await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+          pages.push({ src: c.toDataURL('image/webp', 0.88), alt: file.name + ' — page ' + p });
         }
+        return pages;
+      }
 
-        function buildDemoPages() {
-          var titles = [
-            ['COUVERTURE', 'La Grande Tourbière de Blainville', 'Document de test · Lecteur 3D leafthrough'],
-            ['CHAPITRE 1', '12 000 ans d’histoire naturelle', 'Un écosystème ombrotrophe unique au Québec'],
-            ['CHAPITRE 2', 'Le dossier SEM-26-003', 'Première soumission citoyenne déposée par un mineur'],
-            ['CHAPITRE 3', 'L’eau et le ruisseau Locke Head', 'Suivi hydro-météorologique et constats terrain'],
-            ['CHAPITRE 4', 'Transparence et science ouverte', 'Données publiques, cartes et pièces officielles'],
-            ['FIN DE L’APERÇU', 'À suivre bientôt', 'Glissez ou importez un PDF / CBZ pour tester vos planches']
-          ];
-          return titles.map(function (item, idx) {
-            var canvas = document.createElement('canvas');
-            canvas.width = 900;
-            canvas.height = 1273;
-            var ctx = canvas.getContext('2d');
-            var dark = idx === 0 || idx === titles.length - 1;
-            ctx.fillStyle = dark ? '#121814' : '#f8fafc';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.strokeStyle = dark ? '#22c55e' : '#059669';
-            ctx.lineWidth = 6;
-            ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
-
-            ctx.fillStyle = dark ? '#4ade80' : '#059669';
-            ctx.font = 'bold 28px sans-serif';
-            ctx.fillText(item[0], 76, 120);
-
-            ctx.fillStyle = dark ? '#f0f4f1' : '#0f172a';
-            ctx.font = 'bold 52px sans-serif';
-            ctx.fillText(item[1], 76, 220, canvas.width - 152);
-
-            ctx.fillStyle = dark ? '#9bb0a2' : '#475569';
-            ctx.font = '30px sans-serif';
-            ctx.fillText(item[2], 76, 300, canvas.width - 152);
-
-            ctx.fillStyle = dark ? '#22c55e' : '#059669';
-            ctx.font = 'bold 26px monospace';
-            ctx.fillText('Page ' + (idx + 1) + ' / ' + titles.length + ' · williamguindon.me/bd', 76, canvas.height - 80);
-
-            return { src: canvas.toDataURL('image/webp', 0.9), alt: item[1] };
-          });
-        }
-
-        async function loadPdfFile(file) {
-          if (!window.pdfjsLib) throw new Error('PDF.js non chargé');
-          window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.js';
-          var buf = await file.arrayBuffer();
-          var pdf = await window.pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
-          var pages = [];
-          for (var p = 1; p <= pdf.numPages; p++) {
-            statusEl.textContent = 'Rendu PDF en cours : page ' + p + ' / ' + pdf.numPages + '…';
-            var page = await pdf.getPage(p);
-            var vp = page.getViewport({ scale: 1.6 });
-            var c = document.createElement('canvas');
-            c.width = vp.width;
-            c.height = vp.height;
-            await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-            pages.push({ src: c.toDataURL('image/webp', 0.88), alt: file.name + ' — page ' + p });
-          }
-          return pages;
-        }
-
-        async function loadCbzFile(file) {
-          var buf = await file.arrayBuffer();
-          var bytes = new Uint8Array(buf);
-          var view = new DataView(buf);
-          var pages = [];
-          var i = 0;
-          var dec = new TextDecoder();
-          while (i + 30 <= bytes.length) {
-            if (view.getUint32(i, true) !== 0x04034b50) break;
-            var method = view.getUint16(i + 8, true);
-            var compSize = view.getUint32(i + 18, true);
-            var nameLen = view.getUint16(i + 26, true);
-            var extraLen = view.getUint16(i + 28, true);
-            var name = dec.decode(bytes.subarray(i + 30, i + 30 + nameLen));
-            var dataStart = i + 30 + nameLen + extraLen;
-            var dataEnd = dataStart + compSize;
-            if (/\.(png|jpe?g|webp|gif)$/i.test(name) && !name.startsWith('__MACOSX')) {
-              var slice = bytes.subarray(dataStart, dataEnd);
-              var blob = null;
-              if (method === 0) {
-                blob = new Blob([slice]);
-              } else if (method === 8 && typeof DecompressionStream !== 'undefined') {
-                var ds = new DecompressionStream('deflate-raw');
-                var w = ds.writable.getWriter();
-                w.write(slice);
-                w.close();
-                blob = await new Response(ds.readable).blob();
-              }
-              if (blob) {
-                pages.push({ name: name, src: URL.createObjectURL(blob), alt: name });
-              }
+      async function loadCbzFile(file) {
+        var buf = await file.arrayBuffer();
+        var bytes = new Uint8Array(buf);
+        var view = new DataView(buf);
+        var pages = [];
+        var i = 0;
+        var dec = new TextDecoder();
+        while (i + 30 <= bytes.length) {
+          if (view.getUint32(i, true) !== 0x04034b50) break;
+          var method = view.getUint16(i + 8, true);
+          var compSize = view.getUint32(i + 18, true);
+          var nameLen = view.getUint16(i + 26, true);
+          var extraLen = view.getUint16(i + 28, true);
+          var name = dec.decode(bytes.subarray(i + 30, i + 30 + nameLen));
+          var dataStart = i + 30 + nameLen + extraLen;
+          var dataEnd = dataStart + compSize;
+          if (/\.(png|jpe?g|webp|gif)$/i.test(name) && !name.startsWith('__MACOSX')) {
+            var slice = bytes.subarray(dataStart, dataEnd);
+            var blob = null;
+            if (method === 0) {
+              blob = new Blob([slice]);
+            } else if (method === 8 && typeof DecompressionStream !== 'undefined') {
+              var ds = new DecompressionStream('deflate-raw');
+              var w = ds.writable.getWriter();
+              w.write(slice);
+              w.close();
+              blob = await new Response(ds.readable).blob();
             }
-            i = dataEnd;
-          }
-          pages.sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true }); });
-          if (!pages.length) throw new Error('Aucune image trouvée dans ce fichier CBZ (ou format ZIP avec data descriptor).');
-          return pages;
-        }
-
-        if (reader) {
-          var demo = buildDemoPages();
-          reader.pages = demo;
-          updateProgress(0, demo.length);
-
-          reader.addEventListener('pagechange', function (e) {
-            var p = e && e.detail && typeof e.detail.page === 'number' ? e.detail.page : reader.page;
-            updateProgress(p, reader.pageCount);
-          });
-          reader.addEventListener('ready', function () {
-            updateProgress(reader.page || 0, reader.pageCount);
-          });
-        }
-
-        if (prevBtn && nextBtn && reader) {
-          prevBtn.addEventListener('click', function () { reader.prev(); });
-          nextBtn.addEventListener('click', function () { reader.next(); });
-        }
-
-        if (fileInput && reader) {
-          fileInput.addEventListener('change', async function () {
-            var f = fileInput.files && fileInput.files[0];
-            if (!f) return;
-            try {
-              var loaded = /\.cbz$/i.test(f.name) ? await loadCbzFile(f) : await loadPdfFile(f);
-              reader.pages = loaded;
-              updateProgress(0, loaded.length);
-              statusEl.textContent = f.name + ' (' + loaded.length + ' pages) · Double page sur ordinateur, simple page sur mobile.';
-            } catch (err) {
-              statusEl.textContent = 'Erreur de lecture : ' + (err && err.message ? err.message : err);
+            if (blob) {
+              pages.push({ name: name, src: URL.createObjectURL(blob), alt: name });
             }
-          });
+          }
+          i = dataEnd;
         }
+        pages.sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true }); });
+        if (!pages.length) throw new Error('Aucune image trouvée dans ce fichier CBZ.');
+        return pages;
+      }
 
-        if (lockBtn) {
-          lockBtn.addEventListener('click', function () {
-            window.location.href = '/bd.html?acces=lock';
-          });
-        }
-      })();
-    </script>
-    <script src="/assets/js/navbar-loader.js" defer></script>
-  </body>
+      syncLayoutAttr();
+      window.addEventListener('resize', syncLayoutAttr);
+
+      if (reader) {
+        var demo = buildDemoPages();
+        reader.pages = demo;
+        updateProgress(0, demo.length);
+
+        reader.addEventListener('pagechange', function (e) {
+          var p = e && e.detail && typeof e.detail.page === 'number' ? e.detail.page : reader.page;
+          updateProgress(p, reader.pageCount);
+        });
+        reader.addEventListener('ready', function () {
+          syncLayoutAttr();
+          updateProgress(reader.page || 0, reader.pageCount);
+        });
+      }
+
+      if (prevBtn && nextBtn && reader) {
+        prevBtn.addEventListener('click', function () { reader.prev(); });
+        nextBtn.addEventListener('click', function () { reader.next(); });
+      }
+
+      if (fileInput && reader) {
+        fileInput.addEventListener('change', async function () {
+          var f = fileInput.files && fileInput.files[0];
+          if (!f) return;
+          try {
+            var loaded = /\.cbz$/i.test(f.name) ? await loadCbzFile(f) : await loadPdfFile(f);
+            reader.pages = loaded;
+            updateProgress(0, loaded.length);
+            statusEl.textContent = f.name + ' (' + loaded.length + ' pages) · Double page sur ordinateur, simple page sur mobile.';
+          } catch (err) {
+            statusEl.textContent = 'Erreur de lecture : ' + (err && err.message ? err.message : err);
+          }
+        });
+      }
+
+      if (lockBtn) {
+        lockBtn.addEventListener('click', function () {
+          window.location.href = '/bd.html?acces=lock';
+        });
+      }
+    })();
+  </script>
+</body>
 </html>
