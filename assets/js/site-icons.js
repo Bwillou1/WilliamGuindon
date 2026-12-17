@@ -1205,14 +1205,15 @@
     var style = document.createElement('style');
     style.id = 'wg-winter-snow-css';
     style.textContent =
-      '.wg-snow-layer{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden;opacity:0.72;}' +
+      '.wg-snow-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:0.65;}' +
       '.wg-snow-off .wg-snow-layer{display:none!important;}' +
       '.wg-snowflake{position:fixed;top:-14px;border-radius:50%;background:radial-gradient(circle,rgba(120,175,220,0.92) 0%,rgba(165,205,238,0.52) 65%,transparent 100%);box-shadow:0 0 4px rgba(95,150,205,0.35);pointer-events:none;will-change:transform;animation:wg-snow-fall linear infinite;}' +
       '[data-theme="dark"] .wg-snowflake{background:radial-gradient(circle,rgba(255,255,255,0.96) 0%,rgba(203,213,225,0.55) 65%,transparent 100%);box-shadow:0 0 5px rgba(255,255,255,0.38);}' +
-      '@keyframes wg-snow-fall{0%{transform:translate3d(0,-10px,0);}50%{transform:translate3d(18px,52vh,0);}100%{transform:translate3d(-12px,104vh,0);}}' +
+      '@keyframes wg-snow-fall{0%{transform:translate3d(0,-10px,0);}50%{transform:translate3d(14px,52vh,0);}100%{transform:translate3d(-10px,104vh,0);}}' +
       '.wg-snow-toggle-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line,#cbd5e1);background:transparent;color:var(--text-muted,#475569);cursor:pointer;padding:0;transition:color .15s,border-color .15s,opacity .15s;}' +
       '.wg-snow-toggle-btn:hover{color:var(--accent,#059669);border-color:var(--accent,#059669);}' +
       '.wg-snow-off .wg-snow-toggle-btn{opacity:0.48;}' +
+      '@media (max-width:960px){.wg-snow-layer{opacity:0.42;}}' +
       '@media (prefers-reduced-motion:reduce){.wg-snow-layer{display:none!important;}}';
     document.head.appendChild(style);
   }
@@ -1241,8 +1242,11 @@
       for (var i = 0; i < 18; i++) {
         var flake = document.createElement('span');
         flake.className = 'wg-snowflake';
-        var size = (4.5 + (i % 4) * 1.6).toFixed(1);
-        var left = ((i * 5.7 + (i % 3) * 2.1) % 98).toFixed(1);
+        var size = (4.5 + (i % 4) * 1.5).toFixed(1);
+        // Uniquement dans les marges latérales (0.5%-11% gauche, 89%-98.5% droite) pour ne jamais gêner la lecture
+        var isRight = i % 2 === 1;
+        var slot = Math.floor(i / 2);
+        var left = (isRight ? (89 + (slot * 1.15) % 9.2) : (0.8 + (slot * 1.2) % 9.8)).toFixed(1);
         var dur = (15 + (i % 6) * 3.2).toFixed(1);
         var delay = (-(i * 1.7)).toFixed(1);
         flake.style.cssText = 'left:' + left + '%;width:' + size + 'px;height:' + size + 'px;animation-duration:' + dur + 's;animation-delay:' + delay + 's;';
