@@ -87,8 +87,6 @@
 
 <link rel="stylesheet" href="/style.css?v=20261019-v88">
 <script src="/assets/js/theme-core.js?v=20261203-v152" defer></script>
-<script src="/assets/vendor/curtains/curtains.umd.min.js?v=20260920-v7" defer></script>
-<script src="/assets/js/hero-depth-3d.js?v=20261009-v13-aerial3d" defer></script>
 <!-- BRANDKIT:START -->
 <link rel="icon" href="/favicon.ico?v=20261017" sizes="any">
 <link rel="icon" href="/favicon.svg?v=20261017" type="image/svg+xml">
@@ -489,11 +487,7 @@
 </header>
 
 <main id="main-content">
-  <section class="hero-immersive" id="section-404" style="min-height: 80vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 60px 16px;">
-    <div id="hero-curtains-canvas" class="hero-curtains-container" style="position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;z-index:1;pointer-events:none;" aria-hidden="true">
-      <div id="hero-curtains-plane" class="hero-curtains-plane" style="position:absolute;top:-10%;left:-10%;width:120%;height:120%;pointer-events:none;"></div>
-      <div class="hero-curtains-overlay"></div>
-    </div>
+  <section class="hero-immersive" id="section-404" style="min-height: 80vh; min-height: 80dvh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 60px 16px;">
 
     <div class="wrap" style="position: relative; z-index: 3; max-width: 680px; width: 100%;">
       <div class="card-404" style="background: rgba(6, 78, 59, 0.45); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 2px solid var(--accent, #10b981); border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); margin: 0 auto;">
@@ -579,7 +573,20 @@
             return scored.slice(0, 3);
           }
 
+          var BLOCKED_TERMS = /\b(admin|console-admin|wp-admin|wp-login|wp-content|wp-includes|phpmyadmin|pma|cpanel|webmail|xmlrpc|passwd|shadow|shell|cmd|sql|union|select|drop|exec|eval|hack|exploit|passwd|root|sudo|tuer|mort|violence|viol|arme|bombe|attentat|suicide|nazi|racis|porn|xxx|sexe|fuck|shit|bitch|salope|putain|merde|connard|encule|calisse|tabarnak|criss)\b|\.env\b|\.git\b|\.htaccess\b/i;
+
+          function isBlockedQuery(qStr) {
+            var n = norm(qStr);
+            if (!n) return false;
+            return BLOCKED_TERMS.test(qStr) || BLOCKED_TERMS.test(n);
+          }
+
           function render(qStr) {
+            if (isBlockedQuery(qStr)) {
+              hintEl.textContent = "Requête non prise en charge : aucune suggestion affichée pour ce terme ou chemin technique.";
+              resEl.innerHTML = "<div style=\"padding:12px 14px; border-radius:8px; background:rgba(220,38,38,0.12); border:1px solid rgba(248,113,113,0.35); color:#fecaca; font-size:0.86rem;\">Cette recherche ou adresse contient un terme inapproprié ou réservé à l'administration système. Utilisez les boutons ci-dessous pour revenir vers le site public.</div>";
+              return;
+            }
             var matches = scorePages(qStr);
             var cleanQ = norm(qStr);
             if (cleanQ && cleanQ !== "404") {
@@ -591,10 +598,7 @@
               var p = item.page;
               var href = (p.url === "veille-locke-head.html" || p.url === "prorogation-19-fevrier-2027.html" || p.url === "api/") ? ("/" + p.url) : (langPrefix + p.url);
               return "<a href=\"" + href + "\" style=\"display:block; padding:10px 12px; border-radius:8px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); text-decoration:none; color:#f8fafc;\">" +
-                "<div style=\"display:flex; justify-content:space-between; align-items:center; gap:8px;\">" +
-                "<strong style=\"color:#6ee7b7; font-size:0.92rem;\">" + p.title + " →</strong>" +
-                "<span style=\"font-size:0.72rem; font-weight:700; padding:2px 7px; border-radius:999px; background:rgba(16,185,129,0.2); color:#6ee7b7;\">" + item.pct + " %</span>" +
-                "</div>" +
+                "<strong style=\"color:#6ee7b7; font-size:0.92rem; display:block;\">" + p.title + " →</strong>" +
                 "<span style=\"display:block; font-size:0.8rem; color:#cbd5e1; margin-top:2px;\">" + p.desc + "</span>" +
               "</a>";
             }).join("");
