@@ -251,6 +251,22 @@
       border-color: var(--accent, #16a34a);
       background: var(--card, #ffffff);
     }
+    .bd-tool-btn.is-active {
+      color: #ffffff;
+      border-color: #059669;
+      background: #059669;
+    }
+    .bd-zoom-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .bd-zoom-sub[hidden] {
+      display: none;
+    }
+    .bd-stage-card.is-zoomed {
+      overflow: hidden;
+    }
     .bd-stage-card:fullscreen {
       border-radius: 0;
       border: 0;
@@ -335,6 +351,12 @@
           </div>
 
           <div class="bd-actions-group">
+            <button type="button" class="bd-tool-btn" id="bd-zoom-toggle" aria-pressed="false" aria-label="Activer le mode zoom">Zoom</button>
+            <span class="bd-zoom-sub" id="bd-zoom-controls" hidden>
+              <button type="button" class="bd-tool-btn" id="bd-zoom-out" aria-label="Dézoomer">−</button>
+              <button type="button" class="bd-tool-btn" id="bd-zoom-reset" aria-label="Réinitialiser le zoom">100%</button>
+              <button type="button" class="bd-tool-btn" id="bd-zoom-in" aria-label="Zoomer">+</button>
+            </span>
             <button type="button" class="bd-tool-btn" id="bd-fullscreen-btn" aria-label="Mode plein écran">Plein écran</button>
           </div>
         </div>
@@ -371,18 +393,25 @@
     <p>© William Guindon (<a href="https://williamguindon.me/">williamguindon.me</a>) · Licence CC BY-NC-ND 4.0 · Moteur 3D <a href="/dependances-licences.html">leafthrough (MIT)</a> · <a href="/contact.html">Contact &amp; Presse</a></p>
   </footer>
 
+  <script src="/assets/vendor/panzoom/panzoom.min.js"></script>
   <script src="/assets/vendor/pdfjs/pdf.min.js"></script>
   <script type="module" src="/assets/vendor/leafthrough/element.js"></script>
   <script>
     (function () {
       var stageCard = document.getElementById('bd-stage-card');
       var stage = document.getElementById('bd-stage');
+      var mount = stage ? stage.querySelector('.bd-reader-mount') : null;
       var reader = document.getElementById('wg-bd-reader');
       var prevBtn = document.getElementById('bd-prev-btn');
       var nextBtn = document.getElementById('bd-next-btn');
       var indicator = document.getElementById('bd-page-indicator');
       var progressFill = document.getElementById('bd-progress-fill');
       var fsBtn = document.getElementById('bd-fullscreen-btn');
+      var zoomToggleBtn = document.getElementById('bd-zoom-toggle');
+      var zoomControls = document.getElementById('bd-zoom-controls');
+      var zoomInBtn = document.getElementById('bd-zoom-in');
+      var zoomOutBtn = document.getElementById('bd-zoom-out');
+      var zoomResetBtn = document.getElementById('bd-zoom-reset');
 
       function syncLayoutAttr() {
         if (!stage) return;
@@ -560,6 +589,52 @@
           syncFsLabel();
           syncLayoutAttr();
         });
+      }
+
+      if (window.Panzoom && mount && zoomToggleBtn && zoomControls) {
+        var pz = window.Panzoom(mount, {
+          maxScale: 4,
+          minScale: 1,
+          step: 0.35,
+          disablePan: true,
+          disableZoom: true,
+          cursor: 'default'
+        });
+        var zoomActive = false;
+
+        function setZoomMode(active) {
+          zoomActive = !!active;
+          zoomToggleBtn.classList.toggle('is-active', zoomActive);
+          zoomToggleBtn.setAttribute('aria-pressed', zoomActive ? 'true' : 'false');
+          zoomToggleBtn.textContent = zoomActive ? 'Quitter le zoom' : 'Zoom';
+          zoomControls.hidden = !zoomActive;
+          if (stageCard) stageCard.classList.toggle('is-zoomed', zoomActive);
+          if (reader) reader.style.pointerEvents = zoomActive ? 'none' : 'auto';
+          pz.setOptions({
+            disablePan: !zoomActive,
+            disableZoom: !zoomActive,
+            cursor: zoomActive ? 'grab' : 'default'
+          });
+          if (zoomActive) {
+            if (pz.getScale() < 1.35) pz.zoom(1.6, { animate: true });
+          } else {
+            pz.reset({ animate: true });
+          }
+        }
+
+        zoomToggleBtn.addEventListener('click', function () {
+          setZoomMode(!zoomActive);
+        });
+        if (zoomInBtn) zoomInBtn.addEventListener('click', function () { pz.zoomIn(); });
+        if (zoomOutBtn) zoomOutBtn.addEventListener('click', function () { pz.zoomOut(); });
+        if (zoomResetBtn) zoomResetBtn.addEventListener('click', function () { pz.reset({ animate: true }); });
+        if (stage) {
+          stage.addEventListener('wheel', function (e) {
+            if (!zoomActive) return;
+            e.preventDefault();
+            pz.zoomWithWheel(e);
+          }, { passive: false });
+        }
       }
     })();
   </script>
