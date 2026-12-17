@@ -1587,7 +1587,7 @@ async function callTool(name, args = {}, env = {}) {
                 authority: "Environnement et Changement climatique Canada (ECCC)",
                 blog_url: `${BASE_URL}/blog.html#post-2026-12-14-eccc-prelevement-terrain`,
                 url: `${BASE_URL}/deversements.html#incident-2026-12-14-eccc-terrain`,
-                photos: [`${BASE_URL}/assets/media/eccc-prelevement-terrain-14-dec-2026.webp`]
+                photos: [`${BASE_URL}/assets/media/eccc-prelevement-terrain-14-dec-2026.avif`]
               },
               {
                 id: "incident-2026-12-07-sediments",

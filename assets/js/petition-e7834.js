@@ -38,7 +38,7 @@
         </div>
         <div style="display:flex;gap:14px;align-items:center;">
           <div style="width:clamp(56px,14vw,84px);height:clamp(56px,14vw,84px);border-radius:14px;overflow:hidden;border:2px solid #059669;flex-shrink:0;">
-            <img src="/assets/media/william-guindon.webp" alt="William Guindon" width="84" height="84" style="width:100%;height:100%;object-fit:cover;object-position:50% 15%;transform:scale(1.3);transform-origin:50% 20%;">
+            <img src="/assets/media/william-guindon.avif" alt="William Guindon" width="84" height="84" style="width:100%;height:100%;object-fit:cover;object-position:50% 15%;transform:scale(1.3);transform-origin:50% 20%;">
           </div>
           <div style="flex:1;min-width:0;">
             <h2 id="wg-pet-title" style="margin:0 0 6px;font-size:clamp(1.05rem,2.3vw,1.55rem);line-height:1.22;color:#065f46;">${title}</h2>
