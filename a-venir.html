@@ -1600,6 +1600,14 @@
                 'Notre fournisseur gratuit de modèle IA (OVHcloud AI Endpoints) a réduit son accès anonyme à une seule requête par année. Nous cherchons activement une solution fiable pour remettre Liam en ligne. En attendant, le reste du site, le serveur MCP gratuit et tous les documents officiels restent 100 % accessibles.',
               statusDetail: 'Recherche d’une solution alternative en cours · MCP public actif',
             },
+            bd: {
+              label: 'Bande dessinée',
+              kickerType: 'Bande dessinée · Édition citoyenne',
+              title: 'La bande dessinée arrive très bientôt.',
+              subtitle:
+                'La bande dessinée illustrée de William Guindon sur la protection de la Grande Tourbière de Blainville et le dossier Stablex (SEM-26-003) est en cours de finalisation et sera publiée prochainement ici.',
+              statusDetail: 'Illustration et mise en page en cours · Parution imminente',
+            },
           },
           liamAlt: {
             heading: 'Accès gratuit par MCP et base documentaire',
@@ -1682,6 +1690,14 @@
               subtitle:
                 'Our free AI endpoint provider (OVHcloud AI Endpoints) reduced its anonymous tier to a single request per year. We are actively looking for a reliable solution to bring Liam back online. Meanwhile, the entire site, our free public MCP server, and all official records remain 100% available.',
               statusDetail: 'Exploring a replacement solution · Public MCP server active',
+            },
+            bd: {
+              label: 'Comic book',
+              kickerType: 'Comic book · Citizen edition',
+              title: 'The comic book is arriving very soon.',
+              subtitle:
+                'William Guindon’s illustrated comic book on protecting the Grande Tourbière de Blainville and the Stablex case (SEM-26-003) is in final production and will be published here shortly.',
+              statusDetail: 'Artwork and layout in progress · Coming soon',
             },
           },
           liamAlt: {
@@ -1766,6 +1782,14 @@
                 'Nuestro proveedor gratuito de modelos IA (OVHcloud AI Endpoints) redujo su nivel anónimo a una sola solicitud por año. Estamos buscando activamente una solución confiable para reactivar a Liam. Mientras tanto, todo el sitio, el servidor MCP gratuito y los documentos oficiales siguen 100 % disponibles.',
               statusDetail: 'Buscando alternativa confiable · Servidor MCP público activo',
             },
+            bd: {
+              label: 'Cómic',
+              kickerType: 'Cómic · Edición ciudadana',
+              title: 'El cómic llega muy pronto.',
+              subtitle:
+                'El cómic ilustrado de William Guindon sobre la protección de la Gran Turbera de Blainville y el expediente Stablex (SEM-26-003) está en fase final de edición y se publicará próximamente aquí.',
+              statusDetail: 'Ilustración y maquetación en curso · Publicación inminente',
+            },
           },
           liamAlt: {
             heading: 'Acceso gratuito vía MCP y base documental',
@@ -1821,6 +1845,8 @@
           '<svg class="icon-16 wg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-wg-icon="globe" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>',
         liam:
           '<svg class="icon-16 wg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-wg-icon="message-square" focusable="false" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+        bd:
+          '<svg class="icon-16 wg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-wg-icon="book-open" focusable="false" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
       };
 
       const COPY_ICON_14 =
@@ -1831,7 +1857,7 @@
       // =========================================================================
       // 2. URL Configuration & Application State
       // =========================================================================
-      const VALID_MODES = new Set(['document', 'video', 'page', 'liam']);
+      const VALID_MODES = new Set(['document', 'video', 'page', 'liam', 'bd']);
       const VALID_LANGS = new Set(['fr', 'en', 'es']);
       const VALID_CAMERAS = new Set(['horizon', 'aerial', 'orbit']);
 
