@@ -317,7 +317,8 @@
             spread-query="(min-width: 768px)"
             page-aspect="1.2941"
             bleed="true"
-            label="Bande dessinée — William Guindon"
+            loop="false"
+            label="Le Dossier Vivant"
           ></leaf-through>
         </div>
       </div>
@@ -508,12 +509,22 @@
           pages: demo,
           pageAspect: 11 / 8.5,
           bleed: true,
+          loop: false,
+          label: 'Le Dossier Vivant',
           paper: {
-            roughness: 0.86,
-            metalness: 0.02,
-            inkGloss: 0.06,
-            grainStrength: 0.08,
-            showThrough: 0.03
+            roughness: 0.75,
+            metalness: 0,
+            inkGloss: 0.15,
+            backColor: '#eae4d7'
+          },
+          lighting: {
+            ambient: {
+              ground: '#1e1e24'
+            }
+          },
+          motion: {
+            curl: 0.45,
+            maxTilt: 25
           }
         };
         updateProgress(0, demo.length);
