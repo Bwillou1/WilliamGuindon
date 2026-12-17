@@ -76,9 +76,9 @@
   </script>
   <style>
     .bd-main {
-      max-width: 1140px;
-      margin: 28px auto 64px;
-      padding: 0 20px;
+      max-width: 1280px;
+      margin: 20px auto 56px;
+      padding: 0 16px;
     }
     .bd-header {
       margin-bottom: 20px;
@@ -109,11 +109,10 @@
     /* Scène papier chaleureuse inspirée de la démo officielle leafthrough */
     .bd-stage-card {
       position: relative;
-      border-radius: 18px;
+      border-radius: 16px;
       border: 1px solid var(--border, #e2e8f0);
-      background: radial-gradient(circle at 50% 42%, #faf8f2 0%, #efeae0 100%);
-      padding: clamp(14px, 2.5vw, 28px);
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      background: radial-gradient(circle at 50% 44%, #faf8f2 0%, #f3efe4 100%);
+      padding: 10px 12px 14px;
       overflow: visible;
     }
     html.dark .bd-stage-card {
@@ -122,8 +121,8 @@
     .bd-stage {
       position: relative;
       width: 100%;
-      height: clamp(380px, 64vh, 660px);
-      height: clamp(380px, 64dvh, 660px);
+      height: clamp(460px, 74vh, 760px);
+      height: clamp(460px, 74dvh, 760px);
       min-width: 0;
       min-height: 0;
       display: grid;
@@ -146,11 +145,11 @@
       display: block;
       filter: drop-shadow(0 24px 22px rgba(57, 48, 31, 0.14));
     }
-    /* Repli exact de leafthrough en mode simple page sur mobile */
+    /* Repli mobile centré et grand format */
     .bd-stage[data-layout="single"] .bd-magazine {
-      --page: min(100cqh / 1.2941, 82cqw);
+      --page: min(100cqh / 1.2941, 88cqw);
       position: absolute;
-      left: calc(50cqw - 0.84 * var(--page));
+      left: calc(50cqw - 0.78 * var(--page));
       top: calc(50cqh - 1.2 * var(--page));
       width: calc(1.56 * var(--page));
       height: calc(2.4 * var(--page));
@@ -317,7 +316,7 @@
             keyboard="global"
             spread-query="(min-width: 768px)"
             page-aspect="1.2941"
-            bleed="false"
+            bleed="true"
             label="Bande dessinée — William Guindon"
           ></leaf-through>
         </div>
@@ -508,7 +507,7 @@
         reader.options = {
           pages: demo,
           pageAspect: 11 / 8.5,
-          bleed: false,
+          bleed: true,
           paper: {
             roughness: 0.86,
             metalness: 0.02,
