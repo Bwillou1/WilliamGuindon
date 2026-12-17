@@ -114,7 +114,7 @@
       background: radial-gradient(circle at 50% 42%, #faf8f2 0%, #efeae0 100%);
       padding: clamp(14px, 2.5vw, 28px);
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-      overflow: hidden;
+      overflow: visible;
     }
     html.dark .bd-stage-card {
       background: radial-gradient(circle at 50% 42%, #1d241f 0%, #121714 100%);
@@ -148,7 +148,7 @@
     }
     /* Repli exact de leafthrough en mode simple page sur mobile */
     .bd-stage[data-layout="single"] .bd-magazine {
-      --page: min(100cqh / 1.377, 82cqw);
+      --page: min(100cqh / 1.2941, 82cqw);
       position: absolute;
       left: calc(50cqw - 0.84 * var(--page));
       top: calc(50cqh - 1.2 * var(--page));
@@ -322,7 +322,8 @@
             class="bd-magazine"
             keyboard="global"
             spread-query="(min-width: 768px)"
-            page-aspect="0.707"
+            page-aspect="1.2941"
+            bleed="false"
             label="Bande dessinée — William Guindon"
           ></leaf-through>
         </div>
@@ -422,8 +423,8 @@
         ];
         return titles.map(function (item, idx) {
           var canvas = document.createElement('canvas');
-          canvas.width = 900;
-          canvas.height = 1273;
+          canvas.width = 850;
+          canvas.height = 1100;
           var ctx = canvas.getContext('2d');
           var isCover = idx === 0 || idx === titles.length - 1;
           ctx.fillStyle = isCover ? '#123524' : '#fcfaf4';
@@ -515,7 +516,18 @@
 
       if (reader) {
         var demo = buildDemoPages();
-        reader.pages = demo;
+        reader.options = {
+          pages: demo,
+          pageAspect: 11 / 8.5,
+          bleed: false,
+          paper: {
+            roughness: 0.86,
+            metalness: 0.02,
+            inkGloss: 0.06,
+            grainStrength: 0.08,
+            showThrough: 0.03
+          }
+        };
         updateProgress(0, demo.length);
 
         reader.addEventListener('pagechange', function (e) {
