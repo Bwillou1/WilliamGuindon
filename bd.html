@@ -106,17 +106,31 @@
       max-width: 72ch;
     }
 
-    /* Scène papier chaleureuse inspirée de la démo officielle leafthrough */
-    .bd-stage-card {
-      position: relative;
-      border-radius: 16px;
-      border: 1px solid var(--border, #e2e8f0);
-      background: radial-gradient(circle at 50% 44%, #faf8f2 0%, #f3efe4 100%);
-      padding: 10px 12px 14px;
+    /* Scène ouverte : la BD 3D flotte et déborde librement sur le site */
+    .bd-main {
       overflow: visible;
     }
-    html.dark .bd-stage-card {
-      background: radial-gradient(circle at 50% 42%, #1d241f 0%, #121714 100%);
+    .bd-stage-card {
+      position: relative;
+      border: 0;
+      background: transparent;
+      padding: 8px 0 12px;
+      overflow: visible;
+    }
+    .bd-stage-card::before {
+      content: "";
+      position: absolute;
+      width: min(76vw, 880px);
+      aspect-ratio: 1.55;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(82, 83, 76, 0.08), rgba(82, 83, 76, 0) 70%);
+      pointer-events: none;
+    }
+    html.dark .bd-stage-card::before {
+      background: radial-gradient(ellipse, rgba(74, 222, 128, 0.08), rgba(74, 222, 128, 0) 70%);
     }
     .bd-stage {
       position: relative;
@@ -127,6 +141,7 @@
       min-height: 0;
       display: grid;
       place-items: center;
+      overflow: visible;
     }
     .bd-reader-mount {
       position: relative;
@@ -135,6 +150,7 @@
       min-width: 0;
       min-height: 0;
       container-type: size;
+      overflow: visible;
     }
     .bd-magazine {
       position: relative;
