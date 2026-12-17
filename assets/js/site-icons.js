@@ -1205,9 +1205,10 @@
     var style = document.createElement('style');
     style.id = 'wg-winter-snow-css';
     style.textContent =
-      '.wg-snow-layer{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden;opacity:0.35;}' +
+      '.wg-snow-layer{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden;opacity:0.72;}' +
       '.wg-snow-off .wg-snow-layer{display:none!important;}' +
-      '.wg-snowflake{position:fixed;top:-12px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0.95) 0%,rgba(226,232,240,0.6) 70%,transparent 100%);pointer-events:none;will-change:transform;animation:wg-snow-fall linear infinite;}' +
+      '.wg-snowflake{position:fixed;top:-14px;border-radius:50%;background:radial-gradient(circle,rgba(120,175,220,0.92) 0%,rgba(165,205,238,0.52) 65%,transparent 100%);box-shadow:0 0 4px rgba(95,150,205,0.35);pointer-events:none;will-change:transform;animation:wg-snow-fall linear infinite;}' +
+      '[data-theme="dark"] .wg-snowflake{background:radial-gradient(circle,rgba(255,255,255,0.96) 0%,rgba(203,213,225,0.55) 65%,transparent 100%);box-shadow:0 0 5px rgba(255,255,255,0.38);}' +
       '@keyframes wg-snow-fall{0%{transform:translate3d(0,-10px,0);}50%{transform:translate3d(18px,52vh,0);}100%{transform:translate3d(-12px,104vh,0);}}' +
       '.wg-snow-toggle-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line,#cbd5e1);background:transparent;color:var(--text-muted,#475569);cursor:pointer;padding:0;transition:color .15s,border-color .15s,opacity .15s;}' +
       '.wg-snow-toggle-btn:hover{color:var(--accent,#059669);border-color:var(--accent,#059669);}' +
@@ -1240,9 +1241,9 @@
       for (var i = 0; i < 18; i++) {
         var flake = document.createElement('span');
         flake.className = 'wg-snowflake';
-        var size = (3 + (i % 4) * 1.5).toFixed(1);
+        var size = (4.5 + (i % 4) * 1.6).toFixed(1);
         var left = ((i * 5.7 + (i % 3) * 2.1) % 98).toFixed(1);
-        var dur = (16 + (i % 6) * 3.5).toFixed(1);
+        var dur = (15 + (i % 6) * 3.2).toFixed(1);
         var delay = (-(i * 1.7)).toFixed(1);
         flake.style.cssText = 'left:' + left + '%;width:' + size + 'px;height:' + size + 'px;animation-duration:' + dur + 's;animation-delay:' + delay + 's;';
         layer.appendChild(flake);
@@ -1251,8 +1252,37 @@
     }
   }
 
+  function mountBrandSnowflake() {
+    var brand = document.querySelector('header.site .brand');
+    if (!brand || brand.querySelector('.wg-brand-snowflake')) return;
+    var mark = brand.querySelector('.brand-mark');
+    if (!mark || !mark.parentNode) return;
+    if (mark.parentNode === brand) {
+      var wrap = document.createElement('span');
+      wrap.style.cssText = 'position:relative;display:inline-flex;align-items:center;';
+      brand.insertBefore(wrap, mark);
+      brand.querySelectorAll('.brand-mark').forEach(function (m) { wrap.appendChild(m); });
+    }
+    var host = mark.parentNode;
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'wg-brand-snowflake');
+    svg.setAttribute('width', '12');
+    svg.setAttribute('height', '12');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'var(--accent, #059669)');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.style.cssText = 'position:absolute;top:-5px;right:-7px;pointer-events:none;opacity:0.95;';
+    svg.innerHTML = '<path d="M12 2v20"/><path d="m4.93 7 14.14 10"/><path d="m19.07 7-14.14 10"/>';
+    host.appendChild(svg);
+  }
+
   function mountSnowButton() {
-    var themeBtn = document.querySelector('header.site .theme-toggle-btn');
+    var themeBtn = document.querySelector('header.site .theme-toggle-btn, header.site .theme-btn');
     if (!themeBtn || !themeBtn.parentNode || document.getElementById('wg-snow-toggle')) return;
     var btn = document.createElement('button');
     btn.id = 'wg-snow-toggle';
@@ -1269,9 +1299,11 @@
 
   function init() {
     mountSnowLayer();
+    mountBrandSnowflake();
     mountSnowButton();
-    setTimeout(mountSnowButton, 400);
-    setTimeout(mountSnowButton, 1200);
+    setTimeout(function () { mountBrandSnowflake(); mountSnowButton(); }, 400);
+    setTimeout(function () { mountBrandSnowflake(); mountSnowButton(); }, 1200);
+    setTimeout(function () { mountBrandSnowflake(); mountSnowButton(); }, 2500);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
