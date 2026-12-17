@@ -135,8 +135,8 @@
     .bd-stage {
       position: relative;
       width: 100%;
-      height: clamp(460px, 74vh, 760px);
-      height: clamp(460px, 74dvh, 760px);
+      height: clamp(460px, 72vh, 740px);
+      height: clamp(460px, 72dvh, 740px);
       min-width: 0;
       min-height: 0;
       display: grid;
@@ -149,17 +149,21 @@
       height: 100%;
       min-width: 0;
       min-height: 0;
-      container-type: size;
       overflow: visible;
     }
+    .bd-stage[data-layout="single"] .bd-reader-mount {
+      container-type: size;
+    }
     .bd-magazine {
-      position: relative;
-      width: 100%;
-      height: 100%;
+      position: absolute;
+      inset: -56px -48px;
+      width: calc(100% + 96px);
+      height: calc(100% + 112px);
       min-width: 0;
       min-height: 0;
       display: block;
-      filter: drop-shadow(0 24px 22px rgba(57, 48, 31, 0.14));
+      z-index: 4;
+      filter: drop-shadow(0 28px 28px rgba(57, 48, 31, 0.16));
     }
     /* Repli mobile centré et grand format */
     .bd-stage[data-layout="single"] .bd-magazine {
@@ -173,6 +177,8 @@
 
     /* Barre de navigation & progression intégrée */
     .bd-toolbar {
+      position: relative;
+      z-index: 10;
       margin-top: 16px;
       display: flex;
       flex-direction: column;
@@ -553,7 +559,7 @@
         reader.options = {
           pages: demo,
           pageAspect: 11 / 8.5,
-          bleed: true,
+          bleed: false,
           loop: false,
           label: 'Le Dossier Vivant',
           paper: {
