@@ -196,33 +196,35 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      min-height: 40px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border, #cbd5e1);
-      background: var(--card, #ffffff);
-      color: var(--text, #0f172a);
-      font-size: 0.88rem;
-      font-weight: 600;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted, #64748b);
+      opacity: 0.65;
+      font-size: 1.15rem;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      transition: opacity 0.15s, background 0.15s, color 0.15s, border-color 0.15s;
     }
     .bd-arrow-btn:hover:not(:disabled) {
-      border-color: var(--accent, #16a34a);
-      background: rgba(22, 163, 74, 0.08);
+      opacity: 1;
+      color: var(--text, #0f172a);
+      border-color: var(--border, #cbd5e1);
+      background: var(--card, #ffffff);
     }
     .bd-arrow-btn:disabled {
-      opacity: 0.4;
+      opacity: 0.25;
       cursor: default;
     }
     .bd-page-indicator {
-      min-width: 90px;
+      min-width: 82px;
       text-align: center;
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 0.85rem;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
-      color: var(--text, #0f172a);
+      color: var(--text-muted, #475569);
     }
     .bd-actions-group {
       display: flex;
@@ -234,41 +236,33 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      min-height: 38px;
-      padding: 0 14px;
+      min-height: 36px;
+      padding: 0 12px;
       border-radius: 999px;
       border: 1px solid var(--border, #cbd5e1);
-      background: var(--card, #ffffff);
-      color: var(--text, #0f172a);
-      font-size: 0.84rem;
+      background: transparent;
+      color: var(--text-muted, #475569);
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
     .bd-tool-btn:hover {
+      color: var(--text, #0f172a);
       border-color: var(--accent, #16a34a);
-      background: rgba(22, 163, 74, 0.08);
+      background: var(--card, #ffffff);
     }
-    .bd-lock-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 38px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid #dc2626;
-      background: #fef2f2;
-      color: #991b1b;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
+    .bd-stage-card:fullscreen {
+      border-radius: 0;
+      border: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px;
     }
-    .bd-lock-btn:hover {
-      background: #fee2e2;
-    }
-    html.dark .bd-lock-btn {
-      background: rgba(153, 27, 27, 0.2);
-      color: #fca5a5;
+    .bd-stage-card:fullscreen .bd-stage {
+      height: calc(100vh - 96px);
+      height: calc(100dvh - 96px);
     }
 
     /* Mise en contexte */
@@ -314,7 +308,7 @@
       </p>
     </header>
 
-    <section class="bd-stage-card" aria-label="Lecteur 3D de bande dessinée">
+    <section class="bd-stage-card" id="bd-stage-card" aria-label="Lecteur 3D de bande dessinée">
       <div class="bd-stage" id="bd-stage" data-layout="spread">
         <div class="bd-reader-mount">
           <leaf-through
@@ -335,17 +329,13 @@
         </div>
         <div class="bd-controls-row">
           <div class="bd-nav-group">
-            <button type="button" class="bd-arrow-btn" id="bd-prev-btn" aria-label="Page précédente">← Précédente</button>
+            <button type="button" class="bd-arrow-btn" id="bd-prev-btn" aria-label="Page précédente" title="Page précédente">←</button>
             <span class="bd-page-indicator" id="bd-page-indicator">Page 1 / 6</span>
-            <button type="button" class="bd-arrow-btn" id="bd-next-btn" aria-label="Page suivante">Suivante →</button>
+            <button type="button" class="bd-arrow-btn" id="bd-next-btn" aria-label="Page suivante" title="Page suivante">→</button>
           </div>
 
           <div class="bd-actions-group">
-            <label class="bd-tool-btn" title="Charger un fichier PDF ou CBZ pour tester les planches">
-              Tester un PDF / CBZ
-              <input type="file" id="bd-file-input" accept=".pdf,.cbz,application/pdf,application/vnd.comicbook+zip" hidden>
-            </label>
-            <button type="button" class="bd-lock-btn" id="bd-lock-btn">Rebloquer (mode À venir)</button>
+            <button type="button" class="bd-tool-btn" id="bd-fullscreen-btn" aria-label="Mode plein écran">Plein écran</button>
           </div>
         </div>
       </div>
@@ -385,15 +375,14 @@
   <script type="module" src="/assets/vendor/leafthrough/element.js"></script>
   <script>
     (function () {
+      var stageCard = document.getElementById('bd-stage-card');
       var stage = document.getElementById('bd-stage');
       var reader = document.getElementById('wg-bd-reader');
       var prevBtn = document.getElementById('bd-prev-btn');
       var nextBtn = document.getElementById('bd-next-btn');
       var indicator = document.getElementById('bd-page-indicator');
       var progressFill = document.getElementById('bd-progress-fill');
-      var statusEl = document.getElementById('bd-status');
-      var fileInput = document.getElementById('bd-file-input');
-      var lockBtn = document.getElementById('bd-lock-btn');
+      var fsBtn = document.getElementById('bd-fullscreen-btn');
 
       function syncLayoutAttr() {
         if (!stage) return;
@@ -545,24 +534,21 @@
         nextBtn.addEventListener('click', function () { reader.next(); });
       }
 
-      if (fileInput && reader) {
-        fileInput.addEventListener('change', async function () {
-          var f = fileInput.files && fileInput.files[0];
-          if (!f) return;
-          try {
-            var loaded = /\.cbz$/i.test(f.name) ? await loadCbzFile(f) : await loadPdfFile(f);
-            reader.pages = loaded;
-            updateProgress(0, loaded.length);
-            statusEl.textContent = f.name + ' (' + loaded.length + ' pages) · Double page sur ordinateur, simple page sur mobile.';
-          } catch (err) {
-            statusEl.textContent = 'Erreur de lecture : ' + (err && err.message ? err.message : err);
+      if (fsBtn && stageCard) {
+        function syncFsLabel() {
+          var isFs = document.fullscreenElement === stageCard;
+          fsBtn.textContent = isFs ? 'Quitter plein écran' : 'Plein écran';
+        }
+        fsBtn.addEventListener('click', function () {
+          if (document.fullscreenElement === stageCard) {
+            if (document.exitFullscreen) document.exitFullscreen();
+          } else if (stageCard.requestFullscreen) {
+            stageCard.requestFullscreen();
           }
         });
-      }
-
-      if (lockBtn) {
-        lockBtn.addEventListener('click', function () {
-          window.location.href = '/bd.html?acces=lock';
+        document.addEventListener('fullscreenchange', function () {
+          syncFsLabel();
+          syncLayoutAttr();
         });
       }
     })();
