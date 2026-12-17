@@ -1143,3 +1143,50 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updateFooterYear, { once: true });
   else updateFooterYear();
 })();
+
+/* ============================================================================
+   WG_AVIF_TO_PNG_DOWNLOAD — Conversion à la volée AVIF -> PNG lors du téléchargement
+   ============================================================================ */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+  document.addEventListener('click', function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('a[download]') : null;
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    var cleanPath = href.split('?')[0].split('#')[0].toLowerCase();
+    if (!/\.avif$/.test(cleanPath)) return;
+
+    e.preventDefault();
+    var outName = (link.getAttribute('download') || cleanPath.split('/').pop() || 'image')
+      .replace(/\.avif$/i, '') + '.png';
+    var img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = function () {
+      try {
+        var canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth || img.width;
+        canvas.height = img.naturalHeight || img.height;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        canvas.toBlob(function (blob) {
+          if (!blob) { window.open(href, '_blank', 'noopener'); return; }
+          var url = URL.createObjectURL(blob);
+          var tmp = document.createElement('a');
+          tmp.href = url;
+          tmp.download = outName;
+          document.body.appendChild(tmp);
+          tmp.click();
+          tmp.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        }, 'image/png');
+      } catch (_) {
+        window.open(href, '_blank', 'noopener');
+      }
+    };
+    img.onerror = function () {
+      window.open(href, '_blank', 'noopener');
+    };
+    img.src = link.href;
+  });
+})();
