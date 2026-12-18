@@ -29,7 +29,7 @@ import {
 } from "./chunk-MJSK3A5O.js";
 
 // src/LeafThroughObject.ts
-import * as THREE from "three";
+import * as THREE from "/assets/vendor/three/build/three.module.js";
 var SHEET_GAP = 5e-4;
 var isClient = typeof window !== "undefined";
 var LeafThroughObject = class extends THREE.Group {
