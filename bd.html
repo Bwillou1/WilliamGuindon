@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <script>
     (function () {
-      // Interrupteur principal : true = redirection « À venir » pour le public
-      window.WG_BD_COMING_SOON = true;
+      // Interrupteur principal : false = BD publiée et accessible au public
+      window.WG_BD_COMING_SOON = false;
       var STORAGE_KEY = 'wg_bd_access';
       var UNLOCK_TOKEN = 'wg-bd-2026';
       var params = new URLSearchParams(window.location.search);
@@ -338,10 +338,10 @@
 
   <main class="bd-main">
     <header class="bd-header">
-      <p class="bd-kicker">Édition citoyenne · Dossier SEM-26-003 · Accès privé</p>
-      <h1 class="bd-title">Bande dessinée — La Grande Tourbière de Blainville</h1>
+      <p class="bd-kicker">Édition citoyenne · Dossier SEM-26-003 · Édition complète</p>
+      <h1 class="bd-title">LE DOSSIER VIVANT — La Grande Tourbière de Blainville</h1>
       <p class="bd-lead" id="bd-status">
-        Récit illustré en préparation. Mode lecture adaptatif : double page sur ordinateur, simple page repliée sur mobile.
+        Bande dessinée complète (99 pages, format 8,5 × 11 po). Mode lecture adaptatif : double page sur ordinateur, simple page repliée sur mobile.
       </p>
     </header>
 
@@ -368,7 +368,7 @@
         <div class="bd-controls-row">
           <div class="bd-nav-group">
             <button type="button" class="bd-arrow-btn" id="bd-prev-btn" aria-label="Page précédente" title="Page précédente">←</button>
-            <span class="bd-page-indicator" id="bd-page-indicator">Page 1 / 6</span>
+            <span class="bd-page-indicator" id="bd-page-indicator">Page 1 / 99</span>
             <button type="button" class="bd-arrow-btn" id="bd-next-btn" aria-label="Page suivante" title="Page suivante">→</button>
           </div>
 
@@ -554,10 +554,18 @@
       syncLayoutAttr();
       window.addEventListener('resize', syncLayoutAttr);
 
+      function buildBdPages() {
+        var list = [];
+        for (var p = 1; p <= 99; p++) {
+          list.push('/assets/bd/le-dossier-vivant/page-' + String(p).padStart(2, '0') + '.avif');
+        }
+        return list;
+      }
+
       if (reader) {
-        var demo = buildDemoPages();
+        var bdPages = buildBdPages();
         reader.options = {
-          pages: demo,
+          pages: bdPages,
           pageAspect: 11 / 8.5,
           bleed: false,
           loop: false,
@@ -578,7 +586,7 @@
             maxTilt: 25
           }
         };
-        updateProgress(0, demo.length);
+        updateProgress(0, bdPages.length);
 
         reader.addEventListener('pagechange', function (e) {
           var p = e && e.detail && typeof e.detail.page === 'number' ? e.detail.page : reader.page;
