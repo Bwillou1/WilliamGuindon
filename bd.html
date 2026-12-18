@@ -234,19 +234,18 @@
         padding-bottom: 6px;
       }
       .bd-kicker {
-        font-size: 0.68rem;
+        font-size: 0.65rem;
         margin-bottom: 2px;
       }
       .bd-title {
-        font-size: 1.12rem;
-        margin-bottom: 3px;
+        font-size: 1.04rem;
+        margin-bottom: 0;
       }
       .bd-lead {
-        font-size: 0.78rem;
-        line-height: 1.32;
+        display: none;
       }
       .bd-stage {
-        height: clamp(390px, 56dvh, 520px);
+        height: clamp(480px, 72dvh, 720px);
       }
       .bd-magazine {
         inset: -6px 0;
@@ -255,8 +254,41 @@
         touch-action: pan-y;
       }
       .bd-toolbar {
-        margin-top: 10px;
+        margin-top: 8px;
         gap: 8px;
+      }
+      .bd-controls-row {
+        flex-wrap: nowrap;
+        position: relative;
+      }
+      .bd-mobile-menu-btn {
+        display: inline-flex;
+      }
+      .bd-actions-group {
+        display: none;
+        position: absolute;
+        right: 0;
+        bottom: calc(100% + 8px);
+        z-index: 40;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        min-width: 190px;
+        padding: 10px;
+        border-radius: 14px;
+        border: 1px solid var(--border, #cbd5e1);
+        background: var(--card, #ffffff);
+        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.22);
+      }
+      .bd-actions-group.is-open {
+        display: flex;
+      }
+      .bd-actions-group .bd-tool-btn {
+        justify-content: center;
+        width: 100%;
+      }
+      .bd-zoom-sub {
+        justify-content: space-between;
       }
       .bd-stage[data-layout="spread"][data-cover="front"] .bd-magazine,
       .bd-stage[data-layout="spread"][data-cover="back"] .bd-magazine {
@@ -379,6 +411,9 @@
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       color: var(--text-muted, #475569);
+    }
+    .bd-mobile-menu-btn {
+      display: none;
     }
     .bd-actions-group {
       display: flex;
@@ -527,7 +562,8 @@
             <button type="button" class="bd-arrow-btn" id="bd-next-btn" aria-label="Page suivante" title="Page suivante">→</button>
           </div>
 
-          <div class="bd-actions-group">
+          <button type="button" class="bd-tool-btn bd-mobile-menu-btn" id="bd-mobile-menu-btn" aria-expanded="false" aria-controls="bd-actions-group" aria-label="Options de lecture">⋯ Options</button>
+          <div class="bd-actions-group" id="bd-actions-group">
             <button type="button" class="bd-tool-btn" id="bd-zoom-toggle" aria-pressed="false" aria-label="Activer le mode zoom">Zoom</button>
             <span class="bd-zoom-sub" id="bd-zoom-controls" hidden>
               <button type="button" class="bd-tool-btn" id="bd-zoom-out" aria-label="Dézoomer">−</button>
@@ -596,6 +632,8 @@
       var progressFill = document.getElementById('bd-progress-fill');
       var fsBtn = document.getElementById('bd-fullscreen-btn');
       var modeToggleBtn = document.getElementById('bd-mode-toggle');
+      var mobileMenuBtn = document.getElementById('bd-mobile-menu-btn');
+      var actionsGroup = document.getElementById('bd-actions-group');
       var zoomToggleBtn = document.getElementById('bd-zoom-toggle');
       var zoomControls = document.getElementById('bd-zoom-controls');
       var zoomInBtn = document.getElementById('bd-zoom-in');
@@ -811,7 +849,22 @@
 
       function apply2DMode(active) {
         is2DMode = !!active;
-        if (modeToggleBtn) {
+        if (mobileMenuBtn && actionsGroup) {
+        mobileMenuBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = !actionsGroup.classList.contains('is-open');
+          actionsGroup.classList.toggle('is-open', open);
+          mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+          if (!actionsGroup.classList.contains('is-open')) return;
+          if (actionsGroup.contains(e.target) || mobileMenuBtn.contains(e.target)) return;
+          actionsGroup.classList.remove('is-open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      if (modeToggleBtn) {
           modeToggleBtn.classList.toggle('is-active', is2DMode);
           modeToggleBtn.setAttribute('aria-pressed', is2DMode ? 'true' : 'false');
           modeToggleBtn.textContent = is2DMode ? 'Mode 3D' : 'Mode 2D';
@@ -889,6 +942,21 @@
           currentPageZero = reader.page || initialPageZero || 0;
           updateProgress(currentPageZero, reader.pageCount);
           if (is2DMode) apply2DMode(true);
+        });
+      }
+
+      if (mobileMenuBtn && actionsGroup) {
+        mobileMenuBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = !actionsGroup.classList.contains('is-open');
+          actionsGroup.classList.toggle('is-open', open);
+          mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+          if (!actionsGroup.classList.contains('is-open')) return;
+          if (actionsGroup.contains(e.target) || mobileMenuBtn.contains(e.target)) return;
+          actionsGroup.classList.remove('is-open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
         });
       }
 
