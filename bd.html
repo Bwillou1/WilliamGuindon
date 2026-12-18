@@ -343,7 +343,7 @@
       <p class="bd-kicker">Édition citoyenne · Dossier SEM-26-003 · Édition complète</p>
       <h1 class="bd-title">LE DOSSIER VIVANT — La Grande Tourbière de Blainville</h1>
       <p class="bd-lead" id="bd-status">
-        Bande dessinée complète (99 pages, format 8,5 × 11 po). Mode lecture adaptatif : double page sur ordinateur, simple page repliée sur mobile.
+        Bande dessinée complète (99 pages, format 8,5 × 11 po). Glisser les coins pour feuilleter · Pincement, double-clic ou Ctrl + molette pour zoomer.
       </p>
     </header>
 
@@ -382,12 +382,20 @@
               <button type="button" class="bd-tool-btn" id="bd-zoom-in" aria-label="Zoomer">+</button>
             </span>
             <button type="button" class="bd-tool-btn" id="bd-fullscreen-btn" aria-label="Mode plein écran">Plein écran</button>
+            <a href="/assets/bd/LE-DOSSIER-VIVANT.epub" download="LE-DOSSIER-VIVANT.epub" class="bd-tool-btn" style="text-decoration:none;">Télécharger (EPUB)</a>
           </div>
         </div>
       </div>
     </section>
 
     <section class="bd-context" aria-label="Mise en contexte">
+      <article class="bd-context-card" style="grid-column: 1 / -1; border-left: 4px solid var(--accent-deep, #047857);">
+        <h2>Avertissement documentaire et bonne foi</h2>
+        <p>
+          Cette bande dessinée est une œuvre de vulgarisation illustrée générée à l'aide d'un outil automatisé à partir de consignes documentaires. Malgré le soin apporté, <strong>elle peut contenir des approximations, erreurs visuelles ou associations involontaires</strong>, toujours de <strong>bonne foi</strong>. Elle ne remplace pas les pièces déposées au dossier : pour toute référence exacte, juridique, scientifique ou journalistique, veuillez vous fier exclusivement aux <strong>sources officielles</strong> ci-dessous.
+        </p>
+      </article>
+
       <article class="bd-context-card">
         <h2>Mise en contexte</h2>
         <p>
@@ -396,18 +404,18 @@
       </article>
 
       <article class="bd-context-card">
-        <h2>Comment lire la BD</h2>
+        <h2>Comment lire et zoomer</h2>
         <ul>
-          <li><strong>Glisser ou cliquer</strong> sur le coin d'une page pour la tourner en 3D.</li>
-          <li>Utiliser les flèches <strong>← / →</strong> du clavier ou les boutons ci-dessus.</li>
+          <li><strong>Glisser ou cliquer</strong> sur le coin d'une page (ou flèches <strong>← / →</strong>) pour tourner les pages en 3D.</li>
+          <li><strong>Zoom direct sans bouton :</strong> double-cliquez (ou pincez avec 2 doigts sur mobile/pavé tactile, ou <strong>Ctrl + molette</strong>) directement sur la BD ; glissez pour vous déplacer, puis double-cliquez ou cliquez sur <strong>100%</strong> pour revenir.</li>
           <li>Sur <strong>mobile</strong>, l'album bascule automatiquement en mode simple page.</li>
         </ul>
       </article>
 
       <article class="bd-context-card">
-        <h2>Ressources liées</h2>
+        <h2>Sources officielles à consulter</h2>
         <p>
-          Pour consulter les pièces officielles citées dans le récit, rendez-vous sur le <a href="/registre-cce-sem26003.html">Registre CCE SEM-26-003</a>, l'<a href="/live.html">horloge en direct</a> ou le <a href="/deversements.html">registre des déversements</a>.
+          Pièces probatoires et données primaires vérifiées : <a href="/registre-cce-sem26003.html">Registre CCE SEM-26-003</a> · <a href="/dossier-journalistes.html">Dossier journalistes (pièces PDF)</a> · <a href="/wmail.html">Wmail (correspondances ECCC &amp; MPO)</a> · <a href="/contamination.html">Contamination &amp; Mesures</a> · <a href="/deversements.html">Registre des déversements</a> · <a href="/assets/bd/LE-DOSSIER-VIVANT.epub" download="LE-DOSSIER-VIVANT.epub">Télécharger la BD (EPUB)</a>.
         </p>
       </article>
     </section>
@@ -630,13 +638,15 @@
           step: 0.3,
           contain: 'outside',
           disablePan: true,
-          disableZoom: true,
+          disableZoom: false,
           cursor: 'default'
         });
         var zoomActive = false;
 
-        function setZoomMode(active) {
-          zoomActive = !!active;
+        function syncZoomUI(scale) {
+          var active = scale > 1.02;
+          if (active === zoomActive) return;
+          zoomActive = active;
           zoomToggleBtn.classList.toggle('is-active', zoomActive);
           zoomToggleBtn.setAttribute('aria-pressed', zoomActive ? 'true' : 'false');
           zoomToggleBtn.textContent = zoomActive ? 'Quitter le zoom' : 'Zoom';
@@ -645,25 +655,36 @@
           if (reader) reader.style.pointerEvents = zoomActive ? 'none' : 'auto';
           pz.setOptions({
             disablePan: !zoomActive,
-            disableZoom: !zoomActive,
+            disableZoom: false,
             cursor: zoomActive ? 'grab' : 'default'
           });
-          if (zoomActive) {
-            if (pz.getScale() < 1.35) pz.zoom(1.6, { animate: true });
-          } else {
-            pz.reset({ animate: true });
-          }
         }
 
+        mount.addEventListener('panzoomchange', function (e) {
+          var scale = e && e.detail && typeof e.detail.scale === 'number' ? e.detail.scale : pz.getScale();
+          syncZoomUI(scale);
+        });
+
         zoomToggleBtn.addEventListener('click', function () {
-          setZoomMode(!zoomActive);
+          if (pz.getScale() > 1.02) {
+            pz.reset({ animate: true });
+          } else {
+            pz.zoom(1.75, { animate: true });
+          }
         });
         if (zoomInBtn) zoomInBtn.addEventListener('click', function () { pz.zoomIn(); });
         if (zoomOutBtn) zoomOutBtn.addEventListener('click', function () { pz.zoomOut(); });
         if (zoomResetBtn) zoomResetBtn.addEventListener('click', function () { pz.reset({ animate: true }); });
         if (stage) {
+          stage.addEventListener('dblclick', function (e) {
+            if (pz.getScale() > 1.02) {
+              pz.reset({ animate: true });
+            } else {
+              pz.zoomToPoint(1.85, e, { animate: true });
+            }
+          });
           stage.addEventListener('wheel', function (e) {
-            if (!zoomActive) return;
+            if (!e.ctrlKey && !e.metaKey && pz.getScale() <= 1.02) return;
             e.preventDefault();
             pz.zoomWithWheel(e);
           }, { passive: false });
