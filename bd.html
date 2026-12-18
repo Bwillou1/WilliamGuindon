@@ -88,9 +88,9 @@
     }
 
     .bd-main {
-      max-width: 1440px;
-      margin: 12px auto 40px;
-      padding: 0 24px;
+      max-width: 1520px;
+      margin: 10px auto 40px;
+      padding: 0 20px;
       overflow: visible;
     }
     .bd-header {
@@ -148,8 +148,8 @@
     .bd-stage {
       position: relative;
       width: 100%;
-      height: clamp(480px, 74vh, 820px);
-      height: clamp(480px, 74dvh, 820px);
+      height: clamp(540px, 80vh, 880px);
+      height: clamp(540px, 80dvh, 880px);
       min-width: 0;
       min-height: 0;
       display: grid;
@@ -166,9 +166,9 @@
     }
     .bd-magazine {
       position: absolute;
-      inset: -24px 0;
+      inset: -16px 0;
       width: 100%;
-      height: calc(100% + 48px);
+      height: calc(100% + 32px);
       min-width: 0;
       min-height: 0;
       display: block;
@@ -176,8 +176,11 @@
       filter: drop-shadow(0 28px 28px rgba(57, 48, 31, 0.16));
       transition: transform 0.35s ease, opacity 0.18s ease;
     }
-    .bd-stage[data-layout="spread"][data-closed="true"] .bd-magazine {
+    .bd-stage[data-layout="spread"][data-cover="front"] .bd-magazine {
       transform: translateX(-24%);
+    }
+    .bd-stage[data-layout="spread"][data-cover="back"] .bd-magazine {
+      transform: translateX(24%);
     }
     .bd-hd-layer {
       position: absolute;
@@ -225,7 +228,8 @@
         width: 100%;
         height: calc(100% + 24px);
       }
-      .bd-stage[data-layout="spread"][data-closed="true"] .bd-magazine {
+      .bd-stage[data-layout="spread"][data-cover="front"] .bd-magazine,
+      .bd-stage[data-layout="spread"][data-cover="back"] .bd-magazine {
         transform: none;
       }
     }
@@ -420,7 +424,7 @@
     </header>
 
     <section class="bd-stage-card" id="bd-stage-card" aria-label="Lecteur 3D de bande dessinée">
-      <div class="bd-stage" id="bd-stage" data-layout="spread" data-closed="true">
+      <div class="bd-stage" id="bd-stage" data-layout="spread" data-cover="front">
         <div class="bd-reader-mount">
           <leaf-through
             id="wg-bd-reader"
@@ -428,7 +432,7 @@
             keyboard="global"
             spread-query="(min-width: 768px)"
             page-aspect="1.2941"
-            bleed="false"
+            bleed="true"
             loop="false"
             label="Le Dossier Vivant"
           ></leaf-through>
@@ -531,8 +535,12 @@
 
       function updateProgress(currentZeroBased, total) {
         var count = total || (reader && reader.pageCount) || 1;
-        var pageNum = Math.min(count, Math.max(1, (currentZeroBased || 0) + 1));
-        if (stage) stage.setAttribute('data-closed', (currentZeroBased || 0) === 0 ? 'true' : 'false');
+        var idx = Math.max(0, currentZeroBased || 0);
+        var pageNum = Math.min(count, idx + 1);
+        if (stage) {
+          var cover = idx === 0 ? 'front' : (count % 2 === 1 && idx >= count - 1 ? 'back' : 'none');
+          stage.setAttribute('data-cover', cover);
+        }
         indicator.textContent = 'Page ' + pageNum + ' / ' + count;
         var pct = count > 1 ? Math.round(((pageNum - 1) / (count - 1)) * 100) : 100;
         progressFill.style.width = Math.max(8, pct) + '%';
@@ -756,7 +764,7 @@
           pages: bdPages,
           page: initialPageZero,
           pageAspect: 11 / 8.5,
-          bleed: false,
+          bleed: true,
           maxPixelRatio: 3,
           loop: false,
           label: 'Le Dossier Vivant',
