@@ -356,6 +356,25 @@
       height: calc(100vh - 96px);
       height: calc(100dvh - 96px);
     }
+    .bd-stage-card.is-theater-fs {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg, #f8fafc);
+      padding: 12px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    html.dark .bd-stage-card.is-theater-fs {
+      background: var(--bg, #0b0f0c);
+    }
+    .bd-stage-card.is-theater-fs .bd-stage {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 0;
+    }
 
     /* Mise en contexte */
     .bd-context {
@@ -437,6 +456,7 @@
               <button type="button" class="bd-tool-btn" id="bd-zoom-reset" aria-label="Réinitialiser le zoom">100%</button>
               <button type="button" class="bd-tool-btn" id="bd-zoom-in" aria-label="Zoomer">+</button>
             </span>
+            <button type="button" class="bd-tool-btn" id="bd-mode-toggle" aria-pressed="false" aria-label="Basculer entre le mode 3D et le mode 2D sans animation">Mode 2D</button>
             <button type="button" class="bd-tool-btn" id="bd-fullscreen-btn" aria-label="Mode plein écran">Plein écran</button>
             <a href="/assets/bd/LE-DOSSIER-VIVANT.epub" download="LE-DOSSIER-VIVANT.epub" class="bd-tool-btn" style="text-decoration:none;">Télécharger (EPUB)</a>
           </div>
@@ -465,6 +485,7 @@
           <li><strong>Glisser ou cliquer</strong> sur le coin d'une page (ou flèches <strong>← / →</strong>) pour tourner les pages en 3D.</li>
           <li><strong>Zoom direct sans bouton :</strong> double-cliquez (ou pincez avec 2 doigts sur mobile/pavé tactile, ou <strong>Ctrl + molette</strong>) directement sur la BD ; glissez pour vous déplacer, puis double-cliquez ou cliquez sur <strong>100%</strong> pour revenir.</li>
           <li>Sur <strong>mobile</strong>, l'album bascule automatiquement en mode simple page.</li>
+          <li><strong>Liens directs URL :</strong> <code>?page=12</code> (aller à une page), <code>?mode=2d</code> (sans animation 3D), <code>?fullscreen=1</code> (plein écran), <code>?zoom=2</code> (zoom initial).</li>
         </ul>
       </article>
 
@@ -495,6 +516,7 @@
       var indicator = document.getElementById('bd-page-indicator');
       var progressFill = document.getElementById('bd-progress-fill');
       var fsBtn = document.getElementById('bd-fullscreen-btn');
+      var modeToggleBtn = document.getElementById('bd-mode-toggle');
       var zoomToggleBtn = document.getElementById('bd-zoom-toggle');
       var zoomControls = document.getElementById('bd-zoom-controls');
       var zoomInBtn = document.getElementById('bd-zoom-in');
@@ -629,10 +651,110 @@
         return list;
       }
 
+      var urlParams = new URLSearchParams(window.location.search);
+      var hashParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+      function getUrlParam(names) {
+        for (var i = 0; i < names.length; i++) {
+          var v = urlParams.get(names[i]);
+          if (v !== null && v !== '') return v;
+          var hv = hashParams.get(names[i]);
+          if (hv !== null && hv !== '') return hv;
+        }
+        return '';
+      }
+
+      var rawPage = parseInt(getUrlParam(['page', 'p']), 10);
+      var initialPageZero = !isNaN(rawPage) ? Math.min(98, Math.max(0, rawPage - 1)) : 0;
+      var rawMode = (getUrlParam(['mode']) || '').toLowerCase();
+      var raw3d = (getUrlParam(['3d', 'animation']) || '').toLowerCase();
+      var is2DMode = rawMode === '2d' || raw3d === '0' || raw3d === 'false';
+      var wantFullscreen = /^(1|true|oui|yes)$/i.test(getUrlParam(['fullscreen', 'plein-ecran', 'fs']));
+      var rawZoom = parseFloat(getUrlParam(['zoom']));
+      var initialZoom = !isNaN(rawZoom) ? Math.min(5, Math.max(1, rawZoom)) : 1;
+
       var bdPages = buildBdPages();
+      var currentPageZero = initialPageZero;
+      var hdLayer = document.getElementById('bd-hd-layer');
+      var hdInner = document.getElementById('bd-hd-inner');
+      var pz = null;
+      var zoomActive = false;
+      var lastHdKey = '';
+
+      function getVisiblePages(p) {
+        var idx = typeof p === 'number' ? p : currentPageZero;
+        var layout = stage ? stage.getAttribute('data-layout') : 'spread';
+        if (idx === 0 || layout === 'single') {
+          return bdPages[idx] ? [bdPages[idx]] : [];
+        }
+        var spreadIdx = Math.ceil(idx / 2);
+        var leftIdx = 2 * spreadIdx - 1;
+        var rightIdx = 2 * spreadIdx;
+        var res = [];
+        if (leftIdx >= 0 && bdPages[leftIdx]) res.push(bdPages[leftIdx]);
+        if (rightIdx < bdPages.length && bdPages[rightIdx]) res.push(bdPages[rightIdx]);
+        return res;
+      }
+
+      function renderHdPages(force) {
+        if (!hdInner) return;
+        var imgs = getVisiblePages(currentPageZero);
+        var key = imgs.join('|');
+        if (!force && key === lastHdKey) return;
+        lastHdKey = key;
+        hdInner.innerHTML = '';
+        hdInner.classList.toggle('is-single', imgs.length <= 1);
+        imgs.forEach(function (src, idx) {
+          var img = document.createElement('img');
+          img.src = src;
+          img.alt = 'Page BD haute définition ' + (idx + 1);
+          img.draggable = false;
+          hdInner.appendChild(img);
+        });
+      }
+
+      function apply2DMode(active) {
+        is2DMode = !!active;
+        if (modeToggleBtn) {
+          modeToggleBtn.classList.toggle('is-active', is2DMode);
+          modeToggleBtn.setAttribute('aria-pressed', is2DMode ? 'true' : 'false');
+          modeToggleBtn.textContent = is2DMode ? 'Mode 3D' : 'Mode 2D';
+        }
+        if (is2DMode) {
+          renderHdPages(true);
+          if (hdLayer) hdLayer.hidden = false;
+          if (reader) {
+            reader.style.display = 'none';
+          }
+        } else {
+          if (reader) {
+            reader.style.display = 'block';
+            try { reader.page = currentPageZero; } catch (_) {}
+          }
+          if (hdLayer && !zoomActive) hdLayer.hidden = true;
+        }
+      }
+
+      function stepPage(delta) {
+        var layout = stage ? stage.getAttribute('data-layout') : 'spread';
+        var step = layout === 'single' ? 1 : 2;
+        var next = currentPageZero;
+        if (delta > 0) {
+          if (layout === 'spread' && currentPageZero === 0) next = 1;
+          else next = Math.min(bdPages.length - 1, currentPageZero + step);
+        } else {
+          if (layout === 'spread' && currentPageZero <= 2) next = 0;
+          else next = Math.max(0, currentPageZero - step);
+        }
+        currentPageZero = next;
+        updateProgress(currentPageZero, bdPages.length);
+        renderHdPages(true);
+        if (pz && zoomActive) pz.reset({ animate: false });
+      }
+
       if (reader) {
         reader.options = {
           pages: bdPages,
+          page: initialPageZero,
           pageAspect: 11 / 8.5,
           bleed: false,
           maxPixelRatio: 3,
@@ -654,45 +776,85 @@
             maxTilt: 25
           }
         };
-        updateProgress(0, bdPages.length);
+        updateProgress(initialPageZero, bdPages.length);
 
         reader.addEventListener('pagechange', function (e) {
           var p = e && e.detail && typeof e.detail.page === 'number' ? e.detail.page : reader.page;
-          updateProgress(p, reader.pageCount);
+          currentPageZero = p || 0;
+          updateProgress(currentPageZero, reader.pageCount);
+          if (zoomActive || is2DMode) renderHdPages();
         });
         reader.addEventListener('ready', function () {
           syncLayoutAttr();
-          updateProgress(reader.page || 0, reader.pageCount);
+          if (initialPageZero > 0) {
+            try { reader.page = initialPageZero; } catch (_) {}
+          }
+          currentPageZero = reader.page || initialPageZero || 0;
+          updateProgress(currentPageZero, reader.pageCount);
+          if (is2DMode) apply2DMode(true);
         });
       }
 
-      if (prevBtn && nextBtn && reader) {
-        prevBtn.addEventListener('click', function () { reader.prev(); });
-        nextBtn.addEventListener('click', function () { reader.next(); });
+      if (modeToggleBtn) {
+        modeToggleBtn.addEventListener('click', function () {
+          apply2DMode(!is2DMode);
+        });
       }
 
+      if (prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', function () {
+          if (is2DMode || !reader) stepPage(-1);
+          else reader.prev();
+        });
+        nextBtn.addEventListener('click', function () {
+          if (is2DMode || !reader) stepPage(1);
+          else reader.next();
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (!is2DMode) return;
+        if (e.key === 'ArrowLeft') { e.preventDefault(); stepPage(-1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); stepPage(1); }
+      });
+
       if (fsBtn && stageCard) {
+        function isAnyFullscreen() {
+          return document.fullscreenElement === stageCard || stageCard.classList.contains('is-theater-fs');
+        }
         function syncFsLabel() {
-          var isFs = document.fullscreenElement === stageCard;
-          fsBtn.textContent = isFs ? 'Quitter plein écran' : 'Plein écran';
+          fsBtn.textContent = isAnyFullscreen() ? 'Quitter plein écran' : 'Plein écran';
         }
         fsBtn.addEventListener('click', function () {
           if (document.fullscreenElement === stageCard) {
             if (document.exitFullscreen) document.exitFullscreen();
+            stageCard.classList.remove('is-theater-fs');
+          } else if (stageCard.classList.contains('is-theater-fs')) {
+            stageCard.classList.remove('is-theater-fs');
           } else if (stageCard.requestFullscreen) {
-            stageCard.requestFullscreen();
+            stageCard.requestFullscreen().catch(function () {
+              stageCard.classList.add('is-theater-fs');
+              syncFsLabel();
+            });
+          } else {
+            stageCard.classList.add('is-theater-fs');
           }
-        });
-        document.addEventListener('fullscreenchange', function () {
           syncFsLabel();
           syncLayoutAttr();
         });
+        document.addEventListener('fullscreenchange', function () {
+          if (document.fullscreenElement !== stageCard) stageCard.classList.remove('is-theater-fs');
+          syncFsLabel();
+          syncLayoutAttr();
+        });
+        if (wantFullscreen) {
+          stageCard.classList.add('is-theater-fs');
+          syncFsLabel();
+        }
       }
 
-      var hdLayer = document.getElementById('bd-hd-layer');
-      var hdInner = document.getElementById('bd-hd-inner');
       if (window.Panzoom && hdLayer && hdInner && zoomToggleBtn && zoomControls) {
-        var pz = window.Panzoom(hdInner, {
+        pz = window.Panzoom(hdInner, {
           maxScale: 5,
           minScale: 1,
           step: 0.35,
@@ -701,52 +863,19 @@
           disableZoom: false,
           cursor: 'default'
         });
-        var zoomActive = false;
-        var lastHdKey = '';
-
-        function getVisiblePages() {
-          var p = reader && typeof reader.page === 'number' ? reader.page : 0;
-          var layout = stage ? stage.getAttribute('data-layout') : 'spread';
-          if (p === 0 || layout === 'single') {
-            return bdPages[p] ? [bdPages[p]] : [];
-          }
-          var spreadIdx = Math.ceil(p / 2);
-          var leftIdx = 2 * spreadIdx - 1;
-          var rightIdx = 2 * spreadIdx;
-          var res = [];
-          if (leftIdx >= 0 && bdPages[leftIdx]) res.push(bdPages[leftIdx]);
-          if (rightIdx < bdPages.length && bdPages[rightIdx]) res.push(bdPages[rightIdx]);
-          return res;
-        }
-
-        function renderHdPages() {
-          var imgs = getVisiblePages();
-          var key = imgs.join('|');
-          if (key === lastHdKey) return;
-          lastHdKey = key;
-          hdInner.innerHTML = '';
-          hdInner.classList.toggle('is-single', imgs.length <= 1);
-          imgs.forEach(function (src, idx) {
-            var img = document.createElement('img');
-            img.src = src;
-            img.alt = 'Page BD haute définition ' + (idx + 1);
-            img.draggable = false;
-            hdInner.appendChild(img);
-          });
-        }
 
         function syncZoomUI(scale) {
           var active = scale > 1.02;
-          if (active) renderHdPages();
+          if (active || is2DMode) renderHdPages();
           if (active === zoomActive) return;
           zoomActive = active;
-          hdLayer.hidden = !zoomActive;
+          if (hdLayer) hdLayer.hidden = !zoomActive && !is2DMode;
           zoomToggleBtn.classList.toggle('is-active', zoomActive);
           zoomToggleBtn.setAttribute('aria-pressed', zoomActive ? 'true' : 'false');
           zoomToggleBtn.textContent = zoomActive ? 'Quitter le zoom' : 'Zoom';
           zoomControls.hidden = !zoomActive;
           if (stageCard) stageCard.classList.toggle('is-zoomed', zoomActive);
-          if (reader) {
+          if (reader && !is2DMode) {
             reader.style.opacity = zoomActive ? '0' : '1';
             reader.style.pointerEvents = zoomActive ? 'none' : 'auto';
           }
@@ -761,12 +890,6 @@
           var scale = e && e.detail && typeof e.detail.scale === 'number' ? e.detail.scale : pz.getScale();
           syncZoomUI(scale);
         });
-
-        if (reader) {
-          reader.addEventListener('pagechange', function () {
-            if (zoomActive) renderHdPages();
-          });
-        }
 
         zoomToggleBtn.addEventListener('click', function () {
           if (pz.getScale() > 1.02) {
@@ -806,6 +929,15 @@
             }
           }, { passive: true });
         }
+
+        if (is2DMode) apply2DMode(true);
+        if (initialZoom > 1.02) {
+          renderHdPages(true);
+          syncZoomUI(initialZoom);
+          pz.zoom(initialZoom, { animate: false });
+        }
+      } else if (is2DMode) {
+        apply2DMode(true);
       }
     })();
   </script>
