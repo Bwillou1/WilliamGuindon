@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wg-pwa-v338';
+const CACHE_NAME = 'wg-pwa-v339';
 const MAX_CACHE_ENTRIES = 256;
 
 // Pré-cache ultra-léger (coque applicative trilingue et moteurs PDFium + PDF.js) pour une vitesse d'affichage éclair.
@@ -20,6 +20,7 @@ const ASSETS_TO_CACHE = [
   '/en/lecteur.html',
   '/es/lecteur.html',
   '/dependances-licences.html',
+  '/bd.html',
   '/style.css',
   '/assets/css/pdf-viewer.css',
   '/theme.js',
@@ -53,6 +54,7 @@ const ASSETS_TO_CACHE = [
   '/assets/vendor/embedpdf/direct-engine-DVLMOJWp.js',
   '/assets/vendor/embedpdf/browser-BKLM0ThC-BCLQGPD6.js',
   '/assets/vendor/embedpdf/pdfium.wasm',
+  '/assets/vendor/panzoom/panzoom.min.js',
   '/assets/vendor/pdfjs/pdf.min.js',
   '/assets/vendor/pdfjs/pdf.worker.min.js',
   '/assets/vendor/pdfjs/pdf_viewer.css',
@@ -119,6 +121,7 @@ function isCacheable(request, response) {
                                  url.pathname === '/en/lecteur.html' || url.pathname === '/en/lecteur' ||
                                  url.pathname === '/es/lecteur.html' || url.pathname === '/es/lecteur' ||
                                  url.pathname === '/dependances-licences.html' || url.pathname === '/dependances-licences' ||
+                                 url.pathname === '/bd.html' || url.pathname === '/bd' ||
                                  url.pathname === '/offline.html' || url.pathname === '/offline';
     if (!isOfflineAllowedHtml) {
       return false;
