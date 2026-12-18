@@ -88,9 +88,11 @@
     }
 
     .bd-main {
-      max-width: 1520px;
-      margin: 10px auto 40px;
+      width: 100%;
+      max-width: 1440px;
+      margin: 8px auto 32px;
       padding: 0 20px;
+      box-sizing: border-box;
       overflow: visible;
     }
     .bd-header {
@@ -148,8 +150,8 @@
     .bd-stage {
       position: relative;
       width: 100%;
-      height: clamp(540px, 80vh, 880px);
-      height: clamp(540px, 80dvh, 880px);
+      height: clamp(460px, 68vh, 780px);
+      height: clamp(460px, 68dvh, 780px);
       min-width: 0;
       min-height: 0;
       display: grid;
@@ -166,15 +168,15 @@
     }
     .bd-magazine {
       position: absolute;
-      inset: -16px 0;
+      inset: -14px 0;
       width: 100%;
-      height: calc(100% + 32px);
+      height: calc(100% + 28px);
       min-width: 0;
       min-height: 0;
       display: block;
       z-index: 4;
       filter: drop-shadow(0 28px 28px rgba(57, 48, 31, 0.16));
-      transition: transform 0.35s ease, opacity 0.18s ease;
+      transition: opacity 0.18s ease;
     }
     .bd-stage[data-layout="spread"][data-cover="front"] .bd-magazine {
       transform: translateX(-24%);
@@ -538,8 +540,12 @@
         var idx = Math.max(0, currentZeroBased || 0);
         var pageNum = Math.min(count, idx + 1);
         if (stage) {
+          var prevCover = stage.getAttribute('data-cover');
           var cover = idx === 0 ? 'front' : (count % 2 === 1 && idx >= count - 1 ? 'back' : 'none');
-          stage.setAttribute('data-cover', cover);
+          if (prevCover !== cover) {
+            stage.setAttribute('data-cover', cover);
+            try { window.dispatchEvent(new Event('resize')); } catch (_) {}
+          }
         }
         indicator.textContent = 'Page ' + pageNum + ' / ' + count;
         var pct = count > 1 ? Math.round(((pageNum - 1) / (count - 1)) * 100) : 100;
