@@ -75,42 +75,51 @@
     }
   </script>
   <style>
+    /* Masquer totalement le widget IA sur la page BD */
+    #ai-chat,
+    #wg-ai-dock,
+    #wg-ai-launcher,
+    .ai-chat-fab,
+    .wg-ai-fab,
+    [data-open-ai-chat] {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
     .bd-main {
-      max-width: 1560px;
-      margin: 8px auto 40px;
-      padding: 0 12px;
+      max-width: 1440px;
+      margin: 12px auto 40px;
+      padding: 0 24px;
       overflow: visible;
     }
     .bd-header {
-      margin-bottom: 4px;
-      padding-bottom: 8px;
+      display: block;
+      text-align: left;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border, #e2e8f0);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 4px 16px;
     }
     .bd-kicker {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--accent-deep, #047857);
-      margin: 0;
+      margin: 0 0 4px;
     }
     .bd-title {
-      margin: 0;
-      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      margin: 0 0 6px;
+      font-size: clamp(1.25rem, 2.3vw, 1.75rem);
       line-height: 1.2;
       color: var(--text, #0f172a);
     }
     .bd-lead {
       margin: 0;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--text-muted, #475569);
-      line-height: 1.4;
-      flex-basis: 100%;
+      line-height: 1.45;
+      max-width: 78ch;
     }
 
     /* Scène plein format : le lecteur 3D prend toute la place */
@@ -139,8 +148,8 @@
     .bd-stage {
       position: relative;
       width: 100%;
-      height: clamp(560px, 84vh, 940px);
-      height: clamp(560px, 84dvh, 940px);
+      height: clamp(480px, 74vh, 820px);
+      height: clamp(480px, 74dvh, 820px);
       min-width: 0;
       min-height: 0;
       display: grid;
@@ -157,9 +166,9 @@
     }
     .bd-magazine {
       position: absolute;
-      inset: -32px -28px;
-      width: calc(100% + 56px);
-      height: calc(100% + 64px);
+      inset: -24px 0;
+      width: 100%;
+      height: calc(100% + 48px);
       min-width: 0;
       min-height: 0;
       display: block;
@@ -209,12 +218,12 @@
     }
     @media (max-width: 767px) {
       .bd-stage {
-        height: clamp(480px, 78dvh, 780px);
+        height: clamp(460px, 72dvh, 720px);
       }
       .bd-magazine {
-        inset: -20px -12px;
-        width: calc(100% + 24px);
-        height: calc(100% + 40px);
+        inset: -12px 0;
+        width: 100%;
+        height: calc(100% + 24px);
       }
       .bd-stage[data-layout="spread"][data-closed="true"] .bd-magazine {
         transform: none;
@@ -224,8 +233,8 @@
     /* Barre de navigation & progression intégrée */
     .bd-toolbar {
       position: relative;
-      z-index: 10;
-      margin-top: 16px;
+      z-index: 20;
+      margin-top: 22px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -400,7 +409,7 @@
             keyboard="global"
             spread-query="(min-width: 768px)"
             page-aspect="1.2941"
-            bleed="true"
+            bleed="false"
             loop="false"
             label="Le Dossier Vivant"
           ></leaf-through>
@@ -625,7 +634,7 @@
         reader.options = {
           pages: bdPages,
           pageAspect: 11 / 8.5,
-          bleed: true,
+          bleed: false,
           maxPixelRatio: 3,
           loop: false,
           label: 'Le Dossier Vivant',
