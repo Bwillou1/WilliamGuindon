@@ -715,6 +715,8 @@
           var img = document.createElement('img');
           img.src = src;
           img.alt = 'Page BD haute définition ' + (idx + 1);
+          img.className = 'no-lightbox';
+          img.setAttribute('data-no-lightbox', '1');
           img.draggable = false;
           hdInner.appendChild(img);
         });
@@ -912,6 +914,14 @@
         if (zoomOutBtn) zoomOutBtn.addEventListener('click', function () { pz.zoomOut(); });
         if (zoomResetBtn) zoomResetBtn.addEventListener('click', function () { pz.reset({ animate: true }); });
         if (stage) {
+          stage.addEventListener('click', function (e) {
+            if (!is2DMode || zoomActive) return;
+            if (e.target && e.target.closest && e.target.closest('.bd-toolbar')) return;
+            var rect = stage.getBoundingClientRect();
+            var relX = e.clientX - rect.left;
+            if (relX < rect.width * 0.45) stepPage(-1);
+            else stepPage(1);
+          });
           stage.addEventListener('dblclick', function (e) {
             if (pz.getScale() > 1.02) {
               pz.reset({ animate: true });
