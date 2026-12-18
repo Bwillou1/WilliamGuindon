@@ -192,6 +192,9 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      touch-action: pan-y;
+    }
+    .bd-hd-layer.is-zoomed {
       touch-action: none;
     }
     .bd-hd-layer[hidden] {
@@ -222,13 +225,38 @@
       max-width: 96%;
     }
     @media (max-width: 767px) {
+      .bd-main {
+        margin: 4px auto 28px;
+        padding: 0 10px;
+      }
+      .bd-header {
+        margin-bottom: 6px;
+        padding-bottom: 6px;
+      }
+      .bd-kicker {
+        font-size: 0.68rem;
+        margin-bottom: 2px;
+      }
+      .bd-title {
+        font-size: 1.12rem;
+        margin-bottom: 3px;
+      }
+      .bd-lead {
+        font-size: 0.78rem;
+        line-height: 1.32;
+      }
       .bd-stage {
-        height: clamp(460px, 72dvh, 720px);
+        height: clamp(390px, 56dvh, 520px);
       }
       .bd-magazine {
-        inset: -12px 0;
+        inset: -6px 0;
         width: 100%;
-        height: calc(100% + 24px);
+        height: calc(100% + 12px);
+        touch-action: pan-y;
+      }
+      .bd-toolbar {
+        margin-top: 10px;
+        gap: 8px;
       }
       .bd-stage[data-layout="spread"][data-cover="front"] .bd-magazine,
       .bd-stage[data-layout="spread"][data-cover="back"] .bd-magazine {
@@ -877,6 +905,7 @@
           contain: 'outside',
           disablePan: true,
           disableZoom: false,
+          touchAction: 'pan-y',
           cursor: 'default'
         });
 
@@ -885,7 +914,10 @@
           if (active || is2DMode) renderHdPages();
           if (active === zoomActive) return;
           zoomActive = active;
-          if (hdLayer) hdLayer.hidden = !zoomActive && !is2DMode;
+          if (hdLayer) {
+            hdLayer.hidden = !zoomActive && !is2DMode;
+            hdLayer.classList.toggle('is-zoomed', zoomActive);
+          }
           zoomToggleBtn.classList.toggle('is-active', zoomActive);
           zoomToggleBtn.setAttribute('aria-pressed', zoomActive ? 'true' : 'false');
           zoomToggleBtn.textContent = zoomActive ? 'Quitter le zoom' : 'Zoom';
@@ -898,6 +930,7 @@
           pz.setOptions({
             disablePan: !zoomActive,
             disableZoom: false,
+            touchAction: zoomActive ? 'none' : 'pan-y',
             cursor: zoomActive ? 'grab' : 'default'
           });
         }
