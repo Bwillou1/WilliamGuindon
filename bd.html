@@ -139,8 +139,8 @@
     .bd-stage {
       position: relative;
       width: 100%;
-      height: clamp(540px, 82vh, 920px);
-      height: clamp(540px, 82dvh, 920px);
+      height: clamp(560px, 84vh, 940px);
+      height: clamp(560px, 84dvh, 940px);
       min-width: 0;
       min-height: 0;
       display: grid;
@@ -157,23 +157,67 @@
     }
     .bd-magazine {
       position: absolute;
-      inset: -36px -32px;
-      width: calc(100% + 64px);
-      height: calc(100% + 72px);
+      inset: -32px -28px;
+      width: calc(100% + 56px);
+      height: calc(100% + 64px);
       min-width: 0;
       min-height: 0;
       display: block;
       z-index: 4;
       filter: drop-shadow(0 28px 28px rgba(57, 48, 31, 0.16));
+      transition: transform 0.35s ease, opacity 0.18s ease;
+    }
+    .bd-stage[data-layout="spread"][data-closed="true"] .bd-magazine {
+      transform: translateX(-24%);
+    }
+    .bd-hd-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: none;
+    }
+    .bd-hd-layer[hidden] {
+      display: none;
+    }
+    .bd-hd-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      height: 100%;
+      transform-origin: center center;
+    }
+    .bd-hd-inner img {
+      max-height: 98%;
+      max-width: 49%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      image-rendering: high-quality;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.18);
+      user-select: none;
+      -webkit-user-drag: none;
+      background: #ffffff;
+    }
+    .bd-hd-inner.is-single img {
+      max-width: 96%;
     }
     @media (max-width: 767px) {
       .bd-stage {
-        height: clamp(480px, 76dvh, 760px);
+        height: clamp(480px, 78dvh, 780px);
       }
       .bd-magazine {
         inset: -20px -12px;
         width: calc(100% + 24px);
         height: calc(100% + 40px);
+      }
+      .bd-stage[data-layout="spread"][data-closed="true"] .bd-magazine {
+        transform: none;
       }
     }
 
@@ -343,12 +387,12 @@
       <p class="bd-kicker">Édition citoyenne · Dossier SEM-26-003 · Édition complète</p>
       <h1 class="bd-title">LE DOSSIER VIVANT — La Grande Tourbière de Blainville</h1>
       <p class="bd-lead" id="bd-status">
-        Bande dessinée complète (99 pages, format 8,5 × 11 po). Glisser les coins pour feuilleter · Pincement, double-clic ou Ctrl + molette pour zoomer.
+        Bande dessinée complète (99 pages, format 8,5 × 11 po). Glisser les coins pour feuilleter · Molette, pincement ou double-clic pour zoomer en HD jusqu'à 5×.
       </p>
     </header>
 
     <section class="bd-stage-card" id="bd-stage-card" aria-label="Lecteur 3D de bande dessinée">
-      <div class="bd-stage" id="bd-stage" data-layout="spread">
+      <div class="bd-stage" id="bd-stage" data-layout="spread" data-closed="true">
         <div class="bd-reader-mount">
           <leaf-through
             id="wg-bd-reader"
@@ -360,6 +404,9 @@
             loop="false"
             label="Le Dossier Vivant"
           ></leaf-through>
+          <div class="bd-hd-layer" id="bd-hd-layer" hidden aria-label="Calque de lecture haute définition">
+            <div class="bd-hd-inner" id="bd-hd-inner"></div>
+          </div>
         </div>
       </div>
 
@@ -454,6 +501,7 @@
       function updateProgress(currentZeroBased, total) {
         var count = total || (reader && reader.pageCount) || 1;
         var pageNum = Math.min(count, Math.max(1, (currentZeroBased || 0) + 1));
+        if (stage) stage.setAttribute('data-closed', (currentZeroBased || 0) === 0 ? 'true' : 'false');
         indicator.textContent = 'Page ' + pageNum + ' / ' + count;
         var pct = count > 1 ? Math.round(((pageNum - 1) / (count - 1)) * 100) : 100;
         progressFill.style.width = Math.max(8, pct) + '%';
@@ -572,12 +620,13 @@
         return list;
       }
 
+      var bdPages = buildBdPages();
       if (reader) {
-        var bdPages = buildBdPages();
         reader.options = {
           pages: bdPages,
           pageAspect: 11 / 8.5,
-          bleed: false,
+          bleed: true,
+          maxPixelRatio: 3,
           loop: false,
           label: 'Le Dossier Vivant',
           paper: {
@@ -631,28 +680,67 @@
         });
       }
 
-      if (window.Panzoom && mount && zoomToggleBtn && zoomControls) {
-        var pz = window.Panzoom(mount, {
-          maxScale: 2.5,
+      var hdLayer = document.getElementById('bd-hd-layer');
+      var hdInner = document.getElementById('bd-hd-inner');
+      if (window.Panzoom && hdLayer && hdInner && zoomToggleBtn && zoomControls) {
+        var pz = window.Panzoom(hdInner, {
+          maxScale: 5,
           minScale: 1,
-          step: 0.3,
+          step: 0.35,
           contain: 'outside',
           disablePan: true,
           disableZoom: false,
           cursor: 'default'
         });
         var zoomActive = false;
+        var lastHdKey = '';
+
+        function getVisiblePages() {
+          var p = reader && typeof reader.page === 'number' ? reader.page : 0;
+          var layout = stage ? stage.getAttribute('data-layout') : 'spread';
+          if (p === 0 || layout === 'single') {
+            return bdPages[p] ? [bdPages[p]] : [];
+          }
+          var spreadIdx = Math.ceil(p / 2);
+          var leftIdx = 2 * spreadIdx - 1;
+          var rightIdx = 2 * spreadIdx;
+          var res = [];
+          if (leftIdx >= 0 && bdPages[leftIdx]) res.push(bdPages[leftIdx]);
+          if (rightIdx < bdPages.length && bdPages[rightIdx]) res.push(bdPages[rightIdx]);
+          return res;
+        }
+
+        function renderHdPages() {
+          var imgs = getVisiblePages();
+          var key = imgs.join('|');
+          if (key === lastHdKey) return;
+          lastHdKey = key;
+          hdInner.innerHTML = '';
+          hdInner.classList.toggle('is-single', imgs.length <= 1);
+          imgs.forEach(function (src, idx) {
+            var img = document.createElement('img');
+            img.src = src;
+            img.alt = 'Page BD haute définition ' + (idx + 1);
+            img.draggable = false;
+            hdInner.appendChild(img);
+          });
+        }
 
         function syncZoomUI(scale) {
           var active = scale > 1.02;
+          if (active) renderHdPages();
           if (active === zoomActive) return;
           zoomActive = active;
+          hdLayer.hidden = !zoomActive;
           zoomToggleBtn.classList.toggle('is-active', zoomActive);
           zoomToggleBtn.setAttribute('aria-pressed', zoomActive ? 'true' : 'false');
           zoomToggleBtn.textContent = zoomActive ? 'Quitter le zoom' : 'Zoom';
           zoomControls.hidden = !zoomActive;
           if (stageCard) stageCard.classList.toggle('is-zoomed', zoomActive);
-          if (reader) reader.style.pointerEvents = zoomActive ? 'none' : 'auto';
+          if (reader) {
+            reader.style.opacity = zoomActive ? '0' : '1';
+            reader.style.pointerEvents = zoomActive ? 'none' : 'auto';
+          }
           pz.setOptions({
             disablePan: !zoomActive,
             disableZoom: false,
@@ -660,19 +748,27 @@
           });
         }
 
-        mount.addEventListener('panzoomchange', function (e) {
+        hdInner.addEventListener('panzoomchange', function (e) {
           var scale = e && e.detail && typeof e.detail.scale === 'number' ? e.detail.scale : pz.getScale();
           syncZoomUI(scale);
         });
+
+        if (reader) {
+          reader.addEventListener('pagechange', function () {
+            if (zoomActive) renderHdPages();
+          });
+        }
 
         zoomToggleBtn.addEventListener('click', function () {
           if (pz.getScale() > 1.02) {
             pz.reset({ animate: true });
           } else {
-            pz.zoom(1.75, { animate: true });
+            renderHdPages();
+            syncZoomUI(2);
+            pz.zoom(2, { animate: true });
           }
         });
-        if (zoomInBtn) zoomInBtn.addEventListener('click', function () { pz.zoomIn(); });
+        if (zoomInBtn) zoomInBtn.addEventListener('click', function () { renderHdPages(); pz.zoomIn(); });
         if (zoomOutBtn) zoomOutBtn.addEventListener('click', function () { pz.zoomOut(); });
         if (zoomResetBtn) zoomResetBtn.addEventListener('click', function () { pz.reset({ animate: true }); });
         if (stage) {
@@ -680,14 +776,26 @@
             if (pz.getScale() > 1.02) {
               pz.reset({ animate: true });
             } else {
-              pz.zoomToPoint(1.85, e, { animate: true });
+              renderHdPages();
+              syncZoomUI(2.2);
+              pz.zoomToPoint(2.2, e, { animate: true });
             }
           });
           stage.addEventListener('wheel', function (e) {
-            if (!e.ctrlKey && !e.metaKey && pz.getScale() <= 1.02) return;
+            if (!zoomActive && e.deltaY >= 0) return;
             e.preventDefault();
+            if (!zoomActive) {
+              renderHdPages();
+              syncZoomUI(1.25);
+            }
             pz.zoomWithWheel(e);
           }, { passive: false });
+          stage.addEventListener('touchstart', function (e) {
+            if (!zoomActive && e.touches && e.touches.length === 2) {
+              renderHdPages();
+              syncZoomUI(1.05);
+            }
+          }, { passive: true });
         }
       }
     })();

@@ -1698,7 +1698,7 @@
       'telechargement-archive.html'
     ];
     const isPolicyPage = POLICY_FILES.some(f => currentPath.endsWith(f));
-    const isDocViewer = currentPath.includes('viewer.html') || currentPath.includes('lecteur.html') || currentPath.includes('dossier-journalistes.html');
+    const isDocViewer = currentPath.includes('viewer.html') || currentPath.includes('lecteur.html') || currentPath.includes('dossier-journalistes.html') || /(?:^|\/)bd(?:\.html)?$/.test(currentPath);
 
     // Module IA documentaire global (désactivé sur les pages de politiques et les lecteurs de documents probatoires)
     if (!isPolicyPage && !isDocViewer && !document.querySelector('script[src*="chat-ai.js"]')) {
