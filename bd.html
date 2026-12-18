@@ -263,6 +263,50 @@
         transform: none;
       }
     }
+    /* Mobile à l'horizontale (paysage) : double page fluide et barre compacte */
+    @media (max-height: 540px) and (orientation: landscape) {
+      .bd-main {
+        margin: 2px auto 16px;
+        padding: 0 12px;
+      }
+      .bd-header {
+        margin-bottom: 4px;
+        padding-bottom: 4px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .bd-kicker {
+        font-size: 0.66rem;
+        margin: 0;
+      }
+      .bd-title {
+        font-size: 1rem;
+        margin: 0;
+      }
+      .bd-lead {
+        display: none;
+      }
+      .bd-stage {
+        height: clamp(230px, 68dvh, 420px);
+      }
+      .bd-magazine {
+        inset: -8px 0;
+        width: 100%;
+        height: calc(100% + 16px);
+        touch-action: pan-y;
+      }
+      .bd-toolbar {
+        margin-top: 6px;
+        gap: 6px;
+      }
+      .bd-tool-btn,
+      .bd-arrow-btn {
+        min-height: 32px;
+        height: 32px;
+      }
+    }
 
     /* Barre de navigation & progression intégrée */
     .bd-toolbar {
@@ -460,7 +504,7 @@
             id="wg-bd-reader"
             class="bd-magazine"
             keyboard="global"
-            spread-query="(min-width: 768px)"
+            spread-query="(min-width: 768px), (orientation: landscape) and (min-width: 560px)"
             page-aspect="1.2941"
             bleed="true"
             loop="false"
@@ -493,6 +537,7 @@
             <button type="button" class="bd-tool-btn" id="bd-mode-toggle" aria-pressed="false" aria-label="Basculer entre le mode 3D et le mode 2D sans animation">Mode 2D</button>
             <button type="button" class="bd-tool-btn" id="bd-fullscreen-btn" aria-label="Mode plein écran">Plein écran</button>
             <a href="/assets/bd/LE-DOSSIER-VIVANT.epub" download="LE-DOSSIER-VIVANT.epub" class="bd-tool-btn" style="text-decoration:none;">Télécharger (EPUB)</a>
+            <a href="/assets/bd/LE-DOSSIER-VIVANT.pdf" target="_blank" rel="noopener" class="bd-tool-btn" style="text-decoration:none;">Lire en PDF</a>
           </div>
         </div>
       </div>
@@ -559,7 +604,8 @@
 
       function syncLayoutAttr() {
         if (!stage) return;
-        var layout = (reader && reader.layout) || (window.matchMedia('(min-width: 768px)').matches ? 'spread' : 'single');
+        var isSpread = window.matchMedia('(min-width: 768px), (orientation: landscape) and (min-width: 560px)').matches;
+        var layout = (reader && reader.layout) || (isSpread ? 'spread' : 'single');
         stage.setAttribute('data-layout', layout);
       }
 
@@ -684,6 +730,13 @@
 
       syncLayoutAttr();
       window.addEventListener('resize', syncLayoutAttr);
+      window.addEventListener('orientationchange', function () {
+        setTimeout(function () {
+          syncLayoutAttr();
+          renderHdPages(true);
+          try { window.dispatchEvent(new Event('resize')); } catch (_) {}
+        }, 120);
+      });
 
       function buildBdPages() {
         var list = [];
