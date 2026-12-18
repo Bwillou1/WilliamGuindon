@@ -112,7 +112,7 @@ function changedOptions(previous, next) {
 }
 
 // src/paper/paperMaterial.ts
-import * as THREE from "three";
+import * as THREE from "/assets/vendor/three/build/three.module.js";
 var glslFloat = (n) => Number.isInteger(n) ? `${n}.0` : `${n}`;
 function createPaperMaterials(uniforms, shader, settings) {
   const { paper, pageAspect } = settings;
@@ -392,10 +392,10 @@ function solidTexture(color) {
 }
 
 // src/LeafThrough.ts
-import * as THREE13 from "three";
+import * as THREE13 from "/assets/vendor/three/build/three.module.js";
 
 // src/content.ts
-import * as THREE2 from "three";
+import * as THREE2 from "/assets/vendor/three/build/three.module.js";
 var KEPT_IMAGES = 8;
 var VISUALLY_HIDDEN = "position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap";
 var PageContent = class {
@@ -548,7 +548,7 @@ function describe(element, alt, style) {
 }
 
 // src/engine.ts
-import * as THREE3 from "three";
+import * as THREE3 from "/assets/vendor/three/build/three.module.js";
 var floor = new THREE3.Plane(new THREE3.Vector3(0, 0, 1), 0);
 var inverse = new THREE3.Matrix4();
 var localRay = new THREE3.Ray();
@@ -630,7 +630,7 @@ function fit(framing, width, height, bleed) {
 }
 
 // src/navigation.ts
-import * as THREE4 from "three";
+import * as THREE4 from "/assets/vendor/three/build/three.module.js";
 function pageToPosition(page, layout, count) {
   const p = THREE4.MathUtils.clamp(Math.round(page) || 0, 0, Math.max(count - 1, 0));
   return layout === "spread" ? Math.ceil(p / 2) : p;
@@ -701,10 +701,10 @@ function bindKeyboard(element, mode, actions, signal) {
 }
 
 // src/paper/paperTextures.ts
-import * as THREE7 from "three";
+import * as THREE7 from "/assets/vendor/three/build/three.module.js";
 
 // src/textures.ts
-import * as THREE5 from "three";
+import * as THREE5 from "/assets/vendor/three/build/three.module.js";
 var CONCURRENCY = 4;
 var NEAR = 1;
 var UPLOADS_PER_FRAME = 1;
@@ -1048,7 +1048,7 @@ function sharedResources(renderer) {
 }
 
 // src/paper/paperPattern.ts
-import * as THREE6 from "three";
+import * as THREE6 from "/assets/vendor/three/build/three.module.js";
 var SIZE = 384;
 var KERNEL = [
   [1, 0.108, -0.049, 0.022],
@@ -1215,7 +1215,7 @@ function colorKey(color) {
 }
 
 // src/plain/PlainEngine.ts
-import * as THREE8 from "three";
+import * as THREE8 from "/assets/vendor/three/build/three.module.js";
 var SWIPE_PX = 30;
 var PlainEngine = class {
   group = new THREE8.Group();
@@ -1325,10 +1325,10 @@ var PlainEngine = class {
 };
 
 // src/single/SingleEngine.ts
-import * as THREE10 from "three";
+import * as THREE10 from "/assets/vendor/three/build/three.module.js";
 
 // src/single/singleSheet.ts
-import * as THREE9 from "three";
+import * as THREE9 from "/assets/vendor/three/build/three.module.js";
 var NORMAL_EPSILON = 0.02;
 var vertexChunk = (
   /* glsl */
@@ -2152,10 +2152,10 @@ var SingleEngine = class {
 };
 
 // src/spread/SpreadEngine.ts
-import * as THREE12 from "three";
+import * as THREE12 from "/assets/vendor/three/build/three.module.js";
 
 // src/spread/spreadSheet.ts
-import * as THREE11 from "three";
+import * as THREE11 from "/assets/vendor/three/build/three.module.js";
 var NORMAL_EPSILON2 = 0.03;
 var WRINKLE_SCALE = 1.2;
 var WRINKLE_SEED = 46;
