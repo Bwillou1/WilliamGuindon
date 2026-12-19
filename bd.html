@@ -555,7 +555,7 @@
     </header>
 
     <section class="bd-stage-card" id="bd-stage-card" aria-label="Lecteur de bande dessinée">
-      <div style="position: relative; width: 100%; border-radius: 12px; overflow: hidden;">
+      <div id="bd-frame-wrap" style="position: relative; width: 100%; border-radius: 12px; overflow: hidden;">
         <iframe
           id="bd-heyzine-frame"
           src="https://heyzine.com/flip-book/37a0cc8831.html"
@@ -574,12 +574,46 @@
           title="Redirection externe vers heyzine.com désactivée pour protéger votre confidentialité"
           style="position: absolute; left: 0; bottom: 0; width: clamp(120px, 34vw, 175px); height: 46px; z-index: 2; background: transparent; cursor: default;">
         </div>
+        <button
+          type="button"
+          id="bd-fs-exit"
+          aria-label="Quitter le plein écran"
+          style="display: none; position: absolute; top: 12px; right: 12px; z-index: 10; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28); background: rgba(15, 23, 42, 0.85); color: #fff; font: 600 0.85rem/1 system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(6px);">
+          Quitter le plein écran ✕
+        </button>
       </div>
+
+      <style>
+        #bd-frame-wrap:fullscreen,
+        #bd-frame-wrap:-webkit-full-screen,
+        #bd-frame-wrap.is-fs {
+          position: fixed !important;
+          inset: 0 !important;
+          width: 100vw !important;
+          height: 100dvh !important;
+          max-width: none !important;
+          border-radius: 0 !important;
+          background: #0f172a;
+          z-index: 9999;
+        }
+        #bd-frame-wrap:fullscreen #bd-heyzine-frame,
+        #bd-frame-wrap:-webkit-full-screen #bd-heyzine-frame,
+        #bd-frame-wrap.is-fs #bd-heyzine-frame {
+          height: 100% !important;
+          border-radius: 0 !important;
+        }
+        #bd-frame-wrap:fullscreen #bd-fs-exit,
+        #bd-frame-wrap:-webkit-full-screen #bd-fs-exit,
+        #bd-frame-wrap.is-fs #bd-fs-exit {
+          display: inline-flex !important;
+          align-items: center;
+        }
+      </style>
 
       <div class="bd-toolbar" style="margin-top: 14px;">
         <div class="bd-controls-row" style="justify-content: flex-end;">
           <div class="bd-actions-group" style="display: flex;">
-            <a id="bd-fullscreen-link" href="https://heyzine.com/flip-book/37a0cc8831.html" target="_blank" rel="noopener" class="bd-tool-btn" style="text-decoration:none;">Ouvrir en plein écran</a>
+            <button type="button" id="bd-fullscreen-btn" class="bd-tool-btn">Ouvrir en plein écran</button>
             <a href="/assets/bd/LE-DOSSIER-VIVANT.pdf" target="_blank" rel="noopener" class="bd-tool-btn" style="text-decoration:none;">Voir en PDF</a>
             <a href="https://github.com/Bwillou1/WilliamGuindon/releases/download/document/LE-DOSSIER-VIVANT.pdf" download="LE-DOSSIER-VIVANT.pdf" target="_blank" rel="noopener" class="bd-tool-btn" style="text-decoration:none;">Télécharger PDF (HD)</a>
             <a href="https://github.com/Bwillou1/WilliamGuindon/releases/download/document/LE-DOSSIER-VIVANT.epub" download="LE-DOSSIER-VIVANT.epub" class="bd-tool-btn" style="text-decoration:none;" target="_blank" rel="noopener">Télécharger (EPUB)</a>
@@ -616,7 +650,7 @@
           <li><strong>Mobile :</strong> le lecteur s'adapte automatiquement à la largeur de l'écran et pivote confortablement en mode paysage.</li>
           <li><strong>Lecture hors-ligne :</strong> utilisez <strong>Voir en PDF</strong>, <strong>Télécharger PDF (HD)</strong> ou <strong>Télécharger (EPUB)</strong> ci-dessus.</li>
           <li><strong>Lien direct vers une page :</strong> ajoutez <code>?page=36</code> à l'URL (ex. <code>/bd?page=36</code>) pour ouvrir directement la page voulue.</li>
-          <li><strong>Confidentialité (mode intégré vs plein écran) :</strong> sur cette page, le coin inférieur gauche du lecteur est protégé contre les clics accidentels vers <code>heyzine.com</code>. En revanche, en mode <strong>plein écran</strong> (ou via <em>Ouvrir en plein écran</em>), le lecteur s'affiche sous le contrôle de <code>heyzine.com</code>, qui applique alors ses propres témoins (cookies). Pour une lecture sans aucun tiers, privilégiez <strong>Voir en PDF</strong>, <strong>PDF (HD)</strong> ou <strong>EPUB</strong>.</li>
+          <li><strong>Confidentialité (mode intégré vs plein écran) :</strong> sur cette page — y compris avec le bouton <strong>Ouvrir en plein écran</strong> ci-dessus — le lecteur reste encadré sur <code>williamguindon.me</code> et le coin inférieur gauche demeure protégé contre les clics accidentels vers <code>heyzine.com</code>. Seul le bouton plein écran interne à la barre Heyzine fait sortir de ce cadre. Pour une lecture sans aucun tiers, privilégiez <strong>Voir en PDF</strong>, <strong>PDF (HD)</strong> ou <strong>EPUB</strong>.</li>
         </ul>
       </article>
 
@@ -651,12 +685,43 @@
         if (!n) return;
         var target = BASE + '#page/' + n;
         var frame = document.getElementById('bd-heyzine-frame');
-        var fs = document.getElementById('bd-fullscreen-link');
         if (frame && frame.getAttribute('src') !== target) frame.setAttribute('src', target);
-        if (fs) fs.setAttribute('href', target);
       }
       applyPage();
       window.addEventListener('hashchange', applyPage);
+
+      var wrap = document.getElementById('bd-frame-wrap');
+      var fsBtn = document.getElementById('bd-fullscreen-btn');
+      var fsExit = document.getElementById('bd-fs-exit');
+
+      function enterContainerFullscreen() {
+        if (!wrap) return;
+        var req = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
+        if (req) {
+          Promise.resolve(req.call(wrap)).catch(function () {
+            wrap.classList.add('is-fs');
+          });
+        } else {
+          wrap.classList.add('is-fs');
+        }
+      }
+
+      function exitContainerFullscreen() {
+        if (!wrap) return;
+        wrap.classList.remove('is-fs');
+        var exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if ((document.fullscreenElement || document.webkitFullscreenElement) && exit) {
+          Promise.resolve(exit.call(document)).catch(function () {});
+        }
+      }
+
+      if (fsBtn) fsBtn.addEventListener('click', enterContainerFullscreen);
+      if (fsExit) fsExit.addEventListener('click', exitContainerFullscreen);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && wrap && wrap.classList.contains('is-fs')) {
+          exitContainerFullscreen();
+        }
+      });
     })();
   </script>
 </body>
