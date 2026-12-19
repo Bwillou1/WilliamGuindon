@@ -556,6 +556,7 @@
 
     <section class="bd-stage-card" id="bd-stage-card" aria-label="Lecteur de bande dessinée">
       <iframe
+        id="bd-heyzine-frame"
         src="https://heyzine.com/flip-book/37a0cc8831.html"
         title="Le Dossier Vivant : Bande dessinée documentaire de William Guindon"
         width="100%"
@@ -571,7 +572,7 @@
       <div class="bd-toolbar" style="margin-top: 14px;">
         <div class="bd-controls-row" style="justify-content: flex-end;">
           <div class="bd-actions-group" style="display: flex;">
-            <a href="https://heyzine.com/flip-book/37a0cc8831.html" target="_blank" rel="noopener" class="bd-tool-btn" style="text-decoration:none;">Ouvrir en plein écran</a>
+            <a id="bd-fullscreen-link" href="https://heyzine.com/flip-book/37a0cc8831.html" target="_blank" rel="noopener" class="bd-tool-btn" style="text-decoration:none;">Ouvrir en plein écran</a>
             <a href="/assets/bd/LE-DOSSIER-VIVANT.pdf" target="_blank" rel="noopener" class="bd-tool-btn" style="text-decoration:none;">Voir en PDF</a>
             <a href="https://github.com/Bwillou1/WilliamGuindon/releases/download/document/LE-DOSSIER-VIVANT.pdf" download="LE-DOSSIER-VIVANT.pdf" target="_blank" rel="noopener" class="bd-tool-btn" style="text-decoration:none;">Télécharger PDF (HD)</a>
             <a href="https://github.com/Bwillou1/WilliamGuindon/releases/download/document/LE-DOSSIER-VIVANT.epub" download="LE-DOSSIER-VIVANT.epub" class="bd-tool-btn" style="text-decoration:none;" target="_blank" rel="noopener">Télécharger (EPUB)</a>
@@ -607,6 +608,7 @@
           <li><strong>Zoom et plein écran :</strong> double-cliquez / pincez avec 2 doigts, utilisez les contrôles intégrés du lecteur ou le bouton <strong>Ouvrir en plein écran</strong> ci-dessus.</li>
           <li><strong>Mobile :</strong> le lecteur s'adapte automatiquement à la largeur de l'écran et pivote confortablement en mode paysage.</li>
           <li><strong>Lecture hors-ligne :</strong> utilisez <strong>Voir en PDF</strong>, <strong>Télécharger PDF (HD)</strong> ou <strong>Télécharger (EPUB)</strong> ci-dessus.</li>
+          <li><strong>Lien direct vers une page :</strong> ajoutez <code>?page=36</code> à l'URL (ex. <code>/bd?page=36</code>) pour ouvrir directement la page voulue.</li>
         </ul>
       </article>
 
@@ -623,5 +625,31 @@
     <p>© William Guindon (<a href="https://williamguindon.me/">williamguindon.me</a>) · Licence CC BY-NC-ND 4.0 · Lecteur temporaire Heyzine · <a href="/contact.html">Contact &amp; Presse</a></p>
   </footer>
 
+  <script>
+    (function () {
+      var BASE = 'https://heyzine.com/flip-book/37a0cc8831.html';
+      function getRequestedPage() {
+        var params = new URLSearchParams(window.location.search);
+        var raw = params.get('page') || params.get('p') || '';
+        if (!raw && window.location.hash) {
+          var m = window.location.hash.match(/page[=/](\d+)/i);
+          if (m) raw = m[1];
+        }
+        var n = parseInt(raw, 10);
+        return (!isNaN(n) && n >= 1 && n <= 99) ? n : null;
+      }
+      function applyPage() {
+        var n = getRequestedPage();
+        if (!n) return;
+        var target = BASE + '#page/' + n;
+        var frame = document.getElementById('bd-heyzine-frame');
+        var fs = document.getElementById('bd-fullscreen-link');
+        if (frame && frame.getAttribute('src') !== target) frame.setAttribute('src', target);
+        if (fs) fs.setAttribute('href', target);
+      }
+      applyPage();
+      window.addEventListener('hashchange', applyPage);
+    })();
+  </script>
 </body>
 </html>
