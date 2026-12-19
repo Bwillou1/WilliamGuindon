@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wg-pwa-v340';
+const CACHE_NAME = 'wg-pwa-v341';
 const MAX_CACHE_ENTRIES = 256;
 
 // Pré-cache ultra-léger (coque applicative trilingue et moteurs PDFium + PDF.js) pour une vitesse d'affichage éclair.
