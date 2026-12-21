@@ -606,8 +606,9 @@
       </style>
 
       <div class="bd-toolbar" style="margin-top: 14px;">
-        <div class="bd-controls-row" style="justify-content: flex-end;">
-          <div class="bd-actions-group" style="display: flex;">
+        <div class="bd-controls-row" style="justify-content: flex-end; position: relative;">
+          <button type="button" id="bd-mobile-menu-btn" class="bd-tool-btn bd-mobile-menu-btn" aria-expanded="false" aria-controls="bd-actions-group">⋯ Options &amp; PDF</button>
+          <div class="bd-actions-group" id="bd-actions-group">
             <button type="button" id="bd-fullscreen-btn" class="bd-tool-btn">Ouvrir en plein écran</button>
             <a href="/assets/bd/LE-DOSSIER-VIVANT.pdf" target="_blank" rel="noopener" class="bd-tool-btn" style="text-decoration:none;">Voir en PDF</a>
             <a href="https://github.com/Bwillou1/WilliamGuindon/releases/download/document/LE-DOSSIER-VIVANT.pdf" download="LE-DOSSIER-VIVANT.pdf" target="_blank" rel="noopener" class="bd-tool-btn" style="text-decoration:none;">Télécharger PDF (HD)</a>
@@ -710,11 +711,34 @@
         }
       }
 
-      if (fsBtn) fsBtn.addEventListener('click', enterContainerFullscreen);
+      var menuBtn = document.getElementById('bd-mobile-menu-btn');
+      var menuGroup = document.getElementById('bd-actions-group');
+      function closeMobileMenu() {
+        if (menuGroup) menuGroup.classList.remove('is-open');
+        if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (menuBtn && menuGroup) {
+        menuBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = menuGroup.classList.toggle('is-open');
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+          if (menuGroup.classList.contains('is-open') && !menuGroup.contains(e.target) && e.target !== menuBtn) {
+            closeMobileMenu();
+          }
+        });
+      }
+
+      if (fsBtn) fsBtn.addEventListener('click', function () {
+        closeMobileMenu();
+        enterContainerFullscreen();
+      });
       if (fsExit) fsExit.addEventListener('click', exitContainerFullscreen);
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && wrap && wrap.classList.contains('is-fs')) {
-          exitContainerFullscreen();
+        if (e.key === 'Escape') {
+          closeMobileMenu();
+          if (wrap && wrap.classList.contains('is-fs')) exitContainerFullscreen();
         }
       });
     })();
