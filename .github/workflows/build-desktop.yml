@@ -1,0 +1,49 @@
+name: Build Desktop Apps (DMG / AppImage / EXE)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'desktop-v*'
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            cmd: npm run build:mac
+          - os: ubuntu-latest
+            cmd: npm run build:linux
+          - os: windows-latest
+            cmd: npm run build:win
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: desktop-app/package.json
+
+      - name: Installer les dépendances Electron
+        working-directory: desktop-app
+        run: npm install --no-audit --no-fund
+
+      - name: Générer les builds installables
+        working-directory: desktop-app
+        run: ${{ matrix.cmd }}
+
+      - name: Publier les artefacts de build
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os }}
+          path: |
+            desktop-app/dist/*.dmg
+            desktop-app/dist/*.zip
+            desktop-app/dist/*.exe
+            desktop-app/dist/*.AppImage

@@ -1,15 +1,19 @@
 'use strict';
 
-const { app, BrowserWindow, Menu, dialog, shell } = require('electron');
+const { app, BrowserWindow, Menu, Notification, clipboard, dialog, ipcMain, shell } = require('electron');
 const crypto = require('crypto');
 const fs = require('fs');
 const http = require('http');
+const os = require('os');
 const path = require('path');
 
 const REMOTE_ORIGIN = 'https://williamguindon.me';
 const LOCAL_SITE_ROOT = fs.existsSync(path.join(process.resourcesPath || '', 'site', 'dossier-journalistes.html'))
   ? path.join(process.resourcesPath, 'site')
   : path.resolve(__dirname, '..');
+
+const CPU_CORES = Math.max(1, os.cpus().length);
+const CONCURRENCY = Math.min(CPU_CORES, 6);
 
 const ALLOWED_HTML_ROUTES = new Set([
   '/dossier-journalistes.html',
@@ -110,8 +114,28 @@ function startLocalServer() {
   });
 }
 
-function sha256File(filePath) {
-  return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
+function sha256Stream(filePath) {
+  return new Promise((resolve, reject) => {
+    const hash = crypto.createHash('sha256');
+    const stream = fs.createReadStream(filePath);
+    stream.on('data', (chunk) => hash.update(chunk));
+    stream.on('end', () => resolve(hash.digest('hex')));
+    stream.on('error', reject);
+  });
+}
+
+async function runPool(items, concurrency, workerFn) {
+  const results = new Array(items.length);
+  let idx = 0;
+  async function next() {
+    while (idx < items.length) {
+      const current = idx++;
+      results[current] = await workerFn(items[current], current);
+    }
+  }
+  const workers = Array.from({ length: Math.min(concurrency, Math.max(1, items.length)) }, () => next());
+  await Promise.all(workers);
+  return results;
 }
 
 async function fetchBuffer(url) {
@@ -141,8 +165,61 @@ function parseSha256Manifest(text) {
   return entries;
 }
 
+function getManifestEntries() {
+  const manifestPath = resolveStaticFile('/data/docs-sha256.txt');
+  if (!manifestPath) return [];
+  return parseSha256Manifest(fs.readFileSync(manifestPath, 'utf8'));
+}
+
+function getVaultStats() {
+  const entries = getManifestEntries();
+  let localDocs = 0;
+  for (const entry of entries) {
+    if (resolveStaticFile(`/assets/docs/${entry.name}`)) {
+      localDocs += 1;
+    }
+  }
+  return {
+    cpuCores: CPU_CORES,
+    concurrency: CONCURRENCY,
+    arch: process.arch,
+    platform: process.platform,
+    totalDocs: entries.length,
+    localDocs,
+    cacheDir: path.join(cacheRoot, 'assets', 'docs')
+  };
+}
+
+async function auditAllLocalDocs() {
+  const t0 = Date.now();
+  const entries = getManifestEntries();
+  let checked = 0;
+  let valid = 0;
+  const invalid = [];
+
+  await runPool(entries, CONCURRENCY, async (entry) => {
+    const filePath = resolveStaticFile(`/assets/docs/${entry.name}`);
+    if (!filePath) return;
+    checked += 1;
+    const actual = await sha256Stream(filePath);
+    if (actual === entry.hash) {
+      valid += 1;
+    } else {
+      invalid.push(entry.name);
+    }
+  });
+
+  return {
+    total: entries.length,
+    checked,
+    valid,
+    invalid,
+    ms: Date.now() - t0
+  };
+}
+
 async function syncNewDocuments({ interactive = false } = {}) {
-  if (isSyncing) return;
+  if (isSyncing) return { offline: false, newDocs: 0, updatedPages: 0 };
   isSyncing = true;
 
   const syncedFiles = [];
@@ -158,43 +235,52 @@ async function syncNewDocuments({ interactive = false } = {}) {
       'status.json'
     ];
 
-    for (const rel of coreFiles) {
+    await runPool(coreFiles, CONCURRENCY, async (rel) => {
       const buf = await fetchBuffer(`${REMOTE_ORIGIN}/${rel}`);
       const dest = path.join(cacheRoot, rel);
-      const prevHash = fs.existsSync(dest) ? sha256File(dest) : null;
+      const prevHash = fs.existsSync(dest) ? await sha256Stream(dest) : null;
       const nextHash = crypto.createHash('sha256').update(buf).digest('hex');
       if (prevHash !== nextHash) {
         ensureDir(dest);
         fs.writeFileSync(dest, buf);
         syncedFiles.push(rel);
       }
-    }
+    });
 
-    const manifestPath = resolveStaticFile('/data/docs-sha256.txt');
-    if (manifestPath) {
-      const manifest = parseSha256Manifest(fs.readFileSync(manifestPath, 'utf8'));
-      for (const entry of manifest) {
-        const rel = `assets/docs/${entry.name}`;
-        const existing = resolveStaticFile('/' + rel);
-        if (existing && sha256File(existing) === entry.hash) {
-          continue;
-        }
-        const remoteUrl = `${REMOTE_ORIGIN}/assets/docs/${encodeURIComponent(entry.name).replace(/%2F/g, '/')}`;
-        const buf = await fetchBuffer(remoteUrl);
-        const actualHash = crypto.createHash('sha256').update(buf).digest('hex');
-        if (actualHash !== entry.hash) {
-          console.warn(`Empreinte SHA-256 invalide ignorée pour ${entry.name}`);
-          continue;
-        }
-        const dest = path.join(cacheRoot, rel);
-        ensureDir(dest);
-        fs.writeFileSync(dest, buf);
-        syncedDocs.push(entry.name);
+    const entries = getManifestEntries();
+    const missing = [];
+    await runPool(entries, CONCURRENCY, async (entry) => {
+      const rel = `assets/docs/${entry.name}`;
+      const existing = resolveStaticFile('/' + rel);
+      if (existing && (await sha256Stream(existing)) === entry.hash) {
+        return;
       }
-    }
+      missing.push(entry);
+    });
+
+    await runPool(missing, CONCURRENCY, async (entry) => {
+      const rel = `assets/docs/${entry.name}`;
+      const remoteUrl = `${REMOTE_ORIGIN}/assets/docs/${encodeURIComponent(entry.name).replace(/%2F/g, '/')}`;
+      const buf = await fetchBuffer(remoteUrl);
+      const actualHash = crypto.createHash('sha256').update(buf).digest('hex');
+      if (actualHash !== entry.hash) {
+        console.warn(`Empreinte SHA-256 invalide ignorée pour ${entry.name}`);
+        return;
+      }
+      const dest = path.join(cacheRoot, rel);
+      ensureDir(dest);
+      fs.writeFileSync(dest, buf);
+      syncedDocs.push(entry.name);
+    });
 
     if ((syncedFiles.length > 0 || syncedDocs.length > 0) && mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.reloadIgnoringCache();
+      if (Notification.isSupported() && syncedDocs.length > 0) {
+        new Notification({
+          title: 'Dossier Journalistes — Nouveaux documents',
+          body: `${syncedDocs.length} nouveau(x) document(s) vérifié(s) (SHA-256) et enregistré(s) hors-ligne.`
+        }).show();
+      }
     }
 
     if (interactive && mainWindow && !mainWindow.isDestroyed()) {
@@ -209,6 +295,8 @@ async function syncNewDocuments({ interactive = false } = {}) {
         message: msg
       });
     }
+
+    return { offline: false, newDocs: syncedDocs.length, updatedPages: syncedFiles.length };
   } catch (err) {
     if (interactive && mainWindow && !mainWindow.isDestroyed()) {
       dialog.showMessageBox(mainWindow, {
@@ -218,9 +306,35 @@ async function syncNewDocuments({ interactive = false } = {}) {
         detail: err.message
       });
     }
+    return { offline: true, newDocs: 0, updatedPages: 0 };
   } finally {
     isSyncing = false;
   }
+}
+
+function registerIpcHandlers() {
+  ipcMain.handle('wg:get-stats', () => getVaultStats());
+  ipcMain.handle('wg:sync-now', () => syncNewDocuments({ interactive: false }));
+  ipcMain.handle('wg:audit-all', () => auditAllLocalDocs());
+  ipcMain.handle('wg:open-vault', async () => {
+    const cachedDocs = path.join(cacheRoot, 'assets', 'docs');
+    const bundledDocs = path.join(LOCAL_SITE_ROOT, 'assets', 'docs');
+    const target = fs.existsSync(cachedDocs) && fs.readdirSync(cachedDocs).length > 0 ? cachedDocs : bundledDocs;
+    await shell.openPath(target);
+    return { ok: true, path: target };
+  });
+  ipcMain.handle('wg:copy-citation', async (_evt, payload) => {
+    const rawFile = String((payload && payload.file) || '');
+    const cleanName = path.basename(rawFile.split('?')[0]);
+    const entries = getManifestEntries();
+    const match = entries.find((e) => path.basename(e.name) === cleanName);
+    const title = String((payload && payload.title) || cleanName || 'Pièce officielle SEM-26-003');
+    const url = `${REMOTE_ORIGIN}/assets/docs/${encodeURIComponent(match ? match.name : cleanName)}`;
+    const hashLine = match ? `SHA-256 : ${match.hash}` : 'SHA-256 : non listé dans docs-sha256.txt';
+    const text = `${title}\nSource officielle : ${url}\n${hashLine}`;
+    clipboard.writeText(text);
+    return { ok: true };
+  });
 }
 
 function buildMenu() {
@@ -258,6 +372,27 @@ function buildMenu() {
           label: 'Synchroniser les nouveaux documents',
           accelerator: 'CmdOrCtrl+R',
           click: () => syncNewDocuments({ interactive: true })
+        },
+        {
+          label: 'Audit intégrité SHA-256 (multi-cœurs)',
+          click: async () => {
+            const res = await auditAllLocalDocs();
+            if (mainWindow && !mainWindow.isDestroyed()) {
+              dialog.showMessageBox(mainWindow, {
+                type: res.invalid.length === 0 ? 'info' : 'warning',
+                title: 'Audit SHA-256',
+                message: `${res.valid}/${res.checked} pièces locales conformes en ${res.ms} ms (${CPU_CORES} cœurs).`
+              });
+            }
+          }
+        },
+        {
+          label: 'Ouvrir le dossier des PDF',
+          click: () => {
+            const cachedDocs = path.join(cacheRoot, 'assets', 'docs');
+            const bundledDocs = path.join(LOCAL_SITE_ROOT, 'assets', 'docs');
+            shell.openPath(fs.existsSync(cachedDocs) && fs.readdirSync(cachedDocs).length > 0 ? cachedDocs : bundledDocs);
+          }
         }
       ]
     },
@@ -293,6 +428,7 @@ function createWindow() {
     minHeight: 600,
     title: 'Dossier Journalistes — William Guindon (Hors-ligne)',
     webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
       nodeIntegration: false,
       contextIsolation: true,
       sandbox: true
@@ -333,10 +469,11 @@ function createWindow() {
 app.whenReady().then(async () => {
   cacheRoot = path.join(app.getPath('userData'), 'site-cache');
   fs.mkdirSync(cacheRoot, { recursive: true });
+  registerIpcHandlers();
   await startLocalServer();
   buildMenu();
   createWindow();
-  setTimeout(() => { syncNewDocuments({ interactive: false }); }, 2500);
+  setTimeout(() => { syncNewDocuments({ interactive: false }); }, 2000);
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();

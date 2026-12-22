@@ -5,11 +5,78 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "sync:test": "node -e \"console.log('Lancez npm start pour démarrer l\\'application Electron.')\""
+    "build:mac": "electron-builder --mac dmg zip",
+    "build:win": "electron-builder --win nsis",
+    "build:linux": "electron-builder --linux AppImage",
+    "build:all": "electron-builder -mwl"
   },
   "author": "William Guindon",
   "license": "CC-BY-NC-ND-4.0",
   "devDependencies": {
-    "electron": "^35.0.0"
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "me.williamguindon.dossier-journalistes",
+    "productName": "Dossier Journalistes SEM-26-003",
+    "artifactName": "Dossier-Journalistes-SEM-26-003-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "extraResources": [
+      { "from": "../dossier-journalistes.html", "to": "site/dossier-journalistes.html" },
+      { "from": "../en/dossier-journalistes.html", "to": "site/en/dossier-journalistes.html" },
+      { "from": "../es/dossier-journalistes.html", "to": "site/es/dossier-journalistes.html" },
+      { "from": "../viewer.html", "to": "site/viewer.html" },
+      { "from": "../en/viewer.html", "to": "site/en/viewer.html" },
+      { "from": "../es/viewer.html", "to": "site/es/viewer.html" },
+      { "from": "../lecteur.html", "to": "site/lecteur.html" },
+      { "from": "../en/lecteur.html", "to": "site/en/lecteur.html" },
+      { "from": "../es/lecteur.html", "to": "site/es/lecteur.html" },
+      { "from": "../offline.html", "to": "site/offline.html" },
+      { "from": "../style.css", "to": "site/style.css" },
+      { "from": "../theme.js", "to": "site/theme.js" },
+      { "from": "../navbar.html", "to": "site/navbar.html" },
+      { "from": "../navbar.js", "to": "site/navbar.js" },
+      { "from": "../status.json", "to": "site/status.json" },
+      { "from": "../manifest.json", "to": "site/manifest.json" },
+      { "from": "../favicon.svg", "to": "site/favicon.svg" },
+      { "from": "../data/docs-sha256.txt", "to": "site/data/docs-sha256.txt" },
+      { "from": "../api/v1/documents.json", "to": "site/api/v1/documents.json" },
+      { "from": "../assets/docs", "to": "site/assets/docs" },
+      { "from": "../assets/css", "to": "site/assets/css" },
+      { "from": "../assets/js", "to": "site/assets/js" },
+      { "from": "../assets/icons", "to": "site/assets/icons" },
+      { "from": "../assets/vendor/pdfjs", "to": "site/assets/vendor/pdfjs" },
+      { "from": "../assets/vendor/embedpdf", "to": "site/assets/vendor/embedpdf" },
+      { "from": "../assets/vendor/panzoom", "to": "site/assets/vendor/panzoom" },
+      { "from": "../assets/vendor/dompurify", "to": "site/assets/vendor/dompurify" }
+    ],
+    "mac": {
+      "category": "public.app-category.reference",
+      "icon": "../icon-512.png",
+      "target": [
+        { "target": "dmg", "arch": ["arm64", "x64"] },
+        { "target": "zip", "arch": ["arm64", "x64"] }
+      ]
+    },
+    "win": {
+      "icon": "../favicon.ico",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ]
+    },
+    "linux": {
+      "category": "Utility",
+      "icon": "../icon-512.png",
+      "target": [
+        { "target": "AppImage", "arch": ["x64"] }
+      ]
+    }
   }
 }
