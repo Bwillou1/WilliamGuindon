@@ -452,15 +452,22 @@ function createWindow() {
     }
   });
 
+  function openExternalClean(parsed) {
+    const targetUrl = parsed.origin === baseUrl
+      ? `${REMOTE_ORIGIN}${parsed.pathname}${parsed.search}${parsed.hash}`
+      : parsed.href;
+    if (targetUrl.startsWith('https://') || targetUrl.startsWith('http://')) {
+      shell.openExternal(targetUrl);
+    }
+  }
+
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
     try {
       const parsed = new URL(url);
       if (parsed.origin === baseUrl && isAllowedInAppRoute(parsed.pathname)) {
         return { action: 'allow' };
       }
-      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-        shell.openExternal(url);
-      }
+      openExternalClean(parsed);
     } catch (_) {}
     return { action: 'deny' };
   });
@@ -472,9 +479,7 @@ function createWindow() {
         return;
       }
       event.preventDefault();
-      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-        shell.openExternal(url);
-      }
+      openExternalClean(parsed);
     } catch (_) {
       event.preventDefault();
     }
