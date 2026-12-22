@@ -55,8 +55,41 @@ jobs:
             desktop-app/dist/*.exe
             desktop-app/dist/*.AppImage
 
+  build_android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Copier les ressources Dossier Journalistes
+        run: |
+          mkdir -p android-app/app/src/main/assets/site/en android-app/app/src/main/assets/site/es android-app/app/src/main/assets/site/data android-app/app/src/main/assets/site/api/v1 android-app/app/src/main/assets/site/assets/vendor
+          cp dossier-journalistes.html viewer.html lecteur.html offline.html style.css theme.js navbar.html navbar.js status.json manifest.json favicon.svg android-app/app/src/main/assets/site/
+          cp en/dossier-journalistes.html en/viewer.html en/lecteur.html android-app/app/src/main/assets/site/en/
+          cp es/dossier-journalistes.html es/viewer.html es/lecteur.html android-app/app/src/main/assets/site/es/
+          cp data/docs-sha256.txt android-app/app/src/main/assets/site/data/
+          cp api/v1/documents.json android-app/app/src/main/assets/site/api/v1/
+          cp -r assets/docs assets/css assets/js assets/icons android-app/app/src/main/assets/site/assets/
+          cp -r assets/vendor/pdfjs assets/vendor/embedpdf assets/vendor/panzoom assets/vendor/dompurify android-app/app/src/main/assets/site/assets/vendor/
+
+      - name: Compiler l'APK Android
+        working-directory: android-app
+        run: |
+          gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Dossier-Journalistes-SEM-26-003-android.apk
+
+      - name: Publier l'artefact Android
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-android
+          path: android-app/app/build/outputs/apk/debug/Dossier-Journalistes-SEM-26-003-android.apk
+
   release:
-    needs: build
+    needs: [build, build_android]
     if: startsWith(github.ref, 'refs/tags/desktop-v')
     runs-on: ubuntu-latest
     steps:
