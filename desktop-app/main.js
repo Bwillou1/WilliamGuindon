@@ -1,6 +1,6 @@
 'use strict';
 
-const { app, BrowserWindow, Menu, Notification, clipboard, dialog, ipcMain, shell } = require('electron');
+const { app, BrowserWindow, Menu, Notification, clipboard, dialog, ipcMain, net, shell } = require('electron');
 const crypto = require('crypto');
 const fs = require('fs');
 const http = require('http');
@@ -8,6 +8,7 @@ const os = require('os');
 const path = require('path');
 
 const REMOTE_ORIGIN = 'https://williamguindon.me';
+const FALLBACK_ORIGIN = 'https://raw.githubusercontent.com/Bwillou1/WilliamGuindon/main';
 const LOCAL_SITE_ROOT = fs.existsSync(path.join(process.resourcesPath || '', 'site', 'dossier-journalistes.html'))
   ? path.join(process.resourcesPath, 'site')
   : path.resolve(__dirname, '..');
@@ -139,15 +140,31 @@ async function runPool(items, concurrency, workerFn) {
 }
 
 async function fetchBuffer(url) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15000);
-  try {
-    const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status} pour ${url}`);
-    return Buffer.from(await res.arrayBuffer());
-  } finally {
-    clearTimeout(timer);
+  const tryUrls = [url];
+  if (url.startsWith(REMOTE_ORIGIN + '/')) {
+    tryUrls.push(FALLBACK_ORIGIN + url.slice(REMOTE_ORIGIN.length));
   }
+  let lastErr = null;
+  for (const targetUrl of tryUrls) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const res = await net.fetch(targetUrl, {
+        signal: controller.signal,
+        cache: 'no-store',
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) DossierJournalistes/1.0 Chrome/134.0.0.0 Safari/537.36'
+        }
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status} pour ${targetUrl}`);
+      return Buffer.from(await res.arrayBuffer());
+    } catch (err) {
+      lastErr = err;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  throw lastErr || new Error(`Échec de connexion pour ${url}`);
 }
 
 function ensureDir(filePath) {
