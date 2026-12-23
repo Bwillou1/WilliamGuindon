@@ -1137,24 +1137,48 @@ async function callTool(name, args = {}, env = {}) {
     }
     case "get_lockehead_status": {
       const limit = Math.min(50, Math.max(1, Number(args.history_limit) || 10));
-      const [liveRes, hist] = await Promise.all([
-        fetch(`${BASE_URL}/api/locke-head-live?_t=${Date.now()}`, { headers: { Accept: "application/json" } }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+      const fetchWorkerJson = (path) => {
+        if (env && env.LOCKEHEAD && typeof env.LOCKEHEAD.fetch === "function") {
+          return env.LOCKEHEAD.fetch(new Request(`https://veille-lockehead${path}`, { headers: { Accept: "application/json" } }))
+            .then(r => (r.ok ? r.json() : null))
+            .catch(() => null);
+        }
+        return fetch(`https://veille-lockehead.acces-presse.workers.dev${path}?_t=${Date.now()}`, { headers: { Accept: "application/json" } })
+          .then(r => (r.ok ? r.json() : null))
+          .catch(() => null);
+      };
+      const [liveRes, workerHist, staticHist] = await Promise.all([
+        fetchWorkerJson("/api/locke-head-live"),
+        fetchWorkerJson("/api/locke-head-history"),
         fetchJsonCached("/data/locke-head-history.json", env, 300).catch(() => ({ events: [] }))
       ]);
       const live = liveRes || (await fetchJsonCached("/data/locke-head-alert.json", env, 300).catch(() => null));
-      const events = Array.isArray(hist?.events) ? hist.events.slice(-limit).reverse() : [];
+      const staticEvents = Array.isArray(staticHist?.events) ? staticHist.events : [];
+      const workerEvents = Array.isArray(workerHist?.events) ? workerHist.events : (Array.isArray(workerHist) ? workerHist : []);
+      const byUtc = new Map();
+      for (const ev of staticEvents.concat(workerEvents)) {
+        const k = ev && (ev.generated_utc || ev.generated_local);
+        if (k) byUtc.set(k, ev);
+      }
+      const events = Array.from(byUtc.values())
+        .sort((a, b) => (Date.parse(a.generated_utc || "") || 0) - (Date.parse(b.generated_utc || "") || 0))
+        .slice(-limit)
+        .reverse();
       return {
         content: [{
           type: "text",
           text: JSON.stringify({
             page_url: `${BASE_URL}/veille-locke-head.html`,
+            ics_url: `${BASE_URL}/veille-locke-head.ics`,
             rss_url: `${BASE_URL}/veille-locke-head.xml`,
-            updated_at: live?.updated_at || live?.generated_utc || null,
+            story_url: `${BASE_URL}/story-locke-head.html`,
+            updated_at: live?.updated_at || live?.genere_le_utc || live?.generated_utc || null,
             statut: live?.statut || live?.highest_alert?.level || "INCONNU",
             reason: live?.highest_alert?.reason || live?.intervention_window_note || null,
             current_hour: live?.current_hour || null,
             highest_alert: live?.highest_alert || null,
             cehq_046502_m: live?.cehq_046502_m ?? live?.observations_reelles?.hydrometrie_cehq_046502?.niveau_m ?? null,
+            cehq_delta_3h_m: live?.cehq_delta_3h_m ?? live?.observations_reelles?.hydrometrie_cehq_046502?.variation_3h_m ?? null,
             models: live?.models || null,
             recent_history: events
           }, null, 2)
