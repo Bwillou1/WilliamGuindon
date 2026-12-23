@@ -216,7 +216,7 @@
     </section>
 
     <section data-hide-on-embed="true" style="margin-bottom: 24px;">
-      <h2 style="font-size: 1.25rem; margin: 0 0 12px;">4. Suscribirse por separado (Correo, RSS dedicado, Push separado)</h2>
+      <h2 style="font-size: 1.25rem; margin: 0 0 12px;">4. Suscribirse por separado (Correo, RSS, Calendario .ics, Push)</h2>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
         <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
           <h3 style="margin: 0 0 8px; font-size: 1rem;">Alertas por correo (bajo solicitud)</h3>
@@ -232,6 +232,17 @@
             Este canal RSS incluye <strong>únicamente</strong> los boletines de vigilancia Locke Head (separado de <code>/feed.xml</code>).
           </p>
           <a href="/veille-locke-head.xml" class="btn btn-outline-sm">Abrir / Copiar veille-locke-head.xml</a>
+        </div>
+
+        <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">
+          <h3 style="margin: 0 0 8px; font-size: 1rem;">Calendario .ics (Solo alertas ROJAS)</h3>
+          <p style="margin: 0 0 12px; font-size: 0.9rem; line-height: 1.55;">
+            Añade únicamente episodios <strong>ROJOS</strong> con la hora estimada y detalles (lluvia, CEHQ). Se añade, actualiza o cancela automáticamente si cambia el pronóstico. <em>Compilado de buena fe — precaución, sin responsabilidad si se desplaza.</em>
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <a href="webcal://williamguindon.me/veille-locke-head.ics" class="btn btn-outline-sm">Suscribirse al calendario (.ics)</a>
+            <a href="/veille-locke-head.ics" class="btn btn-outline-sm" download>Descargar (.ics)</a>
+          </div>
         </div>
 
         <div style="background: var(--panel-solid, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px;">

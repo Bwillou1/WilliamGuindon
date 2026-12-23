@@ -297,6 +297,8 @@ async function main() {
         ].join('\n');
         fs.writeFileSync(RSS_FILE, rssXml, 'utf8');
       }
+      const { generateLockeheadIcs } = require('./generate-lockehead-ics');
+      generateLockeheadIcs();
     } catch (histErr) {
       console.warn('Avertissement mise à jour locke-head-history.json:', histErr.message);
     }

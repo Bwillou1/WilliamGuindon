@@ -62,7 +62,7 @@ jobs:
         run: |
           git config --global user.name "Sentinel Bot"
           git config --global user.email "sentinel-bot@williamguindon.me"
-          git add data/locke-head-alert.json data/locke-head-history.json veille-locke-head.xml
+          git add data/locke-head-alert.json data/locke-head-history.json veille-locke-head.xml veille-locke-head.ics
           if ! git diff --quiet || ! git diff --staged --quiet; then
             git commit -m "chore(alert): mise à jour veille Locke Head [skip ci]"
             git push
@@ -74,7 +74,7 @@ jobs:
           sleep 20
           curl -sS -m 15 -X POST "https://api.indexnow.org/indexnow" \
             -H "Content-Type: application/json" \
-            -d '{"host":"williamguindon.me","key":"8781d75e5905f04a95157c0c264d928b","keyLocation":"https://williamguindon.me/8781d75e5905f04a95157c0c264d928b.txt","urlList":["https://williamguindon.me/veille-locke-head.html","https://williamguindon.me/veille-locke-head","https://williamguindon.me/veille-locke-head.xml","https://williamguindon.me/data/locke-head-alert.json","https://williamguindon.me/data/locke-head-history.json"]}' || true
+            -d '{"host":"williamguindon.me","key":"8781d75e5905f04a95157c0c264d928b","keyLocation":"https://williamguindon.me/8781d75e5905f04a95157c0c264d928b.txt","urlList":["https://williamguindon.me/veille-locke-head.html","https://williamguindon.me/veille-locke-head","https://williamguindon.me/veille-locke-head.xml","https://williamguindon.me/veille-locke-head.ics","https://williamguindon.me/data/locke-head-alert.json","https://williamguindon.me/data/locke-head-history.json"]}' || true
           curl -sS -m 15 -X POST "https://pubsubhubbub.appspot.com/publish" \
             -d "hub.mode=publish&hub.url=https%3A%2F%2Fwilliamguindon.me%2Fveille-locke-head.xml" || true
           for u in \
