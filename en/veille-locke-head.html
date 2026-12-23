@@ -57,6 +57,71 @@
         padding: 0 !important;
         max-width: 100% !important;
       }
+      table {
+        font-size: 10px !important;
+      }
+    }
+    @media (max-width: 640px) {
+      main.wrap {
+        margin: 16px auto 48px !important;
+        padding: 0 12px !important;
+      }
+      header[data-hide-on-embed="true"] .btn-outline-sm {
+        font-size: 0.78rem !important;
+        padding: 7px 10px !important;
+        flex: 1 1 auto;
+        text-align: center;
+      }
+      #lockehead-live-status > div {
+        padding: 14px !important;
+        border-radius: 12px !important;
+      }
+      #lockehead-live-status .btn,
+      #lockehead-live-status a.btn {
+        flex: 1 1 calc(50% - 6px);
+        justify-content: center;
+        text-align: center;
+        font-size: 0.8rem !important;
+        padding: 8px 10px !important;
+      }
+      .lh-history-table {
+        min-width: 0 !important;
+      }
+      .lh-history-table thead {
+        display: none;
+      }
+      .lh-history-table tbody,
+      .lh-history-table tr {
+        display: block;
+        width: 100%;
+      }
+      .lh-history-table tr {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border, #e2e8f0);
+      }
+      .lh-history-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        padding: 4px 0 !important;
+        font-size: 0.84rem !important;
+        border: 0 !important;
+        text-align: right;
+      }
+      .lh-history-table td:first-child {
+        font-weight: 800;
+        font-size: 0.86rem !important;
+        padding-bottom: 6px !important;
+        border-bottom: 1px dashed var(--border, #e2e8f0) !important;
+        margin-bottom: 4px;
+        text-align: left;
+      }
+      .lh-history-table td:nth-child(5) {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: left;
+      }
     }
   </style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -186,7 +251,7 @@
       <div id="lockehead-reliability-box"></div>
       <div id="lockehead-heatmap-box" style="margin-bottom: 16px;"></div>
       <div style="overflow-x: auto; border: 1px solid var(--border, #e2e8f0); border-radius: 12px; background: var(--panel-solid, #fff);">
-        <table style="width: 100%; border-collapse: collapse; min-width: 760px;">
+        <table class="lh-history-table" style="width: 100%; border-collapse: collapse; min-width: 760px;">
           <thead>
             <tr style="background: rgba(15,23,42,0.04); border-bottom: 1px solid var(--border, #e2e8f0); text-align: left; font-size: 0.82rem;">
               <th style="padding: 10px;">Generated (EST / UTC)</th>
