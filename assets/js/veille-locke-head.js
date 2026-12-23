@@ -37,7 +37,8 @@
         MAINTIEN_ROUGE: "Maintien au rouge",
         BAISSE_ROUGE_VERS_JAUNE: "Baisse (rouge vers jaune)",
         RETOUR_VERT: "Retour au vert (calme)",
-        DESCALADE: "Baisse vers le vert"
+        DESCALADE: "Baisse vers le vert",
+        DIRECT_WORKER: "En direct (Worker)"
       },
       modelNames: {
         gem_seamless: "Météo Canada",
@@ -89,7 +90,8 @@
         MAINTIEN_ROUGE: "Red maintained",
         BAISSE_ROUGE_VERS_JAUNE: "Lowered (Red to Yellow)",
         RETOUR_VERT: "Back to Green (calm)",
-        DESCALADE: "Lowered to Green"
+        DESCALADE: "Lowered to Green",
+        DIRECT_WORKER: "Live (Worker)"
       },
       modelNames: {
         gem_seamless: "Canada Weather",
@@ -141,7 +143,8 @@
         MAINTIEN_ROUGE: "Rojo mantenido",
         BAISSE_ROUGE_VERS_JAUNE: "Bajada (rojo a amarillo)",
         RETOUR_VERT: "Vuelta a verde (calma)",
-        DESCALADE: "Bajada a verde"
+        DESCALADE: "Bajada a verde",
+        DIRECT_WORKER: "En vivo (Worker)"
       },
       modelNames: {
         gem_seamless: "Meteo Canadá",
@@ -999,6 +1002,34 @@
     `;
   }
 
+  function liveToHistoryEvent(live) {
+    if (!live || (!live.updated_at && !live.genere_le_utc)) return null;
+    const isoUtc = String(live.updated_at || live.genere_le_utc);
+    const statut = String(live.statut || (live.highest_alert && live.highest_alert.level) || (live.current_hour && live.current_hour.level) || "PAS_DE_SIGNAL_SELON_HEURISTIQUE");
+    const color = (statut.includes("RENFORCEE") || statut.includes("ROUGE") || statut.includes("SOL"))
+      ? "red"
+      : (statut.includes("SURVEILLANCE") || statut.includes("JAUNE")) ? "yellow" : "green";
+    const hi = live.highest_alert || live.current_hour || {};
+    let genLocal = "";
+    try {
+      genLocal = new Date(isoUtc).toLocaleString("sv-SE", { timeZone: "America/Toronto" });
+    } catch (_) {
+      genLocal = isoUtc.slice(0, 19).replace("T", " ");
+    }
+    return {
+      generated_utc: isoUtc,
+      generated_local: genLocal,
+      target_local: hi.time || "",
+      level: statut,
+      color: color,
+      transition: (live.notification && live.notification.email_envoye) ? "NOUVELLE_ALERTE" : "DIRECT_WORKER",
+      precip_1h_median_mm: hi.precip_1h != null ? hi.precip_1h : null,
+      temp_air_c: hi.temp_c != null ? hi.temp_c : null,
+      cehq_046502_m: live.cehq_046502_m != null ? live.cehq_046502_m : null,
+      models: live.models || {}
+    };
+  }
+
   async function renderHistory() {
     const tbody = document.getElementById("lockehead-history-body");
     if (!tbody) return;
@@ -1015,9 +1046,11 @@
 
       const baseEvents = Array.isArray(data.events) ? data.events : [];
       const dynEvents = dynData && Array.isArray(dynData.events) ? dynData.events : [];
+      const liveEvent = liveToHistoryEvent(liveData);
+      const allRaw = baseEvents.concat(dynEvents).concat(liveEvent ? [liveEvent] : []);
       const seen = new Set();
       const merged = [];
-      baseEvents.concat(dynEvents).forEach(function (ev) {
+      allRaw.forEach(function (ev) {
         const key = String(ev.generated_utc || ev.generated_local || "");
         if (key && seen.has(key)) return;
         if (key) seen.add(key);
