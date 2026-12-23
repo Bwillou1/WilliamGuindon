@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Templates Story HTML→PNG (#02, #05, #12) — Veille Locke Head</title>
+<meta name="description" content="Générateur de Stories 1080×1920 px (#02 Flash Info, #05 Chiffre Géant, #12 Signalisation QC) branché en direct sur la veille hydro-météo Locke Head.">
+<link rel="canonical" href="https://williamguindon.me/story-locke-head.html">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="33fe2e14-a15b-46f7-9246-dc61b1ca20a9"></script>
+<style>
+/* =====================================================================
+   CSS COMMUN AUX 3 DESIGNS (1080 × 1920 px — Format Story 9:16)
+   Changez data-level="rouge" | "jaune" | "vert" sur .story-root
+   ===================================================================== */
+:root {
+  --f-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Nimbus Sans", "Liberation Sans", "DejaVu Sans", sans-serif;
+  --f-mono: "JetBrains Mono", "Liberation Mono", "DejaVu Sans Mono", monospace;
+}
+
+.story-root {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  position: relative;
+  /* Thème par défaut : ROUGE */
+  --alert-hex: #ef4444;
+  --alert-dark: #991b1b;
+  --alert-soft: rgba(239, 68, 68, 0.22);
+  --alert-glow: rgba(239, 68, 68, 0.34);
+}
+.story-root[data-level="jaune"] {
+  --alert-hex: #f59e0b;
+  --alert-dark: #92400e;
+  --alert-soft: rgba(245, 158, 11, 0.22);
+  --alert-glow: rgba(245, 158, 11, 0.34);
+}
+.story-root[data-level="vert"] {
+  --alert-hex: #10b981;
+  --alert-dark: #065f46;
+  --alert-soft: rgba(16, 185, 129, 0.22);
+  --alert-glow: rgba(16, 185, 129, 0.34);
+}
+.story-root * { box-sizing: border-box; }
+.s-canvas { width: 1080px; height: 1920px; overflow: hidden; }
+
+/* =====================================================================
+   UI D'APERÇU
+   ===================================================================== */
+body {
+  margin: 0;
+  background: #0b0f0c;
+  color: #f0f4f1;
+  font-family: var(--f-sans);
+  padding: 28px;
+}
+.toolbar {
+  max-width: 1320px;
+  margin: 0 auto 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #1e2d24;
+  padding-bottom: 16px;
+}
+.toolbar h1 { margin: 0; font-size: 20px; }
+.toolbar p { margin: 4px 0 0; font-size: 13px; color: #9bb0a2; }
+.grid {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+}
+.card {
+  background: #121814;
+  border: 1px solid #1e2d24;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #000;
+}
+.scaler {
+  width: 1080px;
+  height: 1920px;
+  transform-origin: top left;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.card-foot {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.card-foot span { font-weight: 800; font-size: 14px; }
+.btn {
+  background: #15803d;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn-alt { background: #1c2620; border: 1px solid #2d4234; color: #e2e8f0; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div>
+    <h1>Templates Story HTML (#02 · #05 · #12) — 1080×1920 px</h1>
+    <p id="live-sync-status">Synchronisation en direct avec <code>/api/locke-head-live</code>…</p>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <button type="button" class="btn btn-alt" onclick="loadLiveData()">↻ Actualiser en direct</button>
+    <button type="button" class="btn" onclick="setLevel('rouge')">● Rouge</button>
+    <button type="button" class="btn btn-alt" onclick="setLevel('jaune')">● Jaune</button>
+    <button type="button" class="btn btn-alt" onclick="setLevel('vert')">● Vert</button>
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- =================================================================
+       DESIGN #02 — FLASH INFO TÉLÉ
+       ================================================================= -->
+  <section class="card">
+    <div class="preview"><div class="scaler">
+      <div class="story-root" id="story-02" data-level="rouge">
+<div class="s-canvas" style="background:linear-gradient(175deg,#0f172a 0%,#111827 55%,#070b14 100%);color:#fff;padding:0;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--f-sans);position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,0.018) 0 2px,transparent 2px 8px);pointer-events:none;"></div>
+  <div style="position:absolute;top:-120px;right:-150px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,var(--alert-glow),transparent 70%);"></div>
+
+  <!-- Top broadcast bar -->
+  <div style="padding:118px 64px 0;position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:14px;">
+    <div style="display:inline-flex;align-items:center;gap:12px;background:var(--alert-hex);color:#fff;padding:14px 26px;border-radius:8px;font-size:25px;font-weight:900;letter-spacing:0.1em;text-transform:uppercase;">
+      <span style="width:14px;height:14px;border-radius:50%;background:#fff;"></span>
+      En direct
+    </div>
+    <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(56,189,248,0.18);border:2px solid #38bdf8;color:#e0f2fe;padding:12px 22px;border-radius:8px;font-size:20px;font-weight:900;letter-spacing:0.06em;text-transform:uppercase;">
+      Météo seulement
+    </div>
+    <div style="font-family:var(--f-mono);font-size:23px;font-weight:700;color:#e2e8f0;background:rgba(255,255,255,0.08);padding:13px 20px;border-radius:8px;" data-slot="time_code">13:15</div>
+  </div>
+
+  <!-- Main studio block -->
+  <div style="padding:0 64px;position:relative;z-index:2;display:flex;flex-direction:column;gap:30px;">
+    <div>
+      <div style="font-size:24px;font-weight:800;letter-spacing:0.12em;color:#fbbf24;text-transform:uppercase;margin-bottom:14px;">Bulletin hydro-météo estimatif · <span data-slot="ville">Blainville</span></div>
+      <div style="font-size:90px;font-weight:900;line-height:0.95;letter-spacing:-0.035em;text-transform:uppercase;" data-slot="flash_title">Veille<br>Locke Head<br><span style="color:var(--alert-hex);">Rouge</span></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+      <div style="background:rgba(255,255,255,0.06);border-left:8px solid var(--alert-hex);padding:24px 20px;">
+        <div style="font-size:19px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Intensité</div>
+        <div style="font-size:44px;font-weight:900;margin-top:6px;" data-slot="rate">3,6</div>
+        <div style="font-size:20px;color:#cbd5e1;">mm/h</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.06);border-left:8px solid #38bdf8;padding:24px 20px;">
+        <div style="font-size:19px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Cumul 24&nbsp;h</div>
+        <div style="font-size:44px;font-weight:900;margin-top:6px;" data-slot="rain24">37,8</div>
+        <div style="font-size:20px;color:#cbd5e1;">mm estimés</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.06);border-left:8px solid #fbbf24;padding:24px 20px;">
+        <div style="font-size:19px;color:#94a3b8;font-weight:700;text-transform:uppercase;">CEHQ</div>
+        <div style="font-size:38px;font-weight:900;margin-top:10px;" data-slot="cehq">47,41</div>
+        <div style="font-size:20px;color:#cbd5e1;">mètres</div>
+      </div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.06);border:2px solid rgba(255,255,255,0.14);border-radius:14px;padding:26px 30px;font-size:27px;line-height:1.38;font-weight:600;color:#f1f5f9;">
+      <span style="color:var(--alert-hex);font-weight:900;">PROCHAINE FENÊTRE :</span>
+      <span data-slot="next_full"> jeudi 24&nbsp;déc. à 17&nbsp;h&nbsp;00 — pluie modérée prévue, 3&nbsp;modèles sur 4 en accord.</span>
+    </div>
+
+    <!-- Good-faith & uncertainty newsroom note -->
+    <div style="background:rgba(251,191,36,0.12);border:2px solid #f59e0b;border-radius:14px;padding:24px 28px;">
+      <div style="font-size:20px;font-weight:900;color:#fcd34d;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;">
+        À noter · Bonne foi &amp; météo seulement
+      </div>
+      <div style="font-size:23px;line-height:1.38;color:#fef3c7;font-weight:500;">
+        Prévisions <strong>estimées, rien n'est certain</strong>. Ne détecte ni ne prouve aucun rejet et n'accuse personne. Observations depuis la <strong>voie publique seulement</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- Lower-third authority hotline chyron -->
+  <div style="position:relative;z-index:2;padding-bottom:136px;">
+    <div style="background:#1e293b;border-top:4px solid #fcd34d;padding:18px 64px 12px;font-size:20px;font-weight:900;letter-spacing:0.1em;text-transform:uppercase;color:#fcd34d;display:flex;align-items:center;gap:10px;">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Numéros des autorités (si écoulement suspect observé)
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;">
+      <div style="background:#dc2626;padding:22px 24px 22px 64px;">
+        <div style="font-size:18px;font-weight:800;color:#fee2e2;text-transform:uppercase;"><span data-slot="label_eccc">Agents fédéraux · ECCC</span></div>
+        <div style="font-size:34px;font-weight:900;color:#fff;margin-top:4px;"><span data-slot="tel_eccc">1 866 283-2333</span></div>
+      </div>
+      <div style="background:#0284c7;padding:22px 64px 22px 24px;">
+        <div style="font-size:18px;font-weight:800;color:#e0f2fe;text-transform:uppercase;"><span data-slot="label_qc">Urgence-Env. Québec</span></div>
+        <div style="font-size:34px;font-weight:900;color:#fff;margin-top:4px;"><span data-slot="tel_qc">1 866 694-5454</span></div>
+      </div>
+    </div>
+    <div style="background:#020617;padding:20px 64px;display:flex;justify-content:space-between;align-items:center;gap:16px;">
+      <span style="font-size:23px;font-weight:800;color:#f8fafc;"><span data-slot="site_url">williamguindon.me/veille-locke-head.html</span></span>
+      <span style="font-size:19px;color:#94a3b8;font-weight:700;"><span data-slot="sources">Open-Meteo · CEHQ · ECCC</span></span>
+    </div>
+  </div>
+</div>
+      </div>
+    </div></div>
+    <div class="card-foot">
+      <span>#02 · Flash Info Télé</span>
+      <button type="button" class="btn" onclick="exportPNG('story-02','locke-head-02-flash-info.png')">Exporter PNG</button>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       DESIGN #05 — CHIFFRE GÉANT
+       ================================================================= -->
+  <section class="card">
+    <div class="preview"><div class="scaler">
+      <div class="story-root" id="story-05" data-level="rouge">
+<div class="s-canvas" style="background:linear-gradient(180deg,var(--alert-hex) 0%,var(--alert-dark) 46.5%,#09090b 46.8%,#09090b 100%);color:#fff;padding:116px 68px 136px;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--f-sans);">
+  <!-- Top half (colored alert zone) -->
+  <div style="display:flex;flex-direction:column;gap:28px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+      <span style="font-size:24px;font-weight:900;letter-spacing:0.08em;text-transform:uppercase;"><span data-slot="sector">Locke Head</span></span>
+      <span style="background:rgba(0,0,0,0.34);border:2px solid rgba(255,255,255,0.45);padding:10px 22px;border-radius:999px;font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;">Météo seulement</span>
+      <span style="font-size:22px;font-weight:700;opacity:0.92;" data-slot="shortdate">23 déc.</span>
+    </div>
+
+    <div style="padding-top:34px;">
+      <div style="font-size:28px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;opacity:0.94;margin-bottom:8px;" data-slot="level_tag">Alerte élevée</div>
+      <div style="font-size:248px;font-weight:900;line-height:0.86;letter-spacing:-0.055em;" data-slot="rain24">37,8</div>
+      <div style="font-size:48px;font-weight:800;margin-top:16px;letter-spacing:-0.02em;">mm <span style="opacity:0.88;">estimés</span> / 24&nbsp;h</div>
+      <div style="font-size:32px;font-weight:700;margin-top:22px;line-height:1.25;opacity:0.96;" data-slot="headline_big">Risque fort de ruissellement dès demain 17&nbsp;h&nbsp;00.</div>
+    </div>
+  </div>
+
+  <!-- Bottom half (dark structured zone) -->
+  <div style="display:flex;flex-direction:column;gap:28px;padding-top:26px;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;">
+      <div style="border-top:5px solid var(--alert-hex);padding-top:14px;">
+        <div style="font-size:19px;color:#a1a1aa;font-weight:700;">EN DIRECT</div>
+        <div style="font-size:36px;font-weight:900;margin-top:6px;" data-slot="rate_unit">3,6 mm/h</div>
+      </div>
+      <div style="border-top:5px solid #38bdf8;padding-top:14px;">
+        <div style="font-size:19px;color:#a1a1aa;font-weight:700;">3 JOURS</div>
+        <div style="font-size:36px;font-weight:900;margin-top:6px;" data-slot="rain72_unit">40,2 mm</div>
+      </div>
+      <div style="border-top:5px solid #22c55e;padding-top:14px;">
+        <div style="font-size:19px;color:#a1a1aa;font-weight:700;">MODÈLES</div>
+        <div style="font-size:36px;font-weight:900;margin-top:6px;" data-slot="models_ratio">3 / 4</div>
+      </div>
+    </div>
+
+    <!-- Authorities -->
+    <div style="background:#18181b;border:2px solid #27272a;border-radius:26px;padding:26px;">
+      <div style="display:flex;align-items:center;gap:10px;font-size:21px;font-weight:900;color:#fcd34d;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:16px;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Autorités · Écoulement suspect observé
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div style="background:#dc2626;border-radius:18px;padding:20px 18px;">
+          <div style="font-size:18px;font-weight:800;color:#fee2e2;text-transform:uppercase;"><span data-slot="label_eccc">ECCC · Fédéral</span></div>
+          <div style="font-size:33px;font-weight:900;color:#fff;margin-top:6px;"><span data-slot="tel_eccc">1 866 283-2333</span></div>
+        </div>
+        <div style="background:#0284c7;border-radius:18px;padding:20px 18px;">
+          <div style="font-size:18px;font-weight:800;color:#e0f2fe;text-transform:uppercase;"><span data-slot="label_qc">Urgence-Env. QC</span></div>
+          <div style="font-size:33px;font-weight:900;color:#fff;margin-top:6px;"><span data-slot="tel_qc">1 866 694-5454</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Good-faith & uncertainty -->
+    <div style="background:#111315;border-left:7px solid #fbbf24;border-radius:14px;padding:22px 26px;font-size:22px;line-height:1.4;color:#e4e4e7;font-weight:500;">
+      <strong style="color:#fcd34d;">Bonne foi · Météo seulement :</strong> ceci est une <strong>estimation</strong> basée sur des données publiques — <strong>rien n'est certain</strong>. Ne prouve ni n'accuse aucun rejet. Vérifier depuis la <strong>voie publique uniquement</strong>.
+    </div>
+
+    <div style="background:#18181b;border-radius:20px;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:25px;font-weight:800;"><span data-slot="site_url">williamguindon.me/veille-locke-head.html</span></span>
+      <span style="color:var(--alert-hex);font-size:30px;font-weight:900;">→</span>
+    </div>
+  </div>
+</div>
+      </div>
+    </div></div>
+    <div class="card-foot">
+      <span>#05 · Chiffre Géant</span>
+      <button type="button" class="btn" onclick="exportPNG('story-05','locke-head-05-chiffre-geant.png')">Exporter PNG</button>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       DESIGN #12 — SIGNALISATION ROUTIÈRE QC
+       ================================================================= -->
+  <section class="card">
+    <div class="preview"><div class="scaler">
+      <div class="story-root" id="story-12" data-level="rouge">
+<div class="s-canvas" style="background:#facc15;color:#18181b;padding:116px 62px 136px;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--f-sans);">
+  <div style="border:14px solid #18181b;border-radius:44px;padding:42px 40px 36px;flex:1;display:flex;flex-direction:column;justify-content:space-between;background:#fef08a;">
+    <!-- Top sign header -->
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+      <div style="display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:900;letter-spacing:0.06em;text-transform:uppercase;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#18181b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> <span data-slot="sector">Locke Head</span></div>
+      <span style="background:#18181b;color:#fde047;padding:8px 18px;border-radius:999px;font-size:19px;font-weight:900;letter-spacing:0.06em;text-transform:uppercase;">Météo seulement</span>
+      <span style="font-family:var(--f-mono);font-size:21px;font-weight:900;text-transform:uppercase;" data-slot="shortdate">23 DÉC.</span>
+    </div>
+
+    <!-- Center warning diamond -->
+    <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:24px;">
+      <div style="width:246px;height:246px;background:var(--alert-hex);border:12px solid #18181b;border-radius:26px;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;margin:34px 0;">
+        <div style="transform:rotate(-45deg);text-align:center;color:#fff;width:210px;">
+          <div style="font-size:62px;font-weight:900;line-height:0.95;" data-slot="rain24">37,8</div>
+          <div style="font-size:21px;font-weight:900;letter-spacing:0.04em;margin-top:6px;">mm estimés</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:66px;font-weight:900;line-height:0.98;letter-spacing:-0.03em;text-transform:uppercase;" data-slot="level_tag">Alerte élevée</div>
+        <div style="font-size:29px;font-weight:800;line-height:1.26;margin-top:10px;">Risque de ruissellement · <span data-slot="ville">Blainville</span><br><span style="font-size:24px;color:#3f3f46;" data-slot="subline">3/4 modèles · Prochain créneau : jeu.&nbsp;24 à 17&nbsp;h&nbsp;00</span></div>
+      </div>
+    </div>
+
+    <!-- Voie publique plate -->
+    <div style="background:#18181b;color:#facc15;border-radius:22px;padding:22px 28px;text-align:center;">
+      <div style="font-size:27px;font-weight:900;letter-spacing:0.06em;text-transform:uppercase;">Voie publique uniquement</div>
+      <div style="font-size:22px;color:#fef9c3;font-weight:600;margin-top:4px;">Ne jamais s'approcher des fossés ni des eaux.</div>
+    </div>
+
+    <!-- Authorities plate -->
+    <div style="background:#fff;border:6px solid #18181b;border-radius:22px;padding:20px 22px;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;font-weight:900;letter-spacing:0.06em;text-transform:uppercase;color:#18181b;margin-bottom:14px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18181b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Autorités à appeler si écoulement suspect
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div style="background:#dc2626;color:#fff;border-radius:14px;padding:14px 12px;text-align:center;">
+          <div style="font-size:17px;font-weight:800;text-transform:uppercase;"><span data-slot="label_eccc">ECCC (fédéral)</span></div>
+          <div style="font-size:29px;font-weight:900;margin-top:4px;"><span data-slot="tel_eccc">1 866 283-2333</span></div>
+        </div>
+        <div style="background:#0284c7;color:#fff;border-radius:14px;padding:14px 12px;text-align:center;">
+          <div style="font-size:17px;font-weight:800;text-transform:uppercase;"><span data-slot="label_qc">Urgence-Env. QC</span></div>
+          <div style="font-size:29px;font-weight:900;margin-top:4px;"><span data-slot="tel_qc">1 866 694-5454</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Good-faith & uncertainty strip -->
+    <div style="background:rgba(24,24,27,0.09);border:3px solid #18181b;border-radius:16px;padding:16px 20px;font-size:20px;line-height:1.36;font-weight:700;text-align:center;color:#18181b;">
+      <strong>Bonne foi · Estimation incertaine :</strong> prévisions météo publiques (Open-Meteo, CEHQ, ECCC), <strong>rien de certain</strong>. Ni accusation ni preuve de rejet.
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:23px;font-weight:900;">
+      <span><span data-slot="site_url">williamguindon.me/veille-locke-head.html</span></span>
+    </div>
+  </div>
+</div>
+      </div>
+    </div></div>
+    <div class="card-foot">
+      <span>#12 · Signalisation QC</span>
+      <button type="button" class="btn" onclick="exportPNG('story-12','locke-head-12-signalisation.png')">Exporter PNG</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+// =====================================================================
+// 1. VARIABLES CENTRALISÉES (mises à jour en direct via /api/locke-head-live)
+// =====================================================================
+const CONFIG = {
+  // Niveau d'alerte : "rouge" | "jaune" | "vert"
+  niveau: "rouge",
+
+  // Identification
+  secteur: "Locke Head",
+  ville: "Blainville",
+  date_courte: "23 déc.",
+  heure: "13:15",
+  site_url: "williamguindon.me/veille-locke-head.html",
+  sources: "Open-Meteo · CEHQ · ECCC",
+
+  // Textes d'alerte
+  badge_niveau: "Alerte élevée",
+  mot_niveau: "Rouge",
+  message_principal: "Risque fort de ruissellement dès demain 17 h 00.",
+  prochain_creneau: "jeu. 24 à 17 h 00",
+  prochain_detail: "jeudi 24 déc. à 17 h 00 — pluie modérée prévue, 3 modèles sur 4 en accord.",
+
+  // Données météo (estimations)
+  pluie_mm_h: "3,6",
+  pluie_24h: "37,8",
+  pluie_3j: "40,2",
+  cehq_m: "47,41",
+  modeles_accord: "3 / 4",
+
+  // Numéros des autorités
+  label_eccc: "ECCC · Fédéral",
+  tel_eccc: "1 866 283-2333",
+  label_qc: "Urgence-Env. QC",
+  tel_qc: "1 866 694-5454"
+};
+
+function escHtml(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function fmtFrNum(val, decimals) {
+  if (val === null || val === undefined || val === "") return "—";
+  const n = Number(val);
+  if (!Number.isFinite(n)) return "—";
+  return n.toFixed(decimals).replace(".", ",");
+}
+
+// =====================================================================
+// 2. INJECTION AUTOMATIQUE DANS LES 3 TEMPLATES
+// =====================================================================
+function renderStories(cfg) {
+  const map = {
+    sector: escHtml(cfg.secteur),
+    ville: escHtml(cfg.ville),
+    shortdate: escHtml(cfg.date_courte),
+    time_code: escHtml(cfg.heure),
+    site_url: escHtml(cfg.site_url),
+    sources: escHtml(cfg.sources),
+    level_tag: escHtml(cfg.badge_niveau),
+    flash_title: `Veille<br>${escHtml(cfg.secteur)}<br><span style="color:var(--alert-hex);">${escHtml(cfg.mot_niveau)}</span>`,
+    headline_big: escHtml(cfg.message_principal),
+    rate: escHtml(cfg.pluie_mm_h),
+    rate_unit: `${escHtml(cfg.pluie_mm_h)} mm/h`,
+    rain24: escHtml(cfg.pluie_24h),
+    rain72_unit: `${escHtml(cfg.pluie_3j)} mm`,
+    cehq: escHtml(cfg.cehq_m),
+    models_ratio: escHtml(cfg.modeles_accord),
+    subline: `${escHtml(cfg.modeles_accord)} modèles · Prochain créneau : ${escHtml(cfg.prochain_creneau)}`,
+    next_full: ` ${escHtml(cfg.prochain_detail)}`,
+    label_eccc: escHtml(cfg.label_eccc),
+    tel_eccc: escHtml(cfg.tel_eccc),
+    label_qc: escHtml(cfg.label_qc),
+    tel_qc: escHtml(cfg.tel_qc)
+  };
+
+  document.querySelectorAll(".story-root").forEach(root => {
+    root.setAttribute("data-level", cfg.niveau);
+    root.querySelectorAll("[data-slot]").forEach(el => {
+      const k = el.getAttribute("data-slot");
+      if (map[k] !== undefined) el.innerHTML = map[k];
+    });
+  });
+}
+
+function setLevel(lvl) {
+  CONFIG.niveau = lvl;
+  if (lvl === "rouge") {
+    CONFIG.badge_niveau = "Alerte élevée";
+    CONFIG.mot_niveau = "Rouge";
+    if (!CONFIG._liveMsg) {
+      CONFIG.message_principal = "Risque fort de ruissellement prévu.";
+    }
+  } else if (lvl === "jaune") {
+    CONFIG.badge_niveau = "À surveiller";
+    CONFIG.mot_niveau = "Jaune";
+    if (!CONFIG._liveMsg) {
+      CONFIG.message_principal = "Conditions à surveiller — pluie ou dégel modéré.";
+    }
+  } else {
+    CONFIG.badge_niveau = "Calme · Normal";
+    CONFIG.mot_niveau = "Vert";
+    if (!CONFIG._liveMsg) {
+      CONFIG.message_principal = "Faible risque estimé — aucune alerte météo active.";
+    }
+  }
+  renderStories(CONFIG);
+}
+
+function formatShortSlotFr(raw) {
+  if (!raw) return null;
+  const m = String(raw).match(/(\d{4})-(\d{2})-(\d{2})[T\s](\d{2})(?:\s*h\s*|:)(\d{2})/);
+  if (!m) return String(raw);
+  const dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0));
+  const wdShort = dt.toLocaleDateString("fr-CA", { weekday: "short", timeZone: "UTC" }).replace(/\.$/, "");
+  const wdLong = dt.toLocaleDateString("fr-CA", { weekday: "long", timeZone: "UTC" });
+  const moShort = dt.toLocaleDateString("fr-CA", { month: "short", timeZone: "UTC" });
+  return {
+    short: `${wdShort}. ${Number(m[3])} à ${m[4]} h ${m[5]}`,
+    long: `${wdLong} ${Number(m[3])} ${moShort} à ${m[4]} h ${m[5]}`
+  };
+}
+
+function applyLivePayload(data) {
+  const rawLevel = String(
+    data.statut ||
+    (data.highest_alert && data.highest_alert.level) ||
+    (data.current_hour && data.current_hour.level) ||
+    data.level ||
+    ""
+  ).toUpperCase();
+
+  CONFIG.niveau = (rawLevel.includes("ROUGE") || rawLevel.includes("RENFORCEE") || rawLevel.includes("OBSERVATION_SOL"))
+    ? "rouge"
+    : (rawLevel.includes("JAUNE") || rawLevel.includes("METEO"))
+      ? "jaune"
+      : "vert";
+
+  const upd = data.updated_at || data.genere_le_utc;
+  if (upd) {
+    try {
+      const dt = new Date(upd);
+      if (!Number.isNaN(dt.getTime())) {
+        CONFIG.date_courte = dt.toLocaleDateString("fr-CA", { day: "numeric", month: "short", timeZone: "America/Toronto" });
+        CONFIG.heure = dt.toLocaleTimeString("fr-CA", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Toronto" }).replace(" h ", ":");
+      }
+    } catch (_) {}
+  }
+
+  const hi = data.highest_alert || data.current_hour || {};
+  const cur = data.current_hour || {};
+  CONFIG.pluie_mm_h = fmtFrNum(hi.precip_1h ?? cur.precip_1h, 1);
+  CONFIG.pluie_24h = fmtFrNum(hi.precip_24h ?? cur.precip_24h, 1);
+  CONFIG.pluie_3j = fmtFrNum(hi.precip_3d ?? cur.precip_3d, 1);
+  CONFIG.cehq_m = fmtFrNum(data.cehq_046502_m, 2);
+
+  const models = data.models && typeof data.models === "object" ? Object.values(data.models) : [];
+  if (models.length) {
+    const agreeing = models.filter(m => {
+      const v = String(m && m.vote || "").toUpperCase();
+      if (CONFIG.niveau === "rouge") return v.includes("ROUGE");
+      if (CONFIG.niveau === "jaune") return v.includes("ROUGE") || v.includes("JAUNE");
+      return v.includes("AUCUN") || v.includes("GEL");
+    }).length;
+    CONFIG.modeles_accord = `${agreeing} / ${models.length}`;
+  }
+
+  const slotFmt = formatShortSlotFr(hi.time);
+  if (slotFmt && typeof slotFmt === "object") {
+    CONFIG.prochain_creneau = slotFmt.short;
+    const reason = hi.reason || cur.reason || "";
+    CONFIG.prochain_detail = reason ? `${slotFmt.long} — ${reason}` : slotFmt.long;
+    CONFIG._liveMsg = true;
+    CONFIG.message_principal = CONFIG.niveau === "rouge"
+      ? `Risque fort de ruissellement ciblé pour ${slotFmt.short}.`
+      : CONFIG.niveau === "jaune"
+        ? `Conditions à surveiller autour de ${slotFmt.short}.`
+        : "Faible risque estimé — aucune alerte météo active.";
+  } else {
+    CONFIG._liveMsg = false;
+  }
+
+  setLevel(CONFIG.niveau);
+}
+
+function loadLiveData() {
+  const statusEl = document.getElementById("live-sync-status");
+  if (statusEl) statusEl.textContent = "Actualisation en direct depuis /api/locke-head-live…";
+  const qs = "?_t=" + Date.now();
+  fetch("/api/locke-head-live" + qs, { cache: "no-store" })
+    .then(r => {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .catch(() => fetch("/data/locke-head-alert.json" + qs, { cache: "no-store" }).then(r2 => r2.json()))
+    .then(data => {
+      applyLivePayload(data);
+      if (statusEl) {
+        statusEl.textContent = `Synchronisé en direct (${CONFIG.date_courte} à ${CONFIG.heure} · Niveau ${CONFIG.mot_niveau} · CEHQ ${CONFIG.cehq_m} m).`;
+      }
+    })
+    .catch(() => {
+      renderStories(CONFIG);
+      if (statusEl) statusEl.textContent = "Mode aperçu hors-ligne (données par défaut affichées).";
+    });
+}
+
+// =====================================================================
+// 3. EXPORT PNG 1080 × 1920 CÔTÉ CLIENT (SVG foreignObject → Canvas)
+// =====================================================================
+function exportPNG(elementId, filename) {
+  const node = document.getElementById(elementId);
+  const styles = document.querySelector("style").textContent;
+  const xhtml = new XMLSerializer().serializeToString(node);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920">
+    <foreignObject width="100%" height="100%">
+      <div xmlns="http://www.w3.org/1999/xhtml"><style>${styles}</style>${xhtml}</div>
+    </foreignObject>
+  </svg>`;
+  const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 1920;
+    canvas.getContext("2d").drawImage(img, 0, 0);
+    URL.revokeObjectURL(url);
+    const a = document.createElement("a");
+    a.download = filename;
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  };
+  img.src = url;
+}
+
+function scalePreviews() {
+  document.querySelectorAll(".preview").forEach(p => {
+    p.querySelector(".scaler").style.transform = `scale(${p.clientWidth / 1080})`;
+  });
+}
+
+window.addEventListener("resize", scalePreviews);
+scalePreviews();
+loadLiveData();
+</script>
+</body>
+</html>
