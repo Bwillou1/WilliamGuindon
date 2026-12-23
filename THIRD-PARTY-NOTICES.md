@@ -1019,6 +1019,13 @@ pas leur licence. Les pages de démonstration et leurs dépendances CDN ne sont 
 
 ---
 
+### js-cloudimage-before-after (v1.0.3)
+- **Auteur :** Scaleflex (https://scaleflex.github.io/cloudimage-before-after/)
+- **Licence :** MIT License (`assets/vendor/cloudimage-before-after/LICENSE`)
+- **URL :** https://github.com/scaleflex/js-cloudimage-before-after
+
+---
+
 ## 3. Ressources et services tiers
 
 - **Umami Analytics :** Licence MIT (mesure d'audience sans traceurs publicitaires ni collecte de données personnelles nominatives).

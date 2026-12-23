@@ -5,8 +5,13 @@
   const PUSH_KEY = "wg_lockehead_push_enabled";
   const LAST_KEY = "wg_lockehead_last_seen_alert";
   let IS_EMBED = false;
+  let IS_COMPACT = false;
+  let CHART_RANGE = "all";
+  let LAST_CHART_ARGS = null;
   try {
-    IS_EMBED = (window.self !== window.top) || new URLSearchParams(window.location.search).has("embed");
+    const sp = new URLSearchParams(window.location.search);
+    IS_EMBED = (window.self !== window.top) || sp.has("embed");
+    IS_COMPACT = sp.get("embed") === "compact";
   } catch (_) {
     IS_EMBED = true;
   }
@@ -401,7 +406,18 @@
       }
 
       const svgShare = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:5px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
-      const shareBtnHtml = `<button type="button" id="btn-lockehead-share" class="btn btn-outline-sm" style="font-size:0.78rem;padding:4px 10px;">${svgShare}${esc(LANG === "en" ? "Share status" : LANG === "es" ? "Compartir estado" : "Partager cette veille")}</button>`;
+      const pageShareUrl = `https://williamguindon.me/${LANG === "en" ? "en/" : LANG === "es" ? "es/" : ""}veille-locke-head.html`;
+      const smsMsg = encodeURIComponent(`Veille Locke Head (Blainville) — ${lvl} (${formatHumanDate(data.updated_at)}) : ${pageShareUrl}`);
+      const shareBtnHtml = IS_COMPACT ? "" : `
+        <button type="button" id="btn-lockehead-share" class="btn btn-outline-sm" style="font-size:0.78rem;padding:4px 10px;">${svgShare}${esc(LANG === "en" ? "Share status" : LANG === "es" ? "Compartir estado" : "Partager cette veille")}</button>
+        <a href="sms:?&body=${smsMsg}" class="btn btn-outline-sm" style="font-size:0.78rem;padding:4px 9px;text-decoration:none;">SMS</a>
+        <a href="https://wa.me/?text=${smsMsg}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-sm" style="font-size:0.78rem;padding:4px 9px;text-decoration:none;">WhatsApp</a>
+      `;
+      const calmEta = data.calm_return_local || data.fin_vigilance_estimee || null;
+      const calmEtaHtml = calmEta
+        ? `<div style="margin-top:4px;font-size:0.78rem;color:#047857;font-weight:700;">${esc(LANG === "en" ? "Estimated return to calm:" : LANG === "es" ? "Vuelta estimada a la calma:" : "Retour au calme prévu :")} ${esc(formatHumanDate(calmEta))}</div>`
+        : "";
+      const curTimeNote = formatHumanDate(data.updated_at);
 
       box.innerHTML = `
         <div style="border:1px solid ${c.border};border-left:5px solid ${c.border};background:${c.bg};border-radius:12px;padding:18px 20px;">
@@ -412,23 +428,24 @@
               ${shareBtnHtml}
             </div>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px;">
-            <div style="background:var(--panel-solid,#fff);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:10px 12px;">
-              <div style="font-size:0.78rem;color:var(--text-muted,#64748b);">${esc(I18N.currentHour)}${isAlert && cur.time ? ` (${esc(formatHumanDate(cur.time))})` : ""}</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:${IS_COMPACT ? "0" : "12px"};">
+            ${IS_COMPACT ? "" : `<div style="background:var(--panel-solid,#fff);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:10px 12px;">
+              <div style="font-size:0.78rem;color:var(--text-muted,#64748b);">${esc(LANG === "en" ? "Conditions at update" : LANG === "es" ? "Condiciones al corte" : "Conditions à la mise à jour")} (${esc(curTimeNote)})</div>
               <div style="font-weight:700;margin-top:4px;">${esc(formatRainPlain(cur.precip_1h, cur.precip_24h))}${cur.temp_c != null ? ` · ${esc(cur.temp_c)} °C` : ""}</div>
-            </div>
+            </div>`}
             <div style="background:var(--panel-solid,#fff);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:10px 12px;">
               <div style="font-size:0.78rem;color:var(--text-muted,#64748b);">${esc(I18N.nextPeak)}</div>
               <div style="font-weight:700;margin-top:4px;">${hi ? esc(formatHumanDate(hi.time) + " : " + formatRainPlain(hi.precip_1h, hi.precip_24h)) : esc(I18N.nonePeak)}</div>
+              ${calmEtaHtml}
             </div>
-            <div style="background:var(--panel-solid,#fff);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:10px 12px;">
+            ${IS_COMPACT ? "" : `<div style="background:var(--panel-solid,#fff);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:10px 12px;">
               <div style="font-size:0.78rem;color:var(--text-muted,#64748b);">${esc(I18N.precip24h)}</div>
               <div style="font-weight:700;margin-top:4px;">${esc(cur.precip_24h ?? "—")} mm (24 h) · ${esc(cur.precip_3d ?? "—")} mm (3 jours)</div>
-            </div>
+            </div>`}
           </div>
-          ${modelsBarsHtml}
-          ${data.intervention_window_note ? `<p style="margin:8px 0 0;font-size:0.86rem;color:var(--text-muted,#475569);">${esc(data.intervention_window_note)}</p>` : ""}
-          ${enforcementBox}
+          ${IS_COMPACT ? "" : modelsBarsHtml}
+          ${!IS_COMPACT && data.intervention_window_note ? `<p style="margin:8px 0 0;font-size:0.86rem;color:var(--text-muted,#475569);">${esc(data.intervention_window_note)}</p>` : ""}
+          ${IS_COMPACT ? "" : enforcementBox}
         </div>
       `;
 
@@ -738,7 +755,7 @@
             <div style="font-size:0.78rem;margin-top:4px;color:var(--text-muted,#475569);">${esc(transName)}</div>
             ${outcomeBadge}
           </td>
-          <td style="padding:10px;white-space:nowrap;font-size:0.84rem;">${esc(ev.precip_1h_median_mm)} mm/h<br><small style="color:var(--text-muted,#64748b);">${esc(ev.temp_air_c)} °C</small></td>
+          <td style="padding:10px;white-space:nowrap;font-size:0.84rem;">${ev.precip_1h_median_mm != null ? `${esc(ev.precip_1h_median_mm)} mm/h` : "—"}${ev.temp_air_c != null ? `<br><small style="color:var(--text-muted,#64748b);">${esc(ev.temp_air_c)} °C</small>` : ""}</td>
           <td style="padding:10px;font-size:0.82rem;line-height:1.45;">
             <strong>${esc(plainConsensus)}</strong>
             <details style="margin-top:4px;font-size:0.76rem;color:var(--text-muted,#64748b);">
@@ -767,8 +784,15 @@
 
   function renderTimelineChart(data, liveData) {
     const box = document.getElementById("lockehead-chart-box");
-    if (!box) return;
-    const events = (data && data.events) || [];
+    if (!box || IS_COMPACT) return;
+    LAST_CHART_ARGS = [data, liveData];
+    const eventsAll = (data && data.events) || [];
+    const nowMs = Date.now();
+    const cutoff = CHART_RANGE === "24h" ? nowMs - 86400000 : CHART_RANGE === "7d" ? nowMs - 7 * 86400000 : 0;
+    const events = cutoff ? eventsAll.filter(function (ev) {
+      const ts = Date.parse(ev.generated_utc || "") || 0;
+      return ts >= cutoff;
+    }) : eventsAll;
     const points = events.map(function (ev) {
       const score = levelToScore(ev.level || ev.color);
       const transName = (I18N.transitionLabels && I18N.transitionLabels[ev.transition]) || ev.transition || "";
@@ -920,12 +944,24 @@
     const lastDate = points[points.length - 1].date;
     const lastDetail = points[points.length - 1].detail;
 
+    const zoomBtnsHtml = [
+      { id: "24h", label: "24 h" },
+      { id: "7d", label: LANG === "en" ? "7 days" : LANG === "es" ? "7 días" : "7 jours" },
+      { id: "all", label: LANG === "en" ? "All history" : LANG === "es" ? "Todo" : "Tout l'historique" }
+    ].map(function (b) {
+      const active = CHART_RANGE === b.id;
+      return `<button type="button" data-chart-range="${b.id}" class="btn btn-outline-sm" style="font-size:0.75rem;padding:3px 9px;${active ? "background:#0f766e;color:#fff;border-color:#0f766e;" : ""}">${esc(b.label)}</button>`;
+    }).join("");
+
     box.innerHTML = `
       <div style="border:1px solid var(--border,#e2e8f0);border-radius:12px;background:var(--panel-solid,#fff);padding:14px 16px;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
           <div>
             <div style="font-size:0.95rem;font-weight:800;color:var(--text,#0f172a);">${esc(t.title)}</div>
             <div style="font-size:0.8rem;color:var(--text-muted,#475569);">${esc(t.sub)}</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            ${zoomBtnsHtml}
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.76rem;font-weight:700;">
             <span style="color:#b91c1c;">${svgDot("#ef4444")}${esc(t.rise)}</span>
@@ -1164,6 +1200,61 @@
   document.addEventListener("DOMContentLoaded", function () {
     applyNightModeAuto();
     applyEmbedMode();
+    if (IS_COMPACT) {
+      document.querySelectorAll('[data-hide-on-compact="true"]').forEach(function (el) { el.style.display = "none"; });
+      const fb = document.getElementById("lockehead-future-box");
+      if (fb) fb.style.display = "none";
+      const cb = document.getElementById("lockehead-chart-box");
+      if (cb) cb.style.display = "none";
+    }
+    const chartBox = document.getElementById("lockehead-chart-box");
+    if (chartBox) {
+      chartBox.addEventListener("click", function (e) {
+        const btn = e.target && e.target.closest ? e.target.closest("[data-chart-range]") : null;
+        if (btn && LAST_CHART_ARGS) {
+          CHART_RANGE = btn.getAttribute("data-chart-range") || "all";
+          renderTimelineChart(LAST_CHART_ARGS[0], LAST_CHART_ARGS[1]);
+        }
+      });
+    }
+    const printBtn = document.getElementById("btn-lockehead-print");
+    if (printBtn) {
+      printBtn.addEventListener("click", function () { window.print(); });
+    }
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("btn-lockehead-install");
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installBtn) installBtn.style.display = "inline-flex";
+    });
+    if (installBtn) {
+      installBtn.addEventListener("click", async function () {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice.catch(function () {});
+          deferredPrompt = null;
+        } else {
+          window.alert(LANG === "en"
+            ? "To install on mobile: tap Share (iOS) or Menu ⋮ (Android) → Add to Home Screen."
+            : LANG === "es"
+              ? "Para instalar en móvil: toca Compartir (iOS) o Menú ⋮ (Android) → Añadir a pantalla de inicio."
+              : "Sur mobile : touchez Partager (iPhone/Safari) ou Menu ⋮ (Android/Chrome) → Sur l'écran d'accueil.");
+        }
+      });
+    }
+    const baEl = document.getElementById("lockehead-before-after");
+    if (baEl && typeof window.CIBeforeAfter === "function") {
+      try {
+        new window.CIBeforeAfter("#lockehead-before-after", {
+          beforeSrc: "/assets/media/lockehead-avant-clair.jpg",
+          afterSrc: "/assets/media/lockehead-apres-laiteux.jpg",
+          mode: "hover",
+          zoom: true,
+          handleStyle: "circle"
+        });
+      } catch (_) {}
+    }
     const copyEmbedBtn = document.getElementById("btn-copy-embed");
     if (copyEmbedBtn) {
       copyEmbedBtn.addEventListener("click", async function () {

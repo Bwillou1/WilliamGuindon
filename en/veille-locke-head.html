@@ -5,7 +5,8 @@
   <script src="/assets/js/security-guard.js" defer></script>
   <script src="/assets/js/theme-core.js" defer></script>
   <script src="/assets/js/navbar-loader.js" defer></script>
-  <script src="/assets/js/veille-locke-head.js?v=20261215-15" defer></script>
+  <script src="/assets/vendor/cloudimage-before-after/js-cloudimage-before-after.min.js?v=20261223" defer></script>
+  <script src="/assets/js/veille-locke-head.js?v=20261223" defer></script>
   <style>
     html, body {
       background: #f8fafc;
@@ -45,6 +46,18 @@
       background: #334155 !important;
       border-color: #64748b !important;
     }
+    @media print {
+      #navbar-placeholder, .btn, button, #btn-lockehead-share, #lockehead-before-after, [data-hide-on-print="true"] {
+        display: none !important;
+      }
+      body, main {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+    }
   </style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Locke Head Hydro-Meteorological Watch — William Guindon</title>
@@ -82,6 +95,8 @@
         <a href="/en/deversements.html" class="btn btn-outline-sm">← Spills Log</a>
         <a href="/veille-locke-head.xml" class="btn btn-outline-sm">RSS Feed (.xml)</a>
         <a href="/data/locke-head-history.json.ots" download class="btn btn-outline-sm">Bitcoin Proof (.ots)</a>
+        <button type="button" id="btn-lockehead-print" class="btn btn-outline-sm">Print / PDF</button>
+        <button type="button" id="btn-lockehead-install" class="btn btn-outline-sm">Add to Home Screen</button>
       </div>
     </header>
 
@@ -189,6 +204,17 @@
       <div id="lockehead-pagination" style="margin-top: 12px;"></div>
     </section>
 
+    <section data-hide-on-embed="true" style="margin-bottom: 28px;">
+      <h2 style="font-size: 1.25rem; margin: 0 0 10px;">3. Field Reference Gallery &amp; Before / After Slider (Dec. 15, 2026)</h2>
+      <p style="margin: 0 0 12px; font-size: 0.9rem; color: var(--text-muted, #475569); line-height: 1.55;">
+        Drag or hover to compare the same spot on Locke Head Creek: <strong>left (normal clear water — photo William Guindon)</strong> and <strong>right (milky water observed Dec. 15, 2026 — photo Coalition des citoyens de Blainville)</strong>.
+      </p>
+      <div id="lockehead-before-after" style="max-width: 820px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border, #e2e8f0);"></div>
+      <p style="margin: 8px 0 0; font-size: 0.78rem; color: var(--text-muted, #64748b);">
+        <a href="/en/deversements.html#incident-2026-12-15-deversement">View full Dec. 15, 2026 incident record</a> · Slider powered by <a href="https://scaleflex.github.io/cloudimage-before-after/" target="_blank" rel="noopener noreferrer">cloudimage-before-after</a> (<a href="/dependances-licences.html">MIT License</a>).
+      </p>
+    </section>
+
     <section data-hide-on-embed="true" style="margin-bottom: 24px;">
       <h2 style="font-size: 1.25rem; margin: 0 0 12px;">4. Separate Alert Channels (Email, Dedicated RSS, Separate Push)</h2>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
@@ -229,7 +255,10 @@
         <a href="mailto:contact@williamguindon.me?subject=Locke%20Head%20Calibration%20(nothing%20observed)" class="btn btn-outline-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:6px;"><path d="M9 3h6"/><path d="M10 3v5l-4.5 7.5A2 2 0 0 0 7.2 18.5h9.6a2 2 0 0 0 1.7-3L14 8V3"/></svg>Calibration feedback (nothing observed)</a>
         <button type="button" id="btn-copy-embed" class="btn btn-outline-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:text-bottom;margin-right:6px;"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Copy embed URL (?embed=1)</button>
       </div>
-      <p style="margin: 0 0 8px; font-size: 0.82rem; color: var(--text-muted, #475569);">Direct embed URL: <a href="https://williamguindon.me/en/veille-locke-head.html?embed=1" target="_blank" rel="noopener"><code>https://williamguindon.me/en/veille-locke-head.html?embed=1</code></a></p>
+      <p style="margin: 0 0 8px; font-size: 0.82rem; color: var(--text-muted, #475569);">Embed URLs: <a href="https://williamguindon.me/en/veille-locke-head.html?embed=1" target="_blank" rel="noopener"><code>?embed=1</code> (full)</a> · <a href="https://williamguindon.me/en/veille-locke-head.html?embed=compact" target="_blank" rel="noopener"><code>?embed=compact</code> (compact partner badge)</a></p>
+      <p style="margin: 0 0 8px; font-size: 0.82rem; color: var(--text-muted, #475569);">
+        <strong>Public Changelog:</strong> <strong>Version 2.1</strong> — Live Worker log display, chart zoom tabs (24h / 7d / all), clean PDF print export, SMS/WhatsApp share, Before/After visual comparison, and <code>?embed=compact</code>.
+      </p>
       <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted, #64748b); line-height: 1.55;">
         Free tool provided by <strong>William Guindon</strong> (<a href="https://www.facebook.com/williamguindon.officiel" target="_blank" rel="me noopener noreferrer">Official Facebook Page</a>). <strong>Proprietary source code, algorithm, and threshold model (all rights reserved: no fork, copying, or commercial reuse permitted).</strong> This experimental tool may be recalibrated, modified, suspended, or removed at any time without prior notice.
       </p>
@@ -238,7 +267,7 @@
 
   <section data-hide-on-embed="true" class="wrap" style="max-width: 1020px; margin: 0 auto 20px; padding: 0 20px;">
     <div style="border: 1px solid var(--border, #e2e8f0); border-left: 4px solid #0f766e; border-radius: 10px; padding: 16px 18px; background: var(--panel-solid, #fff); font-size: 0.86rem; line-height: 1.6; color: var(--text-muted, #475569);">
-      <strong>Non-Defamation, Citizen Safety &amp; Good-Faith Clause:</strong> Published in good faith for environmental public interest and transparency. Makes no allegation of offense or liability against any entity. All observation must remain strictly on public roads (no trespassing) and away from water/ditches. Report concerning runoff only to Urgence Environnement Québec (<code>1-866-694-5454</code>) and ECCC NEEC (<code>1-866-283-2333</code>). See the <a href="/en/politique-veille-hydro-meteo.html">Full Watch &amp; Non-Defamation Policy</a> and <a href="/en/anti-slapp.html">Anti-SLAPP Declaration</a>.
+      <strong>Non-Defamation, Citizen Safety, Travel Liability Disclaimer &amp; Good-Faith Clause:</strong> Published in good faith for environmental public interest and transparency. Makes no allegation of offense or liability against any entity. <strong>No field travel liability:</strong> anyone choosing to travel to the area does so strictly on their own initiative and at their own risk; the publisher (William Guindon) assumes no liability whatsoever for any injury, accident, property issue, or incident during travel. All observation must remain strictly on public roads (no trespassing) and away from water/ditches. Report concerning runoff only to Urgence Environnement Québec (<code>1-866-694-5454</code>) and ECCC NEEC (<code>1-866-283-2333</code>). See the <a href="/en/politique-veille-hydro-meteo.html">Full Watch &amp; Non-Defamation Policy</a> and <a href="/en/anti-slapp.html">Anti-SLAPP Declaration</a>.
       <div style="margin-top: 10px;">
         <a href="mailto:contact@williamguindon.me?subject=Error%20Report%20or%20Right%20of%20Reply%20(Locke%20Head%20Watch)" class="btn btn-outline-sm">Report an error / Request a right of reply</a>
       </div>

@@ -351,6 +351,19 @@ const TOOLS = [
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
+    name: "get_lockehead_status",
+    title: "Get Locke Head Watch Live Status & History",
+    description: "Use this to get the live status, date, reason/motifs, precipitation, air temperature, 4-model consensus, CEHQ 046502 river level, and recent history for the Locke Head hydro-meteorological watch (veille-locke-head.html).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        history_limit: { type: "integer", minimum: 1, maximum: 50, description: "Number of recent history events to include (default: 10)." }
+      },
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+  },
+  {
     name: "generate_citizen_letter_with_verified_citations",
     title: "Generate Verified MP/Media Letter",
     description: "Use this to draft a formal citizen, MP, MNA, mayor, or journalist letter grounded in live verified SEM-26-003 and e-7834 data (use get_cec_extension_email with `include_citizen_variants: true` for the 15 short Dec 11 extension reply templates). Unverified live metrics are omitted or fall back to verified baseline text. Returns JSON with `target`, `lang`, `verified_signatures`, and `letter`.",
@@ -1121,6 +1134,32 @@ async function callTool(name, args = {}, env = {}) {
     case "get_blainville_weather": {
       const weather = await fetchBlainvilleWeather(env, args.past_days, args.forecast_days);
       return { content: [{ type: "text", text: JSON.stringify(weather, null, 2) }] };
+    }
+    case "get_lockehead_status": {
+      const limit = Math.min(50, Math.max(1, Number(args.history_limit) || 10));
+      const [liveRes, hist] = await Promise.all([
+        fetch(`${BASE_URL}/api/locke-head-live?_t=${Date.now()}`, { headers: { Accept: "application/json" } }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+        fetchJsonCached("/data/locke-head-history.json", env, 300).catch(() => ({ events: [] }))
+      ]);
+      const live = liveRes || (await fetchJsonCached("/data/locke-head-alert.json", env, 300).catch(() => null));
+      const events = Array.isArray(hist?.events) ? hist.events.slice(-limit).reverse() : [];
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({
+            page_url: `${BASE_URL}/veille-locke-head.html`,
+            rss_url: `${BASE_URL}/veille-locke-head.xml`,
+            updated_at: live?.updated_at || live?.generated_utc || null,
+            statut: live?.statut || live?.highest_alert?.level || "INCONNU",
+            reason: live?.highest_alert?.reason || live?.intervention_window_note || null,
+            current_hour: live?.current_hour || null,
+            highest_alert: live?.highest_alert || null,
+            cehq_046502_m: live?.cehq_046502_m ?? live?.observations_reelles?.hydrometrie_cehq_046502?.niveau_m ?? null,
+            models: live?.models || null,
+            recent_history: events
+          }, null, 2)
+        }]
+      };
     }
     case "get_deadline_countdown": {
       const now = new Date();
