@@ -6,6 +6,7 @@
 <title>Templates Story HTML→PNG (#02, #05, #12) — Veille Locke Head</title>
 <meta name="description" content="Générateur de Stories 1080×1920 px (#02 Flash Info, #05 Chiffre Géant, #12 Signalisation QC) branché en direct sur la veille hydro-météo Locke Head.">
 <link rel="canonical" href="https://williamguindon.me/story-locke-head.html">
+<script src="assets/js/security-guard.js" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="33fe2e14-a15b-46f7-9246-dc61b1ca20a9"></script>
 <style>
 /* =====================================================================
@@ -126,7 +127,7 @@ body {
     <p id="live-sync-status">Synchronisation en direct avec <code>/api/locke-head-live</code>…</p>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:8px;">
-    <button type="button" class="btn btn-alt" onclick="loadLiveData()">↻ Actualiser en direct</button>
+    <button type="button" id="btn-live-refresh" class="btn btn-alt">↻ Actualiser en direct</button>
   </div>
 </div>
 
@@ -220,7 +221,7 @@ body {
     </div></div>
     <div class="card-foot">
       <span>#02 · Flash Info Télé</span>
-      <button type="button" class="btn" onclick="exportPNG('story-02','locke-head-02-flash-info.png')">Exporter PNG</button>
+      <button type="button" class="btn" data-export-id="story-02" data-export-file="locke-head-02-flash-info.png">Exporter PNG</button>
     </div>
   </section>
 
@@ -296,7 +297,7 @@ body {
     </div></div>
     <div class="card-foot">
       <span>#05 · Chiffre Géant</span>
-      <button type="button" class="btn" onclick="exportPNG('story-05','locke-head-05-chiffre-geant.png')">Exporter PNG</button>
+      <button type="button" class="btn" data-export-id="story-05" data-export-file="locke-head-05-chiffre-geant.png">Exporter PNG</button>
     </div>
   </section>
 
@@ -367,17 +368,20 @@ body {
     </div></div>
     <div class="card-foot">
       <span>#12 · Signalisation QC</span>
-      <button type="button" class="btn" onclick="exportPNG('story-12','locke-head-12-signalisation.png')">Exporter PNG</button>
+      <button type="button" class="btn" data-export-id="story-12" data-export-file="locke-head-12-signalisation.png">Exporter PNG</button>
     </div>
   </section>
 
 </div>
 
 <script>
-// =====================================================================
-// 1. VARIABLES CENTRALISÉES (mises à jour en direct via /api/locke-head-live)
-// =====================================================================
-const CONFIG = {
+(function () {
+  "use strict";
+
+  // =====================================================================
+  // 1. VARIABLES INTERNES (fermées hors portée globale + figées)
+  // =====================================================================
+  const CONFIG = {
   // Niveau d'alerte : "rouge" | "jaune" | "vert"
   niveau: "rouge",
 
@@ -428,39 +432,48 @@ function fmtFrNum(val, decimals) {
 // =====================================================================
 // 2. INJECTION AUTOMATIQUE DANS LES 3 TEMPLATES
 // =====================================================================
-function renderStories(cfg) {
-  const map = {
-    sector: escHtml(cfg.secteur),
-    ville: escHtml(cfg.ville),
-    shortdate: escHtml(cfg.date_courte),
-    time_code: escHtml(cfg.heure),
-    site_url: escHtml(cfg.site_url),
-    sources: escHtml(cfg.sources),
-    level_tag: escHtml(cfg.badge_niveau),
-    flash_title: `Veille<br>${escHtml(cfg.secteur)}<br><span style="color:var(--alert-hex);">${escHtml(cfg.mot_niveau)}</span>`,
-    headline_big: escHtml(cfg.message_principal),
-    rate: escHtml(cfg.pluie_mm_h),
-    rate_unit: `${escHtml(cfg.pluie_mm_h)} mm/h`,
-    rain24: escHtml(cfg.pluie_24h),
-    rain72_unit: `${escHtml(cfg.pluie_3j)} mm`,
-    cehq: escHtml(cfg.cehq_m),
-    models_ratio: escHtml(cfg.modeles_accord),
-    subline: `${escHtml(cfg.modeles_accord)} modèles · Prochain créneau : ${escHtml(cfg.prochain_creneau)}`,
-    next_full: ` ${escHtml(cfg.prochain_detail)}`,
-    label_eccc: escHtml(cfg.label_eccc),
-    tel_eccc: escHtml(cfg.tel_eccc),
-    label_qc: escHtml(cfg.label_qc),
-    tel_qc: escHtml(cfg.tel_qc)
-  };
+  let LOCKED_SNAPSHOT = Object.freeze({ ...CONFIG });
+  let isRendering = false;
 
-  document.querySelectorAll(".story-root").forEach(root => {
-    root.setAttribute("data-level", cfg.niveau);
-    root.querySelectorAll("[data-slot]").forEach(el => {
-      const k = el.getAttribute("data-slot");
-      if (map[k] !== undefined) el.innerHTML = map[k];
-    });
-  });
-}
+  function renderStories(cfg) {
+    isRendering = true;
+    try {
+      const map = {
+        sector: escHtml(cfg.secteur),
+        ville: escHtml(cfg.ville),
+        shortdate: escHtml(cfg.date_courte),
+        time_code: escHtml(cfg.heure),
+        site_url: escHtml(cfg.site_url),
+        sources: escHtml(cfg.sources),
+        level_tag: escHtml(cfg.badge_niveau),
+        flash_title: `Veille<br>${escHtml(cfg.secteur)}<br><span style="color:var(--alert-hex);">${escHtml(cfg.mot_niveau)}</span>`,
+        headline_big: escHtml(cfg.message_principal),
+        rate: escHtml(cfg.pluie_mm_h),
+        rate_unit: `${escHtml(cfg.pluie_mm_h)} mm/h`,
+        rain24: escHtml(cfg.pluie_24h),
+        rain72_unit: `${escHtml(cfg.pluie_3j)} mm`,
+        cehq: escHtml(cfg.cehq_m),
+        models_ratio: escHtml(cfg.modeles_accord),
+        subline: `${escHtml(cfg.modeles_accord)} modèles · Prochain créneau : ${escHtml(cfg.prochain_creneau)}`,
+        next_full: ` ${escHtml(cfg.prochain_detail)}`,
+        label_eccc: escHtml(cfg.label_eccc),
+        tel_eccc: escHtml(cfg.tel_eccc),
+        label_qc: escHtml(cfg.label_qc),
+        tel_qc: escHtml(cfg.tel_qc)
+      };
+
+      document.querySelectorAll(".story-root").forEach(root => {
+        root.setAttribute("data-level", cfg.niveau);
+        root.querySelectorAll("[data-slot]").forEach(el => {
+          const k = el.getAttribute("data-slot");
+          if (map[k] !== undefined) el.innerHTML = map[k];
+        });
+      });
+      LOCKED_SNAPSHOT = Object.freeze({ ...cfg });
+    } finally {
+      isRendering = false;
+    }
+  }
 
 function setLevel(lvl) {
   CONFIG.niveau = lvl;
@@ -619,15 +632,34 @@ function scalePreviews() {
   });
 }
 
-window.addEventListener("resize", scalePreviews);
-scalePreviews();
-loadLiveData();
-setInterval(function () {
-  if (!document.hidden) loadLiveData();
-}, 60000);
-document.addEventListener("visibilitychange", function () {
-  if (!document.hidden) loadLiveData();
-});
+  const refreshBtn = document.getElementById("btn-live-refresh");
+  if (refreshBtn) refreshBtn.addEventListener("click", loadLiveData);
+  document.querySelectorAll("[data-export-id]").forEach(btn => {
+    btn.addEventListener("click", function () {
+      exportPNG(btn.getAttribute("data-export-id"), btn.getAttribute("data-export-file"));
+    });
+  });
+
+  if (typeof MutationObserver === "function") {
+    const domGuard = new MutationObserver(function () {
+      if (isRendering) return;
+      renderStories(LOCKED_SNAPSHOT);
+    });
+    document.querySelectorAll(".story-root").forEach(root => {
+      domGuard.observe(root, { attributes: true, childList: true, subtree: true, characterData: true });
+    });
+  }
+
+  window.addEventListener("resize", scalePreviews);
+  scalePreviews();
+  loadLiveData();
+  setInterval(function () {
+    if (!document.hidden) loadLiveData();
+  }, 60000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) loadLiveData();
+  });
+})();
 </script>
 </body>
 </html>
