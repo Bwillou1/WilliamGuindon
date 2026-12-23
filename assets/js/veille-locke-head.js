@@ -65,6 +65,9 @@
       cehqLabel: "Niveau de la Rivière aux Chiens (CEHQ)",
       nonePeak: "Rien à signaler dans les prochaines 24 h",
       consensusFmt: function (r, y, tot) {
+        if (tot === 0) return "Détails modèles non inclus dans ce relevé";
+        if (tot === 1 && r === 1) return "Synthèse Open-Meteo en alerte élevée";
+        if (tot === 1 && y === 1) return "Synthèse Open-Meteo à surveiller";
         if (r >= 2) return `${r} modèles météo sur ${tot} en alerte élevée`;
         if (y + r >= 2) return `${y + r} modèles météo sur ${tot} à surveiller`;
         return `Situation calme (${tot} modèles vérifiés)`;
@@ -118,6 +121,9 @@
       cehqLabel: "Rivière aux Chiens level (CEHQ)",
       nonePeak: "Nothing unusual in the next 24h",
       consensusFmt: function (r, y, tot) {
+        if (tot === 0) return "Model details omitted in this snapshot";
+        if (tot === 1 && r === 1) return "Open-Meteo consensus: High Watch";
+        if (tot === 1 && y === 1) return "Open-Meteo consensus: Watch";
         if (r >= 2) return `${r} out of ${tot} weather models on High Watch`;
         if (y + r >= 2) return `${y + r} out of ${tot} weather models on Watch`;
         return `Calm conditions (${tot} models checked)`;
@@ -171,6 +177,9 @@
       cehqLabel: "Nivel Rivière aux Chiens (CEHQ)",
       nonePeak: "Nada particular en las próximas 24 h",
       consensusFmt: function (r, y, tot) {
+        if (tot === 0) return "Detalles de modelos no incluidos";
+        if (tot === 1 && r === 1) return "Consenso Open-Meteo: Alerta alta";
+        if (tot === 1 && y === 1) return "Consenso Open-Meteo: Vigilancia";
         if (r >= 2) return `${r} de ${tot} modelos en alerta alta`;
         if (y + r >= 2) return `${y + r} de ${tot} modelos en vigilancia`;
         return `Situación tranquila (${tot} modelos revisados)`;
