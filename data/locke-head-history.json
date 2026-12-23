@@ -74,7 +74,7 @@
       ],
       "temp_air_c": 5.2,
       "temp_soil_c": 4.7,
-      "rh_pct": 98.0,
+      "rh_pct": 98,
       "cehq_046502_m": 47.424,
       "cehq_delta_3h_m": -0.012,
       "eccc_02oa003_m3s": 155,
@@ -124,14 +124,14 @@
       ],
       "temp_air_c": 8.6,
       "temp_soil_c": 7.6,
-      "rh_pct": 96.0,
+      "rh_pct": 96,
       "cehq_046502_m": 47.438,
       "cehq_delta_3h_m": 0.003,
       "eccc_02oa003_m3s": 154,
       "models": {
         "gem_seamless": {
           "vote": "JAUNE_EXPLORATOIRE",
-          "h1": 2.0,
+          "h1": 2,
           "h24": 17.7,
           "h48": 17.7,
           "h72": 17.7
@@ -170,11 +170,11 @@
       "precip_1h_median_mm": 2.8,
       "precip_1h_range_mm": [
         1.6,
-        4.0
+        4
       ],
       "temp_air_c": 10.4,
       "temp_soil_c": 7.7,
-      "rh_pct": 97.0,
+      "rh_pct": 97,
       "cehq_046502_m": 47.427,
       "cehq_delta_3h_m": 0.003,
       "eccc_02oa003_m3s": 137,
@@ -188,7 +188,7 @@
         },
         "gfs_seamless": {
           "vote": "ROUGE_EXPLORATOIRE",
-          "h1": 4.0,
+          "h1": 4,
           "h24": 26.6,
           "h48": 27.4,
           "h72": 27.4
@@ -203,7 +203,7 @@
         "icon_seamless": {
           "vote": "ROUGE_EXPLORATOIRE",
           "h1": 3.8,
-          "h24": 28.0,
+          "h24": 28,
           "h48": 29.5,
           "h72": 29.5
         }
@@ -245,8 +245,8 @@
         "ecmwf_ifs": {
           "vote": "JAUNE_EXPLORATOIRE",
           "h1": 0.4,
-          "h24": 14.0,
-          "h48": 14.0,
+          "h24": 14,
+          "h48": 14,
           "h72": 14.1
         },
         "icon_seamless": {
@@ -266,20 +266,20 @@
       "color": "red",
       "transition": "HAUSSE_ROUGE",
       "summary": "Remontée en ROUGE (gfs_seamless et ecmwf_ifs en ROUGE_EXPLORATOIRE) pour la nuit du 14 au 15 déc. (01 h 00 HNE).",
-      "precip_1h_median_mm": 1.0,
+      "precip_1h_median_mm": 1,
       "precip_1h_range_mm": [
         0.4,
         2.3
       ],
       "temp_air_c": 10.9,
       "temp_soil_c": 8.8,
-      "rh_pct": 96.0,
+      "rh_pct": 96,
       "cehq_046502_m": null,
       "eccc_02oa003_m3s": null,
       "models": {
         "gem_seamless": {
           "vote": "JAUNE_EXPLORATOIRE",
-          "h1": 2.0,
+          "h1": 2,
           "h24": 23.5,
           "h48": 23.6,
           "h72": 23.6
@@ -321,8 +321,8 @@
         1.5
       ],
       "temp_air_c": 9.5,
-      "temp_soil_c": 8.0,
-      "rh_pct": 95.0,
+      "temp_soil_c": 8,
+      "rh_pct": 95,
       "cehq_046502_m": 47.884,
       "cehq_delta_3h_m": 0.053,
       "eccc_02oa003_m3s": 156,
@@ -365,7 +365,7 @@
       "color": "red",
       "transition": "HAUSSE_ROUGE",
       "summary": "Maintien ROUGE pour 01 h 00 HNE le 15 déc. (GFS 6,8 mm/h, 28,8 mm/24h ; ECMWF 3,4 mm/h, 27,0 mm/24h ; CEHQ à 47,914 m ; 4 bulletins spéciaux ECCC actifs).",
-      "precip_1h_median_mm": 1.0,
+      "precip_1h_median_mm": 1,
       "precip_1h_range_mm": [
         0.3,
         2.5
@@ -394,7 +394,7 @@
         "ecmwf_ifs": {
           "vote": "ROUGE_EXPLORATOIRE",
           "h1": 3.4,
-          "h24": 27.0,
+          "h24": 27,
           "h48": 28.5,
           "h72": 28.5
         },
@@ -417,7 +417,7 @@
       "summary": "Baisse rouge -> jaune visant le 16 déc. 15 h 00 HNE (72 h jusqu'à 33,1 mm) ; CEHQ 046502 atteint 48,011 m (+0,584 m vs 13 déc.).",
       "precip_1h_median_mm": 0.3,
       "precip_1h_range_mm": [
-        0.0,
+        0,
         0.8
       ],
       "temp_air_c": 0.4,
@@ -450,10 +450,37 @@
         },
         "icon_seamless": {
           "vote": "JAUNE_EXPLORATOIRE",
-          "h1": 0.0,
+          "h1": 0,
           "h24": 0.9,
           "h48": 14.8,
           "h72": 33.1
+        }
+      }
+    },
+    {
+      "generated_utc": "2026-12-23T10:13:31.026Z",
+      "generated_local": "2026-12-23 05:00 HNE",
+      "target_local": "2026-12-24 00:00 HNE",
+      "level": "SURVEILLANCE_METEO",
+      "color": "yellow",
+      "transition": "MAINTIEN",
+      "summary": "Gelé (T > 0 °C) : precip_1h >= 1.4 mm ET precip_3d >= 10 mm (vase noire seule)",
+      "precip_1h_median_mm": 1.8,
+      "precip_1h_range_mm": [
+        1.8,
+        1.8
+      ],
+      "temp_air_c": 7.4,
+      "temp_soil_c": null,
+      "rh_pct": 94,
+      "cehq_046502_m": null,
+      "eccc_02oa003_m3s": null,
+      "models": {
+        "open_meteo_consensus": {
+          "vote": "JAUNE_EXPLORATOIRE",
+          "h1": 1.8,
+          "h24": 5.8,
+          "h72": 12.4
         }
       }
     }
