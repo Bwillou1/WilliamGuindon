@@ -435,6 +435,7 @@ function fmtFrNum(val, decimals) {
 // =====================================================================
   let LOCKED_SNAPSHOT = Object.freeze({ ...CONFIG });
   let isRendering = false;
+  let domGuard = null;
 
   function renderStories(cfg) {
     isRendering = true;
@@ -472,6 +473,7 @@ function fmtFrNum(val, decimals) {
       });
       LOCKED_SNAPSHOT = Object.freeze({ ...cfg });
     } finally {
+      if (domGuard) domGuard.takeRecords();
       isRendering = false;
     }
   }
@@ -681,9 +683,15 @@ function scalePreviews() {
   });
 
   if (typeof MutationObserver === "function") {
-    const domGuard = new MutationObserver(function () {
-      if (isRendering) return;
-      renderStories(LOCKED_SNAPSHOT);
+    let guardBusy = false;
+    domGuard = new MutationObserver(function () {
+      if (isRendering || guardBusy) return;
+      guardBusy = true;
+      try {
+        renderStories(LOCKED_SNAPSHOT);
+      } finally {
+        setTimeout(function () { guardBusy = false; }, 100);
+      }
     });
     document.querySelectorAll(".story-root").forEach(root => {
       domGuard.observe(root, { attributes: true, childList: true, subtree: true, characterData: true });
