@@ -1113,7 +1113,10 @@
   async function sendLocalNotification(title, body) {
     try {
       if ("serviceWorker" in navigator) {
-        const reg = await navigator.serviceWorker.ready;
+        const reg = await Promise.race([
+          navigator.serviceWorker.ready,
+          new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 1500); })
+        ]);
         if (reg && reg.showNotification) {
           await reg.showNotification(title, {
             body: body,
@@ -1244,9 +1247,12 @@
       });
     }
     const baEl = document.getElementById("lockehead-before-after");
-    if (baEl && typeof window.CIBeforeAfter === "function") {
+    const CIBeforeAfterCtor = (typeof window.CIBeforeAfter === "function")
+      ? window.CIBeforeAfter
+      : (window.CIBeforeAfter && (window.CIBeforeAfter.CIBeforeAfter || window.CIBeforeAfter.default));
+    if (baEl && typeof CIBeforeAfterCtor === "function") {
       try {
-        new window.CIBeforeAfter("#lockehead-before-after", {
+        new CIBeforeAfterCtor("#lockehead-before-after", {
           beforeSrc: "/assets/media/lockehead-avant-clair.jpg",
           afterSrc: "/assets/media/lockehead-apres-laiteux.jpg",
           mode: "hover",
