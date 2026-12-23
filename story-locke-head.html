@@ -127,9 +127,6 @@ body {
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:8px;">
     <button type="button" class="btn btn-alt" onclick="loadLiveData()">↻ Actualiser en direct</button>
-    <button type="button" class="btn" onclick="setLevel('rouge')">● Rouge</button>
-    <button type="button" class="btn btn-alt" onclick="setLevel('jaune')">● Jaune</button>
-    <button type="button" class="btn btn-alt" onclick="setLevel('vert')">● Vert</button>
   </div>
 </div>
 
@@ -625,6 +622,12 @@ function scalePreviews() {
 window.addEventListener("resize", scalePreviews);
 scalePreviews();
 loadLiveData();
+setInterval(function () {
+  if (!document.hidden) loadLiveData();
+}, 60000);
+document.addEventListener("visibilitychange", function () {
+  if (!document.hidden) loadLiveData();
+});
 </script>
 </body>
 </html>
