@@ -1029,6 +1029,7 @@ pas leur licence. Les pages de démonstration et leurs dépendances CDN ne sont 
 ## 3. Ressources et services tiers
 
 - **Umami Analytics :** Licence MIT (mesure d'audience sans traceurs publicitaires ni collecte de données personnelles nominatives).
+- **html-to-image (v1.11.13) :** Copyright (c) 2017-2025 W.Y. — Licence MIT (`assets/vendor/html-to-image/`), utilisée pour l'export PNG des gabarits Story sur `story-locke-head.html`.
 - **Google Traduction :** Outil de traduction automatique fourni par Google à titre d'accessibilité internationale multilingue. Seul le texte original français fait foi juridique.
 - **Cal.com :** Plateforme de prise de rendez-vous avec la presse (conditions d'utilisation : [cal.com/terms](https://cal.com/terms)).
 - **Meta Platforms (Plugin Page Facebook) :** Flux d'actualités et publications en direct de la page officielle (politique : [facebook.com/privacy/policy](https://www.facebook.com/privacy/policy/)).

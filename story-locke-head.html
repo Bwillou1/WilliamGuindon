@@ -7,6 +7,7 @@
 <meta name="description" content="Générateur de Stories 1080×1920 px (#02 Flash Info, #05 Chiffre Géant, #12 Signalisation QC) branché en direct sur la veille hydro-météo Locke Head.">
 <link rel="canonical" href="https://williamguindon.me/story-locke-head.html">
 <script src="assets/js/security-guard.js" defer></script>
+<script src="/assets/vendor/html-to-image/html-to-image.js" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="33fe2e14-a15b-46f7-9246-dc61b1ca20a9"></script>
 <style>
 /* =====================================================================
@@ -598,32 +599,71 @@ function loadLiveData() {
 }
 
 // =====================================================================
-// 3. EXPORT PNG 1080 × 1920 CÔTÉ CLIENT (SVG foreignObject → Canvas)
+// 3. EXPORT PNG 1080 × 1920 CÔTÉ CLIENT (html-to-image + repli data-SVG)
 // =====================================================================
-function exportPNG(elementId, filename) {
+function triggerDownload(dataUrl, filename) {
+  const a = document.createElement("a");
+  a.download = filename;
+  a.href = dataUrl;
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () {
+    if (a.parentNode) a.parentNode.removeChild(a);
+  }, 100);
+}
+
+async function exportPNG(elementId, filename, btn) {
   const node = document.getElementById(elementId);
-  const styles = document.querySelector("style").textContent;
-  const xhtml = new XMLSerializer().serializeToString(node);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920">
-    <foreignObject width="100%" height="100%">
-      <div xmlns="http://www.w3.org/1999/xhtml"><style>${styles}</style>${xhtml}</div>
-    </foreignObject>
-  </svg>`;
-  const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const img = new Image();
-  img.onload = () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 1080;
-    canvas.height = 1920;
-    canvas.getContext("2d").drawImage(img, 0, 0);
-    URL.revokeObjectURL(url);
-    const a = document.createElement("a");
-    a.download = filename;
-    a.href = canvas.toDataURL("image/png");
-    a.click();
-  };
-  img.src = url;
+  if (!node) return;
+  const origText = btn ? btn.textContent : "";
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Export…";
+  }
+  try {
+    if (window.htmlToImage && typeof window.htmlToImage.toPng === "function") {
+      const dataUrl = await window.htmlToImage.toPng(node, {
+        width: 1080,
+        height: 1920,
+        pixelRatio: 1,
+        skipFonts: true,
+        cacheBust: true
+      });
+      triggerDownload(dataUrl, filename);
+    } else {
+      const styles = document.querySelector("style").textContent;
+      const xhtml = new XMLSerializer().serializeToString(node);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml"><style><![CDATA[${styles}]]></style>${xhtml}</div></foreignObject></svg>`;
+      const dataUrl = await new Promise(function (resolve, reject) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          canvas.width = 1080;
+          canvas.height = 1920;
+          canvas.getContext("2d").drawImage(img, 0, 0);
+          resolve(canvas.toDataURL("image/png"));
+        };
+        img.onerror = function () {
+          reject(new Error("Échec du rendu SVG vers PNG."));
+        };
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      });
+      triggerDownload(dataUrl, filename);
+    }
+    if (btn) {
+      btn.textContent = "Exporté ✓";
+      setTimeout(function () { btn.textContent = origText; }, 1800);
+    }
+  } catch (err) {
+    if (btn) {
+      btn.textContent = "Erreur export";
+      setTimeout(function () { btn.textContent = origText; }, 2200);
+    }
+    console.error("Erreur exportPNG:", err);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 
 function scalePreviews() {
@@ -636,7 +676,7 @@ function scalePreviews() {
   if (refreshBtn) refreshBtn.addEventListener("click", loadLiveData);
   document.querySelectorAll("[data-export-id]").forEach(btn => {
     btn.addEventListener("click", function () {
-      exportPNG(btn.getAttribute("data-export-id"), btn.getAttribute("data-export-file"));
+      exportPNG(btn.getAttribute("data-export-id"), btn.getAttribute("data-export-file"), btn);
     });
   });
 
