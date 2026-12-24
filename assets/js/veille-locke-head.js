@@ -912,7 +912,14 @@
       cehqLine = `<polyline points="${poly}" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3" opacity="0.85"/>`;
     }
 
+    let lastDotX = -Infinity;
+    let lastDotScore = null;
     const dots = coords.map(function (c, idx) {
+      const isEdge = idx === 0 || idx === coords.length - 1;
+      const sameLevel = c.p.score === lastDotScore;
+      if (!isEdge && sameLevel && Math.abs(c.x - lastDotX) < 10) return "";
+      lastDotX = c.x;
+      lastDotScore = c.p.score;
       const col = scoreColor(c.p.score);
       return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="5.5" fill="${col}" stroke="#ffffff" stroke-width="2" style="cursor:pointer;" data-lh-pt="${idx}"><title>${esc(c.p.detail)}</title></circle>`;
     }).join("");
