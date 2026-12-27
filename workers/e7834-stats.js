@@ -303,7 +303,8 @@ export default {
       }
       return response;
     } catch (err) {
-      return new Response(JSON.stringify({ ok: false, error: String(err && err.message || err) }), {
+      console.error("e7834-stats error:", err);
+      return new Response(JSON.stringify({ ok: false, error: "Service temporairement indisponible." }), {
         status: 502,
         headers: { "Content-Type": "application/json", ...corsHeaders(request) }
       });

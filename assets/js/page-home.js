@@ -870,11 +870,13 @@
         title.textContent = String(props.name || props.title || 'Point d’intérêt SEM-26-003');
         wrap.append(badge, title);
         if (props.description) {
-          const cleanDesc = String(props.description)
-            .replace(/<br\s*\/?>/gi, '\n')
-            .replace(/<[^>]+>/g, '')
-            .replace(/\n{3,}/g, '\n\n')
-            .trim();
+          let cleanDesc = String(props.description).replace(/<br\s*\/?>/gi, '\n');
+          let prevDesc;
+          do {
+            prevDesc = cleanDesc;
+            cleanDesc = cleanDesc.replace(/<[^>]*>/g, '');
+          } while (cleanDesc !== prevDesc);
+          cleanDesc = cleanDesc.replace(/\n{3,}/g, '\n\n').trim();
           if (cleanDesc) {
             const desc = document.createElement('p');
             desc.className = 'wg-popup-desc';

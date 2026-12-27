@@ -95,7 +95,7 @@ function migrateSvg(input, preferredName) {
   const result = migrateSvgValue(raw, preferredName);
   if (result.raw === raw) result.raw = input;
   else {
-    if (escaped) result.raw = result.raw.replace(/"/g, '\\"');
+    if (escaped) result.raw = result.raw.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
     if (entityQuoted) result.raw = result.raw.replace(/"/g, '&quot;');
   }
   return result;

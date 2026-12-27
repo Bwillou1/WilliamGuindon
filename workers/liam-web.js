@@ -242,15 +242,21 @@ async function handleRead(request, env, ctx) {
       console.log(JSON.stringify({ event: 'read_error', jinaStatus: resp.status, directStatus: directResp.status, url: targetUrl }));
       return jsonResponse({ ok: false, error: `Erreur de lecture (${resp.status}/${directResp.status}).` }, 502, request);
     }
-    const html = await directResp.text();
-    rawMarkdown = html
-      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/&nbsp;/gi, ' ')
-      .replace(/&amp;/gi, '&')
-      .replace(/&lt;/gi, '<')
-      .replace(/&gt;/gi, '>')
+    let text = await directResp.text();
+    let prevText;
+    do {
+      prevText = text;
+      text = text
+        .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, ' ')
+        .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, ' ');
+    } while (text !== prevText);
+    do {
+      prevText = text;
+      text = text.replace(/<[^>]*>/g, ' ');
+    } while (text !== prevText);
+    const entities = { nbsp: ' ', amp: '&', lt: '<', gt: '>' };
+    rawMarkdown = text
+      .replace(/&(nbsp|amp|lt|gt);/gi, (m, k) => entities[k.toLowerCase()] || m)
       .replace(/\s+/g, ' ')
       .trim();
     sourceUsed = 'direct';

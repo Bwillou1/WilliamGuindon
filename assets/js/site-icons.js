@@ -1088,13 +1088,39 @@
     bar.id = 'wg-inapp-banner';
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', isEn ? 'External browser tip' : 'Conseil navigateur externe');
-    bar.innerHTML =
-      '<span class="wg-inapp-text">' + text + '</span>' +
-      '<span class="wg-inapp-actions">' +
-      (isAndroid ? '<a href="' + intentUrl + '" class="wg-inapp-btn wg-inapp-btn-primary">' + openLabel + '</a>' : '') +
-      '<button type="button" id="wg-inapp-copy" class="wg-inapp-btn">' + copyLabel + '</button>' +
-      '<button type="button" id="wg-inapp-close" class="wg-inapp-close" aria-label="Fermer">×</button>' +
-      '</span>';
+
+    var textSpan = document.createElement('span');
+    textSpan.className = 'wg-inapp-text';
+    textSpan.innerHTML = text;
+
+    var actionsSpan = document.createElement('span');
+    actionsSpan.className = 'wg-inapp-actions';
+
+    if (isAndroid && typeof intentUrl === 'string' && intentUrl.indexOf('intent://') === 0) {
+      var openLink = document.createElement('a');
+      openLink.setAttribute('href', intentUrl);
+      openLink.className = 'wg-inapp-btn wg-inapp-btn-primary';
+      openLink.textContent = openLabel;
+      actionsSpan.appendChild(openLink);
+    }
+
+    var copyButtonEl = document.createElement('button');
+    copyButtonEl.type = 'button';
+    copyButtonEl.id = 'wg-inapp-copy';
+    copyButtonEl.className = 'wg-inapp-btn';
+    copyButtonEl.textContent = copyLabel;
+    actionsSpan.appendChild(copyButtonEl);
+
+    var closeButtonEl = document.createElement('button');
+    closeButtonEl.type = 'button';
+    closeButtonEl.id = 'wg-inapp-close';
+    closeButtonEl.className = 'wg-inapp-close';
+    closeButtonEl.setAttribute('aria-label', 'Fermer');
+    closeButtonEl.textContent = '×';
+    actionsSpan.appendChild(closeButtonEl);
+
+    bar.appendChild(textSpan);
+    bar.appendChild(actionsSpan);
 
     var target = document.querySelector('main') || document.body;
     if (target === document.body) document.body.insertBefore(bar, document.body.firstChild);

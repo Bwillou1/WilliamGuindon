@@ -88,7 +88,7 @@ test('migration : libellés JS et gestionnaires HTML utilisent le vrai setLabel,
   vm.runInContext('(function(){' + handler + '}).call(button)', context);
   assert.equal(context.button.querySelector('svg').dataset.wgIcon, 'check');
   assert.equal(migrate(migrated, 'fixture.html').source, migrated);
-  const encodedSVG = icons.render('check').replace(/"/g, '\\"').replace(/"/g, '&quot;');
+  const encodedSVG = icons.render('check').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/"/g, '&quot;');
   assert.equal(migrateSvg(encodedSVG).kind, 'canonical');
   const innerHTML = migrate('button.innerHTML = ready ? "✓ Copié" : "📥 Exporter";', 'fixture.js').source;
   context.ready = false;

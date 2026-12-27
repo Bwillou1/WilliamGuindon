@@ -164,12 +164,18 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private byte[] readCachedOrAsset(String rel) {
-        File cached = new File(cacheRoot, rel);
-        if (cached.exists() && cached.isFile()) {
-            try (InputStream in = new FileInputStream(cached)) {
-                return readAllBytes(in);
-            } catch (IOException ignored) {}
+        if (rel == null || rel.isEmpty() || rel.contains("..") || rel.startsWith("/") || rel.startsWith("\\")) {
+            return null;
         }
+        try {
+            File canonicalRoot = cacheRoot.getCanonicalFile();
+            File cached = new File(canonicalRoot, rel).getCanonicalFile();
+            if (cached.getPath().startsWith(canonicalRoot.getPath() + File.separator) && cached.exists() && cached.isFile()) {
+                try (InputStream in = new FileInputStream(cached)) {
+                    return readAllBytes(in);
+                }
+            }
+        } catch (IOException ignored) {}
         try (InputStream in = getAssets().open("site/" + rel)) {
             return readAllBytes(in);
         } catch (IOException ignored) {

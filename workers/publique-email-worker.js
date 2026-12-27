@@ -143,31 +143,35 @@ function formatAttachmentNotices(att) {
 }
 
 function decodeHtmlEntities(str) {
-  return str
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;/gi, "'")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
+  const named = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" };
+  return str.replace(/&(nbsp|amp|lt|gt|quot|#39|#(\d+)|#x([0-9a-f]+));/gi, (m, key, dec, hex) => {
+    if (dec) return String.fromCharCode(Number(dec));
+    if (hex) return String.fromCharCode(parseInt(hex, 16));
+    return named[key.toLowerCase()] ?? m;
+  });
 }
 
 function redactAndStripHtml(html) {
   let s = html;
-  // Supprimer scripts/styles éventuels
-  s = s.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+  let prev;
+  // Supprimer scripts/styles éventuels en boucle jusqu'à stabilisation
+  do {
+    prev = s;
+    s = s.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "");
+  } while (s !== prev);
   // Remplacer tout contenu en italique (balises i, em ou style font-style:italic) par ██████
-  s = s.replace(/<i\b[^>]*>[\s\S]*?<\/i>/gi, REDACT_MASK);
-  s = s.replace(/<em\b[^>]*>[\s\S]*?<\/em>/gi, REDACT_MASK);
-  s = s.replace(/<span\b[^>]*style=["'][^"']*font-style\s*:\s*italic[^"']*["'][^>]*>[\s\S]*?<\/span>/gi, REDACT_MASK);
+  s = s.replace(/<i\b[^>]*>[\s\S]*?<\/i\s*>/gi, REDACT_MASK);
+  s = s.replace(/<em\b[^>]*>[\s\S]*?<\/em\s*>/gi, REDACT_MASK);
+  s = s.replace(/<span\b[^>]*style=["'][^"']*font-style\s*:\s*italic[^"']*["'][^>]*>[\s\S]*?<\/span\s*>/gi, REDACT_MASK);
 
   // Conserver les sauts de ligne structurels avant de retirer les autres balises
   s = s.replace(/<br\s*\/?>/gi, "\n");
-  s = s.replace(/<\/(p|div|li|tr|h[1-6]|blockquote)>/gi, "\n");
+  s = s.replace(/<\/(p|div|li|tr|h[1-6]|blockquote)\s*>/gi, "\n");
   s = s.replace(/<li\b[^>]*>/gi, "• ");
-  s = s.replace(/<[^>]+>/g, "");
+  do {
+    prev = s;
+    s = s.replace(/<[^>]*>/g, "");
+  } while (s !== prev);
   s = decodeHtmlEntities(s);
   return s;
 }
