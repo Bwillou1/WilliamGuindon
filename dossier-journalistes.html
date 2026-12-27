@@ -2300,7 +2300,7 @@
       <div class="tree-search-bar" id="tree-search-bar" role="search" aria-label="Recherche rapide dans les pièces probatoires">
         <div class="tree-search-input-wrap">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="tree-search-icon wg-icon" aria-hidden="true" data-wg-icon="search" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="search" id="tree-search-input" class="tree-search-input" placeholder="Filtrer les pièces (ex: cadmium, BAPE)..." aria-label="Filtrer les pièces probatoires par mot-clé" autocomplete="off" spellcheck="false">
+          <input type="search" id="tree-search-input" name="exhibit_filter_query" class="tree-search-input" placeholder="Filtrer les pièces (ex: cadmium, BAPE)..." aria-label="Filtrer les pièces probatoires par mot-clé" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" spellcheck="false">
           <button type="button" id="tree-search-clear" class="tree-search-clear" title="Effacer la recherche" aria-label="Effacer">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="close" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
@@ -3177,12 +3177,18 @@
         <span class="sidebar-wg-badge" id="wg-vault-security-badge" title="Format portable par défaut ; saisissez une phrase secrète ci-dessous pour chiffrer en AES-256-GCM personnel">Portable</span>
       </div>
       <div style="margin-bottom: 6px;">
-        <input type="password"
+        <input type="text"
                id="wg-vault-passphrase-input"
-               autocomplete="off"
+               name="wg_vault_passphrase"
+               autocomplete="new-password"
+               data-lpignore="true"
+               data-1p-ignore="true"
+               data-bwignore="true"
+               data-form-type="other"
+               spellcheck="false"
                placeholder="Phrase secrète optionnelle (AES-256)…"
                aria-label="Phrase secrète optionnelle pour chiffrer ou déchiffrer le fichier .wg"
-               style="width:100%;box-sizing:border-box;padding:4px 7px;font-size:11px;border:1px solid rgba(5,150,105,0.35);border-radius:5px;background:rgba(255,255,255,0.85);color:#064e3b;">
+               style="width:100%;box-sizing:border-box;padding:4px 7px;font-size:11px;border:1px solid rgba(5,150,105,0.35);border-radius:5px;background:rgba(255,255,255,0.85);color:#064e3b;-webkit-text-security:disc;">
       </div>
       <div style="display: flex; gap: 6px;">
         <button type="button"

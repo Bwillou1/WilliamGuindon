@@ -2317,7 +2317,7 @@
       <div class="tree-search-bar" id="tree-search-bar" role="search" aria-label="Search evidentiary exhibits">
         <div class="tree-search-input-wrap">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="tree-search-icon wg-icon" aria-hidden="true" data-wg-icon="search" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="search" id="tree-search-input" class="tree-search-input" placeholder="Search exhibits &amp; full text (e.g. cadmium, BAPE)..." aria-label="Filter evidentiary exhibits by keyword" autocomplete="off" spellcheck="false">
+          <input type="search" id="tree-search-input" name="exhibit_filter_query" class="tree-search-input" placeholder="Search exhibits &amp; full text (e.g. cadmium, BAPE)..." aria-label="Filter evidentiary exhibits by keyword" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" spellcheck="false">
           <button type="button" id="tree-search-clear" class="tree-search-clear" title="Clear search" aria-label="Clear search">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="wg-icon" data-wg-icon="close" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
@@ -3175,12 +3175,18 @@
         <span class="sidebar-wg-badge" id="wg-vault-security-badge" title="Portable format by default; enter an optional passphrase below to encrypt with your own AES-256-GCM key">Portable</span>
       </div>
       <div style="margin-bottom: 6px;">
-        <input type="password"
+        <input type="text"
                id="wg-vault-passphrase-input"
-               autocomplete="off"
+               name="wg_vault_passphrase"
+               autocomplete="new-password"
+               data-lpignore="true"
+               data-1p-ignore="true"
+               data-bwignore="true"
+               data-form-type="other"
+               spellcheck="false"
                placeholder="Optional passphrase (AES-256)…"
                aria-label="Optional passphrase to encrypt or decrypt your .wg notes file"
-               style="width:100%;box-sizing:border-box;padding:4px 7px;font-size:11px;border:1px solid rgba(5,150,105,0.35);border-radius:5px;background:rgba(255,255,255,0.85);color:#064e3b;">
+               style="width:100%;box-sizing:border-box;padding:4px 7px;font-size:11px;border:1px solid rgba(5,150,105,0.35);border-radius:5px;background:rgba(255,255,255,0.85);color:#064e3b;-webkit-text-security:disc;">
       </div>
       <label style="display:flex;align-items:center;gap:6px;font-size:10.5px;color:#065f46;margin-bottom:6px;cursor:pointer;" title="Include local diagnostic log (Blackbox) inside the exported .wg archive">
         <input type="checkbox" id="wg-include-blackbox-chk" style="accent-color:#10b981;cursor:pointer;">
