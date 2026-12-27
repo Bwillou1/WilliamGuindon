@@ -173,12 +173,14 @@
       let touchStartX = 0;
       let touchCurrentX = 0;
       let isTouching = false;
+      let cachedStepPx = 0;
 
       carouselContainer.addEventListener('touchstart', (e) => {
         stopAutoPlay();
         isTouching = true;
         touchStartX = e.touches[0].clientX;
         touchCurrentX = touchStartX;
+        cachedStepPx = getCardWidth() + getGap();
         carouselContainer.style.transition = 'none';
       }, { passive: true });
 
@@ -186,9 +188,7 @@
         if (!isTouching) return;
         touchCurrentX = e.touches[0].clientX;
         const diff = touchCurrentX - touchStartX;
-        const cardW = getCardWidth();
-        const gap = getGap();
-        const baseOffset = currentIndex * (cardW + gap);
+        const baseOffset = currentIndex * cachedStepPx;
         carouselContainer.style.transform = `translateX(${-baseOffset + diff}px)`;
       }, { passive: true });
 

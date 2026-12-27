@@ -1236,12 +1236,12 @@ RESPONSE LANGUAGE, CITATION & TOKEN DISCIPLINE:
       viewportUpdatePending = true;
       window.requestAnimationFrame(syncSiteViewport);
     }
-    window.addEventListener('resize', scheduleSiteViewport);
-    document.addEventListener('focusin',scheduleSiteViewport);
-    document.addEventListener('focusout',scheduleSiteViewport);
+    window.addEventListener('resize', scheduleSiteViewport, { passive: true });
+    document.addEventListener('focusin', scheduleSiteViewport, { passive: true });
+    document.addEventListener('focusout', scheduleSiteViewport, { passive: true });
     if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', scheduleSiteViewport);
-      window.visualViewport.addEventListener('scroll', scheduleSiteViewport);
+      window.visualViewport.addEventListener('resize', scheduleSiteViewport, { passive: true });
+      window.visualViewport.addEventListener('scroll', scheduleSiteViewport, { passive: true });
     }
     document.addEventListener('load', scheduleSiteViewport, true);
     if (typeof ResizeObserver !== 'undefined') {
