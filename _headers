@@ -313,10 +313,10 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-# En-tête HTTP Link rel="canonical" pour les pièces PDF (Google Search Central)
+# Indexation plein texte des pièces PDF publiques (Google & moteurs IA)
+# Pas de rel="canonical" générique vers registre.html car chaque PDF a un contenu unique.
 /assets/docs/*.pdf
-  Link: <https://williamguindon.me/registre.html>; rel="canonical"
-  X-Robots-Tag: all
+  X-Robots-Tag: index, follow, max-snippet:-1
 
 
 
