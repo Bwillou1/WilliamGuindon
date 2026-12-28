@@ -1,8 +1,8 @@
-<!doctype html>
-<html lang="fr-CA">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Capsule Reel — Dossier Stablex / CCE : 126 jours de dépassement — Vidéo | William Guindon</title>
   <meta name="description" content="Capsule vidéo portant sur le report de la réponse du gouvernement du Canada au 19 février 2027 dans le dossier SEM-26-003, soit 126 jours au-delà du délai initial de 60 jours suivant la détermination CCE du 17 août 2026.">
   <meta name="author" content="William Guindon">
@@ -12,9 +12,6 @@
   <link rel="icon" href="/favicon.svg?v=20261017" type="image/svg+xml">
   <link rel="icon" href="/assets/img/icon-192.png?v=20261017" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261017">
-  <link rel="stylesheet" href="/assets/vendor/videojs/videojs-skin.css">
-  <script src="/assets/vendor/videojs/videojs-player.min.js" defer></script>
-  <script src="/assets/js/videojs-enhancements.js" defer></script>
   <meta property="og:type" content="video.other">
   <meta property="og:site_name" content="William Guindon">
   <meta property="og:title" content="Capsule Reel — Dossier Stablex / CCE : 126 jours de dépassement">
@@ -27,6 +24,12 @@
   <meta name="twitter:title" content="Capsule Reel — Dossier Stablex / CCE : 126 jours de dépassement">
   <meta name="twitter:description" content="Capsule vidéo portant sur le report de la réponse du gouvernement du Canada au 19 février 2027 dans le dossier SEM-26-003, soit 126 jours au-delà du délai initial de 60 jours suivant la détermination CCE du 17 août 2026.">
   <meta name="twitter:image" content="https://williamguindon.me/assets/media/videos/reel-stablex-cce-126-jours.jpg">
+  <link rel="stylesheet" href="/style.css?v=20261018-v87">
+  <link rel="stylesheet" href="/assets/vendor/videojs/videojs-skin.css">
+  <link rel="stylesheet" href="/assets/css/site-icons.css?v=20261207">
+  <script src="/assets/vendor/videojs/videojs-player.min.js" defer></script>
+  <script src="/assets/js/videojs-enhancements.js" defer></script>
+  <script src="/assets/js/site-icons.js?v=20261207"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -57,109 +60,185 @@
 }
   </script>
   <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0b0f0c;
-      color: #f1f5f9;
-      line-height: 1.6;
+      background: var(--bg, #f4f7f5);
+      color: var(--text, #14221b);
+      min-height: 100vh;
     }
-    .wrap {
-      max-width: 980px;
+    .watch-wrap {
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 28px 18px 64px;
     }
-    .nav {
+    .watch-breadcrumb {
       display: flex;
-      gap: 16px;
+      flex-wrap: wrap;
       align-items: center;
+      gap: 10px;
       margin-bottom: 18px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
-    .nav a {
-      color: #4ade80;
-      text-decoration: none;
+    .watch-breadcrumb a {
+      color: var(--accent, #16a34a);
       font-weight: 600;
+      text-decoration: none;
     }
-    .nav a:hover { text-decoration: underline; }
-    .player-shell {
+    .watch-breadcrumb a:hover { text-decoration: underline; }
+    .watch-card {
+      background: var(--surface, #ffffff);
+      border: 1px solid var(--border, rgba(20, 34, 27, 0.12));
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+    }
+    .watch-stage {
       width: 100%;
-      aspect-ratio: 1080 / 1920; max-width: 420px; margin: 0 auto;
-      background: #000;
+      background: #0b0f0c;
       border-radius: 14px;
+      padding: 12px;
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.12);
-      box-shadow: 0 20px 45px rgba(0,0,0,0.45);
     }
-    video-player, video-skin, video {
+    .watch-player-shell {
+      position: relative;
+      aspect-ratio: 1080 / 1920; max-width: 420px; margin: 0 auto;
+      width: 100%;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .watch-player-shell video-player,
+    .watch-player-shell video-skin,
+    .watch-player-shell video {
       width: 100%;
       height: 100%;
       display: block;
-      background: #000;
     }
-    h1 {
-      font-size: clamp(1.35rem, 2.8vw, 2rem);
+    .watch-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 18px 0 10px;
+    }
+    .watch-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(22, 163, 74, 0.12);
+      color: #15803d;
+    }
+    .watch-title {
+      font-size: clamp(1.35rem, 2.8vw, 1.95rem);
       line-height: 1.25;
-      margin: 20px 0 8px;
+      margin: 0 0 8px;
+      color: var(--text, #14221b);
     }
-    .meta {
-      color: #94a3b8;
-      font-size: 0.9rem;
+    .watch-meta {
+      font-size: 0.88rem;
+      color: var(--muted, #475569);
       margin-bottom: 14px;
     }
-    .desc {
-      font-size: 1.02rem;
-      color: #e2e8f0;
+    .watch-desc {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text, #1e293b);
       max-width: 72ch;
+      margin: 0;
     }
-    .actions {
+    .watch-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 24px;
+      margin-top: 22px;
     }
-    .btn {
-      display: inline-block;
-      padding: 10px 16px;
+    .watch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
       border-radius: 10px;
       background: #16a34a;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 600;
+      color: #ffffff;
+      font-weight: 700;
       font-size: 0.92rem;
+      text-decoration: none;
     }
-    .btn-ghost {
-      background: rgba(255,255,255,0.08);
-      color: #f8fafc;
-      border: 1px solid rgba(255,255,255,0.16);
+    .watch-btn:hover { background: #15803d; }
+    .watch-btn-sec {
+      background: var(--surface-alt, #f1f5f9);
+      color: var(--text, #14221b);
+      border: 1px solid var(--border, rgba(20, 34, 27, 0.15));
+    }
+    .watch-btn-sec:hover { background: #e2e8f0; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0b0f0c; color: #f1f5f9; }
+      .watch-card { background: #111815; border-color: rgba(255,255,255,0.12); }
+      .watch-title, .watch-desc { color: #f1f5f9; }
+      .watch-meta { color: #94a3b8; }
+      .watch-btn-sec { background: rgba(255,255,255,0.08); color: #f8fafc; border-color: rgba(255,255,255,0.16); }
+      .watch-badge { background: rgba(34,197,94,0.18); color: #4ade80; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <nav class="nav" aria-label="Navigation">
-      <a href="/videos.html">&larr; Toutes les vidéos</a>
-      <a href="/">Accueil William Guindon</a>
+  <header class="site" aria-label="En-tête du site">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="William Guindon">
+        <img class="brand-mark brand-mark--light" src="/assets/img/wg-monogram.svg" alt="" width="28" height="17">
+        <span>William Guindon</span>
+      </a>
+      <nav aria-label="Navigation principale" style="display:flex;gap:14px;align-items:center;">
+        <a href="/videos.html" style="font-weight:600;">Vidéos</a>
+        <a href="/registre.html" style="font-weight:600;">Registre CCE</a>
+        <a href="/dossier-journalistes.html" style="font-weight:600;">Dossier</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="watch-wrap">
+    <nav class="watch-breadcrumb" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a>
+      <span>/</span>
+      <a href="/videos.html">Galerie vidéos</a>
+      <span>/</span>
+      <span>Lecture</span>
     </nav>
-    <div class="player-shell">
-      <video-player>
-        <video-skin>
-          <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata" poster="/assets/media/videos/reel-stablex-cce-126-jours.jpg">
-            <source src="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Reel_Stablex_CCE_126Jours_William_Guindon.mp4" type="video/mp4">
-            Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
-          </video>
-        </video-skin>
-      </video-player>
-    </div>
-    <h1>Capsule Reel — Dossier Stablex / CCE : 126 jours de dépassement</h1>
-    <div class="meta">Publiée le <time datetime="2026-12-12">2026-12-12</time> · Durée : 1m50s (110 s) · William Guindon · Dossier CCE SEM-26-003</div>
-    <p class="desc">Capsule vidéo portant sur le report de la réponse du gouvernement du Canada au 19 février 2027 dans le dossier SEM-26-003, soit 126 jours au-delà du délai initial de 60 jours suivant la détermination CCE du 17 août 2026.</p>
-    <div class="actions">
-      <a class="btn" href="/videos.html">Retour à la galerie vidéos</a>
-      <a class="btn btn-ghost" href="/registre.html">Consulter le registre SEM-26-003</a>
-    </div>
+
+    <article class="watch-card">
+      <div class="watch-stage">
+        <div class="watch-player-shell">
+          <video-player>
+            <video-skin>
+              <video controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata" poster="/assets/media/videos/reel-stablex-cce-126-jours.jpg">
+                <source src="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Reel_Stablex_CCE_126Jours_William_Guindon.mp4" type="video/mp4">
+                Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+              </video>
+            </video-skin>
+          </video-player>
+        </div>
+      </div>
+
+      
+
+      <div class="watch-badges">
+        <span class="watch-badge">Video.js 10</span>
+        <span class="watch-badge">Dossier SEM-26-003</span>
+        <span class="watch-badge">1m50s</span>
+      </div>
+
+      <h1 class="watch-title">Capsule Reel — Dossier Stablex / CCE : 126 jours de dépassement</h1>
+      <div class="watch-meta">Publiée le <time datetime="2026-12-12">2026-12-12</time> · William Guindon</div>
+      <p class="watch-desc">Capsule vidéo portant sur le report de la réponse du gouvernement du Canada au 19 février 2027 dans le dossier SEM-26-003, soit 126 jours au-delà du délai initial de 60 jours suivant la détermination CCE du 17 août 2026.</p>
+
+      <div class="watch-actions">
+        <a class="watch-btn" href="/videos.html">&larr; Retour à toutes les vidéos</a>
+        <a class="watch-btn watch-btn-sec" href="/registre.html">Consulter le registre CCE</a>
+        <a class="watch-btn watch-btn-sec" href="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Reel_Stablex_CCE_126Jours_William_Guindon.mp4" target="_blank" rel="noopener noreferrer">Ouvrir le fichier MP4</a>
+      </div>
+    </article>
   </main>
 </body>
 </html>
