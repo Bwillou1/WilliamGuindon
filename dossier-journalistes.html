@@ -2138,6 +2138,31 @@
   <link rel="stylesheet" href="/assets/css/site-icons.css?v=20261207">
   <script src="/assets/js/site-icons.js?v=20261207"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="33fe2e14-a15b-46f7-9246-dc61b1ca20a9"></script>
+  <!-- Speculation Rules API (developer.chrome.com) : préchargement modéré des pages internes -->
+  <script type="speculationrules">
+  {
+    "prefetch": [
+      {
+        "source": "document",
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/admin*" } },
+            { "not": { "href_matches": "/console-admin*" } },
+            { "not": { "href_matches": "/editeur*" } },
+            { "not": { "href_matches": "/messagerie*" } },
+            { "not": { "href_matches": "/api/*" } },
+            { "not": { "href_matches": "/*.pdf" } },
+            { "not": { "href_matches": "/*.mp4" } },
+            { "not": { "href_matches": "/*.zip" } },
+            { "not": { "selector_matches": "[download], [rel~=nofollow]" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 <div id="drive-toast" class="drive-toast" role="status" aria-live="polite"></div>

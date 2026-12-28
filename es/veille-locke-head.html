@@ -146,6 +146,39 @@
   <meta name="twitter:description" content="Indicador hidrometeorológico exploratorio para el sector Arroyo Locke Head / bulevar Céloron (Blainville): estado actual, retardos de escorrentía, historial sellado OpenTimestamps (.ots), RSS dedicado y notificaciones Push separadas.">
   <meta name="twitter:image" content="https://williamguindon.me/og-image.jpg">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="33fe2e14-a15b-46f7-9246-dc61b1ca20a9"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Vigilancia hidrometeorológica Locke Head — Blainville (datos en vivo e historial)",
+  "description": "Conjunto de datos públicos con series temporales de niveles hídricos (CEHQ 046502), precipitaciones multimodelo y niveles de alerta de escorrentía en el sector Locke Head (Blainville, Quebec), vinculado al expediente CCA SEM-26-003.",
+  "url": "https://williamguindon.me/es/veille-locke-head.html",
+  "creator": {
+    "@type": "Person",
+    "name": "William Guindon",
+    "url": "https://williamguindon.me/"
+  },
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Sector Locke Head, Blainville, Quebec, Canadá"
+  },
+  "temporalCoverage": "2026-12-12/..",
+  "isAccessibleForFree": true,
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://williamguindon.me/api/locke-head-live"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/rss+xml",
+      "contentUrl": "https://williamguindon.me/veille-locke-head.xml"
+    }
+  ],
+  "inLanguage": "es"
+}
+  </script>
 </head>
 <body>
   <div id="navbar-placeholder"></div>
