@@ -28,7 +28,10 @@ const recent = (Array.isArray(posts) ? posts : []).filter((p) => {
   return Number.isFinite(ts) && ts >= cutoff;
 });
 
-const items = recent.map((p) => {
+// Google Search Console rejette un <urlset> vide : inclure le dernier billet si aucun < 48 h.
+const selected = recent.length > 0 ? recent : (Array.isArray(posts) ? posts.slice(0, 1) : []);
+
+const items = selected.map((p) => {
   const slug = p.slug || p.id;
   const loc = `https://williamguindon.me/blog.html#${slug}`;
   const pubDate = p.date;
@@ -58,4 +61,4 @@ const xml = [
 ].join('\n');
 
 fs.writeFileSync(OUT_PATH, xml, 'utf8');
-console.log(`news-sitemap.xml généré (${recent.length} article(s) < 48 h).`);
+console.log(`news-sitemap.xml généré (${selected.length} article(s), dont ${recent.length} < 48 h).`);
