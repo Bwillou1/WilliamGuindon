@@ -19,15 +19,18 @@ const KEY = '8781d75e5905f04a95157c0c264d928b';
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 
 function getSitemapUrls() {
-  try {
-    const sitemapPath = path.join(__dirname, '..', 'sitemap.xml');
-    if (!fs.existsSync(sitemapPath)) return [];
-    const xml = fs.readFileSync(sitemapPath, 'utf8');
-    const urls = [...xml.matchAll(/<loc>(https:\/\/[^<]+)<\/loc>/g)].map(m => m[1].trim());
-    return urls;
-  } catch {
-    return [];
+  const urls = new Set();
+  for (const fname of ['sitemap.xml', 'sitemap-documents.xml']) {
+    try {
+      const sitemapPath = path.join(__dirname, '..', fname);
+      if (!fs.existsSync(sitemapPath)) continue;
+      const xml = fs.readFileSync(sitemapPath, 'utf8');
+      for (const m of xml.matchAll(/<loc>(https:\/\/[^<]+)<\/loc>/g)) {
+        urls.add(m[1].trim());
+      }
+    } catch {}
   }
+  return [...urls];
 }
 
 const SITEMAP_URLS = getSitemapUrls();
@@ -44,6 +47,7 @@ const PROTOCOL_URLS = [
   `https://${HOST}/llms-full.txt`,
   `https://${HOST}/feed.xml`,
   `https://${HOST}/sitemap.xml`,
+  `https://${HOST}/sitemap-documents.xml`,
   `https://${HOST}/api/v1/corpus.json`,
   `https://${HOST}/api/v1/documents.json`,
   `https://${HOST}/.well-known/agent-skills/index.json`,
