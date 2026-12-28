@@ -6,7 +6,7 @@
  * IMPORTANT — 28 décembre 2026 : l'assistant conversationnel (« Liam ») a été retiré du service.
  * Ce fichier est l'ancien chat-ai.js dont le moteur d'inférence a été neutralisé :
  * aucun modèle n'est appelé, aucune conversation n'est envoyée à un fournisseur.
- * Le cœur IA d'origine est archivé dans `_archive/ia-liam/chat-ai.js` (voir LISEZ-MOI.md).
+ * Le cœur IA d'origine est archivé hors ligne dans `_archive/ia-liam/chat-ai.js`.
  */
 (function () {
   'use strict';

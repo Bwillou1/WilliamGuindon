@@ -1,3 +1,17 @@
+/*
+ * ARCHIVE — HORS SERVICE, NON DÉPLOYÉ, NON CHARGÉ (retrait du 28 décembre 2026).
+ *
+ * Ce fichier est l'ancien moteur de l'assistant « Liam » : interface + appels OVHcloud AI Endpoints
+ * et mode « apportez votre clé ». Il n'est plus servi par aucune page : `.assetsignore` exclut
+ * `_archive/` du déploiement et `robots.txt` interdit son exploration.
+ *
+ * Le panneau public encore en ligne est `assets/js/mcp-panel.js` : même interface, moteur neutralisé
+ * (aucun modèle appelé), limité au serveur MCP public https://williamguindon.me/mcp.
+ *
+ * Réactivation éventuelle : replacer ce fichier dans `assets/js/`, remettre son <script> dans les
+ * pages, rétablir les origines de fournisseurs dans le `connect-src` de `_headers`, et désactiver
+ * le contrôle « [IA RETIRÉE] » de `scripts/validate-assets.js`.
+ */
 /**
  * chat-ai.js — William Guindon (williamguindon.me)
  * Official Documentary AI Assistant (Visitor-IP OVHcloud DeepSeek-V4.1-Flash-1017
