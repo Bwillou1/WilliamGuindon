@@ -1700,8 +1700,12 @@
     const isPolicyPage = POLICY_FILES.some(f => currentPath.endsWith(f));
     const isDocViewer = currentPath.includes('viewer.html') || currentPath.includes('lecteur.html') || currentPath.includes('dossier-journalistes.html') || /(?:^|\/)bd(?:\.html)?$/.test(currentPath);
 
-    // Module IA documentaire global (désactivé sur les pages de politiques et les lecteurs de documents probatoires)
-    if (!isPolicyPage && !isDocViewer && !document.querySelector('script[src*="chat-ai.js"]')) {
+    // Module IA documentaire global — DÉSACTIVÉ le 28 décembre 2026.
+    // Le module chat-ai.js n'est plus servi : il est archivé dans `_archive/ia-liam/` (voir LISEZ-MOI.md).
+    // Accès automatisé maintenu : serveur MCP public (/mcp). Pour réactiver : passer ENABLE_AI_CHAT à true
+    // et replacer chat-ai.js dans assets/js/.
+    const ENABLE_AI_CHAT = false;
+    if (ENABLE_AI_CHAT && !isPolicyPage && !isDocViewer && !document.querySelector('script[src*="chat-ai.js"]')) {
       const chatScript = document.createElement('script');
       chatScript.src = (window.location.protocol === 'file:' ? '' : '/') + 'assets/js/chat-ai.js?v=20261208-mcp-onsite';
       chatScript.defer = true;

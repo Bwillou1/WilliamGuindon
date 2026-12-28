@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 function loadChatAiWithMockFetch(fetchImpl, customNowFn, withoutPurifier = false, primaryFixtures = false) {
-  const code = fs.readFileSync(path.resolve(__dirname, '..', 'assets', 'js', 'chat-ai.js'), 'utf8');
+  const code = fs.readFileSync(path.resolve(__dirname, '..', '_archive', 'ia-liam', 'chat-ai.js'), 'utf8');
   const timers = [];
 
   const dummyElement = () => ({

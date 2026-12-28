@@ -508,12 +508,18 @@ for (const [primaryRel, mirrorRel] of mirroredApiPairs) {
   }
 }
 
-// 9. Vérification du périmètre CSP pour l'assistant IA direct OVHcloud (moindre privilège)
-const OVH_CSP_ORIGIN = 'https://oai.endpoints.kepler.ai.cloud.ovh.net';
+// 9. Assistant IA OVHcloud — RETIRÉ le 28 décembre 2026 (code archivé dans _archive/ia-liam/).
+// On vérifie désormais l'inverse : aucune origine d'inférence IA ne doit subsister
+// dans les en-têtes ni dans les pages, et aucun HTML ne doit charger chat-ai.js.
+const RETIRED_AI_ORIGINS = [
+  'https://oai.endpoints.kepler.ai.cloud.ovh.net',
+  'https://api.openai.com',
+  'https://api.anthropic.com',
+  'https://api.mistral.ai',
+  'https://openrouter.ai',
+  'https://generativelanguage.googleapis.com'
+];
 
-// Vérifie la présence de l'origine exacte via le parsing URL (pas de sous-chaîne),
-// pour éviter les contournements de type « origine.ovh.net.evil.com » qu'une
-// vérification par includes() permettrait.
 function contentMentionsOrigin(content, origin) {
   try {
     const target = new URL(origin);
@@ -526,30 +532,39 @@ function contentMentionsOrigin(content, origin) {
           return true;
         }
       } catch (_) {
-        // URL malformée : ignorée, ne correspond pas à l'origine ciblée.
+        // URL malformée : ignorée.
       }
     }
   } catch (_) {
-    // Origine invalide : aucune correspondance possible.
+    // Origine invalide.
   }
   return false;
 }
 
-const headersPath = path.join(__dirname, '..', '_headers');
-const indexHtmlPath = path.join(__dirname, '..', 'index.html');
-if (fs.existsSync(headersPath) && !contentMentionsOrigin(fs.readFileSync(headersPath, 'utf8'), OVH_CSP_ORIGIN)) {
-  errors.push(`[CSP OVH] Origine "${OVH_CSP_ORIGIN}" absente du connect-src de _headers.`);
-}
-if (fs.existsSync(indexHtmlPath) && !contentMentionsOrigin(fs.readFileSync(indexHtmlPath, 'utf8'), OVH_CSP_ORIGIN)) {
-  errors.push(`[CSP OVH] Origine "${OVH_CSP_ORIGIN}" absente du connect-src de index.html.`);
-}
-for (const restrictedFile of ['admin.html', 'console-admin.html', 'viewer.html']) {
-  const rPath = path.join(__dirname, '..', restrictedFile);
-  if (fs.existsSync(rPath) && contentMentionsOrigin(fs.readFileSync(rPath, 'utf8'), OVH_CSP_ORIGIN)) {
-    errors.push(`[CSP SÉCURITÉ] Origine "${OVH_CSP_ORIGIN}" ne doit pas figurer sur la page restreinte "${restrictedFile}".`);
+const AI_RETIRED_FILES = ['_headers', 'index.html', 'ai.html', 'en/ai.html', 'es/ai.html'];
+for (const rel of AI_RETIRED_FILES) {
+  const abs = path.join(__dirname, '..', rel);
+  if (!fs.existsSync(abs)) continue;
+  const content = fs.readFileSync(abs, 'utf8');
+  for (const origin of RETIRED_AI_ORIGINS) {
+    if (contentMentionsOrigin(content, origin)) {
+      errors.push(`[IA RETIRÉE] Origine d'inférence "${origin}" encore présente dans "${rel}".`);
+    }
+  }
+  if (/chat-ai\.js/.test(content)) {
+    errors.push(`[IA RETIRÉE] "${rel}" charge encore chat-ai.js (module archivé).`);
   }
 }
-console.log('✔ [CSP OVH OK] connect-src autorisé sur les pages publiques et isolé des consoles/lecteurs.');
+
+const AI_CHAT_PAGE_GLOB = ['index.html', 'en/index.html', 'es/index.html', 'apropos.html', 'registre.html',
+  'edition-speciale-reconciliation.html', 'en/edition-speciale-reconciliation.html', 'es/edition-speciale-reconciliation.html'];
+for (const rel of AI_CHAT_PAGE_GLOB) {
+  const abs = path.join(__dirname, '..', rel);
+  if (fs.existsSync(abs) && /chat-ai\.js/.test(fs.readFileSync(abs, 'utf8'))) {
+    errors.push(`[IA RETIRÉE] "${rel}" charge encore chat-ai.js (module archivé).`);
+  }
+}
+console.log('✔ [IA RETIRÉE OK] Aucune origine d\'inférence IA ni chargement de chat-ai.js sur le site.');
 
 if (errors.length > 0) {
   console.error('\n❌ ERREURS DÉTECTÉES :');
