@@ -612,6 +612,10 @@
         <li><strong>Corpus public seulement :</strong> le serveur MCP ne donne accès qu'aux documents déjà publiés. Les pièces non caviardées ne sont pas exposées par ce canal (voir Charte 07).</li>
       </ul>
       <p>Les modalités techniques et les destinataires des données sont décrits dans la <a href="/privacy.html">politique de confidentialité</a>. Aucune confidentialité absolue ni conservation nulle de bout en bout n'est garantie.</p>
+      <h2>9. Outils WebMCP, boutons « Résumer (IA) » et indexation des PDF</h2>
+      <p>En complément du serveur MCP public (<code>https://williamguindon.me/mcp</code>), le site expose <strong>6 outils WebMCP en lecture seule</strong> (<code>/.well-known/webmcp/tools.json</code>) destinés aux navigateurs compatibles : <code>get_case_status</code>, <code>get_llms_txt</code>, <code>search_documents</code>, <code>search_blog</code>, <code>get_photos_catalog</code> et <code>get_locke_head_live</code>.</p>
+      <p>Les boutons externes « Résumer (IA) » ouvrent volontairement un <strong>site ou outil d'IA tiers</strong> choisi par l'utilisateur (en dehors de <code>williamguindon.me</code>), selon la politique de confidentialité de ce fournisseur. Enfin, les pièces PDF publiques de <code>/assets/docs/</code> portent l'en-tête HTTP <code>X-Robots-Tag: index, follow, max-snippet:-1</code> afin de rester indexables en plein texte par les moteurs de recherche et de citation.</p>
+
       <p class="legal-no-log">
         <em>La présente politique est une <strong>politique autonome</strong> de williamguindon.me, publiée à titre de transparence envers le public. Aucune signature n'est requise.</em>
       </p>

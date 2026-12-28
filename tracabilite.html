@@ -640,6 +640,14 @@
       <h2>5. Stockage sécurisé</h2>
       <p>Les éléments sensibles sont conservés dans un <strong>espace de stockage sécurisé</strong> avec <strong>accès contrôlé</strong> (William et ses parents), avec sauvegardes régulières. Les clés et identifiants ne sont jamais transmis à un tiers ni à un modèle d'IA.</p>
 
+      <h2>Sitemaps spécialisés et découvrabilité publique (28 décembre 2026)</h2>
+      <p>En complément de <code>sitemap.xml</code>, trois sitemaps dédiés sont déclarés dans <code>robots.txt</code> et publiés à la racine du site :</p>
+      <ul>
+        <li><code>sitemap-documents.xml</code> : <strong>175 pièces publiques indexables</strong> de <code>assets/docs/</code> (PDF, PNG, JPG, CSV, TXT, SVG, XML, KML, GIF, MP4, GeoJSON, MD, JSON), avec dates <code>lastmod</code> issues de l'historique Git ;</li>
+        <li><code>video.xml</code> : <strong>18 pages de lecture vidéo dédiées</strong> (<code>/videos/*.html</code>) utilisant Video.js 10, avec durées mesurées par <code>ffprobe</code> et miniatures uniques extraites par <code>ffmpeg</code> ;</li>
+        <li><code>news-sitemap.xml</code> : flux XML conforme à Google News pour les billets et communiqués récents (généré par <code>scripts/generate-news-sitemap.js</code>).</li>
+      </ul>
+
       <p class="legal-no-log">
         <em>Le présent protocole est une <strong>politique autonome</strong> de williamguindon.me. Les détails opérationnels demeurent internes. Aucune signature n'est requise.</em>
       </p>
