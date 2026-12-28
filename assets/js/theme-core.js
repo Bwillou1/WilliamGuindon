@@ -5117,26 +5117,124 @@
     };
   }
 
-  // Enregistrement WebMCP progressif (Chrome / Edge Origin Trial) aligné sur /.well-known/webmcp/tools.json
+  // Enregistrement WebMCP progressif (Chrome / Edge — developer.chrome.com/docs/ai/webmcp/build-tools)
+  // Aligné sur /.well-known/webmcp/tools.json ; retour au format MCP { content: [{ type: 'text', text }] }
   try {
     const mc = document.modelContext || navigator.modelContext;
     if (mc && typeof mc.registerTool === 'function') {
+      const mcpText = (text) => ({ content: [{ type: 'text', text: String(text) }] });
+
       mc.registerTool({
         name: 'get_case_status',
-        description: 'Returns current legal status and environmental indicators for SEM-26-003',
+        description: 'Returns current legal status, procedural deadlines and environmental indicators for CEC submission SEM-26-003.',
         inputSchema: { type: 'object', properties: {} },
+        annotations: { readOnlyHint: true },
         execute: async () => {
           const res = await fetch('/status.json');
-          return await res.text();
+          return mcpText(await res.text());
         }
       });
+
       mc.registerTool({
         name: 'get_llms_txt',
-        description: 'Returns full llms.txt guide for AI agents',
+        description: 'Returns the official llms.txt index and summary guide of the William Guindon / SEM-26-003 repository.',
         inputSchema: { type: 'object', properties: {} },
+        annotations: { readOnlyHint: true },
         execute: async () => {
           const res = await fetch('/llms.txt');
-          return await res.text();
+          return mcpText(await res.text());
+        }
+      });
+
+      mc.registerTool({
+        name: 'search_documents',
+        description: 'Searches the official SEM-26-003 documentary archive catalog (/api/v1/documents.json) by keyword across titles, filenames and categories.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            query: { type: 'string', description: 'Keyword to search in document titles, filenames or categories.' },
+            limit: { type: 'number', description: 'Maximum number of matching documents to return (default 10, max 25).' }
+          },
+          required: ['query']
+        },
+        annotations: { readOnlyHint: true },
+        execute: async ({ query, limit } = {}) => {
+          const res = await fetch('/api/v1/documents.json');
+          const data = await res.json();
+          const q = String(query || '').toLowerCase().trim();
+          const max = Math.min(Math.max(Number(limit) || 10, 1), 25);
+          const docs = Array.isArray(data.documents) ? data.documents : [];
+          const matches = docs.filter((d) =>
+            [d.title, d.filename, d.category, d.id].some((v) => String(v || '').toLowerCase().includes(q))
+          ).slice(0, max);
+          return mcpText(JSON.stringify({ total_matches: matches.length, documents: matches }, null, 2));
+        }
+      });
+
+      mc.registerTool({
+        name: 'search_blog',
+        description: 'Searches the 32 official blog posts (/data/blog.json) by keyword in French, English or Spanish.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            query: { type: 'string', description: 'Keyword to search in blog post titles, summaries or tags.' },
+            limit: { type: 'number', description: 'Maximum number of matching posts to return (default 5, max 15).' }
+          },
+          required: ['query']
+        },
+        annotations: { readOnlyHint: true },
+        execute: async ({ query, limit } = {}) => {
+          const res = await fetch('/data/blog.json');
+          const posts = await res.json();
+          const q = String(query || '').toLowerCase().trim();
+          const max = Math.min(Math.max(Number(limit) || 5, 1), 15);
+          const matches = (Array.isArray(posts) ? posts : []).filter((p) =>
+            [p.title, p.title_en, p.title_es, p.summary, p.summary_en, p.category]
+              .some((v) => String(v || '').toLowerCase().includes(q))
+          ).slice(0, max).map((p) => ({
+            id: p.id,
+            date: p.date,
+            title: p.title,
+            title_en: p.title_en,
+            summary: p.summary,
+            slug: p.slug
+          }));
+          return mcpText(JSON.stringify({ total_matches: matches.length, posts: matches }, null, 2));
+        }
+      });
+
+      mc.registerTool({
+        name: 'get_photos_catalog',
+        description: 'Lists or filters the documentary field photography catalog (/data/photos.json) with CC BY-NC-ND 4.0 attribution.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            query: { type: 'string', description: 'Optional keyword to filter photo titles, descriptions or locations.' },
+            limit: { type: 'number', description: 'Maximum number of photos to return (default 10, max 49).' }
+          }
+        },
+        annotations: { readOnlyHint: true },
+        execute: async ({ query, limit } = {}) => {
+          const res = await fetch('/data/photos.json');
+          const photos = await res.json();
+          const q = String(query || '').toLowerCase().trim();
+          const max = Math.min(Math.max(Number(limit) || 10, 1), 49);
+          const list = Array.isArray(photos) ? photos : [];
+          const filtered = q
+            ? list.filter((p) => [p.title, p.description, p.location, p.category].some((v) => String(v || '').toLowerCase().includes(q)))
+            : list;
+          return mcpText(JSON.stringify({ total: filtered.length, photos: filtered.slice(0, max) }, null, 2));
+        }
+      });
+
+      mc.registerTool({
+        name: 'get_locke_head_live',
+        description: 'Fetches the live Locke Head hydro-meteorological watch state and latest river/rainfall alert level.',
+        inputSchema: { type: 'object', properties: {} },
+        annotations: { readOnlyHint: true },
+        execute: async () => {
+          const res = await fetch('/api/locke-head-live?_t=' + Date.now(), { cache: 'no-store' });
+          return mcpText(await res.text());
         }
       });
     }

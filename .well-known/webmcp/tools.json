@@ -2,13 +2,86 @@
   "tools": [
     {
       "name": "get_case_status",
-      "description": "Returns current legal status and environmental indicators for SEM-26-003",
-      "url": "https://williamguindon.me/status.json"
+      "description": "Returns current legal status, procedural deadlines and environmental indicators for CEC submission SEM-26-003.",
+      "url": "https://williamguindon.me/status.json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
     },
     {
       "name": "get_llms_txt",
-      "description": "Returns full llms.txt guide for AI agents",
-      "url": "https://williamguindon.me/llms.txt"
+      "description": "Returns the official llms.txt index and summary guide of the William Guindon / SEM-26-003 repository.",
+      "url": "https://williamguindon.me/llms.txt",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "search_documents",
+      "description": "Searches the official SEM-26-003 documentary archive catalog (/api/v1/documents.json) by keyword across titles, filenames and categories.",
+      "url": "https://williamguindon.me/api/v1/documents.json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword to search in document titles, filenames or categories."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of matching documents to return (default 10, max 25)."
+          }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "search_blog",
+      "description": "Searches the 32 official blog posts (/data/blog.json) by keyword in French, English or Spanish.",
+      "url": "https://williamguindon.me/data/blog.json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword to search in blog post titles, summaries or tags."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of matching posts to return (default 5, max 15)."
+          }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "get_photos_catalog",
+      "description": "Lists or filters the documentary field photography catalog (/data/photos.json) with CC BY-NC-ND 4.0 attribution.",
+      "url": "https://williamguindon.me/data/photos.json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Optional keyword to filter photo titles, descriptions or locations."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of photos to return (default 10, max 49)."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_locke_head_live",
+      "description": "Fetches the live Locke Head hydro-meteorological watch state and latest river/rainfall alert level.",
+      "url": "https://williamguindon.me/api/locke-head-live",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
     }
   ]
 }
