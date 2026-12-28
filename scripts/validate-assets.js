@@ -564,6 +564,19 @@ for (const rel of AI_CHAT_PAGE_GLOB) {
     errors.push(`[IA RETIRÉE] "${rel}" charge encore chat-ai.js (module archivé).`);
   }
 }
+const panelPath = path.join(__dirname, '..', 'assets', 'js', 'mcp-panel.js');
+if (fs.existsSync(panelPath)) {
+  const panel = fs.readFileSync(panelPath, 'utf8');
+  for (const origin of RETIRED_AI_ORIGINS) {
+    if (contentMentionsOrigin(panel, origin)) {
+      errors.push(`[IA RETIRÉE] assets/js/mcp-panel.js contient encore l'origine d'inférence "${origin}".`);
+    }
+  }
+  if (!/LIAM_ASSISTANT_RETIRED\s*=\s*true/.test(panel)) {
+    errors.push('[IA RETIRÉE] assets/js/mcp-panel.js ne déclare pas LIAM_ASSISTANT_RETIRED = true.');
+  }
+}
+
 console.log('✔ [IA RETIRÉE OK] Aucune origine d\'inférence IA ni chargement de chat-ai.js sur le site.');
 
 if (errors.length > 0) {

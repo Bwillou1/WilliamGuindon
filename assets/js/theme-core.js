@@ -1700,14 +1700,14 @@
     const isPolicyPage = POLICY_FILES.some(f => currentPath.endsWith(f));
     const isDocViewer = currentPath.includes('viewer.html') || currentPath.includes('lecteur.html') || currentPath.includes('dossier-journalistes.html') || /(?:^|\/)bd(?:\.html)?$/.test(currentPath);
 
-    // Module IA documentaire global — DÉSACTIVÉ le 28 décembre 2026.
-    // Le module chat-ai.js n'est plus servi : il est archivé dans `_archive/ia-liam/` (voir LISEZ-MOI.md).
-    // Accès automatisé maintenu : serveur MCP public (/mcp). Pour réactiver : passer ENABLE_AI_CHAT à true
-    // et replacer chat-ai.js dans assets/js/.
-    const ENABLE_AI_CHAT = false;
-    if (ENABLE_AI_CHAT && !isPolicyPage && !isDocViewer && !document.querySelector('script[src*="chat-ai.js"]')) {
+    // Panneau documentaire flottant — 28 décembre 2026.
+    // C'est l'ancien chat-ai.js dont le moteur d'inférence a été neutralisé : aucun modèle n'est appelé.
+    // Il n'affiche que le serveur MCP public, le prompt officiel et les outils externes du lecteur.
+    // Le cœur IA d'origine est archivé dans `_archive/ia-liam/chat-ai.js` (voir LISEZ-MOI.md).
+    const ENABLE_MCP_PANEL = true;
+    if (ENABLE_MCP_PANEL && !isPolicyPage && !isDocViewer && !document.querySelector('script[src*="mcp-panel.js"]')) {
       const chatScript = document.createElement('script');
-      chatScript.src = (window.location.protocol === 'file:' ? '' : '/') + 'assets/js/chat-ai.js?v=20261208-mcp-onsite';
+      chatScript.src = (window.location.protocol === 'file:' ? '' : '/') + 'assets/js/mcp-panel.js?v=20261228-mcp-panel';
       chatScript.defer = true;
       document.head.appendChild(chatScript);
     }
