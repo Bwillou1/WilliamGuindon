@@ -1,7 +1,7 @@
 /**
  * theme.js — William Guindon (williamguindon.me)
  * Fichier de compatibilité : chargeur modulaire vers assets/js/theme-core.js,
- * assets/js/page-home.js et assets/js/chat-ai.js.
+ * assets/js/page-home.js et assets/js/mcp-panel.js (panneau documentaire MCP, ex-chat-ai.js sans IA).
  */
 (function () {
   'use strict';
@@ -16,7 +16,7 @@
   }
 
   loadScript('/assets/js/theme-core.js?v=20261203-v152');
-  loadScript('/assets/js/chat-ai.js?v=20261208-mcp-onsite');
+  loadScript('/assets/js/mcp-panel.js?v=20261228-mcp-panel');
   loadScript('/assets/js/anticapture.js?v=20260925-v5');
   loadScript('/assets/js/wg-blackbox.js?v=20261117-v5');
 
