@@ -490,6 +490,7 @@ self.addEventListener('message', (event) => {
   if (event.data?.action === 'showLocalNotification') {
     const d = event.data;
     const title = d.title || "[ALERTE] Dossier CCE SEM-26-003 — Alerte Officielle";
+    const targetUrl = d.url || "/live.html";
     const options = {
       body: d.subtitle || d.body || "Mise à jour importante concernant le dossier de la Grande Tourbière de Blainville.",
       icon: d.image || "/icon-192.png",
@@ -497,7 +498,8 @@ self.addEventListener('message', (event) => {
       badge: "/favicon.svg",
       tag: "cce-broadcast-alert",
       requireInteraction: true,
-      data: { url: d.url || "/live.html" }
+      navigate: new URL(targetUrl, self.location.origin).href,
+      data: { url: targetUrl }
     };
     event.waitUntil(self.registration.showNotification(title, options));
   }
@@ -512,6 +514,7 @@ self.addEventListener('push', (event) => {
     payload = { body: event.data ? event.data.text() : '' };
   }
   const title = payload.title || "[ALERTE] Dossier CCE SEM-26-003 — Alerte Officielle";
+  const targetUrl = payload.url || payload.link || "/live.html";
   const options = {
     body: payload.body || payload.subtitle || "Mise à jour importante concernant le dossier de la Grande Tourbière de Blainville.",
     icon: payload.icon || "/icon-192.png",
@@ -519,7 +522,8 @@ self.addEventListener('push', (event) => {
     badge: "/favicon.svg",
     tag: payload.tag || "cce-push-alert",
     requireInteraction: true,
-    data: { url: payload.url || payload.link || "/live.html" }
+    navigate: new URL(targetUrl, self.location.origin).href,
+    data: { url: targetUrl }
   };
   event.waitUntil(self.registration.showNotification(title, options));
 });
