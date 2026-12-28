@@ -12,18 +12,21 @@
   <link rel="icon" href="/favicon.svg?v=20261017" type="image/svg+xml">
   <link rel="icon" href="/assets/img/icon-192.png?v=20261017" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261017">
+  <link rel="stylesheet" href="/assets/vendor/videojs/videojs-skin.css">
+  <script src="/assets/vendor/videojs/videojs-player.min.js" defer></script>
+  <script src="/assets/js/videojs-enhancements.js" defer></script>
   <meta property="og:type" content="video.other">
   <meta property="og:site_name" content="William Guindon">
   <meta property="og:title" content="Face-à-face au Conseil municipal de Blainville : Mortalité au lac Fauvel &amp; Éthique publique">
   <meta property="og:description" content="Intervention citoyenne officielle de William Guindon interpellant la mairesse Liza Poulin sur l&#x27;absence d&#x27;analyses scientifiques justifiant la position municipale face au dossier Stablex.">
   <meta property="og:url" content="https://williamguindon.me/videos/conseil-blainville-lac-fauvel.html">
-  <meta property="og:image" content="https://williamguindon.me/assets/media/grande-tourbiere-couverture.avif">
+  <meta property="og:image" content="https://williamguindon.me/assets/media/videos/conseil-blainville-lac-fauvel.jpg">
   <meta property="og:video" content="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Intervention_Blainville_lac_Fauvel.mp4">
   <meta property="og:video:type" content="video/mp4">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Face-à-face au Conseil municipal de Blainville : Mortalité au lac Fauvel &amp; Éthique publique">
   <meta name="twitter:description" content="Intervention citoyenne officielle de William Guindon interpellant la mairesse Liza Poulin sur l&#x27;absence d&#x27;analyses scientifiques justifiant la position municipale face au dossier Stablex.">
-  <meta name="twitter:image" content="https://williamguindon.me/assets/media/grande-tourbiere-couverture.avif">
+  <meta name="twitter:image" content="https://williamguindon.me/assets/media/videos/conseil-blainville-lac-fauvel.jpg">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,7 +35,7 @@
   "name": "Face-à-face au Conseil municipal de Blainville : Mortalité au lac Fauvel & Éthique publique",
   "description": "Intervention citoyenne officielle de William Guindon interpellant la mairesse Liza Poulin sur l'absence d'analyses scientifiques justifiant la position municipale face au dossier Stablex.",
   "thumbnailUrl": [
-    "https://williamguindon.me/assets/media/grande-tourbiere-couverture.avif"
+    "https://williamguindon.me/assets/media/videos/conseil-blainville-lac-fauvel.jpg"
   ],
   "uploadDate": "2026-05-19T19:00:00-04:00",
   "contentUrl": "https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Intervention_Blainville_lac_Fauvel.mp4",
@@ -48,8 +51,10 @@
     "name": "William Guindon",
     "url": "https://williamguindon.me/"
   },
-  "duration": "PT5M32S",
-  "embedUrl": "https://www.youtube-nocookie.com/embed/jegYlVFOW2Y?si=qL9QjKl1tg3omcZH&controls=0"
+  "duration": "PT6M18S",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/jegYlVFOW2Y?si=qL9QjKl1tg3omcZH&controls=0",
+  "width": 1280,
+  "height": 720
 }
   </script>
   <style>
@@ -89,7 +94,7 @@
       border: 1px solid rgba(255,255,255,0.12);
       box-shadow: 0 20px 45px rgba(0,0,0,0.45);
     }
-    video {
+    video-player, video-skin, video {
       width: 100%;
       height: 100%;
       display: block;
@@ -140,13 +145,17 @@
       <a href="/">Accueil William Guindon</a>
     </nav>
     <div class="player-shell">
-      <video controls playsinline preload="metadata" poster="https://williamguindon.me/assets/media/grande-tourbiere-couverture.avif">
-        <source src="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Intervention_Blainville_lac_Fauvel.mp4" type="video/mp4">
-        Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
-      </video>
+      <video-player>
+        <video-skin>
+          <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata" poster="/assets/media/videos/conseil-blainville-lac-fauvel.jpg">
+            <source src="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Intervention_Blainville_lac_Fauvel.mp4" type="video/mp4">
+            Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+          </video>
+        </video-skin>
+      </video-player>
     </div>
     <h1>Face-à-face au Conseil municipal de Blainville : Mortalité au lac Fauvel &amp; Éthique publique</h1>
-    <div class="meta">Publiée le <time datetime="2026-05-19T19:00:00-04:00">2026-05-19T19:00:00-04:00</time> · William Guindon · Dossier CCE SEM-26-003</div>
+    <div class="meta">Publiée le <time datetime="2026-05-19T19:00:00-04:00">2026-05-19T19:00:00-04:00</time> · Durée : 6m18s (378 s) · William Guindon · Dossier CCE SEM-26-003</div>
     <p class="desc">Intervention citoyenne officielle de William Guindon interpellant la mairesse Liza Poulin sur l&#x27;absence d&#x27;analyses scientifiques justifiant la position municipale face au dossier Stablex.</p>
     <div class="actions">
       <a class="btn" href="/videos.html">Retour à la galerie vidéos</a>

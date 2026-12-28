@@ -12,18 +12,21 @@
   <link rel="icon" href="/favicon.svg?v=20261017" type="image/svg+xml">
   <link rel="icon" href="/assets/img/icon-192.png?v=20261017" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261017">
+  <link rel="stylesheet" href="/assets/vendor/videojs/videojs-skin.css">
+  <script src="/assets/vendor/videojs/videojs-player.min.js" defer></script>
+  <script src="/assets/js/videojs-enhancements.js" defer></script>
   <meta property="og:type" content="video.other">
   <meta property="og:site_name" content="William Guindon">
   <meta property="og:title" content="Colloque du Réseau ACTES (CSQ) — Mobilisation &amp; engagement jeunesse en Mauricie">
   <meta property="og:description" content="Rencontre et mobilisation du Réseau ACTES en Mauricie. Intervention de William Guindon le 13 novembre 2026 sur l&#x27;engagement jeunesse, la défense citoyenne de l&#x27;environnement et le dossier de la Grande Tourbière de Blainville.">
   <meta property="og:url" content="https://williamguindon.me/videos/colloque-actes-csq.html">
-  <meta property="og:image" content="https://williamguindon.me/assets/media/grande-tourbiere-lever-soleil.avif">
+  <meta property="og:image" content="https://williamguindon.me/assets/media/videos/colloque-actes-csq.jpg">
   <meta property="og:video" content="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Montage_ACTES_HD.mp4">
   <meta property="og:video:type" content="video/mp4">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Colloque du Réseau ACTES (CSQ) — Mobilisation &amp; engagement jeunesse en Mauricie">
   <meta name="twitter:description" content="Rencontre et mobilisation du Réseau ACTES en Mauricie. Intervention de William Guindon le 13 novembre 2026 sur l&#x27;engagement jeunesse, la défense citoyenne de l&#x27;environnement et le dossier de la Grande Tourbière de Blainville.">
-  <meta name="twitter:image" content="https://williamguindon.me/assets/media/grande-tourbiere-lever-soleil.avif">
+  <meta name="twitter:image" content="https://williamguindon.me/assets/media/videos/colloque-actes-csq.jpg">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,7 +35,7 @@
   "name": "Colloque du Réseau ACTES (CSQ) — Mobilisation & engagement jeunesse en Mauricie",
   "description": "Rencontre et mobilisation du Réseau ACTES en Mauricie. Intervention de William Guindon le 13 novembre 2026 sur l'engagement jeunesse, la défense citoyenne de l'environnement et le dossier de la Grande Tourbière de Blainville.",
   "thumbnailUrl": [
-    "https://williamguindon.me/assets/media/grande-tourbiere-lever-soleil.avif"
+    "https://williamguindon.me/assets/media/videos/colloque-actes-csq.jpg"
   ],
   "uploadDate": "2026-11-13",
   "contentUrl": "https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Montage_ACTES_HD.mp4",
@@ -47,7 +50,10 @@
     "@type": "Person",
     "name": "William Guindon",
     "url": "https://williamguindon.me/"
-  }
+  },
+  "duration": "PT1M0S",
+  "width": 608,
+  "height": 1080
 }
   </script>
   <style>
@@ -80,14 +86,14 @@
     .nav a:hover { text-decoration: underline; }
     .player-shell {
       width: 100%;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 608 / 1080; max-width: 420px; margin: 0 auto;
       background: #000;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid rgba(255,255,255,0.12);
       box-shadow: 0 20px 45px rgba(0,0,0,0.45);
     }
-    video {
+    video-player, video-skin, video {
       width: 100%;
       height: 100%;
       display: block;
@@ -138,13 +144,17 @@
       <a href="/">Accueil William Guindon</a>
     </nav>
     <div class="player-shell">
-      <video controls playsinline preload="metadata" poster="https://williamguindon.me/assets/media/grande-tourbiere-lever-soleil.avif">
-        <source src="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Montage_ACTES_HD.mp4" type="video/mp4">
-        Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
-      </video>
+      <video-player>
+        <video-skin>
+          <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata" poster="/assets/media/videos/colloque-actes-csq.jpg">
+            <source src="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Montage_ACTES_HD.mp4" type="video/mp4">
+            Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+          </video>
+        </video-skin>
+      </video-player>
     </div>
     <h1>Colloque du Réseau ACTES (CSQ) — Mobilisation &amp; engagement jeunesse en Mauricie</h1>
-    <div class="meta">Publiée le <time datetime="2026-11-13">2026-11-13</time> · William Guindon · Dossier CCE SEM-26-003</div>
+    <div class="meta">Publiée le <time datetime="2026-11-13">2026-11-13</time> · Durée : 1m0s (60 s) · William Guindon · Dossier CCE SEM-26-003</div>
     <p class="desc">Rencontre et mobilisation du Réseau ACTES en Mauricie. Intervention de William Guindon le 13 novembre 2026 sur l&#x27;engagement jeunesse, la défense citoyenne de l&#x27;environnement et le dossier de la Grande Tourbière de Blainville.</p>
     <div class="actions">
       <a class="btn" href="/videos.html">Retour à la galerie vidéos</a>

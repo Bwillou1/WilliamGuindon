@@ -12,18 +12,21 @@
   <link rel="icon" href="/favicon.svg?v=20261017" type="image/svg+xml">
   <link rel="icon" href="/assets/img/icon-192.png?v=20261017" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261017">
+  <link rel="stylesheet" href="/assets/vendor/videojs/videojs-skin.css">
+  <script src="/assets/vendor/videojs/videojs-player.min.js" defer></script>
+  <script src="/assets/js/videojs-enhancements.js" defer></script>
   <meta property="og:type" content="video.other">
   <meta property="og:site_name" content="William Guindon">
   <meta property="og:title" content="Dossier Stablex — 500 000 $ d&#x27;amende pour destruction d&#x27;habitat du poisson sans permis">
   <meta property="og:description" content="Capsule vidéo sur le dossier Stablex concernant la sanction de 500 000 $ liée à la destruction d&#x27;habitat du poisson sans permis.">
   <meta property="og:url" content="https://williamguindon.me/videos/stablex-500000-habitat-poisson.html">
-  <meta property="og:image" content="https://williamguindon.me/assets/media/sem-26-003-apercu-banniere.avif">
+  <meta property="og:image" content="https://williamguindon.me/assets/media/videos/stablex-500000-habitat-poisson.jpg">
   <meta property="og:video" content="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Stablex_500000_Habitat_Poisson_Sans_Permis.mp4">
   <meta property="og:video:type" content="video/mp4">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dossier Stablex — 500 000 $ d&#x27;amende pour destruction d&#x27;habitat du poisson sans permis">
   <meta name="twitter:description" content="Capsule vidéo sur le dossier Stablex concernant la sanction de 500 000 $ liée à la destruction d&#x27;habitat du poisson sans permis.">
-  <meta name="twitter:image" content="https://williamguindon.me/assets/media/sem-26-003-apercu-banniere.avif">
+  <meta name="twitter:image" content="https://williamguindon.me/assets/media/videos/stablex-500000-habitat-poisson.jpg">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,7 +35,7 @@
   "name": "Dossier Stablex — 500 000 $ d'amende pour destruction d'habitat du poisson sans permis",
   "description": "Capsule vidéo sur le dossier Stablex concernant la sanction de 500 000 $ liée à la destruction d'habitat du poisson sans permis.",
   "thumbnailUrl": [
-    "https://williamguindon.me/assets/media/sem-26-003-apercu-banniere.avif"
+    "https://williamguindon.me/assets/media/videos/stablex-500000-habitat-poisson.jpg"
   ],
   "uploadDate": "2026-12-18",
   "contentUrl": "https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Stablex_500000_Habitat_Poisson_Sans_Permis.mp4",
@@ -47,7 +50,10 @@
     "@type": "Person",
     "name": "William Guindon",
     "url": "https://williamguindon.me/"
-  }
+  },
+  "duration": "PT58S",
+  "width": 1080,
+  "height": 1920
 }
   </script>
   <style>
@@ -80,14 +86,14 @@
     .nav a:hover { text-decoration: underline; }
     .player-shell {
       width: 100%;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 1080 / 1920; max-width: 420px; margin: 0 auto;
       background: #000;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid rgba(255,255,255,0.12);
       box-shadow: 0 20px 45px rgba(0,0,0,0.45);
     }
-    video {
+    video-player, video-skin, video {
       width: 100%;
       height: 100%;
       display: block;
@@ -138,13 +144,17 @@
       <a href="/">Accueil William Guindon</a>
     </nav>
     <div class="player-shell">
-      <video controls playsinline preload="metadata" poster="https://williamguindon.me/assets/media/sem-26-003-apercu-banniere.avif">
-        <source src="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Stablex_500000_Habitat_Poisson_Sans_Permis.mp4" type="video/mp4">
-        Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
-      </video>
+      <video-player>
+        <video-skin>
+          <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata" poster="/assets/media/videos/stablex-500000-habitat-poisson.jpg">
+            <source src="https://github.com/Bwillou1/WilliamGuindon/releases/download/videos/Stablex_500000_Habitat_Poisson_Sans_Permis.mp4" type="video/mp4">
+            Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+          </video>
+        </video-skin>
+      </video-player>
     </div>
     <h1>Dossier Stablex — 500 000 $ d&#x27;amende pour destruction d&#x27;habitat du poisson sans permis</h1>
-    <div class="meta">Publiée le <time datetime="2026-12-18">2026-12-18</time> · William Guindon · Dossier CCE SEM-26-003</div>
+    <div class="meta">Publiée le <time datetime="2026-12-18">2026-12-18</time> · Durée : 58s (58 s) · William Guindon · Dossier CCE SEM-26-003</div>
     <p class="desc">Capsule vidéo sur le dossier Stablex concernant la sanction de 500 000 $ liée à la destruction d&#x27;habitat du poisson sans permis.</p>
     <div class="actions">
       <a class="btn" href="/videos.html">Retour à la galerie vidéos</a>
