@@ -4,9 +4,12 @@
 -- Exécution : osascript scripts/inspecter-gsc-prioritaires.applescript
 
 set gscBase to "https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwilliamguindon.me%2F"
-set scriptDir to POSIX path of (do shell script "dirname " & quoted form of POSIX path of (path to me))
-set urlsFile to scriptDir & "priority-urls.txt"
-set urlLines to paragraphs of (do shell script "grep -v '^$' " & quoted form of urlsFile)
+set scriptDir to do shell script "dirname " & quoted form of POSIX path of (path to me)
+if scriptDir is "." or scriptDir is "" then
+	set scriptDir to (do shell script "pwd") & "/scripts"
+end if
+set urlsFile to scriptDir & "/priority-urls.txt"
+set urlLines to paragraphs of (do shell script "grep -v '^[[:space:]]*$' " & quoted form of urlsFile)
 
 open location gscBase
 delay 1.5
