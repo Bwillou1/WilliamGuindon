@@ -430,7 +430,7 @@
             <article class="notif-item">
               <div class="notif-item-tag">26 septembre 2026 · Cadre Juridique</div>
               <h5 class="notif-item-title">Adoption de la Charte Fondamentale 12 (Protection de l'archive)</h5>
-              <p class="notif-item-desc">Adoption formelle de la politique encadrant la fixité probatoire, la conformité au droit d'auteur et la procédure de biffure/retrait des 222 pièces.</p>
+              <p class="notif-item-desc">Adoption formelle de la politique encadrant la fixité probatoire, la conformité au droit d'auteur et la procédure de biffure/retrait des pièces de l'archive.</p>
               <div class="notif-item-links">
                 <a href="protection-archive.html" class="notif-link-btn notif-link-primary">Consulter la Charte 12 <svg class="wg-inline-icon wg-icon" data-wg-icon="external-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
                 <a href="politiques.html" class="notif-link-btn notif-link-ghost">Hub des chartes</a>
@@ -500,7 +500,7 @@
       <div class="legal-toolbar" role="toolbar" aria-label="Actions du document légal">
         <div class="legal-toolbar-label">
           <span class="legal-toolbar-kicker">Document officiel</span>
-          <span>Statut : Publique (principes) + Interne (procédures) · Version 1.0 — Septembre 2026 · Référence : Lignes directrices ISO/IEC 27037</span>
+          <span>Statut : Publique (principes) + Interne (procédures) · Version 1.2 — 28 décembre 2026 · Référence : Lignes directrices ISO/IEC 27037 · Motif de révision : périmètre exact du scellement et accès aux pièces non caviardées</span>
         </div>
         <button class="legal-print-button" type="button" aria-label="Imprimer ce document">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" class="wg-icon" data-wg-icon="printer" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
@@ -618,6 +618,11 @@
         <li><strong>Sécuriser</strong> le stockage (accès contrôlé) et conserver des sauvegardes redondantes.</li>
         <li><strong>Documenter</strong> la méthode de collecte (source, date, appareil, contexte).</li>
       </ol>
+
+      <h2>2.1 Périmètre exact : un sous-ensemble scellé, jamais l'intégralité des pièces</h2>
+      <p>La chaîne de traçabilité <strong>ne couvre pas l'ensemble des pièces</strong> de l'Archive. Elle s'applique à un <strong>sous-ensemble déterminé</strong> de documents : ceux dont l'empreinte publique figure dans le registre <code>data/docs-sha256.txt</code> (169 empreintes au 28 décembre 2026) et ceux qui disposent d'un reçu OpenTimestamps conservé (7 reçus à la même date). L'absence d'une pièce dans ce registre ne signifie pas qu'elle est sans valeur : elle signifie qu'elle n'a pas fait l'objet d'un scellement public.</p>
+      <p><strong>Pièces non caviardées :</strong> les versions intégrales (non biffées) ne sont pas publiées sur le site. Elles peuvent être obtenues sur demande motivée, adressée à <a href="mailto:contact@williamguindon.me">contact@williamguindon.me</a>, sous réserve du motif légitime, des règles de protection des personnes (Chartes 10 et 12) et de la procédure de biffure. Une transmission ne confère aucune licence de republication.</p>
+      <p><strong>Limite honnête :</strong> un reçu OpenTimestamps prouve l'existence et l'intégrité d'un fichier à une date donnée ; il ne prouve pas, à lui seul, la véracité de son contenu.</p>
 
       <h2>3. Utilisation d'OpenTimestamps (horodatage décentralisé)</h2>
       <p>Le site utilise notamment <strong>OpenTimestamps</strong> pour prouver, de façon <strong>indépendante et vérifiable par un tiers</strong>, qu'un fichier existait dans un état donné à un moment précis :</p>
