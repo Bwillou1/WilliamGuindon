@@ -1703,7 +1703,7 @@
     // Panneau documentaire flottant — 28 décembre 2026.
     // C'est l'ancien chat-ai.js dont le moteur d'inférence a été neutralisé : aucun modèle n'est appelé.
     // Il n'affiche que le serveur MCP public, le prompt officiel et les outils externes du lecteur.
-    // Le cœur IA d'origine est archivé dans `_archive/ia-liam/chat-ai.js` (voir LISEZ-MOI.md).
+    // Le cœur IA d'origine est archivé hors ligne dans `_archive/ia-liam/chat-ai.js`.
     const ENABLE_MCP_PANEL = true;
     if (ENABLE_MCP_PANEL && !isPolicyPage && !isDocViewer && !document.querySelector('script[src*="mcp-panel.js"]')) {
       const chatScript = document.createElement('script');
