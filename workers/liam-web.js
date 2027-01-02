@@ -242,13 +242,42 @@ async function handleRead(request, env, ctx) {
       console.log(JSON.stringify({ event: 'read_error', jinaStatus: resp.status, directStatus: directResp.status, url: targetUrl }));
       return jsonResponse({ ok: false, error: `Erreur de lecture (${resp.status}/${directResp.status}).` }, 502, request);
     }
+    function stripTagBlock(input, tag) {
+      let out = input;
+      const openNeedle = `<${tag}`;
+      const closeNeedle = `</${tag}`;
+      let searchFrom = 0;
+      while (searchFrom < out.length) {
+        const lower = out.toLowerCase();
+        const start = lower.indexOf(openNeedle, searchFrom);
+        if (start === -1) break;
+        const afterOpen = lower[start + openNeedle.length];
+        if (afterOpen && !/[\s>/]/.test(afterOpen)) {
+          searchFrom = start + openNeedle.length;
+          continue;
+        }
+        let closeStart = lower.indexOf(closeNeedle, start + openNeedle.length);
+        while (closeStart !== -1) {
+          const afterClose = lower[closeStart + closeNeedle.length];
+          if (!afterClose || /[\s>/]/.test(afterClose)) break;
+          closeStart = lower.indexOf(closeNeedle, closeStart + closeNeedle.length);
+        }
+        if (closeStart === -1) {
+          out = out.slice(0, start) + ' ';
+          break;
+        }
+        const closeGt = out.indexOf('>', closeStart + closeNeedle.length);
+        out = closeGt === -1
+          ? out.slice(0, start) + ' '
+          : out.slice(0, start) + ' ' + out.slice(closeGt + 1);
+      }
+      return out;
+    }
     let text = await directResp.text();
     let prevText;
     do {
       prevText = text;
-      text = text
-        .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, ' ')
-        .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, ' ');
+      text = stripTagBlock(stripTagBlock(text, 'script'), 'style');
     } while (text !== prevText);
     do {
       prevText = text;

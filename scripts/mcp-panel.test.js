@@ -128,8 +128,11 @@ test('panneau documentaire : aucune IA, MCP visible, avis de retrait', async () 
     await waitFor(() => document.body.innerHTML.includes('Connecter le serveur MCP'));
 
     const html = document.body.innerHTML;
+    const mcpEndpoint = 'https://williamguindon.me/mcp';
+    const hasExactMcpEndpoint = Array.from(document.querySelectorAll('a[href], code, pre, input'))
+      .some((el) => el.getAttribute('href') === mcpEndpoint || el.value === mcpEndpoint || (el.textContent || '').trim() === mcpEndpoint);
     assert.ok(html.includes('Connecter le serveur MCP'), 'la carte MCP doit être affichée');
-    assert.ok(html.includes('https://williamguindon.me/mcp'), 'l\'URL du serveur MCP doit être affichée');
+    assert.ok(hasExactMcpEndpoint, 'l\'URL du serveur MCP doit être affichée');
     assert.ok(html.includes('retiré du service'), 'la bannière de retrait doit être affichée');
 
     const form = document.querySelector('#ai-chat form') || document.querySelector('form');
@@ -142,7 +145,9 @@ test('panneau documentaire : aucune IA, MCP visible, avis de retrait', async () 
 
     const providerCalls = calls.filter((url) => AI_URL.test(url));
     assert.deepStrictEqual(providerCalls, [], 'aucun appel ne doit partir vers un fournisseur de modèle');
-    assert.ok(document.body.innerHTML.includes('https://williamguindon.me/mcp'), 'l\'avis renvoie vers le MCP');
+    const hasNoticeMcpEndpoint = Array.from(document.querySelectorAll('a[href], code, pre'))
+      .some((el) => el.getAttribute('href') === mcpEndpoint || (el.textContent || '').trim() === mcpEndpoint);
+    assert.ok(hasNoticeMcpEndpoint, 'l\'avis renvoie vers le MCP');
   } finally {
     sandbox.dispose();
   }
